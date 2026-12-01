@@ -66,7 +66,7 @@ class B(Browser):
 def visit(b, w, h, route, theme='light', seen=True, dark_os=False, reduced=False, settle=2.5):
     b.viewport(w, h, dark=dark_os, reduced=reduced)
     b.goto(BASE + 'vf/', 0.1)
-    b.eval("localStorage.clear();sessionStorage.clear();document.cookie='vf-seen=; path=/; max-age=0';%s%s" % (
+    b.eval("localStorage.clear();sessionStorage.clear();document.cookie='vf-seen=; path=/; max-age=0';document.cookie='vf-entered=; path=/; max-age=0';%s%s" % (
         ("sessionStorage.setItem('vf-theme','%s');sessionStorage.setItem('vf-internal','1');" % theme) if seen else '',
         "localStorage.setItem('vf-qa-skip-loading','1');" if seen else ''))
     b.urls = []
@@ -152,15 +152,19 @@ def loading(b, _):
         st = b.eval("({y:scrollY,a:document.activeElement.tagName,h1tab:document.querySelector('#vf h1').hasAttribute('tabindex')})")
         if st['y'] != 0 or st['a'] not in ('BODY', 'HTML') or st['h1tab']:
             fail('%d after Loading: not neutral at the top %s' % (w, st))
-        # an internal route change does not replay it; a refresh / fresh entry does
+        # once per browsing session (owner, 2026-12-01): an internal route change, a refresh and a path change in the
+        # same session do not replay it
         b.eval("location.hash='#/about'")
         b.pump(2.5)
         if b.eval("!!document.getElementById('vf-loading')"):
             fail('%d Loading replayed on an internal route change' % w)
         b.call('Page.reload')
         b.pump(1.0)
-        if not b.eval("!!document.getElementById('vf-loading')"):
-            fail('%d Loading did not run on refresh' % w)
+        if b.eval("!!document.getElementById('vf-loading')"):
+            fail('%d Loading replayed on refresh in the same session' % w)
+        b.goto(BASE + 'projects/', 1.0)
+        if b.eval("!!document.getElementById('vf-loading')"):
+            fail('%d Loading replayed on /projects in the same session' % w)
     visit(b, 1440, 900, '', seen=False, settle=0.15)  # skip before the board has mounted
     b.call('Input.dispatchKeyEvent', type='keyDown', key='Escape', code='Escape', windowsVirtualKeyCode=27)
     b.pump(1.0)

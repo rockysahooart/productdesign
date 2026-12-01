@@ -921,16 +921,25 @@
   }
 
   /* links the boards leave as placeholders (Illustration, Music, Résumé): no verified destination, so not links (R5) */
-  /* LOADING ON EVERY ENTRY (owner, 2026-11-21): the Loading is the first thing on every fresh visit, return visit and
-     browser refresh, at any address. Only the site's own reloads skip it - a route change, the theme toggle, a range
-     change - which mark themselves in this tab just before they reload (consumed once). No visit is remembered.
-     localStorage['vf-qa-skip-loading'] is the test harness's switch (tools/vfcheck.py), never set by the site. */
+  /* LOADING ONCE PER BROWSING SESSION (owner, 2026-12-01 urgent addendum; replaces LOADING ON EVERY ENTRY, 2026-11-21).
+     The Loading plays on the first entry into the site in a browsing session, at any address, and never again in that
+     session: not on Projects / View Projects, the header name, a case study, Back / Forward, a refresh or a direct link
+     opened in another tab. The first entry sets a session cookie (no expiry: the browser drops it when it closes;
+     shared by every tab) and the tab's sessionStorage (where cookies are refused). The site's own reloads still mark
+     themselves (vf-internal), consumed once. localStorage['vf-qa-skip-loading'] is the test harness's switch
+     (tools/vfcheck.py), never set by the site. Only when the Loading is called changes; the Loading itself does not. */
   function internalReload() { try { sessionStorage.setItem('vf-internal', '1'); } catch (e) {} location.reload(); }
   function entry() {
-    var internal = false;
+    var internal = false, seen = false, qa = false;
     try { internal = sessionStorage.getItem('vf-internal') === '1'; sessionStorage.removeItem('vf-internal');
-      if (localStorage.getItem('vf-qa-skip-loading') === '1') internal = true; } catch (e) {}
-    return !internal && !/[?&]board=/.test(location.search);
+      seen = sessionStorage.getItem('vf-entered') === '1';
+      qa = localStorage.getItem('vf-qa-skip-loading') === '1'; } catch (e) {}
+    try { seen = seen || /(^|;\s*)vf-entered=1(;|$)/.test(document.cookie); } catch (e) {}
+    if (qa) return false; /* the harness's switch skips the Loading without counting as the session's entry */
+    var first = !internal && !seen && !/[?&]board=/.test(location.search);
+    try { document.cookie = 'vf-entered=1; path=/; SameSite=Lax'; } catch (e) {}
+    try { sessionStorage.setItem('vf-entered', '1'); } catch (e) {}
+    return first;
   }
 
   /* Placeholder destinations with nothing verified behind them (Résumé) are removed, not left as dead controls (R5,
@@ -1141,7 +1150,14 @@
       [].forEach.call(d.querySelectorAll('a.skip'), function (a) { a.addEventListener('click', function (ev) { ev.preventDefault(); }); });
       if (root) { new MutationObserver(function () { if (root.hasAttribute('data-fin') && !root.__vfg) { root.__vfg = 1; glide(); } if (root.hasAttribute('data-done')) hand(); }).observe(root, { attributes: true });
         if (root.hasAttribute('data-done')) hand(); /* reduced motion can finish before this message arrives */ }
-      function ready() { w.dispatchEvent(new w.Event('pf:ready')); }
+      /* STALL GUARD (owner, 2026-12-01: on an iPhone the bar filled and the Loading never handed off, so the whole site
+         sat inert under it). The board hands off when its construction tracks finish; when they are held (paused) they
+         never do. 10s after the page is ready - in a normal visit the Loading has long since handed off - the board's
+         own skip settles it, and the plain hand-off follows if even that does not land. Nothing here runs in a
+         normal visit; the Loading's visuals, timing and choreography are untouched. */
+      function guard() { setTimeout(function () { if (done) return; skipping = true; skipNow();
+        setTimeout(function () { if (!done) { skipping = true; hand(); } }, 1500); }, 10000); }
+      function ready() { w.dispatchEvent(new w.Event('pf:ready')); guard(); }
       if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
     });
   }

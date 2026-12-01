@@ -25,31 +25,19 @@ html[data-w05="projects"] .w05-cam .w05-night { opacity: 1; }
 html[data-w05="projects"] .w05-cam .w05-dusk { opacity: 0; }
 .w05-cam .w05-sculpt { position: absolute; overflow: visible; }
 .w05-cam .w05-sculpt .sheet { transform-box: fill-box; transform-origin: 50% 50%; }
-/* LIGHT FROM DARKNESS (owner, 2026-12-01 build-recovery brief; replaces the WINNERS levels wash 28% / glow 25% / uplight
-   35%, which lit the whole city and let it compete with the type). Three independent moves:
-   1 the city is submerged: its images lose brightness but gain saturation (filter, one composited layer each), so the
-     coppers, ambers and the golden windows (#F3C15A / #E9A832, baked by tools/w05_build.py) read richer on less surface;
-   2 a darkness layer (.w05-dim) covers it, with soft clearings that follow the scene - around Plinth A, stretched along
-     the iso ground and leaning up toward the low sun at the right, and a fainter one behind the space between headline
-     and sculpture; on Projects, one low clearing under the Orbit at the camera's focal point, far dimmer;
-   3 the broad colour washes are cut to a trace. Feathered ellipses only: no hard edges, no visible circles.
-   The headline's own gradients are untouched. */
-.w05-cam .w05-dusk { filter: brightness(.74) saturate(1.6) contrast(1.06); }
-.w05-cam .w05-night { filter: brightness(.6) saturate(1.45) contrast(1.05); }
-.w05-dim { position: absolute; inset: 0; background: rgba(5,3,2,.66); --g: 1;
-  -webkit-mask-image: radial-gradient(calc(620px * var(--g)) calc(300px * var(--g)) at calc(var(--ax, 70vw) + 40px * var(--g)) calc(var(--ay, 60vh) - 30px * var(--g)), rgba(0,0,0,.08) 0%, rgba(0,0,0,.35) 45%, #000 100%),
-                      radial-gradient(calc(520px * var(--g)) calc(260px * var(--g)) at calc(var(--ax, 70vw) - 420px * var(--g)) calc(var(--ay, 60vh) - 240px * var(--g)), rgba(0,0,0,.5) 0%, #000 100%);
-  mask-image: radial-gradient(calc(620px * var(--g)) calc(300px * var(--g)) at calc(var(--ax, 70vw) + 40px * var(--g)) calc(var(--ay, 60vh) - 30px * var(--g)), rgba(0,0,0,.08) 0%, rgba(0,0,0,.35) 45%, #000 100%),
-              radial-gradient(calc(520px * var(--g)) calc(260px * var(--g)) at calc(var(--ax, 70vw) - 420px * var(--g)) calc(var(--ay, 60vh) - 240px * var(--g)), rgba(0,0,0,.5) 0%, #000 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect; transition: background-color 1.2s ease; }
-html[data-w05="projects"] .w05-dim { background: rgba(4,3,2,.78);
-  -webkit-mask-image: radial-gradient(calc(640px * var(--g)) calc(300px * var(--g)) at var(--fx, 50vw) calc(var(--fy, 60vh) + 40px), rgba(0,0,0,.45) 0%, #000 100%);
-  mask-image: radial-gradient(calc(640px * var(--g)) calc(300px * var(--g)) at var(--fx, 50vw) calc(var(--fy, 60vh) + 40px), rgba(0,0,0,.45) 0%, #000 100%); }
-.w05-wash { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .08;
+/* FIGMA LIGHT (owner, 2026-12-01 urgent addendum; replaces LIGHT FROM DARKNESS, the recovery pass's brightness /
+   saturate / contrast filters on the city, the .w05-dim darkness mask and the washes cut to a trace). The approved
+   static frames are the reference and their saturation and contrast are final: the city is drawn exactly as exported
+   from Figma (no filter on it), and the light is Figma's own layers at Figma's levels - Desktop 01 Landing: sunset wash
+   28% (screen), sunset glow 25% (screen), uplight 31.5% (screen), the legibility shades; 03 Orbit: the night grade.
+   Measured on the frames (tools: side-by-side diff): the filters had taken the Landing's mean luminance from 27.0 to
+   19.1 and the upper right from 26.6 to 7.8. Without them the city also costs nothing per frame to filter or mask
+   (WebKit repainted the masked darkness layer on every camera frame). */
+.w05-wash { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .28;
   background: linear-gradient(270deg, rgba(200,80,30,.30) 0%, rgba(200,80,30,.12) 45%, rgba(200,80,30,0) 100%); }
 .w05-glow, .w05-up { position: absolute; left: 0; top: 0; mix-blend-mode: screen; border-radius: 50%; transform: translate(-50%, -50%); }
-.w05-glow { opacity: .14; background: radial-gradient(closest-side, rgba(239,106,36,.42), rgba(239,106,36,.19) 55%, rgba(239,106,36,0)); }
-.w05-up { opacity: .26; background: radial-gradient(closest-side, rgba(224,112,46,.34), rgba(224,112,46,0)); }
+.w05-glow { opacity: .25; background: radial-gradient(closest-side, rgba(239,106,36,.42), rgba(239,106,36,.19) 55%, rgba(239,106,36,0)); }
+.w05-up { opacity: .315; background: radial-gradient(closest-side, rgba(224,112,46,.34), rgba(224,112,46,0)); }
 .w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 66%;
   background: linear-gradient(90deg, rgba(10,10,11,.96), rgba(10,10,11,0)); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
@@ -76,12 +64,16 @@ html[data-w05="landing"] body { overflow: hidden; }
 html[data-w05="landing"] #vf .root > :not(header):not(.top):not(#mnb):not(#mnp),
 html[data-w05="landing"] #vf .root main { visibility: hidden !important; }
 html[data-w05="landing"] #vf .root header.hd nav > a { visibility: hidden; }
+/* the gallery's artwork is forced visible by index.html (#vf .vf-gal .art: each live display shows its own) - which
+   also beat the hidden board on the Landing: on a tall tablet (820x1180) chapter 01's art stood under the Landing
+   copy (live until 2026-12-01). On the Landing only; the journey and Projects show it as before. */
+html[data-w05="landing"] #vf .vf-gal :is(.art, .art iframe, .w05-cplinth) { visibility: hidden !important; }
 html[data-w05="landing"] #vf .root header.top > :not(.tr) { visibility: hidden !important; }
 html[data-w05="landing"] #vf .root header.top { pointer-events: none; }
 html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 
 .w05-hero h1.w05-h1 { position: absolute; margin: 0 !important; padding: 0; font-family: 'Newsreader', serif !important; font-weight: 300 !important;
-  font-style: normal; font-optical-sizing: auto; line-height: 1.04 !important; letter-spacing: -.02em !important; color: #BFA08E; font-size: var(--w05-h) !important;
+  font-style: normal; font-optical-sizing: auto; line-height: 1.02 !important; letter-spacing: -.015em !important; /* Figma 789:8837: 92 / 102% / -1.5% (was 1.04 / -2%) */ color: #BFA08E; font-size: var(--w05-h) !important;
   max-width: none; text-transform: none; }
 .w05-hero h1.w05-h1 em { font-family: 'Newsreader', serif !important; font-style: italic !important; font-weight: 300 !important; }
 .w05-hero h1.w05-h1 { width: max-content !important; }
@@ -94,8 +86,16 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-h1 .w { background-image: linear-gradient(90deg, #DA622A 0%, #EE9350 55%, #F7C9A0 100%) !important; background-size: 100% 100% !important;
   -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
 .w05-h1 em.w { font-style: italic; }
-.w05-h1 .w05-face { display: inline-block; height: .7em; width: calc(.7em * 1.47); border-radius: 999px; object-fit: cover; object-position: 50% 28%;
+/* THE PORTRAIT, FRAMED AS FIGMA (owner, 2026-12-01: the chin was cut off). Figma's "Portrait · window in the title" is
+   a 3:2 pill - 132x88 at the 92px headline (0.957em), 42x28 at the phone's 37px (0.757em) - showing the original photo
+   (860x860, unchanged) cropped to 7-97% across and 24-84% down: the whole face, chin included. Production showed a
+   0.7em pill cropped from the top (cover, 50% 28%), which lost the chin. The exact Figma window is object-view-box
+   where the browser has it; elsewhere (Safari) a cover crop centred on the same window (21-87% down, chin inside). Its
+   bottom stays on the line where it was (desktop 288 of 900, as Figma), so line breaks and the baseline do not move. */
+.w05-h1 .w05-face { display: inline-block; height: .957em; width: calc(.957em * 1.5); border-radius: 999px; object-fit: cover; object-position: 52% 62%;
+  object-view-box: inset(24% 3% 16% 7%);
   vertical-align: -.02em; margin: 0 .18em 0 .2em; box-shadow: 0 0 0 1px rgba(242,237,231,.08); }
+@media (max-width: 599px) { .w05-h1 .w05-face { height: .757em; width: calc(.757em * 1.5); vertical-align: -.18em; } }
 .w05-sub { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: rgba(242,237,231,.82); max-width: 430px; }
 .w05-id { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(185,177,168,.9); }
 .w05-id .or { display: block; font-family: 'Noto Sans Oriya', sans-serif; font-size: 17px; color: #F2EDE7; margin-top: 4px; }
@@ -284,3 +284,37 @@ a.w05-home:focus { outline: none; } a.w05-home:focus-visible { outline: 2px soli
 /* a pull at the top of the phone gallery scrubs the journey back (w05.js); overscroll is contained there so it is
    never also the browser's pull-to-refresh or a rubber-band bounce */
 html:is([data-w05="projects"], [data-w05="travel"]) { overscroll-behavior-y: contain; }
+
+/* ---------------------------------------------------------------- phone header (Figma 792:12228, Mobile 01 / 03)
+   owner, 2026-12-01 urgent addendum: the static frames are the reference. The wordmark is Geist Medium 12 / +12%,
+   capitals, #F2F0EC, its row centred 66px down; the Odia name 13px beside it; the menu a 40px circle, transparent, 1px
+   white at 20%. The board's own header markup, links and menu are unchanged - only how it is set. */
+@media (max-width: 1023px) {
+  html[data-w05] #vf .root header.top .sgn { font: 500 12px/16px Geist, system-ui, sans-serif !important; letter-spacing: .12em !important;
+    text-transform: uppercase !important; color: #F2F0EC !important; }
+  html[data-w05] #vf .root header.top .or.sig { font-size: 13px !important; color: #F2F0EC !important; }
+  html[data-w05] #mnb { background: transparent !important; box-shadow: none !important; border: 1px solid rgba(255,255,255,.2) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+/* iPad portrait (Figma 792:65881): the same header at 1.4x - wordmark 16.8, Odia 18.2, a 56px menu, the row centred
+   92px down - in proportion to the width from 600 to 1023 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  html[data-w05] #vf .root header.top .tr { translate: 0 min(43px, 5.24vw); }
+  html[data-w05] #vf .root header.top .sgn { font-size: min(16.8px, 2.05vw) !important; line-height: 1.3 !important; }
+  html[data-w05] #vf .root header.top .or.sig { font-size: min(18.2px, 2.22vw) !important; }
+  html[data-w05] #mnb { width: min(56px, 6.83vw) !important; height: min(56px, 6.83vw) !important; border-radius: 50% !important; translate: 0 min(40px, 4.88vw); }
+}
+@media (max-width: 599px) {
+  html[data-w05] #vf .root header.top .tr { translate: 0 20px; }
+  html[data-w05] #vf .root header.top .sgn { font: 500 12px/16px Geist, system-ui, sans-serif !important; letter-spacing: .12em !important;
+    text-transform: uppercase !important; color: #F2F0EC !important; }
+  html[data-w05] #vf .root header.top .or.sig { font-size: 13px !important; color: #F2F0EC !important; }
+  html[data-w05] #mnb { width: 40px !important; height: 40px !important; margin: 2px; translate: -8px 20px; background: transparent !important;
+    box-shadow: none !important; border: 1px solid rgba(255,255,255,.2) !important; border-radius: 20px !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* RESTRAINED BASES (owner, 2026-12-01 addendum). The Orbit's plinth under the active project keeps its extrusion
+   (--cszpz, the board's own z scale) and its centre; only its footprint is 80% of the board's. The artwork stands on
+   the same centre, so its contact light and shadow still meet the top face. */
+html[data-w05] #vf .stage .scene .bx.pl { scale: calc(var(--r5ps, 1) * .8) calc(var(--r5ps, 1) * .8) var(--cszpz, 1) !important; }

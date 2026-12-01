@@ -62,9 +62,6 @@
     var pt = M.plinth.top, sx = tx + pt[0] * k, sy = ty + pt[1] * k, g = k / 0.8984;
     glow.style.left = sx + 'px'; glow.style.top = (sy + 10 * g) + 'px'; glow.style.width = (1180 * g) + 'px'; glow.style.height = (732 * g) + 'px';
     up.style.left = sx + 'px'; up.style.top = (sy - 20 * g) + 'px'; up.style.width = (360 * g) + 'px'; up.style.height = (120 * g) + 'px';
-    /* the reveals in the darkness (.w05-dim) follow the same anchors: Plinth A, and the camera's own focal point */
-    var ws = world.style; ws.setProperty('--ax', sx.toFixed(1) + 'px'); ws.setProperty('--ay', sy.toFixed(1) + 'px');
-    ws.setProperty('--fx', c.f[0].toFixed(1) + 'px'); ws.setProperty('--fy', c.f[1].toFixed(1) + 'px'); ws.setProperty('--g', g.toFixed(4));
     return { k: k, tx: tx, ty: ty };
   }
   function screenToWorld(x, y, t) { return [(x - t.tx) / t.k, (y - t.ty) / t.k]; }
@@ -91,6 +88,11 @@
     }
     if (nightNow) night.src = night.dataset.src;
     plinth = img(BASE + 'plinth.svg' + q, 'w05-plinth', M.plinth.box, cam);
+    /* RESTRAINED BASES (owner, 2026-12-01 addendum: the square bases overpowered the sculpture and the work). Plinth A
+       at 80%, uniformly - width, depth and extrusion together, so the iso geometry holds - about the centre of its top
+       face, where the VFINAL sculpture stands: the contact point does not move. Its ring and markers come with it. */
+    plinth.style.transformOrigin = (M.plinth.top[0] - M.plinth.box[0]).toFixed(1) + 'px ' + (M.plinth.top[1] - M.plinth.box[1]).toFixed(1) + 'px';
+    plinth.style.transform = 'scale(.8)';
     sculpt = el('div', 'w05-sculpt', cam);
     var sb = M.sculpture.box; sculpt.style.left = sb[0] + 'px'; sculpt.style.top = sb[1] + 'px'; sculpt.style.width = sb[2] + 'px'; sculpt.style.height = sb[3] + 'px';
     fetch(BASE + 'sculpture.svg' + q).then(function (r) { return r.text(); }).then(function (t) {
@@ -101,13 +103,15 @@
        sheet tracks, glaze, turn and ring, untouched) stands on Plinth A in the camera, so it belongs to the city. The
        05W sheets above (sculpture.svg) are the journey's sheets: hidden at rest, they take over from the emblem as the
        journey starts. Scale: the emblem's stack (a 180px sheet at the board's 0.4, ~102px across its diagonal) is
-       sized to 62% of the 05W sculpture's width (its tallest form, the twelve-sheet tower, then stands within the plinth's footprint); its lowest sheet rests on the plinth's top face. */
-    var vb = el('div', 'w05-vf', cam), VS = 0.62 * M.sculpture.box[2] / 102;
+       sized to 48% of the 05W sculpture's width (owner, 2026-12-01 urgent addendum: smaller, for more air between the
+       headline, the supporting type and the sculpture; was 62%). Presentation scale only - its geometry, forms, timing
+       and easing are VFINAL's own. Its lowest sheet rests on the plinth's top face. */
+    var vb = el('div', 'w05-vf', cam), VS = 0.48 * M.sculpture.box[2] / 102;
     vb.style.left = M.plinth.top[0] + 'px'; vb.style.top = (M.plinth.top[1] - 60 * VS - 6) + 'px'; vb.style.transform = 'scale(' + VS.toFixed(4) + ')';
     vfEmb = { el: vb, s: VS };
     if (!document.getElementById('w05-vfcss')) { var lk = document.createElement('link'); lk.id = 'w05-vfcss'; lk.rel = 'stylesheet'; lk.href = BASE + 'vfinal.css' + q; document.head.appendChild(lk); }
     fetch(BASE + 'vfinal.html' + q).then(function (r) { return r.text(); }).then(function (t) { vb.innerHTML = t; vfEdge(); vfHold(); }).catch(function () {});
-    el('div', 'w05-dim', world); wash = el('div', 'w05-wash', world); glow = el('div', 'w05-glow', world); up = el('div', 'w05-up', world);
+    wash = el('div', 'w05-wash', world); glow = el('div', 'w05-glow', world); up = el('div', 'w05-up', world);
     shade = el('div', 'w05-shade', world); floorG = el('div', 'w05-floor', world); haze = el('div', 'w05-haze', world);
     nGrade = el('div', 'w05-night-grade', world); grade = el('div', 'w05-grade', world);
     document.body.insertBefore(world, document.body.firstChild);
@@ -164,19 +168,27 @@
   function layoutHero() {
     var W = window.innerWidth, H = window.innerHeight, P = heroParts, c = camLanding();
     if (!P.h) return;
+    /* the phone values below are inline; every other range starts from the shared rules (a rotation or resize) */
+    if (!phone) { P.h.style.removeProperty('line-height'); if (P.sub) { P.sub.style.lineHeight = ''; P.sub.style.color = ''; } P.id.style.color = ''; var or0 = P.id.querySelector('.or'); if (or0) or0.style.display = ''; }
     if (!narrow) {
       var su = Math.min(W / 1440, H / 900), sh = su * (W < 1300 ? 0.95 : 1), sb = Math.max(1, su), tv = W >= 1900 && H <= 1100;
-      var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(200 * H / 900);
-      P.h.style.setProperty('--w05-h', (92 * sh).toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
-      y += P.h.offsetHeight + 25 * sb;
-      if (P.sub) { P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + 44 * sb; }
-      P.id.style.left = mx + 'px'; P.id.style.top = y + 'px'; P.id.style.transform = 'scale(' + sb + ')'; P.id.style.transformOrigin = '0 0'; y += P.id.offsetHeight * sb + 65 * sb;
+      /* the headline frame at 200 (Figma 789:8837): its first line is 113 tall around the 0.957em portrait, so the text of
+         every line lands where Figma has it (219 / 313 / 407) */
+      /* ultrawide (Figma 792:73, 2560x1440) is its own frame: the headline at 160 with its frame at 368, then the
+         supporting line 33 below it, the identity 76 below that, the logos 28 below (all x H/1440) */
+      var uk = W >= 2400 ? H / 1440 : 0;
+      var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
+      P.h.style.setProperty('--w05-h', (uk ? 160 * uk : 92 * sh).toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
+      y += P.h.offsetHeight + (uk ? 33 * uk : 25 * sb);
+      if (P.sub) { P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + (uk ? 76 * uk : 44 * sb); }
+      P.id.style.left = mx + 'px'; P.id.style.top = y + 'px'; P.id.style.transform = 'scale(' + sb + ')'; P.id.style.transformOrigin = '0 0'; y += P.id.offsetHeight * sb + (uk ? 28 * uk : 65 * sb);
       var kk = c.s / 0.6752, R = c.f[0] + (1352 - 1096.1) * kk, CY = c.f[1] + (647 - 564.8) * kk, safe = tv ? 96 : mx;
       P.cta.style.transform = 'scale(' + sb + ')'; P.cta.style.width = 'auto';
       if (W - R >= safe) {
         /* the CTA stands off the plinth's front-right corner, as in the frames */
         P.cta.style.transformOrigin = '100% 50%';
         P.cta.style.left = 'auto'; P.cta.style.right = Math.round(W - R) + 'px'; P.cta.style.top = Math.round(CY - 26) + 'px';
+        if (uk) { P.cta.style.transformOrigin = '100% 0'; P.cta.style.top = P.id.style.top; } /* ultrawide: on the identity row (Figma 1086 / 1087) */
       } else {
         /* narrow landscape (1024 - ~1300): clamping the corner position onto the screen pushed the CTA over the plinth;
            it joins the copy column under the identity line instead, and the logos move down by its height */
@@ -185,7 +197,7 @@
       }
       if (P.logos) { P.logos.style.left = mx + 'px'; P.logos.style.top = y + 'px'; P.logos.style.width = (520 * sb) + 'px'; }
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
-        P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 46) * sb + 20) + 'px'; }
+        P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
       /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
          rises together (never above 120px, clear of the header) instead of the two overlapping */
       var low = P.logos || (P.cta.style.left !== 'auto' ? P.cta : null);
@@ -195,17 +207,23 @@
       }
     } else if (phone) {
       var k = Math.min(W / 390, 1.15), fs = 37 * k, x = Math.round(20 * k);
-      P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.lineHeight = '1.12'; P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
+      /* Mobile 01 Landing (Figma 792:9355): the headline's three lines 41px apart at 37 (1.108; the shared 1.04 rule is
+         !important, so this must be too), the supporting line and the byline in #A3A099, and no Odia line under the
+         byline (the header carries the name) */
+      P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
       var yy = P.h.offsetTop + P.h.offsetHeight + 24;
-      if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.maxWidth = Math.min(300 * k, W - 2 * x) + 'px'; P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
-      P.id.style.left = x + 'px'; P.id.style.top = yy + 'px'; P.id.style.fontSize = '12px'; P.id.style.transform = '';
+      if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = Math.min(300 * k, W - 2 * x) + 'px'; P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
+      P.id.style.left = x + 'px'; P.id.style.top = yy + 'px'; P.id.style.fontSize = '12px'; P.id.style.color = '#A3A099'; P.id.style.transform = '';
+      var orl = P.id.querySelector('.or'); if (orl) orl.style.display = 'none';
       var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
     } else {
       var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
-      P.h.style.setProperty('--w05-h', f2.toFixed(1) + 'px'); P.h.style.left = x2 + 'px'; P.h.style.top = Math.round(150 * H / 1180) + 'px';
-      var y2 = P.h.offsetTop + P.h.offsetHeight + 24;
+      /* iPad portrait 01 Landing (Figma 792:65881, 820x1180): the headline's text from 173 (frame 158), the supporting line 42 below
+         it, the identity 28 below that, the CTA 34 below the Odia name (measured 2026-12-01; it stood 25-40px high) */
+      P.h.style.setProperty('--w05-h', f2.toFixed(1) + 'px'); P.h.style.left = x2 + 'px'; P.h.style.top = Math.round(158 * H / 1180) + 'px'; /* the frame at 158: its first line holds the portrait */
+      var y2 = P.h.offsetTop + P.h.offsetHeight + 42;
       if (P.sub) { P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 28; }
-      P.id.style.left = x2 + 'px'; P.id.style.top = y2 + 'px'; P.id.style.transform = ''; y2 += P.id.offsetHeight + 32;
+      P.id.style.left = x2 + 'px'; P.id.style.top = y2 + 'px'; P.id.style.transform = ''; y2 += P.id.offsetHeight + 34;
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
     }
   }
@@ -251,12 +269,18 @@
       gal.parentNode.insertBefore(t, gal);
     }
     var figs = root.querySelectorAll('.vf-gal .vf-fig');
+    /* GLASS PLINTHS STAY (owner, 2026-12-01: they were missing on an iPhone). Each plinth is sized from its artwork's
+       measured box; an artwork that has not loaded yet measures 0 and was skipped, and nothing measured it again once
+       its image arrived (only class / style changes re-ran this). Every artwork is now watched for its size, so the
+       plinth is placed the moment the artwork has one - on a slow connection, a lazy image or a late font alike. */
+    if (window.ResizeObserver && !galleryPlinths.ro) galleryPlinths.ro = new ResizeObserver(function () { clearTimeout(galleryPlinths.t); galleryPlinths.t = setTimeout(galleryPlinths, 40); });
     [].forEach.call(figs, function (f) {
       var a = f.querySelector('.art'); if (!a) return;
+      if (galleryPlinths.ro && !a.__w05ro) { a.__w05ro = 1; galleryPlinths.ro.observe(a); }
       var p = f.querySelector('.w05-cplinth') || el('img', 'w05-cplinth', f);
       if (!p.src) { p.alt = ''; p.src = BASE + 'plinth-compact.svg' + (ver ? '?v=' + ver : ''); }
       var fr = f.getBoundingClientRect(), ar = a.getBoundingClientRect(); if (!ar.width) return;
-      var w = Math.min(fr.width * 0.9, Math.max(ar.width * 1.05, 200)), h = w * (M.compact ? M.compact.box[3] / M.compact.box[2] : 0.62);
+      var w = Math.min(fr.width * 0.9, Math.max(ar.width * 0.86, 170)), /* 86% of the art's width (was 105%, min 200): restrained bases, owner 2026-12-01 */ h = w * (M.compact ? M.compact.box[3] / M.compact.box[2] : 0.62);
       var topFace = M.compact ? (M.compact.top[1] - M.compact.box[1]) / M.compact.box[3] : 0.36;
       p.style.width = w + 'px'; p.style.height = h + 'px';
       var top = ar.bottom - fr.top - topFace * h - 4; p.style.top = top + 'px';
