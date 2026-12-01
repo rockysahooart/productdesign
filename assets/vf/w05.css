@@ -18,6 +18,9 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
    Separated, the city rasterises once and the camera move and dusk -> night crossfade are compositor-only. */
 .w05-cam .w05-dusk, .w05-cam .w05-night, .w05-cam .w05-plinth, .w05-cam .w05-sculpt { will-change: transform, opacity; }
 .w05-cam .w05-night { opacity: 0; }
+/* once decoded, the night city sits at an invisible .001 so its layer is rasterised while the Landing idles, not on
+   the first frame of a journey (the first-journey spike: 66-133ms) */
+.w05-cam .w05-night.w05-ready { opacity: .001; }
 html[data-w05="projects"] .w05-cam .w05-night { opacity: 1; }
 html[data-w05="projects"] .w05-cam .w05-dusk { opacity: 0; }
 .w05-cam .w05-sculpt { position: absolute; overflow: visible; }
@@ -169,7 +172,9 @@ html[data-w05="landing"] .w05-gtitle { visibility: hidden; }
 
 /* ---------------------------------------------------------------- phone / narrow Projects: the approved vertical gallery */
 html[data-w05]:not([data-w05="landing"]) #vf .root header.top > :not(.tr) { display: none !important; }
-html[data-w05="projects"] #vf .root header.top { min-height: 0 !important; height: auto !important; padding-bottom: 0 !important; }
+/* the gallery's resting layout holds through the journey too (measured for the sheets' target, then revealed in place;
+   with the Landing's tall header it sat ~780px lower and the sheets flew off the screen) */
+html:is([data-w05="projects"], [data-w05="travel"]) #vf .root header.top { min-height: 0 !important; height: auto !important; padding-bottom: 0 !important; }
 html[data-w05] #vf .vf-gal .vf-fig { position: relative; }
 .w05-cplinth { position: absolute; left: 50%; transform: translateX(-50%); z-index: 0; pointer-events: none; }
 html[data-w05] #vf .vf-gal .vf-fig .art { z-index: 1; }
@@ -252,3 +257,30 @@ html[data-w05] #vf .root .w05-book:focus { outline: none; }
 html[data-w05] #vf .root .w05-book:focus-visible { outline: calc(2px / var(--vfz, 1)) solid #F7C9A0; outline-offset: calc(3px / var(--vfz, 1)); }
 html[data-w05="projects"] #vf .root .lc .idx li.n9c:not([hidden]) { display: list-item !important; }
 html[data-w05="projects"] #vf .root .lc .n9more { display: none !important; }
+
+/* ---------------------------------------------------------------- the Landing stage: VFINAL's sculpture
+   assets/vf/w05/vfinal.css is VFINAL's emblem, generated verbatim from its Landing board (tools/w05_vfinal.py): the
+   geometry, the twelve 29.4s sheet tracks, their eases, the glaze and the 30s turn are VFINAL's own. 05W changes the
+   material only (M-18): every sheet's border is the thin warm contour #FFD3A6 (its on-screen weight is set through --bw
+   by w05.js), with a glow that follows the sheet; the faces are dark warm glass; the glaze breathes in amber; the
+   ring and its marker go warm. The emblem's own colour steps (neutral, steel, sand, rose) are overridden, because
+   05W's sheets are one material. */
+.w05-cam .w05-vf { position: absolute; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.w05-vf .emb { position: absolute; left: 0; top: -104px; width: 0; height: 280px; --neu: #FFD3A6; --hl: 255,211,166; --ink: #F7C9A0; --hue: #FFD3A6; }
+.w05-vf .emb .slab { border-color: #FFD3A6 !important; color: #F28A4C !important; background-color: rgba(45,34,29,.86) !important;
+  box-shadow: 0 0 calc(var(--bw) * 6 / .9) rgba(242,138,76,.26); }
+.w05-vf .emb .slab::after { background: color-mix(in srgb, #F28A4C 22%, transparent) !important; }
+.w05-vf .emb .orb { border-color: rgba(255,211,166,.22) !important; }
+/* the 05W journey sheets wait, hidden, under the emblem until a journey begins */
+html[data-w05="landing"] .w05-cam .w05-sculpt { opacity: 0; }
+/* one heavy animation at a time: the emblem is not drawn (and so not animated) on Projects */
+html[data-w05="projects"] .w05-cam .w05-vf { display: none; }
+@media (prefers-reduced-motion: reduce) { .w05-vf .emb .turn, .w05-vf .emb .slab, .w05-vf .emb .slab::after { animation: none !important; } }
+html.vf-still .w05-vf .emb .turn, html.vf-still .w05-vf .emb .slab, html.vf-still .w05-vf .emb .slab::after { animation-play-state: paused !important; }
+
+/* the header name as a home link where a board set it as text: it looks exactly as before */
+a.w05-home { color: inherit; text-decoration: none; font: inherit; display: inherit; gap: inherit; align-items: inherit; flex-wrap: inherit; }
+a.w05-home:focus { outline: none; } a.w05-home:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 4px; }
+/* a pull at the top of the phone gallery scrubs the journey back (w05.js); overscroll is contained there so it is
+   never also the browser's pull-to-refresh or a rubber-band bounce */
+html:is([data-w05="projects"], [data-w05="travel"]) { overscroll-behavior-y: contain; }
