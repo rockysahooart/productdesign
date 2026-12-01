@@ -150,12 +150,28 @@
       y += P.h.offsetHeight + 25 * sb;
       if (P.sub) { P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + 44 * sb; }
       P.id.style.left = mx + 'px'; P.id.style.top = y + 'px'; P.id.style.transform = 'scale(' + sb + ')'; P.id.style.transformOrigin = '0 0'; y += P.id.offsetHeight * sb + 65 * sb;
-      if (P.logos) { P.logos.style.left = mx + 'px'; P.logos.style.top = y + 'px'; P.logos.style.width = (520 * sb) + 'px'; }
       var kk = c.s / 0.6752, R = c.f[0] + (1352 - 1096.1) * kk, CY = c.f[1] + (647 - 564.8) * kk, safe = tv ? 96 : mx;
-      P.cta.style.transform = 'scale(' + sb + ')'; P.cta.style.transformOrigin = '100% 50%';
-      P.cta.style.left = 'auto'; P.cta.style.right = Math.round(Math.max(W - R, safe)) + 'px'; P.cta.style.top = Math.round(CY - 26) + 'px'; P.cta.style.width = 'auto';
+      P.cta.style.transform = 'scale(' + sb + ')'; P.cta.style.width = 'auto';
+      if (W - R >= safe) {
+        /* the CTA stands off the plinth's front-right corner, as in the frames */
+        P.cta.style.transformOrigin = '100% 50%';
+        P.cta.style.left = 'auto'; P.cta.style.right = Math.round(W - R) + 'px'; P.cta.style.top = Math.round(CY - 26) + 'px';
+      } else {
+        /* narrow landscape (1024 - ~1300): clamping the corner position onto the screen pushed the CTA over the plinth;
+           it joins the copy column under the identity line instead, and the logos move down by its height */
+        P.cta.style.transformOrigin = '0 0';
+        P.cta.style.right = 'auto'; P.cta.style.left = mx + 'px'; P.cta.style.top = Math.round(y - 33 * sb) + 'px'; y += 52 * sb + 32 * sb - 33 * sb;
+      }
+      if (P.logos) { P.logos.style.left = mx + 'px'; P.logos.style.top = y + 'px'; P.logos.style.width = (520 * sb) + 'px'; }
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 46) * sb + 20) + 'px'; }
+      /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
+         rises together (never above 120px, clear of the header) instead of the two overlapping */
+      var low = P.logos || (P.cta.style.left !== 'auto' ? P.cta : null);
+      if (P.pill && low) {
+        var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
+        if (lift > 0) [P.h, P.sub, P.id, P.logos, P.cta.style.left !== 'auto' ? P.cta : null].forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top) - lift) + 'px'; });
+      }
     } else if (phone) {
       var k = Math.min(W / 390, 1.15), fs = 37 * k, x = Math.round(20 * k);
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.lineHeight = '1.12'; P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
@@ -382,9 +398,17 @@
     /* leaving Projects for a case study: remember where the visitor was, so "← Projects" restores it */
     root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#/"], a[href^="./#/"]'); if (a && mode === 'projects') { try { sessionStorage.setItem('w05-y', String(window.scrollY)); sessionStorage.setItem('w05-ret', '1'); } catch (x) {} } }, true);
   };
-  /* case studies: the one navigation change (handoff M-16) */
+  /* case studies (handoff M-16) are unchanged apart from global navigation: their own "All projects" links (the back link, the index
+     link between prev/next, and the header's Projects) lead to the one Projects address, /projects, instead of the
+     Landing's #/projects anchor. No extra control is added (an earlier floating back pill duplicated "All projects"
+     and sat on the phone's phase pill). */
   W05.caseNav = function (c) {
-    var a = el('a', 'w05-back', document.body); a.href = '/projects';
-    a.innerHTML = '<span aria-hidden="true">←</span> Projects'; a.setAttribute('aria-label', 'Back to Projects');
+    var ls = document.querySelectorAll('#vf a.back, #vf .pn a.al, #vf header.nav nav a'), i;
+    for (i = 0; i < ls.length; i++) if (/(^|\/)(\.\/)?(#\/projects)?$/.test(ls[i].getAttribute('href') || '')) {
+      ls[i].setAttribute('href', '/projects');
+      /* a path change is a full load: flag it as the site's own, like app.js's internalReload, so the chosen theme
+         holds and the Loading does not replay */
+      ls[i].addEventListener('click', function () { try { sessionStorage.setItem('vf-internal', '1'); } catch (e) {} });
+    }
   };
 })();
