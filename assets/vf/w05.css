@@ -116,8 +116,9 @@ html[data-w05] #vf .root .stage .art .glass, html[data-w05] #vf .root .stage .ar
 html[data-w05] #vf .vf-gal .glass, html[data-w05] #vf .vf-gal .gsh { display: none !important; }
 /* the hero rows that stay in .lc are hidden but keep their layout: the board aims its display (need(), --r5dy) from the
    column's geometry, so removing them would lift the exhibit over the header. The project navigation is moved up
-   visually instead (--w05-lcdy, measured in assets/vf/w05.js) to sit under the page title, as in the handoff. */
-html[data-w05] #vf .root .lc > .vf-me, html[data-w05] #vf .root .lc > h1,
+   visually instead (--w05-lcdy, measured in assets/vf/w05.js) to sit under the page title, as in the handoff.
+   The headline is matched as h1 or p.h1: w05.js demotes the board's h1 to a <p> so the page keeps one h1. */
+html[data-w05] #vf .root .lc > .vf-me, html[data-w05] #vf .root .lc > :is(h1, p.h1),
 html[data-w05] #vf .root .lc > .vf-sub, html[data-w05] #vf .root .lc > p.g { visibility: hidden !important; }
 html[data-w05] #vf .root .lc > :is(.lab, .chips, .r4f, .idx, .n9more) { translate: 0 var(--w05-lcdy, 0px); }
 /* the Orbit's Glass Plinth in its Projects state: warm night glass, one material family with the Landing plinth */
