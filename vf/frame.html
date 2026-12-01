@@ -33,7 +33,27 @@ html.vf-mx .ld .bx,html.vf-mx .ld .bx>i{transition:transform 1s var(--mx-e)!impo
 html.vf-mx .ld :is(.grd,.ft,.cd,.ringsv,.nd){transition:opacity .9s var(--mx-e)}
 html.vf-mx-v1 .ld :is(.grd,.ft,.cd,.ringsv,.nd){opacity:0}
 html.vf-mx-now .ld .bx,html.vf-mx-now .ld .bx>i,html.vf-mx-now .ld :is(.grd,.ft,.cd,.ringsv,.nd){transition:none!important}
-@media (prefers-reduced-motion: reduce){.root[data-done] .world{transition:none}}</style>
+@media (prefers-reduced-motion: reduce){.root[data-done] .world{transition:none}}
+/* 05W (owner-approved handoff 787:2, M-18; 2026-12-01): when the Landing it hands off to is the 05W city (dark theme,
+   ?w05=1), the same morph wears 05W's sheet edges - a thin warm top contour (#FFD3A6, 0.9px on screen whatever the
+   frame's scale) with a glow that follows the sheet's own shape, dark warm faces (lit #4A3328, shade #2A1D17, glass top
+   #2D221D) - and the ground, conduits and ring go warm and quiet. Choreography and timing are the morph's own; only
+   stage 4 changes (see morph()). The old grey 1px linework and beige faces never appear. */
+html.w05 .root{--w05-px:calc(1px / var(--vf-s, 1))}
+html.w05 .bx .tp{background:#2D221D;box-shadow:inset 0 0 0 calc(.9 * var(--w05-px)) #FFD3A6,0 0 calc(6 * var(--w05-px)) rgba(242,138,76,.2)}
+html.w05 .bx .fl{background:#4A3328;box-shadow:none}
+html.w05 .bx .fr{background:#2A1D17;box-shadow:none}
+html.w05 .bx .sh{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+html.w05 .cd{background:rgba(242,138,76,.42)}
+html.w05 .ft{border-color:rgba(242,138,76,.30)}
+html.w05 .ringsv circle{stroke:rgba(255,211,166,.34)}
+html.w05 .grd{background-image:linear-gradient(rgba(242,138,76,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(242,138,76,.07) 1px,transparent 1px)}
+/* the hand-off glide (assets/vf/app.js glide05): the frame lets the 05W Landing show through while its helix lands on
+   the sculpture; the text, bar and ground have already faded */
+html.w05.vf-glide,html.w05.vf-glide body{background:transparent!important;transition:background-color .5s ease}
+html.w05.vf-glide .root{background:transparent!important}
+html.w05.vf-glide .root > :not(.world),html.w05.vf-glide .world > :not(.scene),html.w05.vf-glide .scene :is(.grd,.ringsv,.cd,.ft,.nd){opacity:0!important;transition:opacity .35s ease!important}
+</style>
 <script src="../assets/vf/dc.js"></script>
 </head>
 <body>
@@ -42,6 +62,7 @@ html.vf-mx-now .ld .bx,html.vf-mx-now .ld .bx>i,html.vf-mx-now .ld :is(.grd,.ft,
     var b = (/[?&]b=([\w-]+)/.exec(location.search) || [])[1];
     if (!b) return;
     if (/-light-/.test(b)) document.documentElement.className = 't-light';
+    if (/[?&]w05=1/.test(location.search) && !/-light/.test(b)) document.documentElement.classList.add('w05');
     fetch('boards/' + b + '.html').then(function (r) { return r.text(); }).then(function (t) {
       var doc = new DOMParser().parseFromString(t, 'text/html');
       /* board asset paths are written for the site root (assets/vf/...) */
@@ -73,6 +94,9 @@ html.vf-mx-now .ld .bx,html.vf-mx-now .ld .bx>i,html.vf-mx-now .ld :is(.grd,.ft,
            industry-profile re-forming).
          3 VFINAL: the twelve sheets fly out to VFINAL's ring, each turned to the circle, rising as it goes round.
          4 VFINAL2, approved: every prism back to its exact authored values; the board's own hand-off follows.
+       05W (?w05=1, owner-approved handoff 2026-12-01): the 05W skin above replaces the monochrome linework, and stage 4
+       (and Skip) is VFINAL's twisted stack again instead of the VFINAL2 city, so app.js can glide it onto the 05W
+       sculpture.
        Monochrome throughout (the original linework; owner, 2026-11-24). The board's done() waits for stage 4; Skip lands
        on stage 4 at once; reduced motion keeps the board's own static city. */
     function morph() {
@@ -131,6 +155,7 @@ html.vf-mx-now .ld .bx,html.vf-mx-now .ld .bx>i,html.vf-mx-now .ld :is(.grd,.ft,
           if (!now) delay(o, Math.round(o.d * 45)); });
       }
       var html = document.documentElement, timers = [], finished = false, pending = null, D0 = comp.done;
+      window.VF_SHEETS = sheets.map(function (o) { return o.bx; });
       /* from the ground, as the board's own build did: every prism flat at frame 0, then it rises into the stack */
       html.classList.add('vf-mx', 'vf-mx-v1', 'vf-mx-now');
       orig.forEach(function (o) { flat(o); if (o.top && sheets.indexOf(o) >= 0) set(o, C - 2.5 * cell, C - 2.5 * cell, 5 * cell, 0, 0, 0, 0); });
@@ -140,7 +165,12 @@ html.vf-mx-now .ld .bx,html.vf-mx-now .ld .bx>i,html.vf-mx-now .ld :is(.grd,.ft,
       function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
       at(1500, function () { html.classList.remove('vf-mx-v1'); city(); });
       at(3000, function () { html.classList.add('vf-mx-v1'); ring(); });
-      at(4500, function () { html.classList.remove('vf-mx-v1'); final(false); });
+      /* 05W: stage 4 is VFINAL's twisted stack again - the form the 05W Landing's sculpture rests in - instead of the
+         VFINAL2 city, which 05W does not show; the hand-off then glides it onto the sculpture (app.js glide05) */
+      var w05 = html.classList.contains('w05');
+      /* the helix with everything else folded flat (stack(true) alone leaves the city standing after stage 2) */
+      function helix() { html.classList.add('vf-mx-v1'); orig.forEach(function (o) { if (sheets.indexOf(o) < 0) { delay(o, Math.round(o.d * 30)); flat(o); } }); stack(true); }
+      at(4500, function () { if (w05) helix(); else { html.classList.remove('vf-mx-v1'); final(false); } });
       /* the board's watch() waited on the build keyframes the morph replaced (cancelled, so it never resolves): stage 4
          is the build's end, so mark it and let the board's own fin() hand off once progress is also complete */
       at(5900, function () { finished = true; html.classList.add('vf-mx-end'); comp._built = true;
@@ -148,7 +178,7 @@ html.vf-mx-now .ld .bx,html.vf-mx-now .ld .bx>i,html.vf-mx-now .ld :is(.grd,.ft,
       comp.done = function (r) {
         if (finished) return D0.call(comp, r);
         if (r === 'skip') { timers.forEach(clearTimeout); html.classList.add('vf-mx-now'); html.classList.remove('vf-mx-v1');
-          final(true); void root.offsetWidth; finished = true; html.classList.add('vf-mx-end'); return D0.call(comp, r); }
+          if (w05) helix(); else final(true); void root.offsetWidth; finished = true; html.classList.add('vf-mx-end'); return D0.call(comp, r); }
         pending = r;
       };
     }

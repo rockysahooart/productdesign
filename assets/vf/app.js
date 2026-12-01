@@ -1008,7 +1008,7 @@
   function loading(name) {
     holdSite();
     var ov = document.createElement('iframe');
-    ov.id = 'vf-loading'; ov.title = 'Loading'; ov.src = 'vf/frame.html?b=' + name;
+    ov.id = 'vf-loading'; ov.title = 'Loading'; ov.src = 'vf/frame.html?b=' + name + (w05on() ? '&w05=1' : '') + (VER ? '&v=' + VER : ''); /* 05W: warm skin, helix finish */
     ov.style.background = theme === 'dark' ? '#0A0A0B' : '#EEECE7';
     document.body.appendChild(ov);
     var main = document.getElementById('vf');
@@ -1070,7 +1070,7 @@
        overridden or doubled. Monochrome throughout: the original linework (owner, 2026-11-24, colour removed).
        Skip and reduced motion keep the plain fade. */
     function glide2() {
-      if (window.W05 && window.W05.on) return false; /* 05W: the Orbit's scene is not on the Landing; plain hand-off */
+      if (window.W05 && window.W05.on) return glide05();
       try {
         main.classList.add('vf-cont'); /* the Landing city at rest (staging offset released) before it is measured */
         var d = ov.contentDocument, sc = d && d.querySelector('.world .scene');
@@ -1081,6 +1081,31 @@
         if (!a.width || !b.width || b.bottom < 0 || b.top > innerHeight) { main.classList.remove('vf-cont'); return false; }
         var k = b.width / a.width, cx = a.left + a.width / 2, cy = a.top + a.height / 2;
         d.documentElement.classList.add('vf-glide');
+        ov.style.transformOrigin = cx + 'px ' + cy + 'px';
+        ov.style.transition = 'transform 1000ms cubic-bezier(.45,0,.2,1), opacity .3s cubic-bezier(.6,0,.2,1)';
+        void ov.offsetWidth;
+        ov.style.transform = 'translate(' + (b.left + b.width / 2 - cx).toFixed(1) + 'px,' + (b.top + b.height / 2 - cy).toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
+        return true;
+      } catch (e) { return false; }
+    }
+    /* 05W HAND-OFF (owner-approved handoff 787:2, 2026-12-01). The morph ends on VFINAL's twisted stack (vf/frame.html,
+       stage 4 under ?w05=1); the frame's text, ground and backdrop fade while the whole frame glides (one transform,
+       1000ms, the same .45,0,.2,1 curve) so the helix's twelve sheets land on the 05W Landing's twelve-sheet sculpture,
+       measured on both pages; then the frame dissolves over the sculpture it now matches. Projects (a direct /projects
+       visit), Skip and reduced motion keep the plain fade. */
+    function glide05() {
+      try {
+        if (!document.documentElement.getAttribute('data-w05') || document.documentElement.getAttribute('data-w05') !== 'landing') return false;
+        var d = ov.contentDocument, w = ov.contentWindow, sh = w && w.VF_SHEETS, tg = document.querySelector('.w05-sculpt svg') || document.querySelector('.w05-sculpt');
+        if (!sh || !sh.length || !tg) return false;
+        var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        sh.forEach(function (b) { [].forEach.call(b.querySelectorAll('.tp, .fl, .fr'), function (f) { var r = f.getBoundingClientRect(); if (!r.width) return;
+          x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }); });
+        var b = tg.getBoundingClientRect();
+        if (!(x1 > x0) || !b.width || b.bottom < 0 || b.top > innerHeight) return false;
+        var k = b.width / (x1 - x0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+        d.documentElement.classList.add('vf-glide');
+        ov.style.background = 'transparent';
         ov.style.transformOrigin = cx + 'px ' + cy + 'px';
         ov.style.transition = 'transform 1000ms cubic-bezier(.45,0,.2,1), opacity .3s cubic-bezier(.6,0,.2,1)';
         void ov.offsetWidth;

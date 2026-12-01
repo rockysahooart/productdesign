@@ -22,13 +22,31 @@ html[data-w05="projects"] .w05-cam .w05-night { opacity: 1; }
 html[data-w05="projects"] .w05-cam .w05-dusk { opacity: 0; }
 .w05-cam .w05-sculpt { position: absolute; overflow: visible; }
 .w05-cam .w05-sculpt .sheet { transform-box: fill-box; transform-origin: 50% 50%; }
-/* environment light at the approved levels (share of WINNERS): wash 28%, glow 25%, uplight 35%; directional, from the
-   low sun at the right; never over the type */
-.w05-wash { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .28;
+/* LIGHT FROM DARKNESS (owner, 2026-12-01 build-recovery brief; replaces the WINNERS levels wash 28% / glow 25% / uplight
+   35%, which lit the whole city and let it compete with the type). Three independent moves:
+   1 the city is submerged: its images lose brightness but gain saturation (filter, one composited layer each), so the
+     coppers, ambers and the golden windows (#F3C15A / #E9A832, baked by tools/w05_build.py) read richer on less surface;
+   2 a darkness layer (.w05-dim) covers it, with soft clearings that follow the scene - around Plinth A, stretched along
+     the iso ground and leaning up toward the low sun at the right, and a fainter one behind the space between headline
+     and sculpture; on Projects, one low clearing under the Orbit at the camera's focal point, far dimmer;
+   3 the broad colour washes are cut to a trace. Feathered ellipses only: no hard edges, no visible circles.
+   The headline's own gradients are untouched. */
+.w05-cam .w05-dusk { filter: brightness(.74) saturate(1.6) contrast(1.06); }
+.w05-cam .w05-night { filter: brightness(.6) saturate(1.45) contrast(1.05); }
+.w05-dim { position: absolute; inset: 0; background: rgba(5,3,2,.66); --g: 1;
+  -webkit-mask-image: radial-gradient(calc(620px * var(--g)) calc(300px * var(--g)) at calc(var(--ax, 70vw) + 40px * var(--g)) calc(var(--ay, 60vh) - 30px * var(--g)), rgba(0,0,0,.08) 0%, rgba(0,0,0,.35) 45%, #000 100%),
+                      radial-gradient(calc(520px * var(--g)) calc(260px * var(--g)) at calc(var(--ax, 70vw) - 420px * var(--g)) calc(var(--ay, 60vh) - 240px * var(--g)), rgba(0,0,0,.5) 0%, #000 100%);
+  mask-image: radial-gradient(calc(620px * var(--g)) calc(300px * var(--g)) at calc(var(--ax, 70vw) + 40px * var(--g)) calc(var(--ay, 60vh) - 30px * var(--g)), rgba(0,0,0,.08) 0%, rgba(0,0,0,.35) 45%, #000 100%),
+              radial-gradient(calc(520px * var(--g)) calc(260px * var(--g)) at calc(var(--ax, 70vw) - 420px * var(--g)) calc(var(--ay, 60vh) - 240px * var(--g)), rgba(0,0,0,.5) 0%, #000 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; transition: background-color 1.2s ease; }
+html[data-w05="projects"] .w05-dim { background: rgba(4,3,2,.78);
+  -webkit-mask-image: radial-gradient(calc(640px * var(--g)) calc(300px * var(--g)) at var(--fx, 50vw) calc(var(--fy, 60vh) + 40px), rgba(0,0,0,.45) 0%, #000 100%);
+  mask-image: radial-gradient(calc(640px * var(--g)) calc(300px * var(--g)) at var(--fx, 50vw) calc(var(--fy, 60vh) + 40px), rgba(0,0,0,.45) 0%, #000 100%); }
+.w05-wash { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .08;
   background: linear-gradient(270deg, rgba(200,80,30,.30) 0%, rgba(200,80,30,.12) 45%, rgba(200,80,30,0) 100%); }
 .w05-glow, .w05-up { position: absolute; left: 0; top: 0; mix-blend-mode: screen; border-radius: 50%; transform: translate(-50%, -50%); }
-.w05-glow { opacity: .25; background: radial-gradient(closest-side, rgba(239,106,36,.42), rgba(239,106,36,.19) 55%, rgba(239,106,36,0)); }
-.w05-up { opacity: .315; background: radial-gradient(closest-side, rgba(224,112,46,.34), rgba(224,112,46,0)); }
+.w05-glow { opacity: .14; background: radial-gradient(closest-side, rgba(239,106,36,.42), rgba(239,106,36,.19) 55%, rgba(239,106,36,0)); }
+.w05-up { opacity: .26; background: radial-gradient(closest-side, rgba(224,112,46,.34), rgba(224,112,46,0)); }
 .w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 66%;
   background: linear-gradient(90deg, rgba(10,10,11,.96), rgba(10,10,11,0)); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
@@ -196,3 +214,22 @@ html.vf-still .w05-cta, html.vf-still .w05-cta svg { transition: none; }
   html[data-w05] .w05-gtitle { max-width: min(560px, calc(100% - 96px)); padding-left: 0; padding-right: 0; padding-top: 16px; }
   html[data-w05] #vf .root .mnav, html[data-w05] #vf .root .closing { max-width: 560px; margin-left: auto !important; margin-right: auto !important; }
 }
+
+/* ---------------------------------------------------------------- touch: one journey per gesture
+   touch-action is fixed when a finger lands, so a swipe that begins on the Landing (vertical panning is the journey's,
+   handled in w05.js) or during a journey can never become a native scroll or fling of the gallery when the journey ends.
+   Pinch-zoom stays available everywhere. */
+html[data-w05="landing"] body { touch-action: pan-x pinch-zoom; }
+html[data-w05="travel"] body { touch-action: pinch-zoom; }
+
+/* the destination heading takes focus after a journey so screen readers land on it (w05.js focusHeading); it is not a
+   control, so it draws no focus rectangle - after a tap, a click or a key. Real controls keep their :focus-visible rings. */
+html[data-w05] :is(.w05-ptitle h2, .w05-gtitle h2, .w05-h1)[tabindex="-1"]:focus { outline: none !important; box-shadow: none !important; }
+
+/* "← Introduction" (handoff A · Desktop 03 Orbit): bottom right on the desktop Orbit, the portrait after the label */
+.w05-intro { position: fixed; right: max(72px, 5vw); bottom: 48px; z-index: 6; display: none; align-items: center; gap: 12px;
+  font: 400 14px/1 Geist, system-ui, sans-serif; color: #C9C6C0; text-decoration: none; }
+.w05-intro img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: 50% 28%; border: 1px solid rgba(255,211,166,.35); }
+html[data-w05="projects"] .w05-intro { display: inline-flex; }
+@media (hover: hover) and (pointer: fine) { .w05-intro:hover { color: #F2EDE7; } }
+.w05-intro:focus { outline: none; } .w05-intro:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 4px; border-radius: 24px; }
