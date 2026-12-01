@@ -66,7 +66,7 @@ class B(Browser):
 def visit(b, w, h, route, theme='light', seen=True, dark_os=False, reduced=False, settle=2.5):
     b.viewport(w, h, dark=dark_os, reduced=reduced)
     b.goto(BASE + 'vf/', 0.1)
-    b.eval("localStorage.clear();sessionStorage.clear();document.cookie='vf-seen=; path=/; max-age=0';document.cookie='vf-entered=; path=/; max-age=0';%s%s" % (
+    b.eval("localStorage.clear();sessionStorage.clear();document.cookie='vf-seen=; path=/; max-age=0';document.cookie='vf-entered=; path=/; max-age=0';document.cookie='vf-visit=; path=/; max-age=0';%s%s" % (
         ("sessionStorage.setItem('vf-theme','%s');sessionStorage.setItem('vf-internal','1');" % theme) if seen else '',
         "localStorage.setItem('vf-qa-skip-loading','1');" if seen else ''))
     b.urls = []

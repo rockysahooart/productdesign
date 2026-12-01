@@ -351,6 +351,7 @@ def render(key,cfg):
        '<g id="City (scaled %.4f)" transform="scale(%.5f)">'%(sc_,sc_)+grp('Ground · streets, sidewalks, kerbs, square',ground)+
        '<g id="City · back to front (solid volumes, traffic, street furniture)">'+body+'</g></g>'+
        '<g id="Atmosphere · haze over the far city, horizon wash">'+atm+'</g></svg>')
+  global LAST;LAST=dict(items=items,order=order,segs=segs,STR=STR,O=R.O,s=sc_,sc=sc,inplaza=inplaza)  # geometry for tools/w05_traffic.py (moving traffic)
   fn=cfg['out'];open(fn,'w').write(svg)
   ss=[dict(text=x['text'],o=[x['o'][0]*sc_,x['o'][1]*sc_],ex=x['ex'],ez=x['ez'],w=x['w'],h=x['h'],s=sc_) for x in signs]
   return fn,dict(cnt=cnt,lots=len(lots),blocks=len(blocks),cyc=len(rest),signs=ss,bytes=len(svg))

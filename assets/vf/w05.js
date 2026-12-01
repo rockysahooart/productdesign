@@ -22,7 +22,7 @@
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
   var M = null, host = null, root = null, isD = false, narrow = false, phone = false, mode = 'landing';
-  var NVS = 0.40, PSN = 0.72, dGrade = null, world, cam, dusk, night, plinth, sculpt, sheets = [], hero, wash, glow, up, shade, floorG, haze, nGrade, grade, veil = null;
+  var NVS = 0.40, PSN = 0.72, DUSK = 0.68, NITE = 0.62, /* the dimmed cities, as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, night, plinth, sculpt, sheets = [], hero, wash, glow, up, shade, floorG, haze, nGrade, grade, veil = null;
   var cur = null, ver = '', travelling = null;
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function still() { return RM || document.documentElement.classList.contains('vf-still'); }
@@ -107,6 +107,19 @@
       night = img(null, 'w05-night', [0, 0, M.W, M.H], cam); night.dataset.src = BASE + 'world-night.svg' + q;
     }
     if (nightNow) night.src = night.dataset.src;
+    /* MOVING TRAFFIC (owner, 2026-12-01 addendum; tools/w05_traffic.py): the generator's own low-poly vehicles driving
+       its own lanes, masked by every volume in front of their lane, so they pass behind buildings, never over them.
+       It sits on the dusk city (dimmed with it) and under the night city, so it goes with the Landing light. Desktop and
+       tablet only (a phone keeps the painted traffic in its raster); fetched once the Landing has painted; still under
+       reduced motion, the site's pause, Save-Data or a modest device (4 cores / 4 GB or fewer); off away from the Landing. */
+    if (!phone && M.traffic) {
+      traffic = el('div', 'w05-traffic'); cam.insertBefore(traffic, night);
+      var tb = M.traffic.box; traffic.style.left = tb[0] + 'px'; traffic.style.top = tb[1] + 'px'; traffic.style.width = tb[2] + 'px'; traffic.style.height = tb[3] + 'px';
+      var lite = false; try { lite = !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4); } catch (e) {}
+      if (lite) traffic.classList.add('w05-lite');
+      var tq = function () { fetch(BASE + 'traffic.svg' + q).then(function (r) { return r.text(); }).then(function (t) { traffic.innerHTML = t; trafficCull(); }).catch(function () {}); };
+      (window.requestIdleCallback || function (f) { return setTimeout(f, 1200); })(tq);
+    }
     plinth = img(BASE + 'plinth.svg' + q, 'w05-plinth', M.plinth.box, cam);
     /* RESTRAINED BASES (owner, 2026-12-01 addendum: the square bases overpowered the sculpture and the work). Plinth A
        at 80%, uniformly - width, depth and extrusion together, so the iso geometry holds - about the centre of its top
@@ -135,6 +148,19 @@
     shade = el('div', 'w05-shade', world); floorG = el('div', 'w05-floor', world); haze = el('div', 'w05-haze', world);
     nGrade = el('div', 'w05-night-grade', world); dGrade = el('div', 'w05-dgrade', world); grade = el('div', 'w05-grade', world);
     document.body.insertBefore(world, document.body.firstChild);
+  }
+  /* only the cars whose route crosses this view run (a car is a style and paint cost every frame wherever it is):
+     the view in world px, from the dusk city's placement; re-run on resize from the full set */
+  function trafficCull() {
+    if (!traffic || !dusk) return;
+    var g = traffic.querySelector('svg > g > g'); if (!g) return;
+    if (!traffic.__all) traffic.__all = [].slice.call(g.querySelectorAll('use'));
+    var d = dusk.getBoundingClientRect(); if (!d.width) return;
+    var k = M.W / d.width, v = [-d.left * k, -d.top * k, (innerWidth - d.left) * k, (innerHeight - d.top) * k];
+    traffic.__all.forEach(function (u) {
+      var r = (u.getAttribute('data-r') || '').split(' ').map(Number), on = r.length === 4 && r[2] > v[0] && r[0] < v[2] && r[3] > v[1] && r[1] < v[3];
+      if (on && !u.parentNode) g.appendChild(u); else if (!on && u.parentNode) u.parentNode.removeChild(u);
+    });
   }
   function loadNight() { if (night && !night.src && night.dataset.src) { night.src = night.dataset.src; try { night.decode().then(function () { night.classList.add('w05-ready'); }).catch(function () {}); } catch (e) {} } }
   /* the night city is the only heavy asset a journey needs; fetched and decoded when the Landing has been idle a while
@@ -257,7 +283,7 @@
       ptitle = el('div', 'w05-ptitle');
       ptitle.innerHTML = '<h2>Projects</h2>' + SEG;
       root.appendChild(ptitle); segWire(ptitle.querySelector('.w05-seg'));
-      ctaLabels(); buildRail(); buildGrid();
+      filterPrune(); ctaLabels(); buildRail(); buildGrid();
       /* ORBIT HEADER (handoff A · Desktop 03 Orbit): the five links centred, Projects current; at the right, Book a call
          (the site's own booking link, as on About) beside the pause and theme controls, which app.js puts in the nav
          after this runs, so they are moved into the right-hand group a tick later. Résumé ↗ is in the frame but has no
@@ -296,9 +322,24 @@
   /* the CTA is named for its destination, as the board's own list names it (View case study / View project / View
      experience; handoff M-07); the Orbit panel said "View project" for all */
   function cap(t) { t = t.replace(/\s*→\s*$/, '').replace(/\s+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
+  /* AN EMPTY FILTER IS NOT OFFERED (design review 2026-12-01: "AI-generated work" names only a project the index does
+     not list, so choosing it showed 00 / 00 and an empty plinth). Each industry is tried once through the board's own
+     select (its go(): instant, no motion), the ones that leave no listed project are removed from the select and the
+     chips, and the board is put back on all projects and the project it had selected. */
+  function filterPrune() {
+    var se = root.querySelector('.lc .r4sel'); if (!se || se.__w05p) return; se.__w05p = 1;
+    var shown = function () { return [].filter.call(root.querySelectorAll('.lc .idx > li'), function (l) { return !l.hidden; }).length; };
+    var o0 = orbitIdx(), was = o0.i >= 0 && o0.li[o0.i] ? o0.li[o0.i].dataset.n : null, cur = se.value, empty = [];
+    var pick = function (v) { se.value = v; se.dispatchEvent(new Event('change')); };
+    [].forEach.call(se.options, function (o) { if (+o.value) { pick(o.value); if (!shown()) empty.push(o.value); } });
+    pick(cur);
+    empty.forEach(function (v) { var o = se.querySelector('option[value="' + v + '"]'); if (o) o.remove(); var c = root.querySelector('.lc .chips .chip[data-i="' + v + '"]'); if (c) c.remove(); });
+    var o1 = orbitIdx(); if (was && o1.li[o1.i] && o1.li[o1.i].dataset.n !== was) { var b = root.querySelector('.lc .idx > li[data-n="' + was + '"] .ix'); if (b) b.click(); }
+  }
   function ctaLabels() {
     [].forEach.call(root.querySelectorAll('.pns .pn[data-n]'), function (p) {
       var r = root.querySelector('#work a.row[data-n="' + p.dataset.n + '"] .cta'), pc = p.querySelector('a.pc'), t = r && cap(r.textContent);
+      if (pc && /^(\.\/)?#\//.test(pc.getAttribute('href') || '')) t = 'View case study'; /* app.js's rule for on-site case studies (Craigslist said "View project") */
       if (t && /^(View|Download) /.test(t) && pc && pc.firstChild && pc.firstChild.nodeType === 3) pc.firstChild.nodeValue = t;
     });
   }
@@ -348,7 +389,7 @@
       if (im) { var i = el('img', '', v); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.src = im.getAttribute('src'); }
       var t = el('span', 'w05-ct', a); t.innerHTML = pt ? pt.innerHTML : r.querySelector('.t').innerHTML;
       if (f) { var s = el('span', 'w05-cs', a); s.textContent = f.textContent.trim(); }
-      var cc = el('span', 'w05-cc', a); cc.innerHTML = (c ? cap(c.textContent) : 'View project') + ' <span aria-hidden="true">→</span>';
+      var cc = el('span', 'w05-cc', a); cc.innerHTML = (/^(\.\/)?#\//.test(a.getAttribute('href') || '') ? 'View case study' : (c ? cap(c.textContent) : 'View project')) + ' <span aria-hidden="true">→</span>';
       a.addEventListener('click', function () { try { sessionStorage.setItem('w05-view', 'grid'); sessionStorage.setItem('w05-gy', String(grid.scrollTop)); sessionStorage.setItem('w05-gret', '1'); } catch (x) {} });
       return { n: n, li: li, tag: tag };
     });
@@ -392,7 +433,9 @@
     var gal = root.querySelector('.vf-gal');
     if (gal && !root.querySelector('.w05-gtitle')) { /* the narrow Projects page title and its Grid link (handoff A · gallery) */
       var t = document.createElement('div'); t.className = 'w05-gtitle';
-      t.innerHTML = '<h2>Projects</h2><span class="w05-seg" role="group" aria-label="View"><a href="/projects" aria-current="page">Gallery</a><a href="/#/projects">Grid</a></span>';
+      /* title only (design review 2026-12-01: the Gallery | Grid pair's Grid link went to the retired #/projects route and
+         reloaded this same gallery; the narrow board has no Grid, and Figma's Mobile 03 shows the title alone) */
+      t.innerHTML = '<h2>Projects</h2>';
       gal.parentNode.insertBefore(t, gal);
     }
     var figs = root.querySelectorAll('.vf-gal .vf-fig');
@@ -474,7 +517,7 @@
     return { stage: q('.stage'),
       art: q('.stage > .art:not([hidden]), .stage .orbs, .stage .pg, .stage .r6nav'),
       ui: [q('.pns'), q('.lc .lab, .lc .chips, .lc .r4f, .lc .idx, .lc .n9more'), q('.w05-ptitle, .w05-rail'), q('header.hd nav > a')],
-      gal: q('.w05-gtitle, header.top .tr, .mnav, .closing'),
+      gal: q('.w05-gtitle, .mnav, .closing'), /* the header name stays (design review: it hard-cut out and back) */
       /* the narrow gallery fades by opacity only (its figures carry the board's own transforms): chapter 01's Glass
          Plinth is the square base the sheets form round, so it rises with the formation; everything else waits */
       galO: q('.vf-gal > .vf-ch:not(:first-child), .vf-gal > .vf-ch:first-child > :not(.vf-fig), .vf-gal > .vf-ch:first-child > .vf-fig > :not(.w05-cplinth)'),
@@ -550,7 +593,7 @@
     var gp = !ring && root.querySelector('.vf-gal .vf-fig .w05-cplinth'), gpr = gp && rect(gp), sring = null;
     if (!ring && (gpr && gpr.width || frontScr)) { var cx = gpr && gpr.width ? gpr.left + gpr.width / 2 : frontScr[0], cy = gpr && gpr.width ? gpr.top + gpr.height * 0.62 : frontScr[1];
       /* on the ground round the plinth's footing, wide enough that the front of the ring clears the base */
-      var rx = Math.min(window.innerWidth * 0.46, 230); sring = { c: [cx, cy], rx: rx, ry: rx * 0.5774 }; }
+      var rx = Math.min(window.innerWidth * 0.385, 200); /* was 0.46W / 230: the outer sheets ran 15px off a 390 screen */ sring = { c: [cx, cy], rx: rx, ry: rx * 0.5774 }; }
     /* THE ORBIT IS ANCHORED TO SQUARE B: the board's stage (Plinth B, ring, nodes, artwork) is laid out where it rests
        under the district camera and is carried by the same camera, moved and scaled about its resting point */
     var pB = isoW(cD.C[0], cD.C[1]), anch = [];
@@ -558,6 +601,10 @@
       e.style.transformOrigin = ((cD.f[0] - r.left) / z).toFixed(1) + 'px ' + ((cD.f[1] - r.top) / z).toFixed(1) + 'px'; anch.push({ e: e, z: z }); });
     J = travelling = { from: from, p: from === 'projects' ? 1 : 0, pt: null, goal: null, P: P, cL: cL, cD: cD, tf: tf, ring: ring, homes: homes,
       sbc: sbc, front: front, frontScr: frontScr, sring: sring, anch: anch, pB: pB, skip: false, last: 0, landAt: 0, touch: false };
+    /* phone: the stack's start is held where it stood on screen under the Landing camera (pose), so the city pans away
+       beneath the lifting sheets instead of carrying them off the left edge (design review 2026-12-01: all twelve went
+       off screen at p 0.25-0.40, to -157px, and flew back in) */
+    if (sring) { var t0 = at(cL); J.tL = { tx: t0.tx, ty: t0.ty, k: t0.k }; }
     J.pt = J.p; pose(J.p);
     return J;
   }
@@ -576,7 +623,7 @@
     var hv = seg(t, 120, 420); if (vfEmb) vfEmb.el.style.opacity = (1 - hv).toFixed(3); if (sculpt) sculpt.style.opacity = hv.toFixed(3);
     /* light: dusk -> night with the camera, complete when the formation lands */
     var l = seg(t, 700, 1700);
-    night.style.opacity = (l * 0.8).toFixed(3); dusk.style.opacity = (0.9 * (1 - l * 0.85)).toFixed(3); nGrade.style.opacity = l.toFixed(3); dGrade.style.opacity = l.toFixed(3);
+    night.style.opacity = (l * NITE).toFixed(3); dusk.style.opacity = (DUSK * (1 - l * 0.85)).toFixed(3); if (traffic) traffic.style.opacity = (1 - l).toFixed(3); nGrade.style.opacity = l.toFixed(3); dGrade.style.opacity = l.toFixed(3);
     var w = 1 - seg(t, 600, 1300); wash.style.opacity = (0.08 * w).toFixed(3); glow.style.opacity = (0.14 * w).toFixed(3); up.style.opacity = (0.26 * w).toFixed(3);
     shade.style.opacity = (1 - l).toFixed(3); haze.style.opacity = (1 - l).toFixed(3);
     plinth.style.opacity = (1 - seg(t, 1100, 1700) * 0.6).toFixed(3);
@@ -594,6 +641,7 @@
     sheets.forEach(function (s, i) {
       var h = J.homes[i] || J.sbc, a = Math.PI / 2 + (i / n) * Math.PI * 2, hs = [pt[0] + (h[0] - pt[0]) * f0, pt[1] + (h[1] - pt[1]) * f0];
       var r0 = [hs[0] + (i - (n - 1) / 2) * 5 * f0 * rel, hs[1] - (i * 7 + 10) * f0 * rel];
+      if (sr && J.tL) r0 = screenToWorld(J.tL.tx + r0[0] * J.tL.k, J.tL.ty + r0[1] * J.tL.k, tn);
       var rp = rc ? [rc[0] + Math.cos(a) * rx, rc[1] + Math.sin(a) * ry] : front;
       var mid = [(r0[0] + rp[0]) / 2, Math.min(r0[1], rp[1]) - 160], u = fly, v = 1 - u;
       var x = v * v * r0[0] + 2 * v * u * mid[0] + u * u * rp[0], y = v * v * r0[1] + 2 * v * u * mid[1] + u * u * rp[1];
@@ -611,13 +659,15 @@
   }
   function jClose(end) {
     var to = end ? 'projects' : 'landing', P = J.P, pop = J.pop, user = J.goal !== null;
-    [night, dusk, nGrade, dGrade, wash, glow, up, shade, haze, plinth].forEach(function (n) { n.style.opacity = ''; });
+    [night, dusk, nGrade, dGrade, wash, glow, up, shade, haze, plinth].concat(traffic ? [traffic] : []).forEach(function (n) { n.style.opacity = ''; });
     [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean).forEach(function (n) { n.style.opacity = ''; n.style.translate = ''; });
     clearStyle(P); resetSheets(); J = travelling = null; arrived = performance.now();
     document.removeEventListener('keydown', onKey, true); lock(false);
     setMode(to); rest();
     /* the route is committed once, at the settled state (Back / Forward already moved it) */
-    if (!pop) { if (end && !W05.isProjects()) { try { sessionStorage.setItem('w05-from', 'landing'); } catch (e) {} history.pushState({ w05: 'projects' }, '', '/projects'); }
+    /* a journey that W05.projectsNav started stands in for the Landing it passed through: Back returns to the case study
+       or About the visitor chose Projects on (design review 2026-12-01; was Landing, then a second Back) */
+    if (!pop) { if (end && !W05.isProjects()) { try { sessionStorage.setItem('w05-from', 'landing'); } catch (e) {} history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; }
       else if (!end && location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
     if (!end) vfPause(false); /* VFINAL resumes only on the fully settled Landing */
     if (user) focusHeading();
@@ -651,7 +701,13 @@
     jOpen(); J.goal = end; J.pop = !!pop; J.skip = false;
     lock(true); document.addEventListener('keydown', onKey, true); kick();
   }
-  function scrubTo(pt, touch) { if (!J) return; J.goal = null; J.touch = !!touch; J.pt = Math.max(0, Math.min(1, pt)); kick(); }
+  /* A SCRUB SETTLES (design review 2026-12-01: one wheel notch left the Landing at 0.09, dimmed, its pause control gone,
+     its invisible links still live, for as long as the visitor waited). The wheel follows the hand as before; after
+     600ms without wheel input the journey goes on to the nearer end, as a released touch already does (the hold's dwell
+     still applies on the way). While a journey is open the page beneath is inert: nothing faded can be clicked or
+     tabbed to. */
+  function scrubTo(pt, touch) { if (!J) return; J.goal = null; J.touch = !!touch; J.pt = Math.max(0, Math.min(1, pt)); if (host) host.setAttribute('inert', '');
+    clearTimeout(scrubTo.t); if (!touch) scrubTo.t = setTimeout(function () { if (J && J.goal === null && J.p > 0 && J.p < 1) jGo(J.p >= 0.5 ? 1 : 0); }, 600); kick(); }
   function go(to, animate) { if (animate === false && to !== mode) { jGo(to === 'projects' ? 1 : 0); return; } jGo(to === 'projects' ? 1 : 0); }
   window.addEventListener('popstate', function () {
     if (!W05.on) return;
@@ -777,10 +833,17 @@
     buildWorld(mode === 'projects');
     buildHero(); buildProjects();
     setMode(mode);
-    var relayout = function () { if (travelling) return; layoutHero(); lcLift(); rest(); galleryPlinths(); };
+    var relayout = function () { if (travelling) return; layoutHero(); lcLift(); rest(); galleryPlinths(); if (mode === 'landing') trafficCull(); };
     relayout();
     window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); });
     if (mode === 'landing') nightIdle();
+    /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
+    var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}
+    if (goP === 'projects' && mode === 'landing') {
+      goVia = true;
+      var goNow = function () { setTimeout(function () { if (mode === 'landing' && !J) go('projects', true); }, 350); };
+      try { document.fonts.ready.then(goNow); } catch (e) { goNow(); }
+    }
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: false });
@@ -822,6 +885,26 @@
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
         if (W05.on && mode) { ev.preventDefault(); ev.stopImmediatePropagation(); if (mode !== 'landing') go('landing', true); else window.scrollTo(0, 0); return; }
         try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {}
+      }, true);
+    });
+  };
+  /* PROJECTS FROM EVERY PAGE PLAYS THE JOURNEY (owner, 2026-12-01 follow-up: "clicking on projects still doesn't start
+     the transition animation"). The journey ran only from the Landing: About's header and phone menu still pointed at
+     the pre-05W #/projects page (the old card grid), and a case study's header Projects loaded /projects directly. Every
+     header and menu "Projects" on About and the case studies now goes home flagged (w05-go, consumed once by
+     W05.mount), and the Landing, once painted, plays the same journey as View Projects. The case studies' back links
+     ("All projects") still return straight to /projects, where the visitor left it. */
+  W05.projectsNav = function (c) {
+    var host = c && c.el; if (!host) return;
+    [].forEach.call(host.querySelectorAll('header a, nav a, .mnav a, a.mni, a[href="./#projects"], a[href="#projects"], a[href="./#/projects"]'), function (a) {
+      var hr = a.getAttribute('href') || '';
+      if (a.__w05pj || !(/^\s*projects\s*$/i.test(a.textContent) || /^(\.\/)?#\/?projects$/.test(hr)) || a.closest('.w05-seg') || a.classList.contains('back') || a.classList.contains('al')) return;
+      a.__w05pj = true; a.setAttribute('href', '/projects');
+      a.addEventListener('click', function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        try { sessionStorage.setItem('vf-internal', '1'); sessionStorage.setItem('w05-go', 'projects'); } catch (x) {}
+        location.href = '/';
       }, true);
     });
   };

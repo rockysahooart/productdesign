@@ -927,18 +927,25 @@
      opened in another tab. The first entry sets a session cookie (no expiry: the browser drops it when it closes;
      shared by every tab) and the tab's sessionStorage (where cookies are refused). The site's own reloads still mark
      themselves (vf-internal), consumed once. localStorage['vf-qa-skip-loading'] is the test harness's switch
-     (tools/vfcheck.py), never set by the site. Only when the Loading is called changes; the Loading itself does not. */
+     (tools/vfcheck.py), never set by the site. Only when the Loading is called changes; the Loading itself does not.
+     A VISIT, NOT A BROWSER SESSION (owner, 2026-12-01 follow-up: "I don't see the loading animation anymore"). A cookie
+     without an expiry lives as long as the browser's session, and a browser that restores its tabs (Safari, Chrome
+     "continue where you left off") keeps that session for days: the first entry of the week was the only one. The mark
+     is now a visit: 30 minutes from the last page the visitor opened, renewed by each one (cookie max-age, and a time in
+     sessionStorage). Within a visit nothing replays, as before; a later entry is a new visit. Renamed vf-visit, so the
+     old open-ended vf-entered cookies are ignored. */
+  var VISIT = 1800; /* seconds: one visit */
   function internalReload() { try { sessionStorage.setItem('vf-internal', '1'); } catch (e) {} location.reload(); }
   function entry() {
     var internal = false, seen = false, qa = false;
     try { internal = sessionStorage.getItem('vf-internal') === '1'; sessionStorage.removeItem('vf-internal');
-      seen = sessionStorage.getItem('vf-entered') === '1';
+      seen = +(sessionStorage.getItem('vf-visit') || 0) > Date.now() - VISIT * 1000;
       qa = localStorage.getItem('vf-qa-skip-loading') === '1'; } catch (e) {}
-    try { seen = seen || /(^|;\s*)vf-entered=1(;|$)/.test(document.cookie); } catch (e) {}
+    try { seen = seen || /(^|;\s*)vf-visit=1(;|$)/.test(document.cookie); } catch (e) {}
     if (qa) return false; /* the harness's switch skips the Loading without counting as the session's entry */
     var first = !internal && !seen && !/[?&]board=/.test(location.search);
-    try { document.cookie = 'vf-entered=1; path=/; SameSite=Lax'; } catch (e) {}
-    try { sessionStorage.setItem('vf-entered', '1'); } catch (e) {}
+    try { document.cookie = 'vf-visit=1; path=/; max-age=' + VISIT + '; SameSite=Lax'; } catch (e) {}
+    try { sessionStorage.setItem('vf-visit', String(Date.now())); } catch (e) {}
     return first;
   }
 
@@ -956,6 +963,7 @@
     if (R.k === 'about') document.title = 'About · ' + TITLE;
     else if (R.k === 'projects') document.title = 'Projects · ' + TITLE;
     else if (R.k === 'case' && h) document.title = h.textContent.replace(/\s+/g, ' ').trim() + ' · ' + TITLE;
+    else if (window.W05 && window.W05.on && window.W05.isProjects()) document.title = 'Projects · ' + TITLE; /* /projects (W05 setMode keeps it as the journey moves) */
     else document.title = TITLE;
   }
 
@@ -969,6 +977,8 @@
   }
 
   function start() {
+    /* the pre-05W Projects page (#/projects) is retired wherever 05W runs: an old link or bookmark lands on /projects */
+    if (R.k === 'projects' && window.W05 && window.W05.active(theme, 'landing')) { location.replace('/projects'); return; }
     var main = document.getElementById('vf');
     var first = false;
     first = entry();
@@ -982,6 +992,7 @@
       cur = VFDC.mount(docs[0], main);
       var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });
       if (R.k === 'case' && window.W05) window.W05.caseNav(cur);
+      if ((R.k === 'case' || R.k === 'about') && window.W05 && window.W05.projectsNav && window.W05.active(theme, 'landing')) window.W05.projectsNav(cur);
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); heroLight(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
