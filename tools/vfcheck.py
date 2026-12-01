@@ -203,7 +203,9 @@ def scrolltop(b, _):
     print('scrolltop')
     for w, h in ((1440, 900), (390, 844)):
         visit(b, w, h, '')
-        for how in ("document.querySelector('#vf a.id').click()", "document.querySelector('#vf header nav a[href=\"./\"]').click()", "history.back()"):
+        # (05W: the case header's Projects link now leads to /projects, not the Landing; the brand and Back still
+        # return to the Landing at the top)
+        for how in ("document.querySelector('#vf a.id').click()", "history.back()"):
             b.eval("scrollTo(0,1200)")
             b.eval("location.hash='#/carry'")
             b.pump(3)

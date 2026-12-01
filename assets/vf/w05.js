@@ -108,6 +108,9 @@
     var src = root.querySelector('h1.h1'), face = root.querySelector('img.vf-me');
     var said = src ? src.textContent.replace(/\s+/g, ' ').trim() : '';
     var h = el('h1', 'h1 w05-h1', hero);
+    /* one h1 per page: the board's own headline stays in place (hidden, it still sets the .lc geometry the board
+       anchors to) but becomes a <p> with the same class and content, so the composed headline is the page's only h1 */
+    if (src) { var p = document.createElement('p'); p.className = src.className; p.innerHTML = src.innerHTML; p.setAttribute('aria-hidden', 'true'); src.parentNode.replaceChild(p, src); }
     var fimg = face ? '<img class="w05-face" src="' + face.getAttribute('src') + '" alt="" width="54" height="54" decoding="async">' : '';
     if (/^I.m Rocky, a product designer and creative technologist\.$/.test(said)) {
       /* the approved composition: one size for every word, three phrase-locked lines; colour, the italic and the
