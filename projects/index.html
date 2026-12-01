@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- 05W: /projects is a real path served by the same shell (projects/index.html); every relative URL resolves from the site root -->
+<base href="/">
+<!-- Social metadata first: see the note under it. -->
+<title>Sarthak Sahoo, Product Designer</title>
+<meta name="description" content="Product designer working across healthcare, biotechnology, financial services, developer tools, and complex systems.">
+<link rel="canonical" href="https://www.rockysahoo.space/projects">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sarthak Sahoo, Product Designer">
+<meta property="og:description" content="Product designer working across healthcare, biotechnology, financial services, developer tools, and complex systems.">
+<meta property="og:url" content="https://www.rockysahoo.space/">
+<meta property="og:image" content="https://www.rockysahoo.space/social-preview-v2.png">
+<meta property="og:image:secure_url" content="https://www.rockysahoo.space/social-preview-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sarthak Sahoo product design portfolio introduction">
+<meta property="og:site_name" content="Sarthak Sahoo">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sarthak Sahoo, Product Designer">
+<meta name="twitter:description" content="Product designer working across healthcare, biotechnology, financial services, developer tools, and complex systems.">
+<meta name="twitter:image" content="https://www.rockysahoo.space/social-preview-v2.png">
+<meta name="twitter:image:alt" content="Sarthak Sahoo product design portfolio introduction">
+
+<!-- WHO THIS IS, IN THE ONE FORMAT A SEARCH ENGINE READS WITHOUT GUESSING.
+
+     "Sarthak Sahoo" returns dozens of people. Nothing on a page of pictures
+     and prose tells a crawler which of them made it, so the same facts the
+     footer already states are repeated here in the vocabulary built for the
+     question: the name, what the work is called, and the profiles that are
+     demonstrably the same person. sameAs is the load-bearing line - it is
+     how an identity on this domain gets tied to one that already has
+     standing elsewhere.
+
+     Nothing here is a claim the site does not already make in words. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sarthak Sahoo",
+  "alternateName": "Rocky Sahoo",
+  "url": "https://www.rockysahoo.space/",
+  "jobTitle": "Product Designer",
+  "description": "Product designer working across healthcare, biotechnology, financial services, developer tools, and complex systems.",
+  "sameAs": [
+    "https://www.linkedin.com/in/sarthakrockysahoo/",
+    "https://www.instagram.com/rockysahoo.art/",
+    "https://rockysahoo.design/"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebSite",
+    "@id": "https://www.rockysahoo.space/",
+    "name": "Sarthak Sahoo, Product Designer",
+    "url": "https://www.rockysahoo.space/"
+  }
+}
+</script>
+
+<!-- ==========================================================================
+     THE LINK, WHEN SOMEBODY ELSE POSTS IT, AND WHY IT IS THE FIRST THING HERE
+
+     This file is one 8MB document. A social crawler does not read 8MB: it
+     opens the connection, takes the first slice of the response (LinkedIn's
+     is famously small) looks for the tags and gives up. Everything below
+     this block is embedded fonts, an inline stylesheet and inline script, any
+     one of which is larger than that slice on its own. So the metadata goes
+     FIRST, before a single byte of payload, and a crawler that reads only the
+     opening of the document has already read all of it.
+
+     `<meta charset>` stays ahead of it, and only it. The spec wants the
+     encoding declared in the first 1024 bytes, and the title below contains an
+     em dash, declare the charset after that and a crawler is entitled to
+     decode it as mojibake. Twenty-two bytes is not what LinkedIn is choking
+     on.
+
+     Static HTML, in the document as served. Nothing here is written by script,
+     because a crawler does not run script. A tag injected at runtime is a tag
+     that exists for browsers and for nobody else.
+
+     One canonical set. Open Graph is what LinkedIn, Facebook, iMessage, Slack
+     and Discord read; the twitter:* tags are what X needs for a large card.
+     Absolute HTTPS on every URL, because a crawler fetching this from its own
+     server has no page to resolve a relative path against.
+
+     Two files must sit at the repo root beside index.html: social-preview-v2.png,
+     which og:image names, and CNAME, which is what tells GitHub Pages to
+     answer on www.rockysahoo.space at all.
+     ========================================================================== -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- THE OLD FRAGMENT STILL GOES SOMEWHERE.
+
+     #/slop was the address of this project for as long as the site had no
+     page to give it. Anything already pointing there - a message, a bookmark,
+     a link in a profile - is sent on to the real path rather than left to
+     resolve into the index. replace(), not assign(), so the fragment does not
+     become a step in the reader's history to go back through. Inline and
+     first, so it happens before a frame is painted. -->
+<script>
+  (function () {
+    if (location.hash === '#/slop' || location.hash === '#/slop/') {
+      location.replace('/slop/');
+    }
+  })();
+</script>
+<meta name="theme-color" content="#0A0A0B">
+<!-- VFINAL THEME, BEFORE FIRST PAINT. Dark on every load (owner, 2026-11-23; replaces 2026-11-21's persisted choice):
+     every fresh visit and every refresh opens dark, whatever the OS prefers. The toggle's choice lives in
+     sessionStorage['vf-theme'] and is honoured only on the site's own internal reloads (route changes, the toggle,
+     range changes - flagged by sessionStorage['vf-internal'] in assets/vf/app.js), so it holds while browsing and a
+     new load starts dark again. Set here, before any board or stylesheet paints: no light frame, no layout shift. -->
+<script>
+  (function () {
+    var t = 'dark';
+    /* VFINAL keeps its theme under its own key. 'pf-theme' belongs to the previous site, whose original code still runs
+       inside the live project previews and reads it: left set, those originals would switch to their own dark theme
+       (and an opaque frame) instead of the state the approved boards show. It is retired here. */
+    try { if (sessionStorage.getItem('vf-internal') === '1' && sessionStorage.getItem('vf-theme') === 'light') t = 'light';
+      localStorage.removeItem('vf-theme'); /* the retired persistent choice */ localStorage.removeItem('pf-theme'); } catch (e) {}
+    /* data-vf-theme, not data-theme: the live project previews run the previous site's code, which follows its host
+       page's data-theme. On the approved boards their host had none, so they show their own default state. */
+    document.documentElement.setAttribute('data-vf-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0A0A0B' : '#EEECE7');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  })();
+</script>
+<link rel="stylesheet" href="assets/vf/fonts/fonts.css?v=85ed58a119">
+<link rel="stylesheet" href="assets/vf/w05.css?v=85ed58a119">
+<style>
+/* VFINAL page ground: the board tokens' --bg, so nothing flashes before the board mounts. */
+html{background:#0A0A0B}html[data-vf-theme="light"]{background:#EEECE7}
+body{margin:0}
+x-dc{display:block}x-dc helmet{display:none}
+/* site controls (assets/vf/app.js SITE CONTROLS): icon buttons after the header nav links, link colours, 44px target */
+.vf-ctl{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;background:none;border:0;margin:0 -12px 0 -6px;padding:0;
+  width:44px;height:44px;cursor:pointer;color:var(--mute);transition:color .2s;align-self:center}
+.vf-ctl + .vf-ctl{margin-left:-18px}
+.vf-ctl:hover{color:var(--ink)}
+.vf-ctl:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+a[data-vf-off]{cursor:default}
+/* R4 pause: every CSS animation in the page holds where it is */
+html.vf-still x-dc *,html.vf-still x-dc *::before,html.vf-still x-dc *::after{animation-play-state:paused!important}
+/* live artifact slots: focus inside the original (an iframe) shows the board's slot ring (FOCUS comment: "live slots
+   show the same ring") on the slot, so it is never invisible */
+/* (the slot ring is the board's .pf-focus, set by app.js for keyboard focus only - never on touch) */
+x-dc a,x-dc button,x-dc [role=button]{-webkit-tap-highlight-color:transparent}
+/* hand-off reveal (assets/vf/app.js HAND-OFF CHOREOGRAPHY): opacity + translate only, so nothing reflows */
+/* VFINAL2 Landing blocks join the same three steps (11 §3: the entrance runs after the Loading fade): headline (.lc>h1),
+   then its column and the card text (.lc>:not(h1), .pns), then the stage and the index section (section.inf). :where, not
+   :is: #vfmgrp in the list gave the hiding rule ID weight, so steps 1-2 never showed until the classes came off */
+/* AUTHORED ARRIVAL (owner, 2026-11-24; replaces the three steps of 2026-11-21). The Loading city glides onto the Landing's
+   city (app.js glide2) and the frame lifts; the city and its plinth are already in place beneath it (vf-cont), the
+   extended city grows outward from them, and the content follows in five steps ~180ms apart, each an 8px rise with its
+   opacity (600ms): 1 the headline, 2 name and identity (header, portrait, identity line), 3 the company logos, 4 project
+   navigation and the featured artwork (index, filter, orbit, displays, arrows, counter; phones: View Projects and the
+   gallery), 5 the project's title, description and CTA. Opacity and translate only: nothing reflows. */
+#vf.vf-stage :where(h1.hl,header,.sig,.rl2,.id>:not(h1),.acts,.ctx,.chips,.vix,#vfmgrp,.idx,.abt,.pager,.pg,.lc>*,.pns,section.inf,.stage>:not(.world):not(.r4pool),.vf-gal){opacity:0;translate:0 8px}
+#vf.vf-stage .vf-iso{opacity:0!important}
+#vf.vf-cont.vf-stage .stage,#vf.vf-cont.vf-stage header.top{opacity:1;translate:none}
+#vf.vf-cont.vf-stage header.top > :not(.city){opacity:0;translate:0 8px}
+#vf.vf-in-1 .vf-iso{opacity:1!important;transition:opacity 1.4s cubic-bezier(.2,.7,.2,1)!important}
+#vf.vf-in-1 :where(h1.hl,.lc>h1,.lc>.vf-sub),#vf.vf-cont.vf-in-1 header.top>:is(h1.h1,.vf-sub),#vf.vf-cont.vf-in-1 header.top>h1.hl,
+#vf.vf-in-2 :where(header,.sig,.rl2,.id>:not(h1),.lc>.vf-me,.lc>p.g),#vf.vf-cont.vf-in-2 header.top>:is(.tr,.vf-me),
+#vf.vf-in-3 :where(.lc>.vf-logos),#vf.vf-cont.vf-in-3 header.top>.vf-logos,
+#vf.vf-in-4 :where(.lc>*,.idx,.chips,.vix,#vfmgrp,.pager,.pg,.abt,.stage>:not(.world):not(.r4pool),.vf-gal),#vf.vf-cont.vf-in-4 header.top>a.vps,
+#vf.vf-in-5 :where(.pns,.ctx,.acts,section.inf){
+  opacity:1;translate:0 0;transition:opacity .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion: reduce){#vf.vf-stage *{transition:none!important}}
+/* SERIF TITLES (owner, 2026-11-23): Newsreader, light, optical sizing on, for the hero, the active project's title, the
+   phone gallery titles and each case study's title; everything else is Geist. Sizes set so the serif's smaller x-height
+   reads at the weight the sans did, composition unchanged. */
+#vf .root .lc h1.h1,#vf .root .top h1.h1,#vf .root .pns h3.pt,#vf .vf-ch h3.pt,#vf .root .cs5 h1.ar-title,#vf .root h1.t{
+  font-family:'Newsreader',Georgia,serif!important;font-weight:330!important;font-optical-sizing:auto;letter-spacing:-.01em!important}
+/* HERO PHOTO AND ROLES (owner, 2026-11-23). The profile photo (About's own portrait) sits just above the introduction,
+   left-aligned, ~54px on screen at any fit (board px / --vfz), with a small corner radius. The two roles carry a slow
+   gradient clipped to their letters only: cobalt, periwinkle and violet (owner, 2026-11-24; was pearl silver, ice blue,
+   lavender, steel blue), deeper tones of the same three on the light theme for contrast. No glow, no layout change (background-clip only); still under reduced motion. */
+#vf .vf-me{display:block;width:calc(54px / var(--vfz, 1));height:calc(54px / var(--vfz, 1));object-fit:cover;
+  border-radius:calc(10px / var(--vfz, 1));margin:0 0 calc(20px / var(--vfz, 1))}
+#vf .top .vf-me{width:52px;height:52px;border-radius:10px;margin:8px 0 0}
+#vf .root h1.h1 .vf-gt{display:inline!important} /* the phone board blocks its h1 spans (its old hand-broken lines) */
+#vf .vf-gt{background-image:linear-gradient(100deg,#6E93FF 0%,#A4B0FF 24%,#B08CFF 48%,#6E93FF 70%,#A4B0FF 86%,#B08CFF 100%);
+  background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;animation:vf-gt 18s ease-in-out infinite alternate}
+html[data-vf-theme="light"] #vf .vf-gt{background-image:linear-gradient(100deg,#2448C8 0%,#4C58C4 24%,#6A3CC4 48%,#2448C8 70%,#4C58C4 86%,#6A3CC4 100%)}
+@keyframes vf-gt{to{background-position:100% 50%}}
+@media (prefers-reduced-motion: reduce){#vf .vf-gt{animation:none}}
+/* "ROCKY" (owner, 2026-11-24). The name alone in Newsreader Italic (the family's own italic master, same weight and optical
+   size as the headline), with a slow cobalt / periwinkle / violet gradient (was pearl / lavender / ice) clipped strictly to its letters:
+   no glow, shadow or spill. A hair of inline padding (given back by the margin) keeps the italic's overhang inside the
+   painted box, so size, spacing and wrapping are the headline's own. Deeper tones of the same three on the light theme
+   for contrast; still under reduced motion. */
+#vf .vf-rk{font-style:italic;font-weight:inherit;font-synthesis:none;padding:0 .08em 0 .02em;margin:0 -.08em 0 -.02em;
+  background-image:linear-gradient(105deg,#7C9BFF 0%,#A9B2FF 30%,#B693FF 55%,#7C9BFF 78%,#A9B2FF 100%);
+  background-size:260% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;animation:vf-rk 24s ease-in-out infinite alternate}
+html[data-vf-theme="light"] #vf .vf-rk{background-image:linear-gradient(105deg,#2A4CCB 0%,#4D57C2 30%,#6B3DC6 55%,#2A4CCB 78%,#4D57C2 100%)}
+@keyframes vf-rk{to{background-position:100% 50%}}
+@media (prefers-reduced-motion: reduce){#vf .vf-rk{animation:none}}
+/* TRUSTED BY MARQUEE (owner, 2026-11-24; replaces the four-mark row; tools/vfinal_build.py LOGOS). Eight monochrome masks
+   in one track, the list then an identical decorative copy (aria-hidden), moving left to right by exactly one set's width
+   (translateX -50% -> 0) so the loop never shows a seam or a reset. Transform only, CSS only. The ends fade through a
+   mask; hover, keyboard focus and the site's motion pause hold it still; reduced motion shows the eight marks once, at
+   rest, wrapping within the column. Each mark keeps its proportions (aspect-ratio) at the height its ink coverage calls
+   for (--h, screen px at any fit). One soft ink per theme. Contained in the introduction column. */
+#vf .vf-mq{--lg-c:#CFCDC8;--lg-g:calc(30px / var(--vfz, 1));position:relative;overflow:hidden;margin:44px 0 0;max-width:100%;outline:none;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%)}
+html[data-vf-theme="light"] #vf .vf-mq{--lg-c:#3B3934}
+#vf .vf-mq:focus-visible{outline:1px solid currentColor;outline-offset:6px;-webkit-mask:none;mask:none}
+#vf .vf-mq-t{display:flex;width:max-content;animation:vf-mq 52s linear infinite;will-change:transform}
+#vf .vf-mq:hover .vf-mq-t,#vf .vf-mq:focus-within .vf-mq-t,html.vf-still #vf .vf-mq-t{animation-play-state:paused}
+#vf .vf-mq-s{display:flex;align-items:center;flex:none;margin:0;padding:0;list-style:none}
+#vf .vf-mq-s li{flex:none;margin:0 var(--lg-g) 0 0;display:flex;align-items:center}
+#vf .vf-mq-s span{display:block;height:calc(var(--h) * 1px / var(--vfz, 1));aspect-ratio:var(--ar);background:var(--lg-c);opacity:.86;
+  -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+#vf .top .vf-mq{--lg-g:26px}
+#vf .top .vf-mq-s span{height:calc(var(--h) * .92px)}
+@keyframes vf-mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion: reduce){
+  #vf .vf-mq{-webkit-mask:none;mask:none}
+  #vf .vf-mq-t{animation:none;width:auto;transform:none}
+  #vf .vf-mq-s[aria-hidden]{display:none}
+  #vf .vf-mq-s{flex:1 1 100%;width:100%;flex-wrap:wrap;row-gap:calc(16px / var(--vfz, 1))}}
+#vf .top .vf-logos{margin:24px 0 4px}
+/* phones: the row sits in the city box's own headroom (open sky above the towers), so the hero's height and its View
+   Projects button stay where they were */
+#vf .top .vf-logos + .city{margin-top:-16px}
+/* short phones (owner's two-sentence hero, 2026-11-23): the hero a step smaller so it keeps the View Projects button on the
+   first screen; the city keeps its clearance under the logos */
+@media (max-height:700px){#vf .root .top h1.h1{font-size:clamp(20px,min(5.6vw,3.2svh),23px)!important;margin-top:16px!important}#vf .top .vf-logos{margin-top:18px}}
+/* phone project gallery (assets/vf/app.js gallery): the carousel, its filter and the accordion step aside; each chapter
+   is display, title, subtitle, CTA, with room between chapters and none inside them (no cards, no dividers) */
+#vf .root.vf-gallery :is(.stage,.r4bar,.idx,.chips,.leads,section>p.sr){display:none!important}
+/* one centred content column for plinths and text alike: the column is min(100% - 48px, 345px) */
+#vf .vf-gal{padding:24px max(24px, calc((100% - 345px) / 2)) 8px}
+#vf .vf-ch{margin:0 0 clamp(96px,28vw,128px)}
+#vf .vf-ch:last-child{margin-bottom:48px}
+#vf .vf-fig{position:relative;display:flex;justify-content:center;align-items:flex-start;box-sizing:border-box}
+/* placed by its plinth (app.js gallery fit): scale --vf-k about the art's top centre, shifted so the plinth's own centre
+   is the column's and its top sits 24px into the figure */
+#vf .vf-gal .art{display:block!important;position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
+  margin:var(--vf-ty,0px) 0 0!important;translate:var(--vf-tx,0px) 0!important;transform:none!important;opacity:1!important;visibility:visible!important;
+  transform-origin:50% 0!important;flex:none}
+#vf .root .vf-gal .vf-fig > .art.art{scale:var(--vf-k,1)!important}
+/* the board hides (and pauses) every live frame but the selected one; in the gallery each display shows its own */
+#vf .vf-gal .art iframe{visibility:visible!important}
+/* type and spacing in proportion (owner, 2026-11-24): the title steps with the width (24px at 375) and the copy breathes:
+   16px title to copy, 24px copy to CTA, about 1.5 chapters of air between projects (was 26px fixed, 12px, 16px, 80-104px) */
+#vf .vf-ch h3.pt{margin:0 0 16px;font:400 clamp(22px,6.4vw,27px)/1.25 'Geist','Inter',sans-serif;color:inherit;text-wrap:balance}
+#vf .vf-ch p.lead{margin:0;font:400 16.5px/1.6 'Geist','Inter',sans-serif;opacity:.78}
+#vf .vf-ch p.lead .pf{font:inherit}
+#vf .vf-ch a.pc{display:inline-flex;align-items:center;min-height:44px;margin-top:24px}
+/* evidence labels on headline figures (assets/vf/app.js evidence): what kind of number each is, in sentence case on a
+   hairline pill above it; the figures themselves a step smaller so projections never read as results */
+#vf .vf-ev{display:inline-block;margin:0 0 10px;padding:2px 9px;font:500 12px/1.5 'Geist','Inter',sans-serif;letter-spacing:.01em;
+  border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-radius:999px;opacity:.88}
+#vf .vf-ev--from-testing,#vf .vf-ev--by-design{border-style:solid;opacity:1}
+#vf .vf-ev--projected,#vf .vf-ev--modelled,#vf .vf-ev--estimate{border-style:dashed}
+#vf .bim .bim__val{font-size:clamp(24px,2.2vw,30px)!important;line-height:1.15!important}
+/* targets (accessibility pass, 2026-11-24): the header name link reached 21px tall and the SBL masthead's resource links
+   24px; both now meet a comfortable target without moving their text */
+#vf .root header.hd a.idn{display:inline-block;padding:3px 0}
+#vf header.ar-mast p.res a.lk{min-height:44px;display:flex;align-items:center}
+/* HERO SUBTITLE (owner, 2026-11-24): Geist, a step below the identity line in weight of presence - smaller than the
+   headline, quieter in value - with clear air above (from the headline) and below (to the identity line / logos); sizes
+   follow the board's readable floors (board px / --vfz). The column width is the board's own. */
+#vf .root .lc .vf-sub{margin:calc(18px / var(--vfz, 1)) 0 calc(26px / var(--vfz, 1));max-width:30em;
+  font:400 max(21px, calc(14.5px / var(--vfz, 1)))/1.55 'Geist','Inter',sans-serif;opacity:.72;text-wrap:pretty}
+#vf .root .lc .vf-sub + p.g{margin-top:0}
+#vf .top .vf-sub{margin:14px 0 20px;font:400 15.5px/1.55 'Geist','Inter',sans-serif;opacity:.72;text-wrap:pretty}
+/* COUNTER CONTROLS (owner, 2026-11-24): a small circular previous / next either side of the counter, one compact group on
+   its baseline; hairline rings and a light chevron, quieter than the counter, brighter on hover; 24px circles inside
+   30px targets on screen at any fit (board px / --vfz). They drive the board's own previous / next. */
+#vf .root .stage .pg{display:inline-flex!important;align-items:center;gap:calc(10px / var(--vfz, 1))}
+#vf .root .stage .pg .vf-pgb{appearance:none;display:inline-grid;place-items:center;width:calc(30px / var(--vfz, 1))!important;height:calc(30px / var(--vfz, 1))!important;min-width:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;border:0!important;background:none!important;color:inherit;cursor:pointer;opacity:.62;transition:opacity .2s}
+#vf .root .stage .pg .vf-pgb::before{content:"";grid-area:1/1;width:calc(24px / var(--vfz, 1));height:calc(24px / var(--vfz, 1));border-radius:50%;
+  border:1px solid color-mix(in srgb,currentColor 40%,transparent)}
+#vf .root .stage .pg .vf-pgb svg{grid-area:1/1;width:calc(9px / var(--vfz, 1));height:calc(9px / var(--vfz, 1))}
+#vf .root .stage .pg .vf-pgb:hover{opacity:1}
+#vf .root .stage .pg .vf-pgb:focus-visible{outline:1px solid currentColor;outline-offset:1px;border-radius:50%;opacity:1}
+/* BACKLIT HEADLINE (assets/vf/app.js heroLight). Two glyph-masked copies of the headline over it: the core brightens the
+   letters from within (screen blend on the dark ground), the halo is the same light blurred a little so it escapes just
+   past the edges near the source. The light is a radial field at --mx / --my whose reach (--blr) blooms on entry and
+   settles; strength (--bl) fades in and out - both eased in app.js's frame loop, so it works in every browser. Nothing outside the letters but that thin halo; the headline itself, its
+   gradients and its layout are untouched. Light theme: the same light tints the letters without brightening the ground. */
+#vf .root .lc h1.vf-blh{position:relative;--bl:0;--blr:190px}
+#vf .vf-bl{position:absolute;inset:0;pointer-events:none;user-select:none;color:transparent;-webkit-text-fill-color:transparent;
+  background:radial-gradient(var(--blr) circle at var(--mx,50%) var(--my,50%),#FFFFFF 0%,#DCE3FF 14%,#A9B8FF 32%,#8F9BFF 48%,#A47CFF 66%,rgba(120,96,255,0) 100%);
+  -webkit-background-clip:text;background-clip:text;opacity:var(--bl);mix-blend-mode:screen}
+#vf .vf-bl *{background:none!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:none!important}
+#vf .vf-bl--halo{filter:blur(6px);opacity:var(--bl)}
+#vf .vf-bl--far{filter:blur(16px);opacity:calc(var(--bl) * .55)}
+html[data-vf-theme="light"] #vf .vf-bl{mix-blend-mode:normal;
+  background:radial-gradient(var(--blr) circle at var(--mx,50%) var(--my,50%),#2448C8 0%,#4C58C4 30%,#6A3CC4 58%,rgba(106,60,196,0) 100%);
+  -webkit-background-clip:text;background-clip:text}
+html[data-vf-theme="light"] #vf .vf-bl--halo{opacity:calc(var(--bl) * .35)}html[data-vf-theme="light"] #vf .vf-bl--far{display:none}
+@media (prefers-reduced-motion: reduce){#vf .vf-bl{display:none}}
+/* CASE-STUDY ACCESSIBILITY PASS (owner, 2026-11-24; axe-core 4.10 + interaction tests). Fixes to the presentation around
+   the artifacts, never to the reconstructed product screens themselves:
+   - OptiFlow mode tabs: the selected tab took the product's dark ink as its fill on the dark board (1.13:1); it is light
+     with dark text, as on the light board.
+   - Audit: the findings card's error line (2.48:1) and the before-flow's upcoming steps (2.46:1) reach 4.5:1; upcoming
+     steps stay dimmer than the current one.
+   - Audit prototype's mock sidebar buttons (out of the tab order, no action) no longer look or act clickable.
+   - Links inside running text are underlined, so they never rely on colour alone.
+   - Scrolling figures (app.js a11yCase) take focus with a visible ring. */
+html:not([data-vf-theme="light"]) #vf .cs5 .ofw__seg > button[aria-selected="true"]{background:#E6E4DF!important;color:#141416!important}
+html:not([data-vf-theme="light"]) #vf .cs5 .wr__err{color:#F0908A!important}
+#vf .cs5 #audit [data-flow="before"] > .ap__fl-n[data-s="next"]{opacity:.78!important}
+html:not([data-vf-theme="light"]) #vf .cs5 #audit [data-flow="before"] > .ap__fl-n[data-s="next"]{color:#BEBEC0!important}
+#vf .cs5 .ap__nav button{pointer-events:none;cursor:default}
+html[data-vf-theme="light"] #vf .cs5 #audit [data-flow="before"] > .ap__fl-n[data-s="next"]{color:#4A4A4A!important}
+html[data-vf-theme="light"] #vf .cs5 .pnav__n{color:#625F59!important;opacity:1!important}
+#vf p.p a.lk,#vf .ar-p a:not([class]){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#vf [data-vf-scroll]:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* case-study folds (assets/vf/app.js fold): the supporting prose behind a quiet, full-width disclosure row; its label is
+   the fold's own sub-heading where it has one, at that heading's size, with a chevron that turns when open */
+#vf details.vf-fold{margin:20px 0 28px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}
+#vf details.vf-fold>summary{display:flex!important;width:100%;box-sizing:border-box;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:10px 0;cursor:pointer;list-style:none}
+#vf details.vf-fold>summary::-webkit-details-marker{display:none}
+#vf details.vf-fold>summary::before{content:none!important;display:none!important}
+#vf details.vf-fold>summary>*{margin:0!important}
+#vf details.vf-fold>summary .vf-fold-l{font:500 15px/1.4 'Geist','Inter',sans-serif;letter-spacing:.01em;opacity:.8}
+#vf details.vf-fold>summary::after{content:'';flex:none;width:8px;height:8px;margin-right:4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -2px;opacity:.7;transition:rotate .2s}
+#vf details.vf-fold[open]>summary::after{rotate:-135deg;translate:0 2px}
+#vf details.vf-fold>summary:hover .vf-fold-l{opacity:1}
+#vf details.vf-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#vf details.vf-fold[open]>summary{margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){#vf details.vf-fold>summary::after{transition:none}}
+/* PHONE CASE COLUMN (2026-11-24). Below 900px the Audit's prototype frame (.ap-fit, which ap-fit.js scales its 713px
+   stage into) passed the stage's fixed 713px up as the column's min-content width, so every paragraph of that case ran
+   713px wide and was cut off at the screen edge (phones and tablets). The frame is size-contained on its inline axis: it
+   takes the column's width, and ap-fit.js scales the prototype into it as designed. */
+@media (max-width:899px){#vf .cs5 #audit .ap-fit{contain:inline-size}}
+/* reading journey (assets/vf/journeys.js): board tokens and type roles only; the .pn card pattern (rule + accent tick) */
+#vf .vf-jr{margin:clamp(40px,5vw,80px) 0 0;max-width:1680px}
+#vf .vf-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#vf .vf-jr .vf-jr-l{margin-top:0}
+#vf .vf-jr-h{margin:0;font:400 var(--vf-fs-h2,40px)/1.08 'VF2 Display','Geist','Inter',sans-serif;color:var(--ink);letter-spacing:0}
+#vf .vf-jr-l{list-style:none;margin:clamp(20px,2vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,2.4vw,40px) clamp(20px,2.4vw,40px)}
+#vf .vf-jr-l li{position:relative;padding-top:14px;border-top:1px solid var(--rule)}
+#vf .vf-jr-l li::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:1px;background:var(--acc)}
+#vf .vf-jr-t{margin:0;font:400 var(--vf-fs-title,22px)/1.2 'VF2 Display','Geist','Inter',sans-serif;color:var(--ink);letter-spacing:0}
+#vf .vf-jr-p{margin:10px 0 0;font:300 var(--vf-fs-body,16px)/1.6 'Geist','Inter',sans-serif;color:var(--ink2);max-width:36em}
+#vf .vf-jr-go{appearance:none;background:none;border:0;padding:0;margin:8px 0 0;min-height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  font:400 15px/1.45 'Geist','Inter',sans-serif;color:var(--acc);text-align:left}
+#vf .vf-jr-go:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+#vf .vf-jr-go:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* Craigslist before/after opening (tools/craigslist_story.py): the slide at its own proportions; pans on phones */
+#vf .vf-ba-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#vf .vf-ba-scroll img{display:block;width:100%;min-width:720px;height:auto}
+#vf .vf-ba-scroll:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* progressive disclosure on case pages (tools/craigslist_story.py details()): a labelled toggle in the accent link style */
+#vf details.vf-more{margin:14px 0 0;max-width:48em}
+#vf details.vf-more>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font:400 15px/1.45 'Geist','Inter',sans-serif;color:var(--acc)}
+#vf details.vf-more>summary::-webkit-details-marker{display:none}
+#vf details.vf-more>summary::before{content:"+";display:inline-block;width:1ch;text-align:center}
+#vf details.vf-more[open]>summary::before{content:"\2212"}
+#vf details.vf-more>summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* readable labels (owner, 2026-11-22; Iris): editorial micro labels on the case studies and About's call-to-action read
+   in sentence case at normal tracking, at least 13px; prototypes, demos and diagrams keep their own type */
+#vf :is(.tk__m,.tk__m b,.wr__p span,.ape__facts dt,.ape__eco-l,.au-rule__l,.au-ba__l b,.au-row__l,.au-gap__l,.au-prompt__l,.px__k,.px__c,.ar-table th,.tl3 h4,.sk-sep__l,.wfx__read-k span){
+  text-transform:none!important;letter-spacing:normal!important;font-size:max(13px,1em)!important}
+#vf .root .cta{text-transform:none!important;letter-spacing:.01em!important;font-size:15px!important}
+/* editorial hierarchy (owner, 2026-11-22; Iris). The section headings now tell the story, so:
+   - the oversized serif beat lines (.cs-beat) read as lead paragraphs, not a second headline per section;
+   - eyebrow labels that only restated the heading (.acc__n "What I was given", "V3 · Week 3"; .pt__n "Part 1 ·")
+     and the revision pills (ol.lp, already given by the Starting point line) are dropped;
+   - SBL's 01-04 numerals and the small accent ticks on story sections go; the phase navigator stays (it navigates).
+   Prototypes, demos, diagrams and figures are untouched. */
+#vf .cs-beat{font:300 var(--vf-fs-lede,20px)/1.5 'Geist','Inter',sans-serif!important;letter-spacing:0!important;color:var(--ink)!important;max-width:40em}
+#vf .acc__n,#vf .pt__n,#vf ol.lp,#vf .cl .kk{display:none!important}
+#vf .cl .pair::before,#vf .vf-jr-l li::before{display:none}
+/* VFINAL2 SKIN (owner, 2026-11-22; design-handoff/10-vfinal2-visual-migration.md, groups 1-2). Token values only, on
+   every board's own variables: near-black cool neutrals, no accent (accent = the heading ink), Inter body at 400.
+   Layout, copy, artifacts and behaviour are VFINAL's. Rollback: tag vfinal-pre-vf2. */
+#vf .root,.root.vf2{--bg:#0A0A0B;--ink:#E6E4DF;--ink3:#F2F0EC;--ink2:#C9C6C0;--mute:#A3A099;--ctl:#6E6C66;--off:#6E6C66;--neu:#6E6C66;
+  --rule:#232321;--hl:230,228,223;--surf:#101012;--sf:16,16,18;--plane:#111112;--mat:#181818;--mat2:#111112;--acc:#F2F0EC;--ty-body-w:400}
+#vf .root.t-light,.root.vf2.t-light{--bg:#EEECE7;--ink:#262521;--ink3:#161615;--acc:#161615;--mute:#5B5852;--off:#7F7B72;--ctl:#7F7B72;--neu:#7F7B72;
+  --rule:#CDC9C0;--surf:#F8F7F3;--plane:#E1DED7;--mat:#D2CEC5;
+  /* not in the spec's light table: VFINAL's light --ink2 kept; rgb triplets from the light values above */
+  --ink2:#48443E;--sf:248,247,243;--hl:38,37,33;--mat2:#E1DED7}
+/* VFINAL2: the project index sits on the lower info band; headings balance their lines (same words) */
+#vf .vix{background:var(--surf);box-shadow:0 -1px 0 var(--rule)}
+#vf :is(h1,h2,h3,.ar-h2,.cs-beat,.vf-jr-t,.xph,.ld,.xpd){text-wrap:balance}
+/* EDITORIAL SCALE AND PACING (owner, 2026-11-23). Desktop and ultrawide only (phones keep their scale). Not a uniform
+   shrink: the shared VFINAL tokens are retuned and the heading roles split into two tiers.
+   - Primary (case h1, --vf-fs-d2): keeps its character, capped where it overwhelmed the page (80px at 1440, 120 at 2560).
+   - Display (--vf-fs-h2: "The short version", Craigslist / SBL chapter heads): quieter, 46 -> 32px at 1440.
+   - Chapter (--vf-fs-title, .ar-h2 / the narrative section titles): a step above the supporting tier.
+   - Supporting (--vf-fs-sub, new): step, demo, task, glossary, journey titles - eleven roles that all read as chapter
+     headlines at 24px now read as what they are.
+   - Lede and body: readable, not loud. Captions / meta unchanged (14-15px, sentence case).
+   Spacing: a chapter's lead paragraph binds to the content it introduces (80px -> ~40px); the transition into the next
+   chapter gets the room instead; a supporting heading sits closer to its paragraph than to what came before. */
+@media (min-width:1024px){
+  /* heading tokens feed 'VF2 Display' (Inter at size-adjust 78%), so their rendered size is 0.78x the token:
+     h1 ~52px, display ~28, chapter ~24, supporting ~18.5 - all above the 16-17px Inter body. Maxima are reached by
+     ~1700px and held: a wider screen adds space around the reading column, not larger type (owner, 2026-11-23). */
+  /* second step (owner, 2026-11-23, "smaller, more negative space"): primary -9%, display / chapter -12 to -15%,
+     supporting -5% (it already sat close to body), lede -5%; body unchanged (sustained reading). At 1440 rendered:
+     h1 ~47 / display ~25 / chapter ~21 / supporting ~18 / lede 17 / body 16. */
+  #vf .root{--vf-fs-d2:clamp(52px,4.2vw,72px);--vf-fs-h2:clamp(30px,2.2vw,38px);--vf-fs-title:clamp(24px,1.9vw,30px);
+    --vf-fs-sub:clamp(21px,1.6vw,24px);--vf-fs-lede:clamp(17px,1.2vw,19px);--vf-fs-body:clamp(16px,calc(.12vw + 14.3px),17px)}
+  #vf .root .cs5 :is(.ar-h3,.demo__h,.tk__t,.us__h,.gloss__h),#vf .vf-jr-t{font-size:var(--vf-fs-sub)!important;line-height:1.3!important}
+  #vf .root .cs5 :is(.ar-h3,.demo__h,.us__h,.gloss__h){margin-bottom:.5em!important}
+  #vf .root .cs5 .cs-beat[data-phase-anchor]{margin-top:clamp(104px,8vw,168px)!important}
+  #vf .root .cs5 .cs-beat + *{margin-top:clamp(32px,2.6vw,52px)!important}
+  #vf .vf-jr-h{font-size:var(--vf-fs-h2)}
+  /* the impact figure is evidence, not a second title: display tier x1.3 (64 -> ~41px at 1440) */
+  #vf .root .cs5 .bim__val,#vf .root .met dd{font-size:calc(var(--vf-fs-h2) * 1.3)!important;line-height:1.05!important}
+}
+#vf-loading{position:fixed;inset:0;z-index:100;width:100%;height:100%;border:0;display:block;opacity:1;transition:opacity .3s cubic-bezier(.6,0,.2,1)}
+#vf-loading.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){#vf-loading{transition:none}}
+</style>
+<script src="assets/vf/dc.js?v=85ed58a119"></script>
+<script src="assets/vf/journeys.js?v=85ed58a119" defer></script>
+<script src="assets/vf/w05/meta.js?v=85ed58a119" defer></script>
+<script src="assets/vf/w05.js?v=85ed58a119" defer></script>
+<script src="assets/vf/app.js?v=85ed58a119" defer></script>
+</head>
+<body>
+<div id="vf"></div>
+<noscript><p style="font:300 18px/1.5 sans-serif;padding:24px">Sarthak Sahoo, Product Designer. This portfolio needs JavaScript.</p></noscript>
+</body>
+</html>

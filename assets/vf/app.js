@@ -28,10 +28,14 @@
      The ultrawide boards were a second layout with their own type sizes and proportions; desktop and ultrawide now show
      the same desktop composition, fitted by width and height (vf2Fit), so 1440x900 and 3440x900 read at the same
      scale and extra width becomes surrounding space. The -uw boards stay in vf/boards for rollback. */
-  function range() { return window.innerWidth < 1024 ? 'm' : 'd'; }
+  function range() { return w05on() ? window.W05.range() : (window.innerWidth < 1024 ? 'm' : 'd'); }
+  /* 05W (owner-approved 2026-12-01; assets/vf/w05.js): the dark Landing and /projects. Its Projects view needs the full
+     desktop Orbit only from 1170 x 731 (content-driven: body text >= 13px); below that the board is the phone board,
+     whose vertical gallery is the approved narrow Projects. The Landing composition itself is wide from 1024. */
+  function w05on() { return !!window.W05 && window.W05.active(theme, route().k); }
   function route() {
     var m = /^#\/([\w-]+)/.exec(location.hash);
-    if (!m) return { k: 'landing' };
+    if (!m) return { k: 'landing' }; /* /projects (a real path, 05W) is the Landing board in its Projects mode */
     if (m[1] === 'about') return { k: 'about' };
     if (m[1] === 'projects') return { k: 'projects' };
     if (CASES[m[1]]) return { k: 'case', s: CASES[m[1]] };
@@ -967,14 +971,18 @@
     
     Promise.all(jobs).then(function (docs) {
       cur = VFDC.mount(docs[0], main);
+      var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });
+      if (R.k === 'case' && window.W05) window.W05.caseNav(cur);
       vf2Fit(cur.el); gallery(cur); heroLight(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
-        var go = function () { setTimeout(function () { if (h.isConnected) isoWorld(h); }, 1400); };
+        var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
         try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); fold(cur.el); a11yCase(cur.el); chips(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
       window.scrollTo(0, 0);
       try { var y = sessionStorage.getItem('vf-y'); if (y != null) { sessionStorage.removeItem('vf-y'); window.scrollTo(0, +y); } else landingAnchor(); } catch (e) { landingAnchor(); }
+      /* /projects without 05W (light theme): the Landing's own project index, as #projects */
+      if (!w05 && R.k === 'landing' && window.W05 && window.W05.isProjects()) { var pj = document.querySelector('.vix, #vfmgrp, .lc .idx'); if (pj) pj.scrollIntoView(); }
       document.documentElement.setAttribute('data-vf', 'ready');
     }).catch(function (e) { setTimeout(function () { throw e; }); });
   }
@@ -1062,6 +1070,7 @@
        overridden or doubled. Monochrome throughout: the original linework (owner, 2026-11-24, colour removed).
        Skip and reduced motion keep the plain fade. */
     function glide2() {
+      if (window.W05 && window.W05.on) return false; /* 05W: the Orbit's scene is not on the Landing; plain hand-off */
       try {
         main.classList.add('vf-cont'); /* the Landing city at rest (staging offset released) before it is measured */
         var d = ov.contentDocument, sc = d && d.querySelector('.world .scene');

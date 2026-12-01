@@ -1,0 +1,181 @@
+/* 05W | 26A · Abstract System, Warm (owner-approved 2026-12-01; Figma "05W | 26A · Abstract System, Warm FINAL HANDOFF").
+   Dark theme only: html[data-w05] is set by assets/vf/w05.js on the Landing and /projects. Everything here is scoped to
+   it, so the light theme, About, the Projects grid and every case study keep their VFINAL2 styles unchanged.
+
+   LAYERS (back to front): .w05-world (fixed: the persistent city under one camera, the Landing plinth and the VFINAL2
+   sheets, the light overlays) - #vf (the mounted board: header, and in Projects mode the Orbit or the phone gallery) -
+   .w05-hero (the Landing composition) - .w05-veil (input lock during the camera travel). */
+
+html[data-w05] body { background: #0A0A0B; }
+html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparent !important; }
+
+/* ---------------------------------------------------------------- the world */
+.w05-world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #0b0807; contain: strict; }
+.w05-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.w05-cam img { position: absolute; display: block; max-width: none; user-select: none; }
+.w05-cam .w05-night { opacity: 0; }
+html[data-w05="projects"] .w05-cam .w05-night { opacity: 1; }
+html[data-w05="projects"] .w05-cam .w05-dusk { opacity: 0; }
+.w05-cam .w05-sculpt { position: absolute; overflow: visible; }
+.w05-cam .w05-sculpt .sheet { transform-box: fill-box; transform-origin: 50% 50%; }
+/* environment light at the approved levels (share of WINNERS): wash 28%, glow 25%, uplight 35%; directional, from the
+   low sun at the right; never over the type */
+.w05-wash { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .28;
+  background: linear-gradient(270deg, rgba(200,80,30,.30) 0%, rgba(200,80,30,.12) 45%, rgba(200,80,30,0) 100%); }
+.w05-glow, .w05-up { position: absolute; left: 0; top: 0; mix-blend-mode: screen; border-radius: 50%; transform: translate(-50%, -50%); }
+.w05-glow { opacity: .25; background: radial-gradient(closest-side, rgba(239,106,36,.42), rgba(239,106,36,.19) 55%, rgba(239,106,36,0)); }
+.w05-up { opacity: .315; background: radial-gradient(closest-side, rgba(224,112,46,.34), rgba(224,112,46,0)); }
+.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 66%;
+  background: linear-gradient(90deg, rgba(10,10,11,.96), rgba(10,10,11,0)); }
+.w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+  background: linear-gradient(180deg, rgba(10,10,11,0), rgba(10,10,11,.90)); }
+.w05-haze { position: absolute; left: 0; right: 0; top: 0; height: 64%; display: none;
+  background: linear-gradient(180deg, #0a0a0b 0%, rgba(10,10,11,.96) 42%, rgba(10,10,11,.72) 66%, rgba(10,10,11,.3) 84%, rgba(10,10,11,0)); }
+.w05-night-grade { position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at 50% 58%, rgba(10,9,8,0) 0%, rgba(10,9,8,.55) 100%); }
+.w05-grade { position: absolute; inset: 0; background: #050302; opacity: 0; }
+html[data-w05="projects"] .w05-night-grade { opacity: 1; }
+html[data-w05="projects"] .w05-wash, html[data-w05="projects"] .w05-glow, html[data-w05="projects"] .w05-up,
+html[data-w05="projects"] .w05-shade, html[data-w05="projects"] .w05-haze { opacity: 0; }
+html[data-w05="projects"] .w05-cam .w05-plinth, html[data-w05="projects"] .w05-cam .w05-sculpt { opacity: 0; }
+.w05-narrow .w05-shade { display: none; }
+.w05-narrow .w05-haze { display: block; }
+.w05-narrow .w05-floor { height: 22%; }
+
+/* ---------------------------------------------------------------- Landing composition */
+.w05-hero { position: fixed; inset: 0; z-index: 2; pointer-events: none; color: #F2EDE7; }
+.w05-hero > * { pointer-events: auto; }
+html[data-w05="projects"] .w05-hero { visibility: hidden; }
+html[data-w05="landing"] body { overflow: hidden; }
+/* the board stays mounted and laid out (the Orbit is measured for the camera travel) but is not seen or reached on the Landing */
+html[data-w05="landing"] #vf .root > :not(header):not(.top):not(#mnb):not(#mnp),
+html[data-w05="landing"] #vf .root main { visibility: hidden !important; }
+html[data-w05="landing"] #vf .root header.hd nav > a { visibility: hidden; }
+html[data-w05="landing"] #vf .root header.top > :not(.tr) { visibility: hidden !important; }
+html[data-w05="landing"] #vf .root header.top { pointer-events: none; }
+html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
+
+.w05-hero h1.w05-h1 { position: absolute; margin: 0 !important; padding: 0; font-family: 'Newsreader', serif !important; font-weight: 300 !important;
+  font-style: normal; font-optical-sizing: auto; line-height: 1.04 !important; letter-spacing: -.02em !important; color: #BFA08E; font-size: var(--w05-h) !important;
+  max-width: none; text-transform: none; }
+.w05-hero h1.w05-h1 em { font-family: 'Newsreader', serif !important; font-style: italic !important; font-weight: 300 !important; }
+.w05-hero h1.w05-h1 { width: max-content !important; }
+.w05-hero h1.w05-h1 .ln { display: block !important; white-space: nowrap !important; width: max-content; }
+.w05-hero h1.w05-h1 .ln > * { display: inline !important; }
+.w05-hero h1.w05-h1 .ln > img.w05-face { display: inline-block !important; }
+.w05-h1 .cn { color: #BFA08E; }
+/* hero typography gradients: unchanged from the approved handoff - each word carries its own stops
+   (#DA622A 0, #EE9350 55%, #F7C9A0 100%); the existing drift (vf-gt 18s, vf-rk 24s) still moves them */
+.w05-h1 .w { background-image: linear-gradient(90deg, #DA622A 0%, #EE9350 55%, #F7C9A0 100%) !important; background-size: 100% 100% !important;
+  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+.w05-h1 em.w { font-style: italic; }
+.w05-h1 .w05-face { display: inline-block; height: .7em; width: calc(.7em * 1.47); border-radius: 999px; object-fit: cover; object-position: 50% 28%;
+  vertical-align: -.02em; margin: 0 .18em 0 .2em; box-shadow: 0 0 0 1px rgba(242,237,231,.08); }
+.w05-sub { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: rgba(242,237,231,.82); max-width: 430px; }
+.w05-id { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(185,177,168,.9); }
+.w05-id .or { display: block; font-family: 'Noto Sans Oriya', sans-serif; font-size: 17px; color: #F2EDE7; margin-top: 4px; }
+.w05-logos { position: absolute; opacity: .62; }
+.w05-logos.vf-logos { margin: 0 !important; }
+
+/* primary CTA: solid warm off-white by default; restrained Liquid Glass and a localized warm glow on hover only
+   (pointer devices); pressed state; keyboard focus ring only on :focus-visible */
+.w05-cta { position: absolute; display: inline-flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box;
+  height: 52px; padding: 0 22px 0 26px; border-radius: 26px; background: #F1EEE9; color: #171412; text-decoration: none;
+  font: 500 16px/1 Geist, system-ui, sans-serif; letter-spacing: 0; border: 1px solid transparent; -webkit-tap-highlight-color: transparent;
+  transition: background-color .22s cubic-bezier(.2,.7,.2,1), color .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s cubic-bezier(.2,.7,.2,1), border-color .22s cubic-bezier(.2,.7,.2,1), transform .16s ease; }
+.w05-cta svg { flex: none; transition: transform .22s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) and (pointer: fine) {
+  .w05-cta:hover { background: rgba(42,28,21,.58); color: #F1EEE9; border-color: rgba(246,210,180,.32);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(246,210,180,.35), inset 0 -1px 1px rgba(0,0,0,.22), 0 4px 18px rgba(239,106,36,.16); }
+  .w05-cta:hover svg { transform: translateX(2px); }
+}
+.w05-cta:active { background: #E2DDD5; color: #171412; box-shadow: inset 0 2px 4px rgba(0,0,0,.16); transform: scale(.98); }
+.w05-cta:focus { outline: none; }
+.w05-cta:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 3px; }
+
+/* Landing navigation pill (desktop): monochrome, no gradients */
+.w05-pill { position: absolute; display: flex; align-items: center; gap: 0; height: 46px; padding: 0 26px; border-radius: 23px; box-sizing: border-box;
+  background: rgba(10,10,11,.72); border: 1px solid rgba(230,228,223,.16); font: 400 13px/1 Geist, system-ui, sans-serif; }
+.w05-pill a { color: #8E8B85; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 14px 0; }
+.w05-pill a:hover, .w05-pill a[aria-current] { color: #E6E4DF; }
+.w05-pill a::before { content: ''; width: 7px; height: 7px; border: 1px solid currentColor; transform: rotate(45deg); }
+.w05-pill a[aria-current]::before { background: currentColor; }
+.w05-pill i { display: block; width: 32px; height: 1px; background: rgba(230,228,223,.22); margin: 0 12px; }
+.w05-pill a:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 3px; border-radius: 4px; }
+
+/* ---------------------------------------------------------------- Projects mode: the board's own Orbit, in the district */
+html[data-w05] #vf .root .stage .scene .bx.tw, html[data-w05] #vf .root .stage .scene .ft,
+html[data-w05] #vf .root .stage .scene .bx.dk, html[data-w05] #vf .root .stage .scene .cd,
+html[data-w05] #vf .root .vf-iso, html[data-w05="projects"] #vf .root .inf,
+html[data-w05] #vf .root .stage .art .glass, html[data-w05] #vf .root .stage .art .gsh,
+html[data-w05] #vf .vf-gal .glass, html[data-w05] #vf .vf-gal .gsh { display: none !important; }
+/* the hero rows that stay in .lc are hidden but keep their layout: the board aims its display (need(), --r5dy) from the
+   column's geometry, so removing them would lift the exhibit over the header. The project navigation is moved up
+   visually instead (--w05-lcdy, measured in assets/vf/w05.js) to sit under the page title, as in the handoff. */
+html[data-w05] #vf .root .lc > .vf-me, html[data-w05] #vf .root .lc > h1,
+html[data-w05] #vf .root .lc > .vf-sub, html[data-w05] #vf .root .lc > p.g { visibility: hidden !important; }
+html[data-w05] #vf .root .lc > :is(.lab, .chips, .r4f, .idx, .n9more) { translate: 0 var(--w05-lcdy, 0px); }
+/* the Orbit's Glass Plinth in its Projects state: warm night glass, one material family with the Landing plinth */
+html[data-w05] #vf .stage .scene .bx.pl .tp { background: linear-gradient(135deg, #5E4A40, #46372F) !important; }
+html[data-w05] #vf .stage .scene .bx.pl .fl { background: linear-gradient(180deg, #7A5E4E, #5F4839) !important; }
+html[data-w05] #vf .stage .scene .bx.pl .fr { background: linear-gradient(180deg, #3C2A21, #2C1F18) !important; }
+html[data-w05] #vf .stage .scene .bx.pl i { border-color: rgba(246,210,180,.18) !important; }
+html[data-w05] #vf .stage .scene .bx.nb .tp { background: #E9C9A8 !important; }
+html[data-w05] #vf .stage .scene .bx.nb .fl { background: #5A463C !important; }
+html[data-w05] #vf .stage .scene .bx.nb .fr { background: #3A2C25 !important; }
+html[data-w05] #vf .stage .scene .grd { filter: sepia(.55) saturate(1.2); opacity: .75; }
+html[data-w05] #vf .stage .ringsv { filter: sepia(.6) saturate(1.4); }
+/* the page title and the Orbit | Grid view switch (desktop) */
+.w05-ptitle { position: absolute; display: flex; align-items: center; gap: 22px; z-index: 5; }
+.w05-ptitle h2 { margin: 0; font: 300 calc(56px * var(--vfz, 1) / .5625) / 1 Newsreader, serif; color: #F2EDE7; letter-spacing: -.01em; }
+.w05-seg { display: inline-flex; border: 1px solid rgba(230,228,223,.28); border-radius: 999px; padding: 3px; }
+.w05-seg a { font: 500 13px/1 Geist, system-ui, sans-serif; padding: 9px 14px; border-radius: 999px; color: #E6E4DF; text-decoration: none; }
+.w05-seg a[aria-current] { background: #F1EEE9; color: #171412; }
+.w05-seg a:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 2px; }
+html:not([data-w05="projects"]) .w05-ptitle { display: none; }
+.w05-gtitle { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 112px 24px 8px; max-width: 760px; margin: 0 auto; box-sizing: border-box; }
+.w05-gtitle h2 { margin: 0; font: 300 36px/1 'Newsreader', serif; color: #F2EDE7; letter-spacing: -.01em; }
+html[data-w05="landing"] .w05-gtitle { visibility: hidden; }
+
+/* ---------------------------------------------------------------- phone / narrow Projects: the approved vertical gallery */
+html[data-w05]:not([data-w05="landing"]) #vf .root header.top > :not(.tr) { display: none !important; }
+html[data-w05="projects"] #vf .root header.top { min-height: 0 !important; height: auto !important; padding-bottom: 0 !important; }
+html[data-w05] #vf .vf-gal .vf-fig { position: relative; }
+.w05-cplinth { position: absolute; left: 50%; transform: translateX(-50%); z-index: 0; pointer-events: none; }
+html[data-w05] #vf .vf-gal .vf-fig .art { z-index: 1; }
+html[data-w05] #vf .vf-gal a.pc { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 52px; padding: 0 22px 0 26px;
+  border-radius: 26px; background: #F1EEE9; color: #171412 !important; border: 0 !important; font: 500 16px/1 Geist, system-ui, sans-serif; text-decoration: none; }
+html[data-w05] #vf .vf-gal a.pc::after { content: '→'; font-size: 18px; }
+html[data-w05] #vf .vf-gal a.pc:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  html[data-w05] #vf .vf-gal a.pc:hover { background: rgba(42,28,21,.58); color: #F1EEE9 !important; box-shadow: inset 0 1px 0 rgba(246,210,180,.35), 0 4px 18px rgba(239,106,36,.16); }
+}
+/* the Orbit's project CTA in the 05W treatment (board px inside the zoomed root: the screen size is 52 x hug) */
+html[data-w05] #vf .root .pns a.pc { display: inline-flex !important; align-items: center; gap: calc(12px / var(--vfz, 1)); height: calc(52px / var(--vfz, 1)) !important;
+  padding: 0 calc(22px / var(--vfz, 1)) 0 calc(26px / var(--vfz, 1)) !important; border-radius: 999px !important; background: #F1EEE9 !important; color: #171412 !important;
+  border: 0 !important; font: 500 calc(16px / var(--vfz, 1)) / 1 Geist, system-ui, sans-serif !important; text-decoration: none !important; box-shadow: none !important; outline: none; }
+html[data-w05] #vf .root .pns a.pc * { color: inherit !important; }
+html[data-w05] #vf .root .pns a.pc:focus-visible { outline: calc(2px / var(--vfz, 1)) solid #F7C9A0 !important; outline-offset: calc(3px / var(--vfz, 1)); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-w05] #vf .root .pns a.pc:hover { background: rgba(42,28,21,.58) !important; color: #F1EEE9 !important; box-shadow: inset 0 1px 0 rgba(246,210,180,.35), 0 4px 18px rgba(239,106,36,.16) !important; }
+}
+
+/* ---------------------------------------------------------------- the camera travel */
+.w05-veil { position: fixed; inset: 0; z-index: 50; background: transparent; cursor: default; }
+html[data-w05="travel"] body { overflow: hidden; }
+html[data-w05="travel"] #vf .root > :not(header):not(.top):not(#mnb):not(#mnp) { visibility: visible; }
+
+/* ---------------------------------------------------------------- case studies: the one navigation change */
+.w05-back { position: fixed; left: max(16px, 2.2vw); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 400; display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(10,10,11,.86); color: #E6E4DF; border: 1px solid rgba(230,228,223,.22);
+  font: 500 14px/1 Geist, system-ui, sans-serif; text-decoration: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.w05-back:hover { border-color: rgba(230,228,223,.5); }
+.w05-back:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 3px; }
+html[data-vf-theme="light"] .w05-back { background: rgba(238,236,231,.9); color: #171412; border-color: rgba(23,20,18,.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .w05-cta, .w05-cta svg { transition: none; }
+  .w05-cta:hover svg { transform: none; }
+}
+html.vf-still .w05-cta, html.vf-still .w05-cta svg { transition: none; }
