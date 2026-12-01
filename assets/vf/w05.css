@@ -233,3 +233,22 @@ html[data-w05] :is(.w05-ptitle h2, .w05-gtitle h2, .w05-h1)[tabindex="-1"]:focus
 html[data-w05="projects"] .w05-intro { display: inline-flex; }
 @media (hover: hover) and (pointer: fine) { .w05-intro:hover { color: #F2EDE7; } }
 .w05-intro:focus { outline: none; } .w05-intro:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 4px; border-radius: 24px; }
+
+/* ---------------------------------------------------------------- the Orbit header (handoff A · Desktop 03 Orbit)
+   The board's header keeps its wordmark at the left; under 05W its five links stand centred on the page and a right-hand
+   group holds Book a call (Projects only) and the pause and theme controls. Sizes inside the zoomed board are given as
+   screen px over --vfz, like the Orbit|Grid segment. The project index shows all eight projects (the frame's list); the
+   board's "Show all 8 projects" fold has nothing left to reveal there, so it is not shown. */
+html[data-w05] #vf .root header.hd { align-items: center !important; }
+html[data-w05] #vf .root header.hd > nav { position: absolute; left: 50%; transform: translateX(-50%); }
+html[data-w05] #vf .root header.hd > nav a[aria-current="page"] { color: #F2EDE7; box-shadow: inset 0 calc(-2px / var(--vfz, 1)) 0 #F2EDE7; }
+html[data-w05] #vf .root .w05-hr { display: flex; align-items: center; gap: calc(18px / var(--vfz, 1)); margin-left: auto; }
+html[data-w05] #vf .root .w05-book { display: none; align-items: center; height: calc(38px / var(--vfz, 1)); padding: 0 calc(16px / var(--vfz, 1));
+  border: calc(1px / var(--vfz, 1)) solid rgba(242,237,231,.55); border-radius: 999px; color: #F2EDE7; text-decoration: none;
+  font: 400 calc(14px / var(--vfz, 1)) / 1 Geist, system-ui, sans-serif; white-space: nowrap; }
+html[data-w05="projects"] #vf .root .w05-book { display: inline-flex; }
+@media (hover: hover) and (pointer: fine) { html[data-w05] #vf .root .w05-book:hover { border-color: #F2EDE7; background: rgba(242,237,231,.06); } }
+html[data-w05] #vf .root .w05-book:focus { outline: none; }
+html[data-w05] #vf .root .w05-book:focus-visible { outline: calc(2px / var(--vfz, 1)) solid #F7C9A0; outline-offset: calc(3px / var(--vfz, 1)); }
+html[data-w05="projects"] #vf .root .lc .idx li.n9c:not([hidden]) { display: list-item !important; }
+html[data-w05="projects"] #vf .root .lc .n9more { display: none !important; }

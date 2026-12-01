@@ -202,6 +202,18 @@
       ptitle = el('div', 'w05-ptitle'); ptitle.style.left = '160px'; ptitle.style.top = '150px';
       ptitle.innerHTML = '<h2>Projects</h2><span class="w05-seg" role="group" aria-label="View"><a href="/projects" aria-current="page">Orbit</a><a href="/#/projects">Grid</a></span>';
       root.appendChild(ptitle);
+      /* ORBIT HEADER (handoff A · Desktop 03 Orbit): the five links centred, Projects current; at the right, Book a call
+         (the site's own booking link, as on About) beside the pause and theme controls, which app.js puts in the nav
+         after this runs, so they are moved into the right-hand group a tick later. Résumé ↗ is in the frame but has no
+         target anywhere on the site (disabled on About too), so it is not added. */
+      var hd = root.querySelector('header.hd'), hn = hd && hd.querySelector('nav');
+      if (hd && hn && !hd.querySelector('.w05-hr')) {
+        var hr = el('div', 'w05-hr', hd), bk = el('a', 'w05-book', hr);
+        bk.href = 'https://calendly.com/rockysahooart/30min'; bk.target = '_blank'; bk.rel = 'noopener'; bk.textContent = 'Book a call';
+        setTimeout(function () { [].forEach.call(hn.querySelectorAll('.vf-ctl'), function (b) { hr.appendChild(b); });
+          /* after the board's Projects links are rewritten to /projects (below): mark the current one */
+          [].forEach.call(hn.querySelectorAll('a'), function (a) { if (/^\/projects\/?$/.test(a.getAttribute('href') || '')) a.setAttribute('aria-current', 'page'); }); }, 0);
+      }
       /* "← Introduction" with the portrait, bottom right (handoff A · Desktop 03 Orbit): the visible way back to the
          Landing; the same reverse journey as Back */
       var face = root.querySelector('img.vf-me'), intro = el('a', 'w05-intro', document.body); intro.href = '/';
