@@ -560,6 +560,3 @@ html[data-w05][data-w05-d] #vf .root header.hd { transition: none !important; }
 /* phones and tablets: the gallery's artwork at the same 65% (owner, 2026-12-01: typography first on every Projects) */
 html[data-w05]:not([data-w05-d]) #vf .root .vf-gal .art > :is(.crop, .mat, .pf-live, .pf-prev) { filter: brightness(.65); }
 
-/* MOBILE: ONE VERTICAL MOVE (w05.js; Figma 873:207617 §06, card M): the first chapter is placed so the first artwork on its
-   base is centred in the usable viewport at the top of the gallery (measured; 0 until measured) */
-html[data-w05]:not([data-w05-d]) #vf .root .vf-gal > .vf-ch:first-child { margin-top: var(--w05-g1, 0px) !important; }

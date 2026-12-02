@@ -131,8 +131,8 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   })();
 </script>
-<link rel="stylesheet" href="assets/vf/fonts/fonts.css?v=4f67030111">
-<link rel="stylesheet" href="assets/vf/w05.css?v=4f67030111">
+<link rel="stylesheet" href="assets/vf/fonts/fonts.css?v=ee0d643860">
+<link rel="stylesheet" href="assets/vf/w05.css?v=ee0d643860">
 <style>
 /* VFINAL page ground: the board tokens' --bg, so nothing flashes before the board mounts. */
 html{background:#0A0A0B}html[data-vf-theme="light"]{background:#EEECE7}
@@ -257,6 +257,55 @@ html[data-vf-theme="light"] #vf .vf-mq{--lg-c:#3B3934}
 #vf .vf-ch p.lead{margin:0;font:400 16.5px/1.6 'Geist','Inter',sans-serif;opacity:.78}
 #vf .vf-ch p.lead .pf{font:inherit}
 #vf .vf-ch a.pc{display:inline-flex;align-items:center;min-height:44px;margin-top:24px}
+/* PROJECTS AS AN ACCORDION (owner, 2026-12-01, mobile only; app.js gallery; Figma 873:207617 section 07, card O): eight
+   rows (number, name, category, chevron) on hairline dividers, one open at a time; an open row is the chapter above
+   (display, title, impact line, CTA). Height and opacity 200ms, nothing else moves; instant under reduced motion. */
+#vf .vf-gal .vf-ch{margin:0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+#vf .vf-gal .vf-ch:last-child{margin:0 0 48px;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+#vf .vf-ah{margin:0;font:inherit}
+#vf .vf-ab{appearance:none;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;width:100%;min-height:76px;margin:0;padding:12px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#vf .vf-an{font:500 12px/1 'Geist','Inter',sans-serif;letter-spacing:.1em;font-variant-numeric:tabular-nums;opacity:.64}
+#vf .vf-am{display:block;font:500 18px/1.3 'Geist','Inter',sans-serif}
+#vf .vf-ac{display:block;margin-top:3px;font:400 13px/1.4 'Geist','Inter',sans-serif;opacity:.64}
+#vf .vf-av{justify-self:end;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+#vf .vf-open .vf-av{transform:rotate(180deg)}
+#vf .vf-ab:focus{outline:none}
+#vf .vf-ab:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+#vf .vf-ap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .2s cubic-bezier(.2,.7,.2,1),opacity .2s linear}
+#vf .vf-ap.on{grid-template-rows:1fr;opacity:1}
+#vf .vf-ap[hidden]{display:none}
+#vf .vf-ai{min-height:0;overflow:hidden;padding:0 6px;margin:0 -6px}
+#vf .vf-ap p.vf-aq{margin:8px 0 12px;font:300 clamp(24px,6.6vw,28px)/1.22 'Newsreader',Georgia,serif;text-wrap:balance}
+#vf .vf-ap a.pc{margin:20px 0 32px}
+@media (prefers-reduced-motion:reduce){#vf .vf-ap,#vf .vf-av{transition:none}}
+html.vf-still #vf .vf-ap,html.vf-still #vf .vf-av{transition:none}
+/* MOBILE TITLES and BACK (app.js caseTitle, backCtl): one wording at each width, so each is read once */
+#vf h1 .vf-tm,#vf a.back .vf-bm{display:none}
+@media (max-width:1023px){#vf h1 .vf-td,#vf a.back .vf-bd{display:none}#vf h1 .vf-tm,#vf a.back .vf-bm{display:inline}}
+/* Back is navigation: on a phone it lines up with the header's wordmark (24px), not the case study's 16px text column */
+@media (max-width:599px){html.vf-mh #vf a.back{margin-left:8px}}
+@media (min-width:600px) and (max-width:1023px){html.vf-mh #vf a.back{margin-left:calc(48px - 3.889vw)}} /* the case column's own padding is 3.889vw here */
+/* ONE MOBILE HEADER (app.js mobileHead): About and the case studies below 1024px take the Landing's mobile header - the
+   values of w05.css PHONE HEADER (Figma 792:12228): wordmark Geist 500 12/16 +12% capitals, Odia 13 beside it, the row
+   centred 66px down; a 40px transparent menu circle at 24px from the right, 46px down (44px target). Their own header
+   bars step aside. Tablets (600-1023) at 1.4x, as the Landing. */
+html.vf-mh #vf .vf-mh-off{display:none!important}
+html.vf-mh #vf header.vf-mh{position:relative;z-index:2;display:block;box-sizing:border-box;height:96px;margin:0;padding:44px 24px 0;background:none;border:0}
+html.vf-mh #vf header.vf-mh .tr{display:flex;align-items:center;min-height:44px}
+html.vf-mh #vf header.vf-mh .sigw{display:flex;align-items:baseline;column-gap:12px;margin:0}
+html.vf-mh #vf header.vf-mh a.w05-home{display:flex;align-items:baseline;column-gap:12px;padding:12px 0;margin:-12px 0;color:inherit;text-decoration:none}
+html.vf-mh #vf header.vf-mh .sgn{font:500 12px/16px 'Geist',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2F0EC;white-space:nowrap}
+html.vf-mh #vf header.vf-mh .or.sig{font:400 13px/16px 'Noto Sans Oriya',sans-serif;color:#F2F0EC;white-space:nowrap}
+html.vf-mh[data-vf-theme="light"] #vf header.vf-mh :is(.sgn,.or.sig){color:inherit}
+html.vf-mh #mnb{top:46px!important;right:24px!important;left:auto!important;width:40px!important;height:40px!important;margin:0!important;translate:none!important;
+  background:transparent!important;box-shadow:none!important;border:1px solid color-mix(in srgb,currentColor 20%,transparent)!important;border-radius:50%!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.vf-mh #mnb::after{content:'';position:absolute;inset:-3px;border-radius:50%}
+@media (min-width:600px) and (max-width:1023px){
+  html.vf-mh #vf header.vf-mh{height:134px;padding:70px 48px 0}
+  html.vf-mh #vf header.vf-mh .sgn{font-size:min(16.8px,2.05vw);line-height:1.3}
+  html.vf-mh #vf header.vf-mh .or.sig{font-size:min(18.2px,2.22vw)}
+  html.vf-mh #mnb{top:64px!important;right:48px!important;width:min(56px,6.83vw)!important;height:min(56px,6.83vw)!important}
+}
 /* evidence labels on headline figures (assets/vf/app.js evidence): what kind of number each is, in sentence case on a
    hairline pill above it; the figures themselves a step smaller so projections never read as results */
 #vf .vf-ev{display:inline-block;margin:0 0 10px;padding:2px 9px;font:500 12px/1.5 'Geist','Inter',sans-serif;letter-spacing:.01em;
@@ -422,11 +471,11 @@ html[data-vf-theme="light"] #vf .cs5 .pnav__n{color:#625F59!important;opacity:1!
 #vf-loading.out{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion: reduce){#vf-loading{transition:none}}
 </style>
-<script src="assets/vf/dc.js?v=4f67030111"></script>
-<script src="assets/vf/journeys.js?v=4f67030111" defer></script>
-<script src="assets/vf/w05/meta.js?v=4f67030111" defer></script>
-<script src="assets/vf/w05.js?v=4f67030111" defer></script>
-<script src="assets/vf/app.js?v=4f67030111" defer></script>
+<script src="assets/vf/dc.js?v=ee0d643860"></script>
+<script src="assets/vf/journeys.js?v=ee0d643860" defer></script>
+<script src="assets/vf/w05/meta.js?v=ee0d643860" defer></script>
+<script src="assets/vf/w05.js?v=ee0d643860" defer></script>
+<script src="assets/vf/app.js?v=ee0d643860" defer></script>
 </head>
 <body>
 <div id="vf"></div>

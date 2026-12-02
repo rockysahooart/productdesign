@@ -539,6 +539,9 @@
   /* ---------------------------------------------------------------- modes and the camera travel */
   function setMode(m) {
     mode = m; H5().setAttribute('data-w05', m); trafficRun();
+    if (!isD) { var mp = document.getElementById('mnp'), hm = mp && mp.querySelector('a.vf-home'), pj = mp && [].filter.call(mp.querySelectorAll('a.mni'), function (a) { return /^\s*projects\s*$/i.test(a.textContent); })[0];
+      if (hm) { if (m === 'landing') hm.setAttribute('aria-current', 'page'); else hm.removeAttribute('aria-current'); }
+      if (pj) { if (m === 'projects') pj.setAttribute('aria-current', 'page'); else pj.removeAttribute('aria-current'); } } /* the phone menu's current page */
     document.title = m === 'projects' ? 'Projects · Sarthak Sahoo, Product Designer' : 'Sarthak Sahoo, Product Designer';
   }
   function rest() {
@@ -677,32 +680,26 @@
   /* ================================================================ MOBILE: ONE VERTICAL MOVE (owner, 2026-12-01 addendum
      "Mobile Camera Shift & Y-Axis Midpoint Alignment"; Figma 873:207617 §06, card M; replaces the 200 ms crossfade as the
      phone and tablet journey). Desktop keeps its horizontal move; here the camera moves on y only: the Landing camera, its
-     x and scale unchanged, shifted by mDy so the one base, with VFINAL on it, rises to where the first project stands.
-     The focal composition (the first artwork, its top to its base's bottom) is centred in the usable viewport, from the
-     header's bottom to the visual viewport's bottom less the bottom safe area, never above the Projects title + 16 px
-     (--w05-g1 on the first chapter). One clock, 700 ms: the copy out (0-200), the camera (100-600), VFINAL out (200-400),
-     the Projects title and the chapters on screen in (400-650; the rest of the gallery is below the fold and is not
-     faded: no page-sized layer, Felix), the Landing base out (450-700) as the first figure's compact base comes in at the
-     same top face. Then native scrolling, at once. Back at the top of the gallery plays the same clock reversed; deeper
+     x and scale unchanged, shifted by mDy so the one base, with VFINAL on it, rises to the middle of the usable screen
+     (mMeasure; it rose to the first project's artwork until Projects became a list of closed rows, owner 2026-12-01
+     mobile pass, Figma section 07). One clock, 700 ms: the copy out (0-200), the camera (100-600), VFINAL out (200-400),
+     the Projects title and the rows on screen in (400-650; anything below the fold is not faded: no page-sized layer,
+     Felix), the base out (450-700). Then native scrolling, at once. Back at the top of the gallery plays the same clock reversed; deeper
      in, and under reduced motion, the 200 ms crossfade. A toolbar show / hide (height only) never re-measures. */
   var MDUR = 700, mDy = 0, mW = 0;
   function sab() { var q = el('div', '', document.body); q.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; var h = q.offsetHeight; q.remove(); return h; }
-  function mFirst() { var c = root.querySelector('.vf-gal > .vf-ch'); return c ? { ch: c, art: c.querySelector('.vf-fig .art'), cp: c.querySelector('.w05-cplinth') } : null; }
+  /* the move's target (owner, 2026-12-01 mobile pass: Projects is a list of closed rows, so there is no first artwork for
+     the base to rise to; replaces the first-figure centring and --w05-g1): the base rises to the middle of the usable
+     screen - from the header's bottom to the visual viewport's bottom less the bottom safe area - and fades as the list
+     comes in. Measured once per width (a toolbar show / hide never re-measures). */
   function mMeasure(force) { /* in the Projects layout (projects or travel) */
-    var f = mFirst(), gt = root.querySelector('.w05-gtitle'), tr = root.querySelector('header.top .tr') || root.querySelector('header.top'); if (!f || !f.art || !gt) return;
-    var sy = window.scrollY;
-    if (force || innerWidth !== mW) {
-      mW = innerWidth; galleryPlinths();
-      var cur = parseFloat(root.style.getPropertyValue('--w05-g1')) || 0, a = rect(f.art), b = f.cp && f.cp.offsetHeight ? rect(f.cp) : a;
-      var t0 = a.top + sy - cur, b0 = Math.max(a.bottom, b.bottom) + sy - cur, g = rect(gt);
-      var hb = Math.min(tr ? rect(tr).bottom + sy : 0, g.top + sy), vb = (window.visualViewport ? visualViewport.height : innerHeight) - sab();
-      var top = Math.max(hb + (vb - hb - (b0 - t0)) / 2, g.bottom + sy + 16);
-      root.style.setProperty('--w05-g1', (top - t0).toFixed(1) + 'px');
+    var tr = root.querySelector('header.top .tr') || root.querySelector('header.top');
+    if (force || innerWidth !== mW || !mMeasure.mid) {
+      mW = innerWidth;
+      var hb = tr ? rect(tr).bottom + window.scrollY : 0, vb = (window.visualViewport ? visualViewport.height : innerHeight) - sab();
+      mMeasure.mid = hb + (vb - hb) / 2;
     }
-    var L = camX(camLanding()), cp = f.cp, face;
-    if (cp && cp.offsetHeight) { var r = rect(cp), tf = M.compact ? (M.compact.top[1] - M.compact.box[1]) / M.compact.box[3] : 0.36; face = r.top + sy + tf * r.height; }
-    else face = rect(f.art).bottom + sy;
-    mDy = face - L.by;
+    mDy = mMeasure.mid - camX(camLanding()).by;
   }
   function camPm() { var c = camLanding(); return { C: c.C, s: c.s, f: [c.f[0], c.f[1] + mDy] }; }
   function mBuild(force) {
@@ -892,7 +889,7 @@
      Loading does not replay. Keyboard and touch work as for any link. */
   W05.home = function (c) {
     var host = c && c.el; if (!host) return;
-    [].forEach.call(host.querySelectorAll('header a.idn, header a.id, header .sigw, header span.idn'), function (e) {
+    [].forEach.call(host.querySelectorAll('header a.idn, header a.id, header .sigw, header span.idn, #mnp a.vf-home'), function (e) {
       var a = e.tagName === 'A' ? e : e.closest('a');
       if (!a) {
         var box = e.tagName === 'SPAN' && e.parentNode && e.parentNode.tagName === 'DIV' ? e.parentNode : e;
@@ -901,9 +898,10 @@
         box.appendChild(a);
       }
       if (a.__w05home) return; a.__w05home = true;
-      a.setAttribute('href', '/'); a.setAttribute('aria-label', 'Sarthak Sahoo, home');
+      a.setAttribute('href', '/'); if (!a.classList.contains('vf-home')) a.setAttribute('aria-label', 'Sarthak Sahoo, home');
       a.addEventListener('click', function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+        var mp = document.getElementById('mnp'), mx = document.getElementById('mnx'); if (mp && !mp.hidden && mx && a.closest('#mnp')) mx.click(); /* the menu's Home: the sheet closes first */
         if (W05.on && mode) { ev.preventDefault(); ev.stopImmediatePropagation(); if (mode !== 'landing') go('landing', true); else window.scrollTo(0, 0); return; }
         try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {}
       }, true);

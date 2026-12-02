@@ -11,6 +11,23 @@
      is never served from an old cache */
   var VER = (/[?&]v=(\w+)/.exec((document.currentScript && document.currentScript.src) || '') || [])[1] || '';
   var CASES = { carry: 'Carry', optiflow: 'OptiFlow', specimen: 'Specimen', audit: 'Audit', sbl: 'SBL', craigslist: 'Craigslist' };
+  /* MOBILE TITLES (owner, 2026-12-01, mobile only; five corrected by the owner to what each case study states; Figma
+     873:207617 section 07, card P). Plain-language "How I" titles for phones and tablets: the phone Projects list and the
+     case-study h1 below 1024px. Desktop titles, <title> and metadata are unchanged. Keyed by the boards' project id
+     (data-n): [the route of its case study (none for the two external projects), the title]. */
+  var MTITLE = {
+    '08': ['sbl', 'How I Made a Complicated Loan Tool Easier for Bankers to Use'],
+    '01': ['craigslist', 'How I Redesigned Car Shopping in Craigslist\u2019s iPhone App'],
+    '03': [null, 'How I Made Data Encryption Easier to Understand'],
+    '02': ['carry', 'How I Designed a Way for Patients to Prepare for and Remember Doctor Visits'],
+    '05': ['specimen', 'How I Redesigned a Kit to Protect Cancer Test Samples'],
+    '10': [null, 'How I Designed a Marketplace for Music Students and Teachers'],
+    '06': ['audit', 'How I Audited a Healthcare Portal and Wrote Clearer Rules for It'],
+    '04': ['optiflow', 'How I Designed a Way to Check AI-Generated Billing Information']
+  };
+  /* PHONES AND TABLETS for About and the case studies: below 1024px, the width at which their boards change (About's
+     phone board; the case studies are fluid). Decided once, at load, like the board itself. */
+  var MOB = window.innerWidth < 1024;
   /* VFINAL2 (owner, 2026-11-22: the full VFINAL2 design; design-handoff/12-vfinal2-source-manifest.md). Its board
      names put the range before the theme: VF2-2-Landing-uw-light-r29, VF2-1-Loading-m-light-r5, VF2-4-About-light. */
   var SHELL = {
@@ -291,24 +308,59 @@
       size[n] = [parseFloat(a.style.width) || a.offsetWidth, parseFloat(a.style.height) || a.offsetHeight];
     });
     try { comp.sel = sel0; comp.apply(true, 1); } catch (e) {}
+    /* PROJECTS AS AN ACCORDION (owner, 2026-12-01, mobile only; Figma 873:207617 section 07, card O; replaces the stacked
+       chapters). Each project is one row - its number, name and category, and a chevron - all closed at first; a row
+       opens into the same chapter as before (the PCV on its glass plinth, the plain-language title, the impact line and
+       the CTA). One open at a time: opening a row closes the one before it, tapping it again closes it. Native
+       scrolling throughout; a row that opens stays where it was under the finger (an open row above it closes at once,
+       and the page keeps its place). Rows are buttons in headings (aria-expanded / aria-controls); the panel is a
+       region labelled by its row; a closed panel is display: none, so its live prototype is never built or is paused. */
     var gal = document.createElement('div'); gal.className = 'vf-gal'; gal.id = 'vf-gallery';
+    var k = 0, CHEV = '<svg class="vf-av" width="12" height="7" viewBox="0 0 12 7" aria-hidden="true" focusable="false"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     order.forEach(function (n) {
       if (!size[n]) return;
       var a = st.querySelector('.art[data-n="' + n + '"]'), ld = root.querySelector('.ld[data-n="' + n + '"]'),
-          h = root.querySelector('.hx[data-n="' + n + '"] h3.pt'), pc = ld.querySelector('a.pc'), href = pc.getAttribute('href') || '';
+          h = root.querySelector('.hx[data-n="' + n + '"] h3.pt'), pc = ld.querySelector('a.pc'), href = pc.getAttribute('href') || '',
+          li = root.querySelector('.idx > li[data-n="' + n + '"]'), tg = root.querySelector('.hx[data-n="' + n + '"] .tgt');
       var ch = document.createElement('article'); ch.className = 'vf-ch'; ch.setAttribute('data-n', n);
+      var hd = document.createElement('h3'); hd.className = 'vf-ah';
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'vf-ab'; bt.id = 'vf-ab-' + n;
+      bt.setAttribute('aria-expanded', 'false'); bt.setAttribute('aria-controls', 'vf-ap-' + n);
+      bt.innerHTML = '<span class="vf-an"></span><span class="vf-at"><span class="vf-am"></span><span class="vf-ac"></span></span>' + CHEV;
+      bt.querySelector('.vf-an').textContent = ('0' + (++k)).slice(-2);
+      bt.querySelector('.vf-am').textContent = li ? (li.textContent || '').replace(/^\s*\d+\s*/, '').replace(/\s+/g, ' ').trim() : (h ? h.textContent : '');
+      bt.querySelector('.vf-ac').textContent = tg ? tg.textContent.replace(/\s+/g, ' ').trim() : '';
+      hd.appendChild(bt); ch.appendChild(hd);
+      var pn = document.createElement('div'); pn.className = 'vf-ap'; pn.id = 'vf-ap-' + n; pn.setAttribute('role', 'region'); pn.setAttribute('aria-labelledby', bt.id); pn.hidden = true;
+      var inr = document.createElement('div'); inr.className = 'vf-ai'; pn.appendChild(inr);
       var fig = document.createElement('div'); fig.className = 'vf-fig';
       a.style.setProperty('width', size[n][0] + 'px', 'important'); a.style.setProperty('height', size[n][1] + 'px', 'important');
-      fig.appendChild(a); ch.appendChild(fig);
-      if (h) { h.removeAttribute('tabindex'); ch.appendChild(h); }
-      var lead = ld.querySelector('p.lead'); if (lead) ch.appendChild(lead);
+      fig.appendChild(a); inr.appendChild(fig);
+      var q = document.createElement('p'); q.className = 'vf-aq'; q.textContent = MTITLE[n] ? MTITLE[n][1] : (h ? h.textContent.trim() : ''); inr.appendChild(q);
+      var lead = ld.querySelector('p.lead'); if (lead) inr.appendChild(lead);
       pc.textContent = /^#\//.test(href) ? 'View case study' : (/\.pdf$/i.test(href) ? 'View project' : 'View experience');
-      ch.appendChild(pc);
+      inr.appendChild(pc);
+      ch.appendChild(pn);
       gal.appendChild(ch);
     });
     if (!gal.children.length) return;
     sec.insertBefore(gal, st);
     root.classList.add('vf-gallery');
+    var still = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('vf-still'); } catch (e) { return false; } };
+    function acc(ch, on, instant) {
+      var b = ch.querySelector('.vf-ab'), p = ch.querySelector('.vf-ap'); if ((b.getAttribute('aria-expanded') === 'true') === on) return;
+      b.setAttribute('aria-expanded', on ? 'true' : 'false'); ch.classList.toggle('vf-open', on); clearTimeout(p.__t);
+      if (on) { p.hidden = false; fit(); if (instant || still()) p.classList.add('on'); else { void p.offsetHeight; p.classList.add('on'); } }
+      else { p.classList.remove('on'); if (instant || still()) p.hidden = true; else p.__t = setTimeout(function () { if (!p.classList.contains('on')) p.hidden = true; }, 220); }
+    }
+    gal.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.vf-ab'); if (!b) return;
+      var ch = b.closest('.vf-ch'), on = b.getAttribute('aria-expanded') !== 'true', t0 = b.getBoundingClientRect().top;
+      [].forEach.call(gal.querySelectorAll('.vf-ch.vf-open'), function (o) { if (o !== ch) acc(o, false, true); });
+      var t1 = b.getBoundingClientRect().top; if (Math.abs(t1 - t0) > 1) window.scrollBy(0, t1 - t0); /* the tapped row stays under the finger */
+      acc(ch, on);
+    });
+
     /* PLINTH-FIRST FIT (owner, 2026-11-24; replaces sizing by the art box, which left the wide plinths 7px from the screen
        edges, past the text, and the phone ones narrow inside it). What reads is the glass plinth, not the art box (larger
        than the art for captures, smaller for phone mock-ups whose art carries transparent padding). So each chapter is
@@ -327,6 +379,8 @@
         a.style.setProperty('--vf-ty', (PAD - gt * k).toFixed(1) + 'px');
         f.style.height = Math.round(gh * k + PAD + 36) + 'px'; }); } /* 36px of air between the plinth and its title */
     fit(); window.addEventListener('resize', fit);
+    /* Back to Projects: the project that was open is open again */
+    try { if (BACK) { var on0 = backY()['acc:' + location.pathname]; var c0 = on0 && gal.querySelector('.vf-ch[data-n="' + on0 + '"]'); if (c0) acc(c0, true, true); } } catch (e) {}
     try { var mo = new MutationObserver(function () { fit(); });
       [].forEach.call(gal.querySelectorAll('.art'), function (a) { mo.observe(a, { attributes: true, attributeFilter: ['class'] }); }); } catch (e) {}
   }
@@ -958,8 +1012,113 @@
     });
   }
 
+  /* ONE SOURCE PER PCV (owner, 2026-12-01: authentic artwork at full fidelity on every device; Figma section 07, card
+     Q). Where the repo holds the better source, the board's own PCV takes it here, once, on every board and range, before
+     anything measures it: 05 Oncology Specimen Kit is the owner's green-card photograph (assets/vf/shell/65feebd7...,
+     1400 x 1989 from the 2513 x 3571 original; only the word Natera blurred, in its three places), replacing the 419 x
+     520 cut-out. The PCV keeps its height on its plinth; its width follows the photograph (no crop, no stretch), and its
+     glass and position follow the width so it stays centred where it was. */
+  var PCV = { '05': { src: 'assets/vf/shell/65feebd71656010332e8beb9df50ba3c.webp', w: 1400, h: 1989 } };
+  function pcv(host) {
+    Object.keys(PCV).forEach(function (n) {
+      [].forEach.call(host.querySelectorAll('.art[data-n="' + n + '"]'), function (a) {
+        var c = a.querySelector('.crop'), cs = c && c.querySelector('.cs'), im = cs && cs.querySelector('img'); if (!im || a.__pcv) return; a.__pcv = 1;
+        var H = parseFloat(c.style.height) || c.offsetHeight, w0 = parseFloat(c.style.width) || c.offsetWidth, w1 = H * PCV[n].w / PCV[n].h, d = w1 - w0, px = function (v) { return v.toFixed(1) + 'px'; };
+        im.src = PCV[n].src; im.width = Math.round(w1); im.height = Math.round(H); im.style.width = px(w1); im.style.height = px(H);
+        c.style.width = px(w1); cs.style.left = '0px'; cs.style.top = '0px'; cs.style.width = px(w1); cs.style.height = px(H);
+        var aw = parseFloat(a.style.width), al = parseFloat(a.style.left);
+        if (!isNaN(aw)) a.style.width = px(aw + d); if (!isNaN(al)) a.style.left = px(al - d / 2);
+        if (a.hasAttribute('data-w')) a.setAttribute('data-w', String(Math.round(+a.getAttribute('data-w') + d)));
+        [].forEach.call(a.querySelectorAll(':scope > .glass, :scope > .gsh'), function (g) {
+          ['--gw', '--lw', '--cw', '--kw'].forEach(function (v) { var x = parseFloat(g.style.getPropertyValue(v)); if (!isNaN(x)) g.style.setProperty(v, px(x + d)); }); });
+      });
+    });
+  }
+
+  /* ONE MOBILE HEADER (owner, 2026-12-01, mobile only; Figma 873:207617 section 07, card N). Phones and tablets see the
+     Landing's mobile header on every page: the wordmark with the Odia name (a home link, W05.home) and the menu button,
+     set by the same rules as the Landing (w05.css, PHONE HEADER). The Landing and Projects already carry it; About's phone
+     board carries its own menu, which moves into it; a case study, whose boards have no phone menu, takes the menu
+     button, sheet and menu module from About's phone board (one component, fetched with the page) and its own header
+     bar leaves the phone layout. The menu says Home (was Start here); Home goes to the Landing from every page. Desktop
+     headers are untouched. */
+  function menuHome(host) {
+    var p = document.getElementById('mnp'); if (!p) return;
+    [].forEach.call(p.querySelectorAll('a.mni'), function (a) {
+      if (/^\s*start here\s*$/i.test(a.textContent)) { a.textContent = 'Home'; a.setAttribute('href', '/'); a.removeAttribute('data-board'); a.classList.add('vf-home'); }
+    });
+    var home = p.querySelector('a.vf-home'), pj = [].filter.call(p.querySelectorAll('a.mni'), function (a) { return /^\s*projects\s*$/i.test(a.textContent); })[0];
+    var proj = window.W05 && window.W05.isProjects && window.W05.isProjects();
+    if (R.k === 'case' || R.k === 'about') { if (home) home.removeAttribute('aria-current'); if (R.k === 'case') [].forEach.call(p.querySelectorAll('a.mni[aria-current]'), function (a) { a.removeAttribute('aria-current'); }); }
+    else { if (home) { if (proj) home.removeAttribute('aria-current'); else home.setAttribute('aria-current', 'page'); } if (pj) { if (proj) pj.setAttribute('aria-current', 'page'); else pj.removeAttribute('aria-current'); } }
+  }
+  function mobileHead(host, src) {
+    if (!MOB || (R.k !== 'case' && R.k !== 'about')) return;
+    var root = host.querySelector('.root') || host, old = R.k === 'about' ? root.querySelector('header') : root.querySelector('header.nav');
+    var b = document.getElementById('mnb'), p = document.getElementById('mnp');
+    if (!b && src && src.getElementById('mnb')) {
+      b = document.importNode(src.getElementById('mnb'), true); p = document.importNode(src.getElementById('mnp'), true);
+      var css = [].map.call(src.querySelectorAll('style'), function (e) { return e.textContent; }).join('\n').replace(/\/\*[\s\S]*?\*\//g, ''), keep = [];
+      (css.match(/[^{}]+\{[^{}]*\}/g) || []).forEach(function (r) { if (/(^|[^\w-])(\.|#)mn[a-z]|mn-lock/.test(r.split('{')[0])) keep.push(r.trim()); });
+      var st = document.createElement('style'); st.id = 'vf-mn'; st.textContent = keep.join('\n') + '\n#mnb,#mnp{--mnt:24px;--mni:10px;--gx:24px}'; document.head.appendChild(st);
+      var mod = [].filter.call(src.querySelectorAll('script'), function (e) { return /MOBILE MENU/.test(e.textContent); })[0];
+      if (mod && !window.__mnInit) { var sc = document.createElement('script'); sc.textContent = mod.textContent; document.body.appendChild(sc); }
+    }
+    if (!b || !p) return;
+    var h = document.createElement('header'); h.className = 'top vf-mh';
+    h.innerHTML = '<div class="tr"><p class="sigw"><span class="sgn">Sarthak Sahoo</span><span class="or sig" lang="or">\u0b38\u0b3e\u0b30\u0b4d\u0b25\u0b15 \u0b38\u0b3e\u0b39\u0b41</span></p></div>';
+    root.insertBefore(h, root.firstChild); root.insertBefore(b, h.nextSibling); if (p.parentNode !== root) root.insertBefore(p, b.nextSibling);
+    if (old) old.classList.add('vf-mh-off');
+    document.documentElement.classList.add('vf-mh');
+  }
+  /* BACK (owner, 2026-12-01, mobile only): a case study's back link reads "Back" on phones and tablets and returns to the
+     page this visit came from, where the visitor left it (its scroll, and the open project on Projects); a case study
+     opened directly - no earlier page in this tab - goes to Projects. Desktop keeps "All projects". The tab's own trail
+     of pages (sessionStorage) is only used to know whether there is an earlier page; the browser's history does the
+     going back, so the page reloads as the site's own (no Loading). */
+  var HERE = location.pathname + location.hash, BACK = false;
+  function trail() { var t = []; try { t = JSON.parse(sessionStorage.getItem('vf-trail') || '[]'); } catch (e) {} return Array.isArray(t) ? t : []; }
+  function trailIn() {
+    try { BACK = sessionStorage.getItem('vf-back') === '1'; sessionStorage.removeItem('vf-back');
+      var t = trail(); if (t[t.length - 1] !== HERE) t.push(HERE); sessionStorage.setItem('vf-trail', JSON.stringify(t.slice(-30))); } catch (e) {}
+    /* a hash route changes the address before the page unloads: keep the scroll under the page that is being left */
+    var lastY = 0; window.addEventListener('scroll', function () { lastY = window.scrollY; }, { passive: true }); /* the router may reset the scroll before hashchange */
+    window.addEventListener('hashchange', function (e) { try { var u = new URL(e.oldURL), o = JSON.parse(sessionStorage.getItem('vf-sy') || '{}'); o[u.pathname + u.hash] = Math.round(lastY);
+      sessionStorage.setItem('vf-sy', JSON.stringify(o)); } catch (x) {} });
+    window.addEventListener('pagehide', function () { try { var o = JSON.parse(sessionStorage.getItem('vf-sy') || '{}'); if (location.pathname + location.hash === HERE) o[HERE] = Math.round(window.scrollY);
+      var g = document.querySelector('#vf-gallery .vf-ch.vf-open'); o['acc:' + location.pathname] = g ? g.getAttribute('data-n') : '';
+      sessionStorage.setItem('vf-sy', JSON.stringify(o)); } catch (e) {} });
+  }
+  function backY() { try { var o = JSON.parse(sessionStorage.getItem('vf-sy') || '{}'); return o; } catch (e) { return {}; } }
+  function backCtl(host) {
+    if (R.k !== 'case') return;
+    [].forEach.call(host.querySelectorAll('a.back'), function (a) {
+      if (a.__vfb) return; a.__vfb = 1;
+      var d = document.createElement('span'); d.className = 'vf-bd'; while (a.firstChild) d.appendChild(a.firstChild);
+      var m = document.createElement('span'); m.className = 'vf-bm'; m.textContent = '\u2190 Back';
+      a.appendChild(d); a.appendChild(m);
+      a.addEventListener('click', function (e) {
+        if (!matchMedia('(max-width: 1023px)').matches || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        var t = trail(); e.preventDefault(); e.stopImmediatePropagation();
+        try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {}
+        if (t.length > 1 && t[t.length - 1] === HERE && window.history.length > 1) {
+          try { t.pop(); sessionStorage.setItem('vf-trail', JSON.stringify(t)); sessionStorage.setItem('vf-back', '1'); } catch (x) {}
+          window.history.back();
+        } else location.href = '/projects';
+      }, true);
+    });
+  }
+  function caseTitle(host) {
+    if (R.k !== 'case') return;
+    var slug = (/^#\/([\w-]+)/.exec(location.hash) || [])[1], t = null;
+    for (var n in MTITLE) if (MTITLE[n][0] === slug) t = MTITLE[n][1];
+    var h = host.querySelector('h1'); if (!t || !h || h.querySelector('.vf-tm')) return;
+    var d = document.createElement('span'); d.className = 'vf-td'; while (h.firstChild) d.appendChild(h.firstChild);
+    var m = document.createElement('span'); m.className = 'vf-tm'; m.textContent = t;
+    h.appendChild(d); h.appendChild(m); /* one is display: none at each width, so the heading is read once */
+  }
   function title(host) {
-    var h = host.querySelector('h1');
+    var h = host.querySelector('h1'); if (h && h.querySelector('.vf-td')) h = h.querySelector('.vf-td');
     if (R.k === 'about') document.title = 'About · ' + TITLE;
     else if (R.k === 'projects') document.title = 'Projects · ' + TITLE;
     else if (R.k === 'case' && h) document.title = h.textContent.replace(/\s+/g, ' ').trim() + ' · ' + TITLE;
@@ -981,18 +1140,21 @@
     if (R.k === 'projects' && window.W05 && window.W05.active(theme, 'landing')) { location.replace('/projects'); return; }
     var main = document.getElementById('vf');
     var first = false;
-    phoneSite();
+    trailIn();
     first = entry();
     /* the Loading frame goes up before any page content is built, on the page's own ground, so no Landing / case
        content is ever visible before it */
     if (first) { document.getElementById('vf').classList.add('vf-stage'); loading(board('loading', RG)); }
     window.VF_BOARD = board(R.k, RG); /* which board is mounted (VFINAL2 boards carry no t-dark / t-light class; read by tools/vfcheck.py) */
     var jobs = [load(window.VF_BOARD)];
+    if (R.k === 'case' && MOB) jobs.push(load(board('about', 'm')).catch(function () { return null; })); /* the phone menu (ONE MOBILE HEADER) */
     
     Promise.all(jobs).then(function (docs) {
       cur = VFDC.mount(docs[0], main);
+      pcv(cur.el); mobileHead(cur.el, docs[1]); caseTitle(cur.el);
       var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });
       if (R.k === 'case' && window.W05) window.W05.caseNav(cur);
+      backCtl(cur.el); if (RG === 'm' || MOB) menuHome(cur.el);
       if ((R.k === 'case' || R.k === 'about') && window.W05 && window.W05.projectsNav && window.W05.active(theme, 'landing')) window.W05.projectsNav(cur);
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); heroLight(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
@@ -1003,6 +1165,7 @@
          (#projects, #top) places it elsewhere. */
       window.scrollTo(0, 0);
       try { var y = sessionStorage.getItem('vf-y'); if (y != null) { sessionStorage.removeItem('vf-y'); window.scrollTo(0, +y); } else landingAnchor(); } catch (e) { landingAnchor(); }
+      if (BACK) { var by = backY()[HERE]; if (by) setTimeout(function () { window.scrollTo(0, by); }, 80); } /* Back: where the visitor left this page */
       /* /projects without 05W (light theme): the Landing's own project index, as #projects */
       if (!w05 && R.k === 'landing' && window.W05 && window.W05.isProjects()) { var pj = document.querySelector('.vix, #vfmgrp, .lc .idx'); if (pj) pj.scrollIntoView(); }
       document.documentElement.setAttribute('data-vf', 'ready');
@@ -1018,18 +1181,12 @@
      from 67-83ms to 33ms, nodes from 25.5k to 7.9k when it waited. So while the Loading is up that one request is held,
      and released once the Landing's entrance has run; the slots show their posters meanwhile, then go live as before. */
   var siteGate = null;
-  /* PHONES KEEP THE CRAIGSLIST CAPTURE (stability pass 2026-12-01). The gallery's one live slot (Craigslist) loads a full
-     copy of the previous site's page (vf/site.html, 2.6 MB) into a frame to show one interactive block. Measured on a
-     phone (Chrome, 390 at 3x, CPU x4, scrolling the gallery): with it, p95 frame 49.9ms, 4 long tasks up to 145ms,
-     1.91s of main thread in 4s; without it, p95 16.8ms, none, 0.32s. In WebKit it held 42 MB on average (97 at peak).
-     Below 600px that copy is never fetched, so the slot keeps its capture of the same screen; the interactive prototype
-     is in the Craigslist case study. Tablets and desktop are unchanged. Decided once, at load: a phone turned to
-     landscape keeps the capture (a resize across the 1170 range reloads the page anyway). */
-  function phoneSite() {
-    if (window.innerWidth >= 600 || !window.fetch) return;
-    var f0 = window.fetch;
-    window.fetch = function (u) { if (/(^|\/)vf\/site\.html(\?|$)/.test(String(u && u.url || u))) return new Promise(function () {}); return f0.apply(this, arguments); };
-  }
+  /* PHONES KEEP THE CRAIGSLIST CAPTURE (stability pass 2026-12-01) - RETIRED (owner, 2026-12-01: every PCV authentic and
+     working on every device). Below 600px the previous site's page (vf/site.html, 2.6 MB) was never fetched, so the
+     phone gallery's live prototypes showed captures. The phone Projects list is now an accordion: a live slot is built
+     only when its row is opened (the board's own lazy loader binds a slot only when it comes into view, a closed row is
+     display: none) and paused whenever it is hidden, so at most one runs and nothing is fetched until a visitor opens
+     a live project. */
   function holdSite() {
     if (siteGate || !window.fetch) return;
     var f0 = window.fetch, open = false, waiting = [];

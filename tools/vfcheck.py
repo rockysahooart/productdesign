@@ -291,10 +291,18 @@ def links(b, _):
     cards = {'carry': 'How I Designed for Better Patient Recall', 'optiflow': 'How I Kept Humans in Control of AI-Assisted Clinical Billing',
              'specimen': 'How I Redesigned Oncology Specimen Kits for Safer Handling',
              'audit': 'How I Audited a Healthcare Design System for Consistency and Accessibility'}
+    # mobile titles (owner, 2026-12-01, mobile only; app.js MTITLE): below 1024px the h1 reads the plain-language title;
+    # its desktop wording (.vf-td, shown from 1024px) stays the card title
+    mob = {'carry': 'How I Designed a Way for Patients to Prepare for and Remember Doctor Visits',
+           'optiflow': 'How I Designed a Way to Check AI-Generated Billing Information',
+           'specimen': 'How I Redesigned a Kit to Protect Cancer Test Samples',
+           'audit': 'How I Audited a Healthcare Portal and Wrote Clearer Rules for It'}
     for k, t in cards.items():
         visit(b, 390, 844, '#/' + k, settle=2.5)
-        if b.eval("document.querySelector('#vf h1').textContent.trim()") != t:
+        if b.eval("(document.querySelector('#vf h1 .vf-td') || document.querySelector('#vf h1')).textContent.trim()") != t:
             fail('%s h1 is not the card title' % k)
+        if b.eval("document.querySelector('#vf h1').innerText.trim()") != mob[k]:
+            fail('%s phone h1 is not the mobile title' % k)
         lv = b.eval("[...document.querySelectorAll('#vf h1,#vf h2,#vf h3,#vf h4,#vf [role=heading]')].filter(e=>!e.closest('[hidden],iframe')).map(e=>+(e.getAttribute('aria-level')||e.tagName[1]))")
         jumps = [(a, c) for a, c in zip(lv, lv[1:]) if c > a + 1]
         if jumps:
