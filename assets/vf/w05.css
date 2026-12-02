@@ -22,22 +22,20 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
    unchanged). First set at 90% to meet the Figma frame's mean luminance (30.4 -> 27.4; Figma 27.0); the owner then
    reported it read as not dimmed at all (2026-12-01 follow-up), so the Landing city sits at 68% over the dark ground
    and the Projects district at 62% (was 80%, the Figma value): visibly behind the type, the sunset light still on it.
-   Opacity alone, so it costs nothing per frame; w05.js pose() reads the same two values (DUSK, NITE). */
-.w05-cam .w05-dusk { opacity: .68; }
+   TYPOGRAPHY LEADS (owner, 2026-12-01 final direction; Figma 873:207617 §05 F): one city layer (the night city retired),
+   0.42 on the Landing and 0.30 on Projects, so type is the brightest layer, then the artifact and VFINAL, then the base
+   and UI, then the city. Opacity alone; w05.js reads the same values (DUSK, DUSK_P). */
+.w05-cam .w05-dusk { opacity: .42; }
+.w05-cam .w05-plinth { opacity: .8; } /* the one base, restrained: its highlight below the artifact (Iris) */
 /* once decoded, the night city sits at an invisible .001 so its layer is rasterised while the Landing idles, not on
    the first frame of a journey (the first-journey spike: 66-133ms) */
 .w05-cam .w05-night.w05-ready { opacity: .001; }
-html[data-w05="projects"] .w05-cam .w05-night { opacity: .62; } /* Figma 03 has the district city at 80% over #0A0908; dimmed to 62% (see above) */
-html[data-w05="projects"] .w05-cam .w05-dusk { opacity: 0; }
-/* moving traffic (w05.js buildWorld, tools/w05_traffic.py): in the dusk city, dimmed with it (its own opacity is the
-   journey's fade, 1 -> 0 as the night light comes up); the cars run on CSS alone, and stand where they are under
-   reduced motion, the site's pause or a modest device; nothing runs once the Landing is left */
+html[data-w05="projects"] .w05-cam .w05-dusk { opacity: .30; }
+/* logical traffic (w05.js trafficStart, tools/w05_traffic.py): in the dusk city, dimmed with it (its own opacity is the
+   journey's fade, 1 -> 0); the cars are moved by one script loop on the Landing only (the CSS-animated cars it replaced,
+   154 of them, are retired) */
 .w05-cam .w05-traffic { position: absolute; pointer-events: none; }
 .w05-cam .w05-traffic svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .68; }
-.w05-traffic .w05-car { animation: w05drive linear infinite; }
-@keyframes w05drive { 0% { transform: translate(0, 0); opacity: 0; } 4% { opacity: 1; } 96% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
-html.vf-still .w05-traffic .w05-car, .w05-traffic.w05-lite .w05-car { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .w05-traffic .w05-car { animation-play-state: paused; } }
 html[data-w05="projects"] .w05-cam .w05-traffic { display: none; }
 .w05-cam .w05-sculpt { position: absolute; overflow: visible; }
 .w05-cam .w05-sculpt .sheet { transform-box: fill-box; transform-origin: 50% 50%; }
@@ -79,9 +77,7 @@ html[data-w05="projects"] .w05-dgrade { opacity: 1; }
 /* phone and tablet: no side shades (there is no side copy to protect; they only darkened the ring's outer sheets) */
 .w05-narrow .w05-dgrade { background: radial-gradient(closest-side, rgba(0,0,0,0) 55%, rgba(0,0,0,.68) 100%); }
 html[data-w05="projects"] .w05-night-grade { opacity: 1; }
-html[data-w05="projects"] .w05-wash, html[data-w05="projects"] .w05-glow, html[data-w05="projects"] .w05-up,
-html[data-w05="projects"] .w05-shade, html[data-w05="projects"] .w05-haze { opacity: 0; }
-html[data-w05="projects"] .w05-cam .w05-plinth, html[data-w05="projects"] .w05-cam .w05-sculpt { opacity: 0; }
+html[data-w05="projects"] .w05-wash, html[data-w05="projects"] .w05-shade, html[data-w05="projects"] .w05-haze { opacity: 0; } /* the warm light round the base (glow, up) stays with it */
 /* MEMORY FOLLOWS THE SCREEN (stability pass 2026-12-01; measured in WebKit, phone Landing at 2x: 365 MB in the web
    content process, of it ~250 MB layer and image memory - the iPhone blank page). A layer that shows nothing still holds
    its backing store, so what is invisible in a state is taken out of rendering in that state, never changed in
@@ -90,9 +86,9 @@ html[data-w05="projects"] .w05-cam .w05-plinth, html[data-w05="projects"] .w05-c
    Landing (still decoded at idle, so a first journey has no decode hitch, but held out of rendering until a journey
    starts) and the dusk city on Projects. */
 html[data-w05="landing"] :is(.w05-night-grade, .w05-dgrade) { visibility: hidden; }
-html[data-w05="projects"] :is(.w05-wash, .w05-glow, .w05-up, .w05-shade, .w05-haze) { visibility: hidden; }
-html:not([data-w05="travel"]) .w05-cam .w05-sculpt, html[data-w05="projects"] .w05-cam .w05-plinth { display: none; }
-html[data-w05="landing"] .w05-world.w05-narrow .w05-night, html[data-w05="projects"] .w05-world.w05-narrow .w05-dusk { display: none; }
+html[data-w05="projects"] :is(.w05-wash, .w05-shade, .w05-haze) { visibility: hidden; }
+/* phones and tablets: the gallery is the Projects composition (no wheel there), so the base and VFINAL leave rendering */
+html[data-w05="projects"] .w05-world.w05-narrow :is(.w05-plinth, .w05-vf) { display: none; }
 .w05-narrow .w05-shade { display: none; }
 .w05-narrow .w05-haze { display: block; }
 .w05-narrow .w05-floor { height: 22%; }
@@ -313,10 +309,7 @@ html[data-w05="projects"] #vf .root .lc .n9more { display: none !important; }
   box-shadow: 0 0 calc(var(--bw) * 6 / .9) rgba(242,138,76,.26); }
 .w05-vf .emb .slab::after { background: color-mix(in srgb, #F28A4C 22%, transparent) !important; }
 .w05-vf .emb .orb { border-color: rgba(255,211,166,.22) !important; }
-/* the 05W journey sheets wait, hidden, under the emblem until a journey begins */
-html[data-w05="landing"] .w05-cam .w05-sculpt { opacity: 0; }
-/* one heavy animation at a time: the emblem is not drawn (and so not animated) on Projects */
-html[data-w05="projects"] .w05-cam .w05-vf { display: none; }
+/* on desktop Projects the emblem IS the wheel (its own slabs, w05.js THE JOURNEY); its cycle stays paused there */
 @media (prefers-reduced-motion: reduce) { .w05-vf .emb .turn, .w05-vf .emb .slab, .w05-vf .emb .slab::after { animation: none !important; } }
 html.vf-still .w05-vf .emb .turn, html.vf-still .w05-vf .emb .slab, html.vf-still .w05-vf .emb .slab::after { animation-play-state: paused !important; }
 
@@ -545,3 +538,28 @@ html.w05-touch :focus:not(:focus-visible) { outline: none !important; }
 /* Scale's walkthrough (10) is the one exhibit the board enlarges past the ceiling (its csz boost): 95.5% about its
    foot puts its top on 105 with the others; its prototype is untouched (only presented smaller) */
 html[data-w05][data-w05-d] #vf .root .stage > .art[data-n="10"] { transform: scale(.955); }
+
+/* ---------------------------------------------------------------- ONE BASE (owner, 2026-12-01 final direction; Figma
+   873:207617 §02-05). The board's Orbit keeps its index, panel and pager; its second base and ring (the stage's .world),
+   neighbour thumbnails (.orbs, .r4pool), per-artwork panels, plinths and brackets leave rendering (visibility, never
+   display: the board's runtime still measures them). Each .art stands on the one base: w05.js placeArt() sets four
+   variables (box 360 x 420 at 1440 x k, contain, bottom-centre on the base's top face, top >= header + 24), overruling
+   the board's per-project sizing (r5weight / r5big scale, --r5dy translate, its FLIP transform). The artwork shows at a
+   uniform 65% brightness (owner; no hue change; case studies untouched). Selection: a 200 ms fade. The scroll rail is
+   retired (its gesture is gone). */
+html[data-w05-d] #vf .root .stage > :is(.world, .r4pool, .orbs) { visibility: hidden !important; }
+html[data-w05-d] #vf .root .stage > .art > :is(.glass, .gsh, .plinth, .k, .x) { visibility: hidden !important; }
+html[data-w05-d] #vf .root .stage > .art { left: var(--w05-al) !important; top: var(--w05-at) !important; scale: var(--w05-as) !important; translate: none !important; transform: none !important; }
+html[data-w05-d] #vf .root .stage > .art > :is(.crop, .mat, .pf-live, .pf-prev) { filter: brightness(.65); }
+html[data-w05-d] #vf .root .stage > .art:not([hidden]) { animation: w05-art .2s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes w05-art { from { opacity: 0; } }
+html[data-w05-d] .w05-rail { display: none !important; }
+/* the header is one element in two places: the journey moves it (translate, 900-1150 ms, w05.js); the old journey's
+   0.6 s top transition would move it at the wrong time and is retired on desktop */
+html[data-w05][data-w05-d] #vf .root header.hd { transition: none !important; }
+/* phones and tablets: the gallery's artwork at the same 65% (owner, 2026-12-01: typography first on every Projects) */
+html[data-w05]:not([data-w05-d]) #vf .root .vf-gal .art > :is(.crop, .mat, .pf-live, .pf-prev) { filter: brightness(.65); }
+
+/* MOBILE: ONE VERTICAL MOVE (w05.js; Figma 873:207617 §06, card M): the first chapter is placed so the first artwork on its
+   base is centred in the usable viewport at the top of the gallery (measured; 0 until measured) */
+html[data-w05]:not([data-w05-d]) #vf .root .vf-gal > .vf-ch:first-child { margin-top: var(--w05-g1, 0px) !important; }

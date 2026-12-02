@@ -1,11 +1,12 @@
 /* 05W | 26A · Abstract System, Warm (owner-approved 2026-12-01; Figma page "05W | 26A · Abstract System, Warm FINAL
    HANDOFF", the visual and interaction source of truth). Dark theme only; the light theme keeps VFINAL2 unchanged.
 
-   ONE PERSISTENT CITY. The Landing and the Projects district are two civic squares of one deterministic city
-   (tools/w05_build.py: square A at cell 7,7, square B at 27,-5). One camera (world point C at screen focal f, scale s)
-   frames both; "View Projects" travels it from A to B (handoff M-01) while the VFINAL2 sheets leave Plinth A and become
-   the Orbit (M-02) and the light grades from sunset to night (M-03). Nothing is a crossfade between pages except the
-   reduced-motion alternative.
+   ONE CITY, ONE BASE (owner, 2026-12-01 final direction; Figma 873:207617; replaces the A -> B travel between two civic
+   squares, Plinth B and the sunset -> night grade). One camera (world point C at screen focal f, scale s) frames square
+   A (tools/w05_build.py, cell 7,7); Landing and Projects share it, its base (Plinth A) and VFINAL. "View Projects" moves
+   it on one axis only: desktop on x, so the base reaches the horizontal centre while VFINAL's own slabs become the
+   Orbit's wheel (THE JOURNEY); phones and tablets on y, so the base reaches the first project, centred in the usable
+   viewport (MOBILE). The city dims; the cars drive on (LOGICAL TRAFFIC). Reduced motion gets a 200 ms crossfade.
 
    THE BOARD STAYS THE BOARD. The VFINAL2 Landing board is mounted as before (its Orbit runtime, live slots, prototypes,
    phone gallery, header and menu are untouched). The Landing mode hides it and shows the 05W composition, built from the
@@ -13,8 +14,8 @@
    >= 1170 x 731) or its vertical gallery (narrower), restyled per the handoff.
 
    ROUTES. /projects is a real path (projects/index.html is the same shell, written by tools/bust.py); the Landing CTA
-   and the "Projects" links pushState into it, Back / Forward travel the camera the other way, a direct visit opens the
-   district at rest. Hash routes (#/carry ...) are unchanged. */
+   and the "Projects" links pushState into it, Back / Forward play the same move the other way, a direct visit opens
+   Projects at rest. Hash routes (#/carry ...) are unchanged. */
 (function () {
   'use strict';
   var W05 = window.W05 = { on: false };
@@ -22,7 +23,7 @@
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
   var M = null, host = null, root = null, isD = false, narrow = false, phone = false, mode = 'landing';
-  var NVS = 0.40, PSN = 0.72, DUSK = 0.68, NITE = 0.62, /* the dimmed cities, as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, night, plinth, sculpt, sheets = [], hero, wash, glow, up, shade, floorG, haze, nGrade, grade, veil = null;
+  var NVS = 0.40, PSN = 0.72, DUSK = 0.42, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, plinth, hero, wash, glow, up, shade, floorG, haze, grade, veil = null;
   var cur = null, ver = '', travelling = null;
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function still() { return RM || document.documentElement.classList.contains('vf-still'); }
@@ -64,28 +65,13 @@
     var top = yT + G + Math.max(0, room - span * k) * 0.5;
     return { C: A, s: k * M.s0, f: [fx, top - (Ts - Ay) * k] };
   }
-  function camDistrict() {
-    var W = window.innerWidth, H = window.innerHeight;
-    if (isD) { /* square B under the Orbit's own ring, at the ring's own scale (orbit ring 7.19 cells) */
-      var rs = root && (root.querySelector('.stage .ringsv circle') || root.querySelector('.stage .ringsv'));
-      if (rs) { var r = rect(rs); if (r.width > 20) return { C: B, s: (r.width / 2) / (7.19 * CELL), f: [r.left + r.width / 2, r.top + r.height / 2] }; }
-    }
-    var k = Math.min(W / 390, 1.4); return { C: B, s: 0.40 * k, f: [W / 2, H * 0.66] };
+  function camX(c) {
+    var k = c.s / M.s0, p = isoW(c.C[0], c.C[1]), tx = c.f[0] - p[0] * k, ty = c.f[1] - p[1] * k, pt = M.plinth.top, sx = tx + pt[0] * k, sy = ty + pt[1] * k, g = k / 0.8984;
+    return { k: k, tx: tx, ty: ty, bx: sx, by: sy, cam: 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')',
+      glow: 'translate(' + sx.toFixed(1) + 'px,' + (sy + 10 * g).toFixed(1) + 'px) scale(' + g.toFixed(4) + ') translate(-50%,-50%)',
+      up: 'translate(' + sx.toFixed(1) + 'px,' + (sy - 20 * g).toFixed(1) + 'px) scale(' + g.toFixed(4) + ') translate(-50%,-50%)' };
   }
-  function at(c) {
-    var k = c.s / M.s0, p = isoW(c.C[0], c.C[1]), tx = c.f[0] - p[0] * k, ty = c.f[1] - p[1] * k;
-    cam.style.transform = 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')';
-    cur = c;
-    /* the light pools follow Plinth A on screen */
-    var pt = M.plinth.top, sx = tx + pt[0] * k, sy = ty + pt[1] * k, g = k / 0.8984;
-    /* by transform only (was left / top / width / height: a layout and a repaint of two screen-blended pools on every
-       camera frame - the costliest part of a journey frame on a phone) */
-    glow.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + (sy + 10 * g).toFixed(1) + 'px) scale(' + g.toFixed(4) + ') translate(-50%,-50%)';
-    up.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + (sy - 20 * g).toFixed(1) + 'px) scale(' + g.toFixed(4) + ') translate(-50%,-50%)';
-    return { k: k, tx: tx, ty: ty };
-  }
-  function screenToWorld(x, y, t) { return [(x - t.tx) / t.k, (y - t.ty) / t.k]; }
-  function mix(c0, c1, e) { return { C: [lerp(c0.C[0], c1.C[0], e), lerp(c0.C[1], c1.C[1], e)], s: lerp(c0.s, c1.s, e), f: [lerp(c0.f[0], c1.f[0], e), lerp(c0.f[1], c1.f[1], e)] }; }
+  function at(c) { var X = camX(c); cam.style.transform = X.cam; glow.style.transform = X.glow; up.style.transform = X.up; cur = c; return X; }
 
   /* ---------------------------------------------------------------- the world */
   function img(src, cls, box, parent) {
@@ -98,26 +84,23 @@
     if (narrow) world.classList.add('w05-narrow');
     cam = el('div', 'w05-cam', world);
     var q = ver ? '?v=' + ver : '';
-    if (phone) {
-      var pd = M.phone_dusk, pn = M.phone_night;
-      dusk = img(BASE + 'world-phone-dusk.webp' + q, 'w05-dusk', [pd.x, pd.y, pd.w, pd.h], cam);
-      night = img(null, 'w05-night', [pn.x, pn.y, pn.w, pn.h], cam); night.dataset.src = BASE + 'world-phone-night.webp' + q;
-    } else {
-      dusk = img(BASE + 'world-dusk.svg' + q, 'w05-dusk', [0, 0, M.W, M.H], cam);
-      night = img(null, 'w05-night', [0, 0, M.W, M.H], cam); night.dataset.src = BASE + 'world-night.svg' + q;
-    }
-    if (nightNow) night.src = night.dataset.src;
-    /* MOVING TRAFFIC (owner, 2026-12-01 addendum; tools/w05_traffic.py): the generator's own low-poly vehicles driving
-       its own lanes, masked by every volume in front of their lane, so they pass behind buildings, never over them.
-       It sits on the dusk city (dimmed with it) and under the night city, so it goes with the Landing light. Desktop and
-       tablet only (a phone keeps the painted traffic in its raster); fetched once the Landing has painted; still under
-       reduced motion, the site's pause, Save-Data or a modest device (4 cores / 4 GB or fewer); off away from the Landing. */
-    if (!phone && M.traffic) {
-      traffic = el('div', 'w05-traffic'); cam.insertBefore(traffic, night);
+    /* ONE CITY LAYER (owner, 2026-12-01 final direction): the night city and its dusk -> night crossfade are retired; Landing
+       and Projects are the same city, dimmed further on Projects (w05.css) */
+    if (phone) { var pd = M.phone_dusk; dusk = img(BASE + 'world-phone-dusk.webp' + q, 'w05-dusk', [pd.x, pd.y, pd.w, pd.h], cam); }
+    else dusk = img(BASE + 'world-dusk.svg' + q, 'w05-dusk', [0, 0, M.W, M.H], cam);
+    /* LOGICAL TRAFFIC (owner, 2026-12-01 addendum: "lightweight, logical city traffic"; tools/w05_traffic.py, which
+       replaced 154 CSS-animated cars on every visible lane): 8 of the generator's own low-poly vehicles (6 on a phone or
+       a modest device) circle four blocks near the sculpture on fixed routes, right-hand, turning at the corners; the
+       corners are junctions with timed signals, so a car stops at a red and keeps its distance from the car ahead. The
+       one vector mask (every volume in front of a route cut out of it) keeps them behind the buildings. Driven by one
+       requestAnimationFrame loop at 30fps (trafficRun), it runs only on the Landing, with the tab visible and motion on;
+       under reduced motion or the site's pause the cars stand where they are. It sits on the city layer, dimmed with
+       it; independent of navigation, the sculpture and Projects. Phones too: their raster no longer paints traffic. */
+    if (M.traffic) {
+      traffic = el('div', 'w05-traffic', cam);
       var tb = M.traffic.box; traffic.style.left = tb[0] + 'px'; traffic.style.top = tb[1] + 'px'; traffic.style.width = tb[2] + 'px'; traffic.style.height = tb[3] + 'px';
-      var lite = false; try { lite = !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4); } catch (e) {}
-      if (lite) traffic.classList.add('w05-lite');
-      var tq = function () { fetch(BASE + 'traffic.svg' + q).then(function (r) { return r.text(); }).then(function (t) { traffic.innerHTML = t; trafficCull(); }).catch(function () {}); };
+      var tq = function () { Promise.all([fetch(BASE + 'traffic.svg' + q).then(function (r) { return r.text(); }), fetch(BASE + 'traffic.json' + q).then(function (r) { return r.json(); })])
+        .then(function (v) { traffic.innerHTML = v[0]; trafficStart(v[1]); }).catch(function () {}); };
       (window.requestIdleCallback || function (f) { return setTimeout(f, 1200); })(tq);
     }
     plinth = img(BASE + 'plinth.svg' + q, 'w05-plinth', M.plinth.box, cam);
@@ -126,16 +109,9 @@
        face, where the VFINAL sculpture stands: the contact point does not move. Its ring and markers come with it. */
     plinth.style.transformOrigin = (M.plinth.top[0] - M.plinth.box[0]).toFixed(1) + 'px ' + (M.plinth.top[1] - M.plinth.box[1]).toFixed(1) + 'px';
     plinth.style.transform = 'scale(' + (narrow ? PSN : 0.8) + ')'; /* phone and tablet: 72% (addendum: the base restrained further there) */
-    sculpt = el('div', 'w05-sculpt', cam);
-    var sb = M.sculpture.box; sculpt.style.left = sb[0] + 'px'; sculpt.style.top = sb[1] + 'px'; sculpt.style.width = sb[2] + 'px'; sculpt.style.height = sb[3] + 'px';
-    fetch(BASE + 'sculpture.svg' + q).then(function (r) { return r.text(); }).then(function (t) {
-      sculpt.innerHTML = t; var s = sculpt.querySelector('svg'); if (s) { s.setAttribute('width', sb[2]); s.setAttribute('height', sb[3]); s.style.overflow = 'visible'; }
-      sheets = [].slice.call(sculpt.querySelectorAll('.sheet'));
-    }).catch(function () {});
     /* THE LANDING STAGE: VFINAL's own sculpture (recovered from the VFINAL Landing board by tools/w05_vfinal.py: its twelve
-       sheet tracks, glaze, turn and ring, untouched) stands on Plinth A in the camera, so it belongs to the city. The
-       05W sheets above (sculpture.svg) are the journey's sheets: hidden at rest, they take over from the emblem as the
-       journey starts. Scale: the emblem's stack (a 180px sheet at the board's 0.4, ~102px across its diagonal) is
+       sheet tracks, glaze, turn and ring, untouched) stands on Plinth A in the camera, so it belongs to the city; its own
+       slabs become the Projects wheel (THE JOURNEY). Scale: the emblem's stack (a 180px sheet at the board's 0.4, ~102px across its diagonal) is
        sized to 48% of the 05W sculpture's width (owner, 2026-12-01 urgent addendum: smaller, for more air between the
        headline, the supporting type and the sculpture; was 62%). Presentation scale only - its geometry, forms, timing
        and easing are VFINAL's own. Its lowest sheet rests on the plinth's top face. */
@@ -146,29 +122,115 @@
     fetch(BASE + 'vfinal.html' + q).then(function (r) { return r.text(); }).then(function (t) { vb.innerHTML = t; vfEdge(); vfHold(); }).catch(function () {});
     wash = el('div', 'w05-wash', world); glow = el('div', 'w05-glow', world); up = el('div', 'w05-up', world);
     shade = el('div', 'w05-shade', world); floorG = el('div', 'w05-floor', world); haze = el('div', 'w05-haze', world);
-    nGrade = el('div', 'w05-night-grade', world); dGrade = el('div', 'w05-dgrade', world); grade = el('div', 'w05-grade', world);
+    dGrade = el('div', 'w05-dgrade', world); grade = el('div', 'w05-grade', world);
     document.body.insertBefore(world, document.body.firstChild);
   }
-  /* only the cars whose route crosses this view run (a car is a style and paint cost every frame wherever it is):
-     the view in world px, from the dusk city's placement; re-run on resize from the full set */
-  function trafficCull() {
-    if (!traffic || !dusk) return;
-    var g = traffic.querySelector('svg > g > g'); if (!g) return;
-    if (!traffic.__all) traffic.__all = [].slice.call(g.querySelectorAll('use'));
-    var d = dusk.getBoundingClientRect(); if (!d.width) return;
-    var k = M.W / d.width, v = [-d.left * k, -d.top * k, (innerWidth - d.left) * k, (innerHeight - d.top) * k];
-    traffic.__all.forEach(function (u) {
-      var r = (u.getAttribute('data-r') || '').split(' ').map(Number), on = r.length === 4 && r[2] > v[0] && r[0] < v[2] && r[3] > v[1] && r[1] < v[3];
-      if (on && !u.parentNode) g.appendChild(u); else if (!on && u.parentNode) u.parentNode.removeChild(u);
+  /* the traffic controller. A route is a block's inner lane (0.22 cell inside each street's centre line), its corners
+     rounded (radius .3 cell); a car's place on it is u, 0..the route's length. Each tick: the limit ahead is the nearer
+     of the stop line of a red junction (0.9 cell before its centre; a car already too close to stop goes on, as at an
+     amber) and 1.4 cells behind the car in front; the car accelerates to 1 cell/s and brakes to meet that limit.
+     Signals: one 8 s cycle, offset per junction (X green 3.6 s, all red .4 s, Y green 3.6 s, all red .4 s). */
+  var TR = null;
+  function trafficStart(j) {
+    var g = traffic.querySelector('#w05-cars'); if (!g || !j || !j.loops) return;
+    var lite = phone; try { lite = lite || !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4); } catch (e) {}
+    var IN = 0.22, CR = 0.3, SVGNS = 'http://www.w3.org/2000/svg';
+    var loops = j.loops.map(function (lp) {
+      var x0 = lp[0] + IN, y0 = lp[1] + IN, x1 = lp[2] - IN, y1 = lp[3] - IN, w = x1 - x0, h = y1 - y0;
+      var sides = [{ p: [x0, y0], d: [1, 0], L: w, j: lp[2] + ',' + lp[1], ax: 0 }, { p: [x1, y0], d: [0, 1], L: h, j: lp[2] + ',' + lp[3], ax: 1 },
+        { p: [x1, y1], d: [-1, 0], L: w, j: lp[0] + ',' + lp[3], ax: 0 }, { p: [x0, y1], d: [0, -1], L: h, j: lp[0] + ',' + lp[1], ax: 1 }];
+      var c = 0; sides.forEach(function (sd) { sd.c = c; c += sd.L; });
+      return { sides: sides, per: c, box: lp, on: true, cars: [] };
+    });
+    var cars = [];
+    j.cars.forEach(function (c, i) {
+      if (lite && c.loop >= 2 && i % 2) return;   /* 6 cars: the far two routes keep one each */
+      var u = document.createElementNS(SVGNS, 'use'); g.appendChild(u);
+      var car = { lp: loops[c.loop], u: c.u, v: 0, brk: -1, sym: c.sym, el: u, hd: -1, x: null };
+      car.lp.cars.push(car); cars.push(car);
+    });
+    loops.forEach(function (L) { L.cars.sort(function (a, b) { return a.u - b.u; }); });
+    TR = { j: j, loops: loops, cars: cars, t: 0, last: 0, raf: 0, CR: CR, IN: IN };
+    trafficView(); trafficDraw();
+    document.addEventListener('visibilitychange', trafficRun);
+    try { var mq = matchMedia('(prefers-reduced-motion: reduce)'); (mq.addEventListener ? mq.addEventListener('change', function () { RM = mq.matches; trafficRun(); }) : mq.addListener(function () { RM = mq.matches; trafficRun(); })); } catch (e) {}
+    new MutationObserver(trafficRun).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    trafficRun();
+  }
+  function trafficOn() { return TR && mode === 'landing' && !J && !document.hidden && !still(); }
+  function trafficRun() {
+    if (!TR) return;
+    if (!trafficOn()) { if (TR.raf) cancelAnimationFrame(TR.raf); TR.raf = 0; return; }
+    if (TR.raf) return;
+    TR.last = 0;
+    var frame = function (now) {
+      if (!trafficOn()) { TR.raf = 0; return; }
+      TR.raf = requestAnimationFrame(frame);
+      if (TR.last && now - TR.last < 31) return;   /* 30fps */
+      var dt = TR.last ? Math.min(0.1, (now - TR.last) / 1000) : 0; TR.last = now;
+      trafficStep(dt); trafficDraw();
+    };
+    TR.raf = requestAnimationFrame(frame);
+  }
+  function trafficSignal(key, ax) {
+    var off = TR.j.junctions[key] || 0, ph = ((TR.t + off) % TR.j.cycle + TR.j.cycle) % TR.j.cycle, gr = TR.j.green, half = TR.j.cycle / 2;
+    return ax === 0 ? ph < gr : (ph >= half && ph < half + gr);
+  }
+  function trafficStep(dt) {
+    if (!dt) return;
+    TR.t += dt;
+    var A = 1.6, V = TR.j.speed, gap = TR.j.gap, stopBack = TR.j.stopLine - TR.IN;
+    TR.loops.forEach(function (L) {
+      var n = L.cars.length, ahead = L.cars.map(function (c, i) {
+        var lim = Infinity;
+        if (n > 1) { var o = L.cars[(i + 1) % n]; lim = ((o.u - c.u) % L.per + L.per) % L.per - gap; }
+        /* the next junction: this side's end */
+        for (var k = 0; k < 4; k++) { var sd = L.sides[k]; if (c.u >= sd.c && c.u < sd.c + sd.L) break; }
+        sd = L.sides[k % 4];
+        var stop = sd.c + sd.L - stopBack, d = stop - c.u;
+        /* a red: a car that can still stop (or has begun to) stops at the line; one too close goes on, as at an amber */
+        var red = d >= 0 && !trafficSignal(sd.j, sd.ax);
+        if (red && (c.brk === k || d > c.v * c.v / (2 * A))) { lim = Math.min(lim, d); c.brk = k; } else c.brk = -1;
+        return Math.max(0, lim);
+      });
+      L.cars.forEach(function (c, i) {
+        var want = Math.min(V, Math.sqrt(2 * A * ahead[i]));
+        c.v = Math.max(0, Math.min(c.v + A * dt, want));
+        c.u = (c.u + Math.min(c.v * dt, ahead[i])) % L.per;
+      });
     });
   }
-  function loadNight() { if (night && !night.src && night.dataset.src) { night.src = night.dataset.src; try { night.decode().then(function () { night.classList.add('w05-ready'); }).catch(function () {}); } catch (e) {} } }
-  /* the night city is the only heavy asset a journey needs; fetched and decoded when the Landing has been idle a while
-     (not on Save-Data), it no longer costs the first journey a long decode frame (83ms at 1440) */
-  function nightIdle() { var sd = false; try { sd = !!(navigator.connection && navigator.connection.saveData); } catch (e) {} if (sd) return;
-    var f = function () { if (!document.getElementById('vf-loading')) loadNight(); else setTimeout(nightIdle, 2000); };
-    setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 4000 }); else f(); }, 2500); }
-
+  function trafficPos(L, u) {
+    for (var k = 0; k < 4; k++) if (u >= L.sides[k].c && u < L.sides[k].c + L.sides[k].L) break;
+    var sd = L.sides[k % 4], t = u - sd.c, R = TR.CR, prev = L.sides[(k + 3) % 4], nx = L.sides[(k + 1) % 4], a, b, phi;
+    if (t > sd.L - R) { a = sd; b = nx; phi = (t - (sd.L - R)) / (2 * R); }
+    else if (t < R) { a = prev; b = sd; phi = 0.5 + t / (2 * R); }
+    else return { X: sd.p[0] + sd.d[0] * t, Y: sd.p[1] + sd.d[1] * t, hd: k % 4 };
+    var E = b.p, cx = E[0] - a.d[0] * R + b.d[0] * R, cy = E[1] - a.d[1] * R + b.d[1] * R, q = phi * Math.PI / 2;
+    return { X: cx - b.d[0] * R * Math.cos(q) + a.d[0] * R * Math.sin(q), Y: cy - b.d[1] * R * Math.cos(q) + a.d[1] * R * Math.sin(q), hd: L.sides.indexOf(phi < 0.5 ? a : b) };
+  }
+  function trafficDraw() {
+    var j = TR.j, kx = j.KX * j.CELL, ky = j.KY * j.CELL;
+    TR.cars.forEach(function (c) {
+      if (!c.lp.on && c.x !== null) return;
+      var p = trafficPos(c.lp, c.u), x = kx * (p.X - p.Y), y = ky * (p.X + p.Y);
+      if (p.hd !== c.hd) { c.hd = p.hd; c.el.setAttribute('href', '#' + c.sym[p.hd]); }
+      if (c.x === null || Math.abs(x - c.x) > 0.05 || Math.abs(y - c.y) > 0.05) { c.x = x; c.y = y; c.el.setAttribute('transform', 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')'); }
+    });
+  }
+  /* only the routes in this view are drawn (a moved car repaints its part of the masked layer): the view in world px,
+     from the dusk city's placement; re-run on resize */
+  function trafficView() {
+    if (!TR || !dusk) return;
+    var d = dusk.getBoundingClientRect(); if (!d.width) return;
+    var wk = (phone ? M.phone_dusk.w : M.W) / d.width, ox = phone ? M.phone_dusk.x : 0, oy = phone ? M.phone_dusk.y : 0;
+    var v = [ox - d.left * wk, oy - d.top * wk, ox + (innerWidth - d.left) * wk, oy + (innerHeight - d.top) * wk], j = TR.j, s = j.s;
+    TR.loops.forEach(function (L) {
+      var b = L.box, xs = [], ys = [];
+      [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].forEach(function (c) { xs.push((j.O[0] + j.KX * j.CELL * (c[0] - c[1])) * s); ys.push((j.O[1] + j.KY * j.CELL * (c[0] + c[1])) * s); });
+      L.on = Math.max.apply(0, xs) + 30 > v[0] && Math.min.apply(0, xs) - 30 < v[2] && Math.max.apply(0, ys) + 30 > v[1] && Math.min.apply(0, ys) - 50 < v[3];
+    });
+  }
   /* ---------------------------------------------------------------- the Landing composition (from the board's own nodes) */
   var heroParts = {};
   function buildHero() {
@@ -314,7 +376,7 @@
          Landing; the same reverse journey as Back */
       var face = root.querySelector('img.vf-me'), intro = el('a', 'w05-intro', document.body); intro.href = '/';
       intro.innerHTML = '<span aria-hidden="true">←</span> Introduction' + (face ? '<img src="' + face.getAttribute('src') + '" alt="" width="40" height="40" decoding="async">' : '');
-      intro.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go('landing', true); });
+      intro.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go('landing'); });
     }
     [].forEach.call(root.querySelectorAll('a[href]'), function (a) { var h = a.getAttribute('href'); if (/^(\.\/)?#\/projects$|^\.\/#projects$|^#projects$/.test(h) && !a.closest('.w05-seg')) projectsLink(a); });
   }
@@ -476,11 +538,14 @@
 
   /* ---------------------------------------------------------------- modes and the camera travel */
   function setMode(m) {
-    mode = m; H5().setAttribute('data-w05', m);
-    if (m === 'projects') loadNight();
+    mode = m; H5().setAttribute('data-w05', m); trafficRun();
     document.title = m === 'projects' ? 'Projects · Sarthak Sahoo, Product Designer' : 'Sarthak Sahoo, Product Designer';
   }
-  function rest() { at(mode === 'projects' ? camDistrict() : camLanding()); vfEdge(); }
+  function rest() {
+    if (isD && mode === 'projects') { at(camLanding()); vfEdge(); jRest(); return; } /* Projects at rest: the journey held at its end */
+    if (!isD && mode === 'projects') { mMeasure(false); at(camPm()); vfEdge(); return; } /* phones and tablets: the Landing camera moved on y (MOBILE) */
+    at(camLanding()); vfEdge();
+  }
   /* M-18 on the VFINAL sheets: the authored tracks draw each border as var(--bw) divided by the sheet's own scale, so
      --bw sets one on-screen weight for every state; it is chosen so that weight is 0.9px (0.7px on phones) through the
      board's 0.4, the stage scale and the camera */
@@ -511,7 +576,6 @@
     if (!on && veil) { veil.remove(); veil = null; }
     if (host) { if (on) host.setAttribute('inert', ''); else host.removeAttribute('inert'); }
   }
-  function skip() { if (travelling) travelling.skip = true; }
   function onKey(e) { if (travelling && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); skip(); } }
   function focusHeading() {
     /* phones: the gallery's own title (it was the first project's heading, off screen at 320) */
@@ -523,289 +587,230 @@
   /* reduced motion / skip: a 200ms crossfade to the destination at rest, no camera, no morph */
   function crossfade(to, done) {
     grade.style.transition = 'opacity .1s linear'; grade.style.opacity = '1';
-    setTimeout(function () { setMode(to); window.scrollTo(0, 0); rest(); resetSheets(); grade.style.opacity = '0'; setTimeout(function () { grade.style.transition = ''; if (done) done(); }, 110); }, 100);
+    setTimeout(function () { setMode(to); window.scrollTo(0, 0); rest(); grade.style.opacity = '0'; setTimeout(function () { grade.style.transition = ''; if (done) done(); }, 110); }, 100);
   }
-  function resetSheets() { sheets.forEach(function (s) { s.style.transform = ''; s.style.opacity = ''; }); if (sculpt) sculpt.style.opacity = ''; if (vfEmb) { vfEmb.el.style.opacity = ''; vfEmb.el.style.visibility = ''; } }
-  function boardParts() {
-    var q = function (s) { return [].slice.call(root.querySelectorAll(s)); };
-    /* the stage fades as one layer (Plinth B rising); the artwork inside it resolves after it */
-    return { stage: q('.stage'),
-      art: q('.stage > .art:not([hidden]), .stage .orbs, .stage .pg, .stage .r6nav'),
-      ui: [q('.pns'), q('.lc .lab, .lc .chips, .lc .r4f, .lc .idx, .lc .n9more'), q('.w05-ptitle, .w05-rail'), q('header.hd nav > a')],
-      gal: q('.w05-gtitle, .mnav, .closing'), /* the header name stays (design review: it hard-cut out and back) */
-      /* the narrow gallery fades by opacity only (its figures carry the board's own transforms): chapter 01's Glass
-         Plinth is the square base the sheets form round, so it rises with the formation; everything else waits */
-      galO: q('.vf-gal > .vf-ch:not(:first-child), .vf-gal > .vf-ch:first-child > :not(.vf-fig), .vf-gal > .vf-ch:first-child > .vf-fig > :not(.w05-cplinth)'),
-      base: q('.vf-gal > .vf-ch:first-child .w05-cplinth') };
-  }
-  function style(list, o, ty) { list.forEach(function (e) { e.style.opacity = o; e.style.transform = ty ? 'translateY(' + ty + 'px)' : ''; }); }
-  function clearStyle(p) { [].concat(p.stage, p.art, p.gal).concat.apply([], p.ui).forEach(function (e) { e.style.opacity = ''; e.style.transform = ''; e.style.transformOrigin = ''; }); p.ui.forEach(function (l) { style(l, '', 0); });
-    [].concat(p.galO || [], p.base || []).forEach(function (e) { e.style.opacity = ''; e.style.filter = ''; }); }
-
-  /* ================================================================ THE JOURNEY: one timeline, one progress value
-     (owner, 2026-12-01: "scrolling should feel like directly manipulating the spatial world"; replaces the timed,
-     threshold-triggered travel() and its separate return choreography).
-     STATE. One journey object J and one number, J.p: 0 is the settled Landing, 1 the settled Projects. Every part of the
-     scene - camera, light, the 05W sheets' release / flight / ring / merge, Plinth B, the Orbit's stage, artwork, page
-     title, UI, the narrow gallery - is a pure function of p: pose(p) samples the approved forward timeline (M-01/M-02,
-     storyboards C desktop and mobile) at t = p x 2360ms. Going back is the same timeline played backwards, so every
-     state is reachable from either side, deterministic and reversible.
-     INPUTS write to it, nothing else does:
-       scrub  - wheel / trackpad (deltaY normalised to px, 1.25 viewport heights per journey) and touch drag (0.85
-                heights) move a target J.pt; p follows it with light smoothing (18% per frame) so a fast flick runs
-                ahead and a slow scroll creeps; when input stops, p stops. Direction can change at any moment.
-                Touch release settles to the nearer end (or the end the finger was flicking toward).
-       intent - View Projects, the header name, "Introduction", Back / Forward and PageDown / ArrowDown animate p from
-                wherever it is to 0 or 1 (forward at the timeline's own speed, back 1.43x as the old return did).
-     ROUTE. /projects or / is committed once, when p settles at 1 or 0 - never per scroll event; Back / Forward set the
-     goal without adding an entry. BOUNDARY. The wheel is owned only on the Landing, during a journey, and at the very
-     top of desktop Projects for a fresh upward gesture (a gesture that ended a journey is swallowed on arrival, so
-     trackpad momentum never scrolls the page or bounces back). Everywhere else - the gallery, the Orbit page below its
-     top, case studies, About - scrolling is the browser's own. Touch reverses from the top of the phone gallery with a
-     deliberate pull (overscroll is contained there, so it is never the browser's refresh). VFINAL. The Landing stage's
-     emblem is paused at its current state the moment a journey opens and resumes from there once the Landing is fully
-     settled again; reduced motion (or the site's pause) keeps the non-cinematic crossfade. */
-  /* THE GEOMETRIC SEQUENCE (owner, 2026-12-01 critical addendum; replaces the 2360ms timeline whose last sheets merged
-     onto the artwork while it was already resolving). One timeline, ms:
-       0-420      DEPARTURE   the copy leaves; VFINAL's emblem hands its stack to the journey sheets (same place, size)
-       420-700                the stack lifts and fans
-       430-1700   CAMERA      square A -> square B, dusk -> night, Plinth B and its ring rise (1250-1650)
-       700-1700   FORMATION   all twelve sheets arc to evenly spaced places around the square base, each turning in the
-                              ground plane to face round the ring, and decelerate to a stop
-       1700-2700  HOLD        the completed radial arrangement stands still (nothing moves)
-       2700-3300  REVEAL      the sheets give way as the artwork resolves (2700-3000), then the title and description,
-                              the index, the page title and rail, the navigation (from 2820, 80ms apart)
-     A click (View Projects, Projects in any navigation, Back / Forward) plays it in real time, hold included; scroll and
-     touch scrub the same p, and a forward scrub cannot pass the hold until the formation has stood for 700ms. */
-  var DUR = 3300, BACK = DUR / 2000, LAND = 1700 / DUR, HOLD = 2700 / DUR, J = null, arrived = 0, raf = 0;
+  /* ================================================================ THE JOURNEY: one sculpture, one base, one horizontal move
+     (owner, 2026-12-01 final direction; the approved design is Figma 873:207617, sections 02-05; replaces the diagonal
+     camera, the district camera and Plinth B, the 05W journey sheets, the dusk -> night crossfade, the scroll-scrubbed
+     progress and the 1 s hold).
+     THE CAMERA moves on x only: the Projects camera is the Landing camera (same scale, same y) shifted so the base's top
+     face lands on the horizontal centre (1440 -> 376 px; 1920 -> 501; 2560 -> 669). THE BASE is Plinth A, the only base:
+     0.8 -> 1.0 about its top face. THE WHEEL is VFINAL itself: its own twelve slabs (its CSS cycle paused where it is,
+     never removed) animate from their live transforms into the radial wheel round the same base, through one lifted,
+     fanned key; the sculpture's own view tilts to the city's isometric angle (rotateX -14 -> -35.26deg), turns to the
+     nearest 45deg and flattens its perspective (1400 -> 12000px), and its own ring scales out to the wheel's ring.
+     ONE TIMELINE (1150 ms): every part is a Web Animation with the same end time, built once; forward plays them, Back
+     plays them in reverse from wherever they are, a click / Esc / Enter finishes them. Projects at rest IS that set of
+     animations held at its end (a direct /projects visit builds it and finishes it), so a journey back is always the
+     exact reverse; when the Landing is reached they are cancelled and VFINAL's own cycle resumes from where it paused.
+       0-250     the Landing copy out          100-1000  camera x, light (city 0.42 -> 0.30), copy shade -> side shades
+       150-1000  VFINAL's slabs -> the wheel   300-1000  the base 0.8 -> 1.0
+       850-1100  the artifact in               900-1150  the header (one element, up into its Projects place) and the UI in
+     Phones and tablets (and reduced motion, the site's pause): the 200 ms crossfade, no camera, no wheel. */
+  var DUR = 1150, J = null, arrived = 0, DUSK_P = 0.30;
   function vfPause(on) { if (!vfEmb || document.getElementById('vf-loading')) return;
-    (vfEmb.el.getAnimations ? vfEmb.el.getAnimations({ subtree: true }) : []).forEach(function (a) { if (on) a.pause(); else a.play(); }); }
-  function jOpen() {
-    if (J) return J;
-    var from = mode; loadNight(); vfPause(true);
-    if (view === 'grid') setView('orbit'); /* the journey leaves from (and arrives at) the Orbit */
-    /* measure the destination while still hidden: the board is laid out in every mode */
-    H5().setAttribute('data-w05', 'travel'); window.scrollTo(0, 0);
-    var P = boardParts(); clearStyle(P);
-    var cL = camLanding(), cD = camDistrict();
-    var tf = (function () { var k = cD.s / M.s0, p = isoW(cD.C[0], cD.C[1]); return { k: k, tx: cD.f[0] - p[0] * k, ty: cD.f[1] - p[1] * k }; })();
-    var orbs = [].filter.call(root.querySelectorAll('.stage .orbs .orb, .stage > .art:not([hidden])'), function (e) { var r = rect(e); return r.width > 4 && r.height > 4; });
-    if (!orbs.length) { var g0 = root.querySelector('.vf-gal .vf-fig'); if (g0) orbs = [g0]; }
-    var targets = orbs.map(function (e) { var r = rect(e); return screenToWorld(r.left + r.width / 2, r.top + r.height / 2, tf); });
-    /* the Orbit ring in world px of the district camera (desktop): its centre and its two iso semi-axes */
-    var ring = null, rc = root.querySelector('.stage .ringsv circle'), rr = rc && rect(rc);
-    if (rr && rr.width > 20) ring = { c: screenToWorld(rr.left + rr.width / 2, rr.top + rr.height / 2, tf), rx: rr.width / 2 / tf.k, ry: rr.height / 2 / tf.k };
-    var sb = M.sculpture.box, sbc = [sb[0] + sb[2] / 2, sb[1] + sb[3] / 2];
-    var homes = sheets.map(function (s) { var b = s.getBBox(); return [b.x + b.width / 2, b.y + b.height / 2]; }); /* the sculpture's viewBox is in world px */
-    /* the active slab: the Orbit's front artwork (or the first gallery figure) */
-    var act = root.querySelector('.stage > .art:not([hidden])'), ar = act && rect(act);
-    var front = (ar && ar.width > 4) ? screenToWorld(ar.left + ar.width / 2, ar.top + ar.height / 2, tf) : (targets[0] || sbc);
-    /* the narrow gallery's figure is fixed on the screen, not in the city: the sheets converge on its screen position
-       through the moving camera (storyboard M06: at 80% of the path they are already gathering into chapter 01's figure) */
-    var gf = !ring && root.querySelector('.vf-gal .vf-fig .art'), gr = gf && rect(gf), frontScr = gr && gr.width ? [gr.left + gr.width / 2, gr.top + gr.height / 2] : null;
-    /* the narrow gallery's square base is chapter 01's compact Glass Plinth: the sheets form their ring around its top
-       face, fixed on the screen like the figure */
-    var gp = !ring && root.querySelector('.vf-gal .vf-fig .w05-cplinth'), gpr = gp && rect(gp), sring = null;
-    if (!ring && (gpr && gpr.width || frontScr)) { var cx = gpr && gpr.width ? gpr.left + gpr.width / 2 : frontScr[0], cy = gpr && gpr.width ? gpr.top + gpr.height * 0.62 : frontScr[1];
-      /* on the ground round the plinth's footing, wide enough that the front of the ring clears the base */
-      var rx = Math.min(window.innerWidth * 0.385, 200); /* was 0.46W / 230: the outer sheets ran 15px off a 390 screen */ sring = { c: [cx, cy], rx: rx, ry: rx * 0.5774 }; }
-    /* THE ORBIT IS ANCHORED TO SQUARE B: the board's stage (Plinth B, ring, nodes, artwork) is laid out where it rests
-       under the district camera and is carried by the same camera, moved and scaled about its resting point */
-    var pB = isoW(cD.C[0], cD.C[1]), anch = [];
-    P.stage.forEach(function (e) { var r = rect(e), z = e.offsetWidth ? r.width / e.offsetWidth : 1; if (!r.width) return;
-      e.style.transformOrigin = ((cD.f[0] - r.left) / z).toFixed(1) + 'px ' + ((cD.f[1] - r.top) / z).toFixed(1) + 'px'; anch.push({ e: e, z: z }); });
-    J = travelling = { from: from, p: from === 'projects' ? 1 : 0, pt: null, goal: null, P: P, cL: cL, cD: cD, tf: tf, ring: ring, homes: homes,
-      sbc: sbc, front: front, frontScr: frontScr, sring: sring, anch: anch, pB: pB, skip: false, last: 0, landAt: 0, touch: false };
-    /* phone: the stack's start is held where it stood on screen under the Landing camera (pose), so the city pans away
-       beneath the lifting sheets instead of carrying them off the left edge (design review 2026-12-01: all twelve went
-       off screen at p 0.25-0.40, to -157px, and flew back in) */
-    if (sring) { var t0 = at(cL); J.tL = { tx: t0.tx, ty: t0.ty, k: t0.k }; }
-    J.pt = J.p; pose(J.p);
-    return J;
+    (vfEmb.el.getAnimations ? vfEmb.el.getAnimations({ subtree: true }) : []).forEach(function (a) { if (a.__w05) return; if (on) a.pause(); else a.play(); }); }
+  function camP() { var c = camLanding(); if (narrow) return c; var X = camX(c); return { C: c.C, s: c.s, f: [c.f[0] - (X.bx - innerWidth / 2), c.f[1]] }; }
+  function turnDeg(turn) { var m = new DOMMatrix(getComputedStyle(turn).transform); return Math.round(Math.atan2(-m.m13, m.m11) * 1800 / Math.PI) / 10; }
+  /* the wheel's radius, world px: 353 (317 px at 1440), capped so its outermost slab stays 24 px clear of the index and
+     of the information column */
+  function wheelR(k) { var R = 353, lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns');
+    if (lc && pn && rect(pn).width) { var room = Math.min(rect(pn).left - innerWidth / 2, innerWidth / 2 - rect(lc).right) - 54; if (room > 40) R = Math.min(R, room / k); }
+    return R; }
+  /* the featured artifact stands on the base: the board's own .art (its live frames are never moved out of the board),
+     placed by four CSS variables - box 360 x 420 px at 1440 (x k / 0.8983), contain, bottom-centre on the base's top face,
+     its top never above the header + 24 px; the board's per-project sizing is overruled in w05.css */
+  function placeArt() {
+    if (!isD) return; var st = root.querySelector('.stage'); if (!st) return;
+    var X = camX(camP()), k = X.k, sr = rect(st), z = st.offsetWidth ? sr.width / st.offsetWidth : 1, hd = root.querySelector('header.hd');
+    var ceil = (hd ? rect(hd).top + 48 * (root.__vfz || 0.5625) / 0.5625 : 48) + 24, mw = 360 / 0.8983 * k, mh = Math.min(420 / 0.8983 * k, X.by + 2 - ceil);
+    var put = function (a, dx, dy) {
+      var w0 = parseFloat(a.style.width) || a.offsetWidth, h0 = parseFloat(a.style.height) || a.offsetHeight; if (!w0 || !h0) return;
+      var w = mw, h = w * h0 / w0; if (h > mh) { h = mh; w = h * w0 / h0; }
+      a.style.setProperty('--w05-as', (w / (w0 * z)).toFixed(4));
+      a.style.setProperty('--w05-al', ((X.bx - sr.left) / z - w0 / 2 + dx).toFixed(1) + 'px');
+      a.style.setProperty('--w05-at', ((X.by + 2 - h / 2 - sr.top) / z - h0 / 2 + dy).toFixed(1) + 'px');
+    };
+    /* each artwork's box sits in the board with its own offset (its own margins and classes): the shown one is measured
+       after placing and corrected, so its foot is exactly on the base (re-run when the selection changes) */
+    [].forEach.call(st.querySelectorAll(':scope > .art'), function (a) { put(a, 0, 0);
+      if (!a.hidden) { var r = rect(a); if (r.width) put(a, (X.bx - (r.left + r.width / 2)) / z, (X.by + 2 - r.bottom) / z); } });
+    if (!st.__w05mo) { st.__w05mo = new MutationObserver(function () { if (mode === 'projects' && !(J && J.running)) placeArt(); });
+      st.__w05mo.observe(st, { subtree: false, childList: false, attributes: true, attributeFilter: ['hidden'], attributeOldValue: false }); [].forEach.call(st.querySelectorAll(':scope > .art'), function (a) { st.__w05mo.observe(a, { attributes: true, attributeFilter: ['hidden'] }); }); }
   }
-  /* an in-plane rotation of a sheet lying in the iso ground plane: M R M^-1 with M the iso projection, so a sheet turns
-     about its own centre on the ground instead of spinning flat on the screen */
-  function isoRot(th) { var c = Math.cos(th), s = Math.sin(th); return [c, s * KY / KX, -s * KX / KY, c]; } /* CSS matrix(a, b, c, d) */
-  function pose(p) {
-    var t = p * DUR, P = J.P, ring = J.ring, front = J.front;
-    var tn = at(mix(J.cL, J.cD, ease(seg(t, 430, 1700))));
-    var d = [tn.tx + J.pB[0] * tn.k - J.cD.f[0], tn.ty + J.pB[1] * tn.k - J.cD.f[1]], sk = tn.k / J.tf.k;
-    J.anch.forEach(function (a) { a.e.style.transform = 'translate(' + (d[0] / a.z).toFixed(1) + 'px,' + (d[1] / a.z).toFixed(1) + 'px) scale(' + sk.toFixed(4) + ')'; });
-    /* DEPARTURE: the copy exits 120-420 (stagger 40, up 12px, ease-in) */
-    [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean).forEach(function (n, i) {
-      var u = seg(t, 120 + i * 40, 420 + i * 40); n.style.opacity = (1 - u).toFixed(3); n.style.translate = '0 ' + (-12 * u * u).toFixed(1) + 'px';
-      n.style.visibility = u >= 1 ? 'hidden' : ''; }); /* gone: out of rendering (the headline's shimmer repainted every frame under 0 opacity) */
-    /* VFINAL's emblem (paused where it was) hands its stack to the journey sheets in the same place */
-    var hv = seg(t, 120, 420); if (vfEmb) { vfEmb.el.style.opacity = (1 - hv).toFixed(3); vfEmb.el.style.visibility = hv >= 1 ? 'hidden' : ''; } /* handed over: out of rendering (its layers held ~90 MB) */ if (sculpt) sculpt.style.opacity = hv.toFixed(3);
-    /* light: dusk -> night with the camera, complete when the formation lands */
-    var l = seg(t, 700, 1700);
-    night.style.opacity = (l * NITE).toFixed(3); dusk.style.opacity = (DUSK * (1 - l * 0.85)).toFixed(3); if (traffic) traffic.style.opacity = (1 - l).toFixed(3); nGrade.style.opacity = l.toFixed(3); dGrade.style.opacity = l.toFixed(3);
-    var w = 1 - seg(t, 600, 1300); wash.style.opacity = (0.08 * w).toFixed(3); glow.style.opacity = (0.14 * w).toFixed(3); up.style.opacity = (0.26 * w).toFixed(3);
-    shade.style.opacity = (1 - l).toFixed(3); haze.style.opacity = (1 - l).toFixed(3);
-    plinth.style.opacity = (1 - seg(t, 1100, 1700) * 0.6).toFixed(3);
-    /* FORMATION: release 420-700 (the stack lifts and fans), then 700-1700 every sheet arcs over the blocks to its own
-       place on the ring round the square base - evenly spaced, 30deg apart - shrinking to its ring size and turning in
-       the ground plane by its place's angle; the cubic in-out ease brings each to a dead stop at 1700. They hold until
-       the artwork resolves (2700-2950). */
-    var rel = easeOut(seg(t, 420, 700)), fly = ease(seg(t, 700, 1700)), gone = seg(t, 2700, 2950);
-    var sr = J.sring, rc = null, rx = 0, ry = 0, rs = ring ? 0.46 : 0.5;
-    if (ring) { rc = ring.c; rx = ring.rx; ry = ring.ry; }
-    else if (sr) { rc = screenToWorld(sr.c[0], sr.c[1], tn); rx = sr.rx / tn.k; ry = sr.ry / tn.k; }
-    /* the journey sheets were drawn for VFINAL at 62% of the sculpture's width; they start at the emblem's present
-       presentation scale (48%, phone and tablet 40%), about the plinth's top face, so the hand-over does not jump */
-    var n = sheets.length, f0 = vfEmb ? vfEmb.f / 0.62 : 1, pt = M.plinth.top;
-    sheets.forEach(function (s, i) {
-      var h = J.homes[i] || J.sbc, a = Math.PI / 2 + (i / n) * Math.PI * 2, hs = [pt[0] + (h[0] - pt[0]) * f0, pt[1] + (h[1] - pt[1]) * f0];
-      var r0 = [hs[0] + (i - (n - 1) / 2) * 5 * f0 * rel, hs[1] - (i * 7 + 10) * f0 * rel];
-      if (sr && J.tL) r0 = screenToWorld(J.tL.tx + r0[0] * J.tL.k, J.tL.ty + r0[1] * J.tL.k, tn);
-      var rp = rc ? [rc[0] + Math.cos(a) * rx, rc[1] + Math.sin(a) * ry] : front;
-      var mid = [(r0[0] + rp[0]) / 2, Math.min(r0[1], rp[1]) - 160], u = fly, v = 1 - u;
-      var x = v * v * r0[0] + 2 * v * u * mid[0] + u * u * rp[0], y = v * v * r0[1] + 2 * v * u * mid[1] + u * u * rp[1];
-      var sc = f0 + (rs - f0) * u, m = isoRot((a - Math.PI / 2) * u);
-      s.style.transform = 'translate(' + (x - h[0]).toFixed(1) + 'px,' + (y - h[1]).toFixed(1) + 'px) matrix(' + (m[0] * sc).toFixed(4) + ',' + (m[1] * sc).toFixed(4) + ',' + (m[2] * sc).toFixed(4) + ',' + (m[3] * sc).toFixed(4) + ',0,0)';
-      s.style.opacity = (1 - gone).toFixed(3);
-    });
-    /* Plinth B and its ring rise under the arriving sheets; the work is revealed only after the hold */
-    var pb = easeOut(seg(t, 1250, 1650)); P.stage.forEach(function (e) { e.style.opacity = pb.toFixed(3); });
-    style(P.art, easeOut(seg(t, 2700, 3000)).toFixed(3), 0);
-    P.ui.forEach(function (l2, i) { var u = easeOut(seg(t, 2820 + i * 80, 3120 + i * 80)); style(l2, u.toFixed(3), (8 * (1 - u)).toFixed(1)); });
-    var gu = easeOut(seg(t, 2700, 3200)); style(P.gal, gu.toFixed(3), (8 * (1 - gu)).toFixed(1));
-    /* filter: opacity(), not opacity: the board's own artwork entrance animates opacity, and an animation outranks an inline style */
-    P.galO.forEach(function (e) { e.style.filter = gu > 0.999 ? '' : 'opacity(' + gu.toFixed(3) + ')'; }); P.base.forEach(function (e) { e.style.opacity = pb.toFixed(3); });
+  function heroList() { return [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean); }
+  function uiList() { return [].slice.call(root.querySelectorAll('.pns, .lc, .w05-ptitle, header.hd nav > a, header.hd .w05-book')).concat([].slice.call(document.querySelectorAll('.w05-intro'))); }
+  function jBuild() {
+    var e = vfEmb && vfEmb.el, jg = e && e.querySelector('.jg'), turn = e && e.querySelector('.turn'), ldc = e && e.querySelector('.ldc'), orb = e && e.querySelector('.orb'), omy = e && e.querySelector('.omy');
+    var slabs = e ? [].slice.call(e.querySelectorAll('.turn > .slab')) : [], n = slabs.length;
+    /* measured in the Landing layout, then the destination's (the header is one element in two places) */
+    var mode0 = H5().getAttribute('data-w05'); H5().setAttribute('data-w05', 'landing');
+    var hd = root.querySelector('header.hd'), wm = hd && hd.querySelector('a.idn'), gy = function () { if (!wm) return 0; var r = document.createRange(); r.selectNodeContents(wm); return r.getBoundingClientRect().top; };
+    var h0 = gy(), m0 = slabs.map(function (s) { var t = getComputedStyle(s).transform; return t === 'none' ? s.style.transform : t; }), th0 = turn ? turnDeg(turn) : 0;
+    H5().setAttribute('data-w05', 'travel'); placeArt();
+    var hdy = hd ? (h0 - gy()) / (rect(root).width / root.offsetWidth || 1) : 0; H5().setAttribute('data-w05', mode0); /* the wordmark's own glyphs, Landing -> Projects, in board px: the header is one element, moved by translate */
+    var L = camX(camLanding()), P = camX(camP()), k = L.k, VS = vfEmb ? vfEmb.s : 1, R = wheelR(k) / (0.4 * VS), th1 = 45 + 90 * Math.round((th0 - 45) / 90), E = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.2,.7,.2,1)';
+    var list = [], o = function (el, kf, delay, dur, ease) { if (!el) return; var a = el.animate(kf, { delay: delay, duration: dur, endDelay: DUR - delay - dur, easing: ease || E, fill: 'both' }); a.__w05 = 1; a.pause(); list.push(a); return a; };
+    o(cam, [{ transform: L.cam }, { transform: P.cam }], 100, 900); /* first: the timeline's clock */
+    o(glow, [{ transform: L.glow }, { transform: P.glow }], 100, 900); o(up, [{ transform: L.up }, { transform: P.up }], 100, 900);
+    o(dusk, [{ opacity: DUSK }, { opacity: DUSK_P }], 100, 900); o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 900); o(dGrade, [{ opacity: 0 }, { opacity: 1 }], 100, 900);
+    if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 400);
+    o(plinth, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700);
+    if (jg) {
+      var os = (2 * R / 470).toFixed(3);
+      o(jg, [{ transform: 'scale(0.4) rotateX(-14deg)' }, { transform: 'scale(0.4) rotateX(-35.264deg)' }], 150, 850);
+      o(turn, [{ transform: 'rotateY(' + th0 + 'deg)' }, { transform: 'rotateY(' + th1 + 'deg)' }], 150, 850);
+      o(ldc, [{ perspective: '1400px' }, { perspective: '12000px' }], 150, 850);
+      o(orb, [{ transform: 'translateY(160px) rotateX(90deg)' }, { transform: 'translateY(150px) rotateX(90deg) scale(' + os + ')' }], 150, 850);
+      o(omy, [{ transform: 'translateY(160px) rotateY(315deg)' }, { transform: 'translateY(150px) rotateY(315deg) scale(' + os + ')' }], 150, 850);
+      slabs.forEach(function (s, i) { var a = (90 + i * 360 / n) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), rot = -(i * 360 / n);
+        o(s, [{ transform: m0[i], opacity: 1, offset: 0 },
+              { transform: 'translate3d(' + (R * 0.45 * ca).toFixed(1) + 'px,' + (-40 - i * 6) + 'px,' + (R * 0.45 * sa).toFixed(1) + 'px) rotateY(' + (rot * 0.5).toFixed(1) + 'deg) rotateX(90deg) scale(0.62)', opacity: 1, offset: 0.42 },
+              { transform: 'translate3d(' + (R * ca).toFixed(1) + 'px,150px,' + (R * sa).toFixed(1) + 'px) rotateY(' + rot.toFixed(1) + 'deg) rotateX(90deg) scale(0.45)', opacity: 0.7, offset: 1 }], 150, 850); });
+    }
+    heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 250, 'ease-in'); });
+    if (hd && Math.abs(hdy) > 0.5) o(hd, [{ translate: '0 ' + hdy.toFixed(1) + 'px' }, { translate: '0 0' }], 900, 250, EO);
+    o(root.querySelector('.stage'), [{ opacity: 0 }, { opacity: 1 }], 850, 250, EO);
+    uiList().forEach(function (u) { o(u, [{ opacity: 0 }, { opacity: 1 }], 900, 250, EO); });
+    return list;
   }
-  function jClose(end) {
-    var to = end ? 'projects' : 'landing', P = J.P, pop = J.pop, user = J.goal !== null;
-    [night, dusk, nGrade, dGrade, wash, glow, up, shade, haze, plinth].concat(traffic ? [traffic] : []).forEach(function (n) { n.style.opacity = ''; });
-    [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean).forEach(function (n) { n.style.opacity = ''; n.style.translate = ''; n.style.visibility = ''; });
-    clearStyle(P); resetSheets(); J = travelling = null; arrived = performance.now();
-    document.removeEventListener('keydown', onKey, true); lock(false);
-    setMode(to); rest();
-    /* the route is committed once, at the settled state (Back / Forward already moved it) */
-    /* a journey that W05.projectsNav started stands in for the Landing it passed through: Back returns to the case study
-       or About the visitor chose Projects on (design review 2026-12-01; was Landing, then a second Back) */
-    if (!pop) { if (end && !W05.isProjects()) { try { sessionStorage.setItem('w05-from', 'landing'); } catch (e) {} history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; }
-      else if (!end && location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
-    if (!end) vfPause(false); /* VFINAL resumes only on the fully settled Landing */
+  /* ================================================================ MOBILE: ONE VERTICAL MOVE (owner, 2026-12-01 addendum
+     "Mobile Camera Shift & Y-Axis Midpoint Alignment"; Figma 873:207617 §06, card M; replaces the 200 ms crossfade as the
+     phone and tablet journey). Desktop keeps its horizontal move; here the camera moves on y only: the Landing camera, its
+     x and scale unchanged, shifted by mDy so the one base, with VFINAL on it, rises to where the first project stands.
+     The focal composition (the first artwork, its top to its base's bottom) is centred in the usable viewport, from the
+     header's bottom to the visual viewport's bottom less the bottom safe area, never above the Projects title + 16 px
+     (--w05-g1 on the first chapter). One clock, 700 ms: the copy out (0-200), the camera (100-600), VFINAL out (200-400),
+     the Projects title and the chapters on screen in (400-650; the rest of the gallery is below the fold and is not
+     faded: no page-sized layer, Felix), the Landing base out (450-700) as the first figure's compact base comes in at the
+     same top face. Then native scrolling, at once. Back at the top of the gallery plays the same clock reversed; deeper
+     in, and under reduced motion, the 200 ms crossfade. A toolbar show / hide (height only) never re-measures. */
+  var MDUR = 700, mDy = 0, mW = 0;
+  function sab() { var q = el('div', '', document.body); q.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; var h = q.offsetHeight; q.remove(); return h; }
+  function mFirst() { var c = root.querySelector('.vf-gal > .vf-ch'); return c ? { ch: c, art: c.querySelector('.vf-fig .art'), cp: c.querySelector('.w05-cplinth') } : null; }
+  function mMeasure(force) { /* in the Projects layout (projects or travel) */
+    var f = mFirst(), gt = root.querySelector('.w05-gtitle'), tr = root.querySelector('header.top .tr') || root.querySelector('header.top'); if (!f || !f.art || !gt) return;
+    var sy = window.scrollY;
+    if (force || innerWidth !== mW) {
+      mW = innerWidth; galleryPlinths();
+      var cur = parseFloat(root.style.getPropertyValue('--w05-g1')) || 0, a = rect(f.art), b = f.cp && f.cp.offsetHeight ? rect(f.cp) : a;
+      var t0 = a.top + sy - cur, b0 = Math.max(a.bottom, b.bottom) + sy - cur, g = rect(gt);
+      var hb = Math.min(tr ? rect(tr).bottom + sy : 0, g.top + sy), vb = (window.visualViewport ? visualViewport.height : innerHeight) - sab();
+      var top = Math.max(hb + (vb - hb - (b0 - t0)) / 2, g.bottom + sy + 16);
+      root.style.setProperty('--w05-g1', (top - t0).toFixed(1) + 'px');
+    }
+    var L = camX(camLanding()), cp = f.cp, face;
+    if (cp && cp.offsetHeight) { var r = rect(cp), tf = M.compact ? (M.compact.top[1] - M.compact.box[1]) / M.compact.box[3] : 0.36; face = r.top + sy + tf * r.height; }
+    else face = rect(f.art).bottom + sy;
+    mDy = face - L.by;
+  }
+  function camPm() { var c = camLanding(); return { C: c.C, s: c.s, f: [c.f[0], c.f[1] + mDy] }; }
+  function mBuild(force) {
+    var mode0 = H5().getAttribute('data-w05'), parts = [dusk, wash, haze, shade, floorG, dGrade, glow, up].filter(Boolean), lv, pv;
+    var ops = function () { return parts.map(function (x) { return +getComputedStyle(x).opacity; }); };
+    H5().setAttribute('data-w05', 'landing'); lv = ops(); var L = camX(camLanding());
+    H5().setAttribute('data-w05', 'projects'); pv = ops();
+    H5().setAttribute('data-w05', 'travel'); window.scrollTo(0, 0); mMeasure(force);
+    var P = camX(camPm()), vh = innerHeight, gt = root.querySelector('.w05-gtitle');
+    var inView = [].slice.call(root.querySelectorAll('.vf-gal > .vf-ch')).filter(function (c) { return rect(c).top < vh; });
+    H5().setAttribute('data-w05', mode0);
+    var E = 'cubic-bezier(.2,.7,.2,1)', list = [], o = function (el, kf, delay, dur, ease) { if (!el) return; var a = el.animate(kf, { delay: delay, duration: dur, endDelay: MDUR - delay - dur, easing: ease || E, fill: 'both' }); a.__w05 = 1; a.pause(); list.push(a); return a; };
+    o(cam, [{ transform: L.cam }, { transform: P.cam }], 100, 500); /* first: the clock */
+    o(glow, [{ transform: L.glow }, { transform: P.glow }], 100, 500); o(up, [{ transform: L.up }, { transform: P.up }], 100, 500);
+    parts.forEach(function (x, i) { if (Math.abs(lv[i] - pv[i]) > 0.01 && x !== glow && x !== up) o(x, [{ opacity: lv[i] }, { opacity: pv[i] }], 100, 500); });
+    if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 200, 'ease-in');
+    heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 200, 'ease-in'); });
+    if (vfEmb) o(vfEmb.el, [{ opacity: 1 }, { opacity: 0 }], 200, 200, 'ease-in');
+    [gt].concat(inView).forEach(function (x) { o(x, [{ opacity: 0 }, { opacity: 1 }], 400, 250); });
+    o(plinth, [{ opacity: +getComputedStyle(plinth).opacity || 0.8 }, { opacity: 0 }], 450, 250, 'linear');
+    return list;
+  }
+  function travel(on) { if (on) { H5().setAttribute('data-w05', 'travel'); window.scrollTo(0, 0); } lock(on); }
+  function jDone() {
+    if (!J) return; var end = J.end, pop = J.pop, user = J.user; J.running = false; travelling = null;
+    document.removeEventListener('keydown', onKey, true); lock(false); setMode(end ? 'projects' : 'landing'); arrived = performance.now();
+    if (!end || J.m) { J.anims.forEach(function (a) { a.cancel(); }); J = null; rest(); vfPause(false); trafficRun(); } else placeArt();
     if (user) focusHeading();
   }
-  function tick(now) {
-    raf = 0; if (!J) return;
-    var dt = Math.min(64, now - (J.last || now)); J.last = now;
-    if (J.skip && J.goal !== null) J.p = J.goal;
-    else if (J.goal !== null) { var sp = dt / DUR * (J.goal ? 1 : BACK); J.p = J.goal ? Math.min(1, J.p + sp) : Math.max(0, J.p - sp); }
-    else {
-      /* the dwell: forward input cannot carry p past the hold until the landed formation has stood for 700ms */
-      if (J.p >= LAND - 1e-4) { if (!J.landAt) J.landAt = now; } else if (J.p < LAND - 0.02) J.landAt = 0;
-      var tg = J.pt; if (tg > HOLD && J.p <= HOLD && !(J.landAt && now - J.landAt >= 700)) tg = HOLD;
-      /* touch follows the finger exactly; wheel / trackpad steps are joined over ~3 frames, no more */
-      var dp = tg - J.p; J.p = (J.touch || Math.abs(dp) < 0.0006) ? tg : J.p + dp * 0.45;
-    }
-    pose(J.p);
-    if ((J.goal !== null && J.p === J.goal) || (J.goal === null && (J.p === 0 || J.p === 1) && J.pt === J.p)) { jClose(J.p); return; }
-    if (J.goal !== null || J.p !== J.pt) raf = requestAnimationFrame(tick); else J.last = 0; /* held: no loop while nothing moves */
-  }
-  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-  /* intent: animate to an end from wherever the journey is */
+  /* settle Projects at rest (direct visit, resize): the journey's animations, built and held at their end */
+  function jRest() { if (J && J.running) return; if (J) J.anims.forEach(function (a) { a.cancel(); }); vfPause(true); J = { anims: jBuild(), end: 1, running: false }; J.anims.forEach(function (a) { a.currentTime = DUR; }); J.anims[0].onfinish = jDone; placeArt(); }
   function jGo(end, pop) {
-    if (still()) { /* reduced motion / pause: the non-cinematic crossfade */
-      if (J) jClose(J.p >= 0.5 ? 1 : 0);
-      if ((end ? 'projects' : 'landing') === mode) return;
-      if (!pop) history.pushState({ w05: end ? 'projects' : 'landing' }, '', end ? '/projects' : '/');
-      lock(true); crossfade(end ? 'projects' : 'landing', function () { lock(false); arrived = performance.now(); focusHeading(); }); return;
+    var to = end ? 'projects' : 'landing';
+    var mob = !isD && !still() && ((J && J.m) || (end ? mode === 'landing' : mode === 'projects' && window.scrollY < 40));
+    if (mob) { /* phones and tablets: MOBILE, the y move */
+      if (J && J.running && J.end === end) return;
+      if (!J) { if (to === mode) return; vfPause(true); J = { anims: mBuild(!!end), end: end, running: false, m: 1 }; J.anims[0].onfinish = jDone; if (!end) J.anims.forEach(function (a) { a.currentTime = MDUR; }); }
+      if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
+      J.end = end; J.pop = !!pop; J.user = true; J.running = true; travelling = J;
+      travel(true);
+      J.anims.forEach(function (a) { a.playbackRate = end ? 1 : -1.1; a.play(); });
+      requestAnimationFrame(function () { document.addEventListener('keydown', onKey, true); });
+      return;
     }
-    if (!J && (end ? 'projects' : 'landing') === mode) return;
-    jOpen(); J.goal = end; J.pop = !!pop; J.skip = false;
-    lock(true); document.addEventListener('keydown', onKey, true); kick();
+    if (!isD || still()) { /* reduced motion, the site's pause, and phones deep in the gallery: the 200 ms crossfade */
+      if (to === mode && !J) return;
+      if (!pop) history.pushState({ w05: to }, '', end ? '/projects' : '/');
+      lock(true); crossfade(to, function () { lock(false); arrived = performance.now(); focusHeading(); }); return;
+    }
+    if (J && J.running && J.end === end) return;
+    if (!J) { if (to === mode) return; vfPause(true); J = { anims: jBuild(), end: end, running: false }; J.anims[0].onfinish = jDone; }
+    else if (!J.running && to === mode) return;
+    /* the route moves at the start (Back mid-move then reverses this same journey) */
+    if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
+    J.end = end; J.pop = !!pop; J.user = true; J.running = true; travelling = J;
+    travel(true); if (end) placeArt();
+    J.anims.forEach(function (a) { a.playbackRate = end ? 1 : -1.1; a.play(); });
+    requestAnimationFrame(function () { document.addEventListener('keydown', onKey, true); }); /* armed a frame later: the key that started it cannot skip it */
   }
-  /* A SCRUB SETTLES (design review 2026-12-01: one wheel notch left the Landing at 0.09, dimmed, its pause control gone,
-     its invisible links still live, for as long as the visitor waited). The wheel follows the hand as before; after
-     600ms without wheel input the journey goes on to the nearer end, as a released touch already does (the hold's dwell
-     still applies on the way). While a journey is open the page beneath is inert: nothing faded can be clicked or
-     tabbed to. */
-  function scrubTo(pt, touch) { if (!J) return; J.goal = null; J.touch = !!touch; J.pt = Math.max(0, Math.min(1, pt)); if (host) host.setAttribute('inert', '');
-    clearTimeout(scrubTo.t); if (!touch) scrubTo.t = setTimeout(function () { if (J && J.goal === null && J.p > 0 && J.p < 1) jGo(J.p >= 0.5 ? 1 : 0); }, 600); kick(); }
-  function go(to, animate) { if (animate === false && to !== mode) { jGo(to === 'projects' ? 1 : 0); return; } jGo(to === 'projects' ? 1 : 0); }
+  function skip() { if (J && J.running) J.anims.forEach(function (a) { a.finish(); }); }
+  function go(to) { jGo(to === 'projects' ? 1 : 0); }
   window.addEventListener('popstate', function () {
     if (!W05.on) return;
     if (location.hash && location.hash.charAt(1) === '/') return; /* hash routes belong to the router */
     var end = W05.isProjects() ? 1 : 0;
-    if (J || (end ? 'projects' : 'landing') !== mode) jGo(end, true);
+    if ((J && J.running) || (end ? 'projects' : 'landing') !== mode) jGo(end, true);
   });
 
-  /* ---------------------------------------------------------------- the inputs (see THE JOURNEY above) */
-  var wacc = 0, wstep = false, wlast = 0, wquiet = 0, ty0 = null, tx0 = 0, tp0 = 0, tv = 0, tlast = 0, tyl = 0, tstart = 0, tOwn = false;
+  /* ---------------------------------------------------------------- the inputs
+     Desktop Landing: a deliberate wheel gesture (60 px), ArrowDown / PageDown, or a swipe up on a touch desktop (60 px)
+     starts the journey; nothing is scrubbed. During a journey wheel and touch are swallowed. Desktop Projects: one wheel
+     gesture steps one project; the rest of the gesture that ended a journey is swallowed; there is no wheel-up exit (the
+     name, "Introduction" and Back go home). Phones and tablets: native scrolling, pages change only by explicit controls. */
+  var wacc = 0, wstep = false, wlast = 0, wquiet = 0, ty0 = null, tx0 = 0, tdone = false;
   function free() { return W05.on && !document.getElementById('vf-loading'); }
   function onWheel(e) {
-    if (!W05.on) return;
+    if (!W05.on || !isD) return;
     var now = performance.now(), dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-    if (now - wlast > 200) wquiet = now; /* a new gesture starts after 200ms of wheel silence */
+    if (now - wlast > 200) { wquiet = now; wacc = 0; wstep = false; } /* a new gesture after 200 ms of wheel silence */
     wlast = now;
     if (!free()) { if (mode === 'landing') e.preventDefault(); return; }
-    var D = innerHeight * 1.25;
-    if (now - wquiet < 1 || wquiet === now) { wacc = 0; wstep = false; }
-    if (J) { e.preventDefault(); if (J.goal !== null) return; scrubTo(J.pt + dy / D); return; }
-    if (mode === 'projects' && isD) {
-      /* THE ORBIT SCROLLS THROUGH THE WORK (Figma 03 scroll rail: "scroll / ↓ ↑ / drag advance"). One gesture, one
-         project: a wheel or trackpad gesture past 24px steps to the next or previous project (the board's own selection,
-         so its FLIP and timing are unchanged) and the rest of that gesture, momentum included, is spent. Upward from the
-         first project the same gesture is the journey back to the Landing, as before. The Grid scrolls natively. */
+    if (J && J.running) { e.preventDefault(); return; }
+    if (mode === 'landing') { e.preventDefault(); if (wstep || e.ctrlKey) return; wacc += dy; if (wacc > 60) { wstep = true; jGo(1); } return; }
+    if (mode === 'projects') {
       if (view === 'grid' || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (wquiet < arrived) { e.preventDefault(); return; }
-      e.preventDefault();
-      if (wstep) return;
-      if (dy < 0 && orbitIdx().i <= 0) { if (now - arrived < 400) return; if (still()) { wstep = true; jGo(0); return; } jOpen(); scrubTo(1 + dy / D); return; }
+      e.preventDefault(); if (wquiet < arrived || wstep) return;
       wacc += dy; if (Math.abs(wacc) >= 24) { wstep = true; orbitStep(wacc > 0 ? 1 : -1); }
+    }
+  }
+  function onTouchStart(e) { tdone = false; ty0 = e.touches.length === 1 ? e.touches[0].clientY : null; tx0 = ty0 === null ? 0 : e.touches[0].clientX; }
+  function onTouchMove(e) {
+    if (!W05.on || !isD || ty0 === null) return;
+    if (J && J.running) { e.preventDefault(); return; }
+    if (mode !== 'landing' || !free()) return;
+    var t = e.touches[0], dy = ty0 - t.clientY; e.preventDefault();
+    if (!tdone && dy > 60 && dy > Math.abs(t.clientX - tx0)) { tdone = true; jGo(1); }
+  }
+  function onTouchEnd() { ty0 = null; }
+  function onScrollKey(e) {
+    if (!free() || !isD || e.altKey || e.ctrlKey || e.metaKey || (J && J.running)) return;
+    var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var bodyT = !t || t === document.body || t === document.documentElement;
+    if (mode === 'projects' && view === 'orbit' && bodyT) {
+      if (e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); orbitStep(1); }
+      else if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); orbitStep(-1); }
       return;
     }
-    if (still()) { if (mode === 'landing') { e.preventDefault(); if (dy > 40) jGo(1); } return; }
-    if (mode === 'landing') { e.preventDefault(); if (dy > 0) { jOpen(); scrubTo(dy / D); } return; }
-    if (mode === 'projects') {
-      /* the tail of the gesture that ended a journey is swallowed: the page starts at the top and is the visitor's again
-         at their next, separate scroll */
-      if (wquiet < arrived) { e.preventDefault(); return; }
-      if (narrow || dy >= 0 || e.defaultPrevented || window.scrollY > 0 || now - arrived < 400) return;
-      e.preventDefault(); jOpen(); scrubTo(1 + dy / D);
-    }
-  }
-  function onTouchStart(e) {
-    tstart = performance.now(); tOwn = false;
-    if (e.touches.length !== 1) { ty0 = null; return; }
-    ty0 = tyl = e.touches[0].clientY; tx0 = e.touches[0].clientX; tv = 0; tlast = tstart; tp0 = J ? J.pt : (mode === 'projects' ? 1 : 0);
-    if (J && J.goal === null) tOwn = true; /* catching a journey mid-way with the finger */
-  }
-  function onTouchMove(e) {
-    if (!W05.on || ty0 === null) return;
-    if (J && J.goal !== null) { e.preventDefault(); return; } /* an animating journey is not scrolled under */
-    if (mode === 'projects' && !J && tstart < arrived) { e.preventDefault(); return; } /* a swipe begun before arrival never flings the gallery */
-    var t = e.touches[0], dy = ty0 - t.clientY, dx = Math.abs(t.clientX - tx0), now = performance.now(), Dt = innerHeight * 0.85;
-    if (now > tlast) { tv = 0.7 * tv + 0.3 * ((tyl - t.clientY) / (now - tlast)); tlast = now; tyl = t.clientY; }
-    if (!tOwn) {
-      if (Math.abs(dy) < 8 || Math.abs(dy) < dx) { if (mode === 'landing' && Math.abs(dy) > dx) e.preventDefault(); return; }
-      if (!free() || still()) { if (mode === 'landing') { e.preventDefault(); if (dy > 60 && free()) { ty0 = null; jGo(1); } } return; }
-      if (mode === 'landing' && dy > 0) tOwn = true;
-      else if (mode === 'projects' && narrow && window.scrollY <= 0 && dy < 0) tOwn = true; /* a deliberate pull at the top of the gallery */
-      else { if (mode === 'landing') e.preventDefault(); return; }
-      jOpen(); tp0 = J.p;
-    }
-    e.preventDefault(); scrubTo(tp0 + dy / Dt, true);
-  }
-  function onTouchEnd() {
-    if (!tOwn || !J || J.goal !== null) { tOwn = false; return; }
-    tOwn = false;
-    /* touch settles: a flick decides by its direction, a slow release by the nearer end */
-    if (performance.now() - tlast > 250) tv = 0; /* a finger that rested (250ms) before lifting has no flick */
-    var end = Math.abs(tv) > 0.25 ? (tv > 0 ? 1 : 0) : (J.p >= 0.5 ? 1 : 0); /* a flick: faster than 250px/s */
-    jGo(end);
-  }
-  function onScrollKey(e) {
-    if (!free() || e.altKey || e.ctrlKey || e.metaKey) return;
-    var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (mode === 'projects' && isD && view === 'orbit' && !J && (!t || t === document.body || t === document.documentElement)) {
-      if (e.key === 'PageDown' || e.key === 'ArrowDown') { e.preventDefault(); orbitStep(1); return; }
-      if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); if (!orbitStep(-1)) jGo(0); return; }
-    }
-    if ((mode === 'landing' || J) && (e.key === 'PageDown' || e.key === 'ArrowDown')) { e.preventDefault(); jGo(1); }
-    else if (J && (e.key === 'PageUp' || e.key === 'ArrowUp')) { e.preventDefault(); jGo(0); }
+    if (mode === 'landing' && (e.key === 'PageDown' || e.key === 'ArrowDown')) { e.preventDefault(); jGo(1); }
   }
 
   /* TOUCH WITHOUT DESKTOP ARTEFACTS (owner, 2026-12-01 addendum: hover treatments stuck on after a tap, rectangular
@@ -834,9 +839,10 @@
   /* ---------------------------------------------------------------- mount */
   W05.active = function (theme, k) { return theme === 'dark' && k === 'landing'; };
   W05.range = function () { return (window.innerWidth < 1170 || window.innerHeight < 731) ? 'm' : 'd'; };
-  W05.progress = function () { return J ? J.p : (mode === 'projects' ? 1 : 0); }; /* read-only, for tests and tooling */
+  W05.progress = function () { return J ? +(J.anims[0].currentTime / DUR).toFixed(3) : (mode === 'projects' ? 1 : 0); }; /* read-only, for tests and tooling */
   /* tooling: hold the journey at progress p (0-1) for frame-by-frame inspection; any input or intent resumes it */
-  W05.poseAt = function (p) { if (!W05.on || still()) return false; jOpen(); J.goal = null; J.p = J.pt = p; J.landAt = 1; pose(p); return true; };
+  W05.poseAt = function (p) { if (!W05.on || still() || !isD) return false; if (!J) { vfPause(true); J = { anims: jBuild(), end: 1, running: false }; J.anims[0].onfinish = jDone; }
+    H5().setAttribute('data-w05', 'travel'); placeArt(); J.anims.forEach(function (a) { a.pause(); a.currentTime = p * DUR; }); return true; };
   W05.isProjects = function () { return /\/projects\/?$/.test(location.pathname); };
   W05.mount = function (c, opt) {
     host = c.el; root = host.querySelector('.root'); if (!root) return;
@@ -849,15 +855,14 @@
     buildWorld(mode === 'projects');
     buildHero(); buildProjects();
     setMode(mode);
-    var relayout = function () { if (travelling) return; layoutHero(); lcLift(); rest(); galleryPlinths(); if (mode === 'landing') trafficCull(); };
+    var relayout = function () { if (travelling) return; layoutHero(); lcLift(); if (isD || mode !== 'projects' || innerWidth !== mW || !cur) rest(); /* phones: a toolbar show / hide never moves the camera */ galleryPlinths(); if (mode === 'landing') trafficView(); };
     relayout();
     window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); });
-    if (mode === 'landing') nightIdle();
     /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
     var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}
     if (goP === 'projects' && mode === 'landing') {
       goVia = true;
-      var goNow = function () { setTimeout(function () { if (mode === 'landing' && !J) go('projects', true); }, 350); };
+      var goNow = function () { setTimeout(function () { if (mode === 'landing' && !J) go('projects'); }, 350); };
       try { document.fonts.ready.then(goNow); } catch (e) { goNow(); }
     }
     window.addEventListener('wheel', onWheel, { passive: false });
@@ -871,8 +876,6 @@
     /* the phone / narrow gallery only (app.js builds .vf-gal for that board alone): on desktop this observer saw every
        style write of the journey (each frame) and of the Orbit's FLIP, to place plinths that do not exist there */
     if (!isD) try { new MutationObserver(function () { clearTimeout(relayout.m); relayout.m = setTimeout(galleryPlinths, 80); }).observe(root, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); } catch (e) {}
-    /* the night world arrives after the Landing has painted */
-    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1800); }; idle(loadNight);
     /* the view: ?view=grid, or the Grid the visitor left for a case study (handoff M-16: back to the origin view) */
     if (mode === 'projects' && grid) { var gv = /[?&]view=grid\b/.test(location.search), gr = null;
       try { if (sessionStorage.getItem('w05-gret') === '1' && sessionStorage.getItem('w05-view') === 'grid') { gv = true; gr = +sessionStorage.getItem('w05-gy') || 0; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
