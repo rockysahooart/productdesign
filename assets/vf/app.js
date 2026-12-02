@@ -335,6 +335,10 @@
       var inr = document.createElement('div'); inr.className = 'vf-ai'; pn.appendChild(inr);
       var fig = document.createElement('div'); fig.className = 'vf-fig';
       a.style.setProperty('width', size[n][0] + 'px', 'important'); a.style.setProperty('height', size[n][1] + 'px', 'important');
+      /* the board marks every artwork but its selected one hidden; in the list that only meant "not selected", and the
+         board's live-slot loader treats a hidden ancestor as closed, so live PCVs stayed paused in an open row (owner,
+         2026-12-02: Cryptography and Scale frozen, Craigslist never mounted). Whether it shows is the row's job now. */
+      a.hidden = false;
       fig.appendChild(a); inr.appendChild(fig);
       var q = document.createElement('p'); q.className = 'vf-aq'; q.textContent = MTITLE[n] ? MTITLE[n][1] : (h ? h.textContent.trim() : ''); inr.appendChild(q);
       var lead = ld.querySelector('p.lead'); if (lead) inr.appendChild(lead);
@@ -350,7 +354,8 @@
     function acc(ch, on, instant) {
       var b = ch.querySelector('.vf-ab'), p = ch.querySelector('.vf-ap'); if ((b.getAttribute('aria-expanded') === 'true') === on) return;
       b.setAttribute('aria-expanded', on ? 'true' : 'false'); ch.classList.toggle('vf-open', on); clearTimeout(p.__t);
-      if (on) { p.hidden = false; fit(); if (instant || still()) p.classList.add('on'); else { void p.offsetHeight; p.classList.add('on'); } }
+      if (on) { var a0 = p.querySelector('.art'); if (a0 && a0.hidden) a0.hidden = false; /* the board may have re-marked it */
+        p.hidden = false; fit(); if (instant || still()) p.classList.add('on'); else { void p.offsetHeight; p.classList.add('on'); } }
       else { p.classList.remove('on'); if (instant || still()) p.hidden = true; else p.__t = setTimeout(function () { if (!p.classList.contains('on')) p.hidden = true; }, 220); }
     }
     gal.addEventListener('click', function (e) {
@@ -1044,13 +1049,41 @@
      headers are untouched. */
   function menuHome(host) {
     var p = document.getElementById('mnp'); if (!p) return;
-    [].forEach.call(p.querySelectorAll('a.mni'), function (a) {
-      if (/^\s*start here\s*$/i.test(a.textContent)) { a.textContent = 'Home'; a.setAttribute('href', '/'); a.removeAttribute('data-board'); a.classList.add('vf-home'); }
-    });
     var home = p.querySelector('a.vf-home'), pj = [].filter.call(p.querySelectorAll('a.mni'), function (a) { return /^\s*projects\s*$/i.test(a.textContent); })[0];
     var proj = window.W05 && window.W05.isProjects && window.W05.isProjects();
-    if (R.k === 'case' || R.k === 'about') { if (home) home.removeAttribute('aria-current'); if (R.k === 'case') [].forEach.call(p.querySelectorAll('a.mni[aria-current]'), function (a) { a.removeAttribute('aria-current'); }); }
+    if (R.k === 'case' || R.k === 'about') { if (home) home.removeAttribute('aria-current'); if (R.k === 'case') { [].forEach.call(p.querySelectorAll('a.mni[aria-current]'), function (a) { a.removeAttribute('aria-current'); }); if (pj) pj.setAttribute('aria-current', 'page'); } } /* a case study sits inside Projects */
     else { if (home) { if (proj) home.removeAttribute('aria-current'); else home.setAttribute('aria-current', 'page'); } if (pj) { if (proj) pj.setAttribute('aria-current', 'page'); else pj.removeAttribute('aria-current'); } }
+  }
+  /* HOME, EVERYWHERE (owner, 2026-12-02: "Start here" still showed - the earlier rename was scoped to phones and tablets
+     by the owner's mobile-only correction, so every desktop header, the desktop Landing pill and the About board kept it).
+     Every link on every page and width that says Start here - board headers, menus, pills, footers - says Home and goes
+     to / (W05.home: the journey home on the 05W Landing and Projects, a full load flagged as the site's own elsewhere). */
+  function homeNav(host) {
+    [].forEach.call(host.querySelectorAll('a'), function (a) {
+      if (!/^\s*start here\s*$/i.test(a.textContent)) return;
+      a.textContent = 'Home'; a.setAttribute('href', '/'); a.removeAttribute('data-board'); a.classList.add('vf-home');
+    });
+  }
+  /* ONE DESKTOP HEADER (owner, 2026-12-02: one navigation across the portfolio). The approved header is the Projects
+     header (handoff A, Desktop 03 Orbit; w05.js ORBIT HEADER): the wordmark with the Odia name at the left (a home link),
+     Home / Projects / Illustration / Music / About centred, the theme control and Book a call at the right. About and
+     the case studies, whose boards each drew their own header, take this one from 1024px; their own bars step aside.
+     Projects is current on a case study (it sits inside Projects), About on About. The Landing keeps its hero header. */
+  var NAV = [['Home', '/'], ['Projects', '/projects'], ['Illustration', 'https://rockysahooart.framer.website/', 1], ['Music', 'https://soundcloud.com/rocky-sahoo', 1], ['About', '#/about']];
+  function deskHead(host) {
+    if (MOB || (R.k !== 'case' && R.k !== 'about')) return;
+    var root = host.querySelector('.root') || host, old = R.k === 'about' ? root.querySelector('header') : root.querySelector('header.nav');
+    var h = document.createElement('header'); h.className = 'vf-dh';
+    h.innerHTML = '<p class="sigw"><span class="sgn">Sarthak Sahoo</span><span class="or sig" lang="or">\u0b38\u0b3e\u0b30\u0b4d\u0b25\u0b15 \u0b38\u0b3e\u0b39\u0b41</span></p><nav aria-label="Primary"></nav><div class="vf-dhr"><a class="w05-book" href="https://calendly.com/rockysahooart/30min" target="_blank" rel="noopener">Book a call</a></div>';
+    var nv = h.querySelector('nav');
+    NAV.forEach(function (d) { var a = document.createElement('a'); a.textContent = d[0]; a.href = d[1]; if (d[2]) { a.target = '_blank'; a.rel = 'noopener'; }
+      if (d[0] === 'Home') a.className = 'vf-home';
+      if ((R.k === 'about' && d[0] === 'About') || (R.k === 'case' && d[0] === 'Projects')) a.setAttribute('aria-current', 'page');
+      nv.appendChild(a); });
+    root.insertBefore(h, root.firstChild); if (old) old.classList.add('vf-mh-off');
+    document.documentElement.classList.add('vf-dhx');
+    /* the theme and motion controls (app.js control) land in the first Primary nav - this one - and move to the right */
+    setTimeout(function () { var r = h.querySelector('.vf-dhr'), bk = r.querySelector('.w05-book'); [].forEach.call(nv.querySelectorAll('.vf-ctl'), function (b) { r.insertBefore(b, bk); }); }, 0);
   }
   function mobileHead(host, src) {
     if (!MOB || (R.k !== 'case' && R.k !== 'about')) return;
@@ -1071,15 +1104,15 @@
     if (old) old.classList.add('vf-mh-off');
     document.documentElement.classList.add('vf-mh');
   }
-  /* BACK (owner, 2026-12-01, mobile only): a case study's back link reads "Back" on phones and tablets and returns to the
-     page this visit came from, where the visitor left it (its scroll, and the open project on Projects); a case study
+  /* BACK (owner, 2026-12-01 on phones; every width since 2026-12-02): a case study's back link reads "Back" and returns to
+     the page this visit came from, where the visitor left it (its scroll, and the open project on Projects); a case study
      opened directly - no earlier page in this tab - goes to Projects. Desktop keeps "All projects". The tab's own trail
      of pages (sessionStorage) is only used to know whether there is an earlier page; the browser's history does the
      going back, so the page reloads as the site's own (no Loading). */
   var HERE = location.pathname + location.hash, BACK = false;
   function trail() { var t = []; try { t = JSON.parse(sessionStorage.getItem('vf-trail') || '[]'); } catch (e) {} return Array.isArray(t) ? t : []; }
   function trailIn() {
-    try { BACK = sessionStorage.getItem('vf-back') === '1'; sessionStorage.removeItem('vf-back');
+    try { BACK = sessionStorage.getItem('vf-back') === '1'; sessionStorage.removeItem('vf-back'); window.__vfBack = BACK;
       var t = trail(); if (t[t.length - 1] !== HERE) t.push(HERE); sessionStorage.setItem('vf-trail', JSON.stringify(t.slice(-30))); } catch (e) {}
     /* a hash route changes the address before the page unloads: keep the scroll under the page that is being left */
     var lastY = 0; window.addEventListener('scroll', function () { lastY = window.scrollY; }, { passive: true }); /* the router may reset the scroll before hashchange */
@@ -1094,11 +1127,9 @@
     if (R.k !== 'case') return;
     [].forEach.call(host.querySelectorAll('a.back'), function (a) {
       if (a.__vfb) return; a.__vfb = 1;
-      var d = document.createElement('span'); d.className = 'vf-bd'; while (a.firstChild) d.appendChild(a.firstChild);
-      var m = document.createElement('span'); m.className = 'vf-bm'; m.textContent = '\u2190 Back';
-      a.appendChild(d); a.appendChild(m);
+      a.textContent = '\u2190 Back'; a.removeAttribute('aria-label'); /* every width (owner, 2026-12-02; was phones only, desktop read "All projects") */
       a.addEventListener('click', function (e) {
-        if (!matchMedia('(max-width: 1023px)').matches || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
         var t = trail(); e.preventDefault(); e.stopImmediatePropagation();
         try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {}
         if (t.length > 1 && t[t.length - 1] === HERE && window.history.length > 1) {
@@ -1151,7 +1182,7 @@
     
     Promise.all(jobs).then(function (docs) {
       cur = VFDC.mount(docs[0], main);
-      pcv(cur.el); mobileHead(cur.el, docs[1]); caseTitle(cur.el);
+      pcv(cur.el); mobileHead(cur.el, docs[1]); deskHead(cur.el); homeNav(cur.el); caseTitle(cur.el);
       var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });
       if (R.k === 'case' && window.W05) window.W05.caseNav(cur);
       backCtl(cur.el); if (RG === 'm' || MOB) menuHome(cur.el);

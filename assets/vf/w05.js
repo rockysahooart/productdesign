@@ -23,7 +23,7 @@
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
   var M = null, host = null, root = null, isD = false, narrow = false, phone = false, mode = 'landing';
-  var NVS = 0.40, PSN = 0.72, DUSK = 0.42, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, plinth, hero, wash, glow, up, shade, floorG, haze, grade, veil = null;
+  var NVS = 0.40, PSN = 0.72, DUSK = 0.42, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, pcore = null, goVia = false, world, cam, dusk, plinth, hero, wash, glow, up, shade, floorG, haze, grade, veil = null;
   var cur = null, ver = '', travelling = null;
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function still() { return RM || document.documentElement.classList.contains('vf-still'); }
@@ -109,6 +109,10 @@
        face, where the VFINAL sculpture stands: the contact point does not move. Its ring and markers come with it. */
     plinth.style.transformOrigin = (M.plinth.top[0] - M.plinth.box[0]).toFixed(1) + 'px ' + (M.plinth.top[1] - M.plinth.box[1]).toFixed(1) + 'px';
     plinth.style.transform = 'scale(' + (narrow ? PSN : 0.8) + ')'; /* phone and tablet: 72% (addendum: the base restrained further there) */
+    /* THE FINISHED PROJECTS STATE (owner, 2026-12-02: the ring and its marker posts are construction UI). Plinth A's twin
+       without them (plinth-core.svg, the same box to the pixel; tools/w05_build.py --plinth-core) stands invisible on it
+       and takes over at the end of the desktop journey (THE JOURNEY), so the resting Projects view keeps the base alone. */
+    if (!narrow) { pcore = img(BASE + 'plinth-core.svg' + q, 'w05-plinth w05-pcore', M.plinth.box, cam); pcore.style.transformOrigin = plinth.style.transformOrigin; pcore.style.transform = plinth.style.transform; }
     /* THE LANDING STAGE: VFINAL's own sculpture (recovered from the VFINAL Landing board by tools/w05_vfinal.py: its twelve
        sheet tracks, glaze, turn and ring, untouched) stands on Plinth A in the camera, so it belongs to the city; its own
        slabs become the Projects wheel (THE JOURNEY). Scale: the emblem's stack (a 180px sheet at the board's 0.4, ~102px across its diagonal) is
@@ -266,7 +270,7 @@
         if (!first) el('i', '', pill); first = false;
         var b = el('a', '', pill); b.textContent = a.textContent.trim(); b.href = a.getAttribute('href');
         if (a.target) { b.target = a.target; b.rel = a.rel; }
-        if (/start here/i.test(b.textContent)) b.setAttribute('aria-current', 'page');
+        if (/^\s*(home|start here)\s*$/i.test(b.textContent)) { b.setAttribute('aria-current', 'page'); b.classList.add('vf-home'); } /* Home (was Start here, owner 2026-12-02) */
         if (/^projects$/i.test(b.textContent)) projectsLink(b);
       });
     }
@@ -659,6 +663,9 @@
     o(dusk, [{ opacity: DUSK }, { opacity: DUSK_P }], 100, 900); o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 900); o(dGrade, [{ opacity: 0 }, { opacity: 1 }], 100, 900);
     if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 400);
     o(plinth, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700);
+    /* the ring, its markers and VFINAL's own rings resolve away as the wheel lands (700-1000): the base crossfades to its
+       ring-free twin, the sculpture's rings fade; the rest is the finished Projects view */
+    if (pcore) { o(pcore, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700); o(pcore, [{ opacity: 0 }, { opacity: 0.8 }], 700, 300, 'linear'); o(plinth, [{ opacity: 0.8 }, { opacity: 0 }], 700, 300, 'linear'); }
     if (jg) {
       var os = (2 * R / 470).toFixed(3);
       o(jg, [{ transform: 'scale(0.4) rotateX(-14deg)' }, { transform: 'scale(0.4) rotateX(-35.264deg)' }], 150, 850);
@@ -666,6 +673,7 @@
       o(ldc, [{ perspective: '1400px' }, { perspective: '12000px' }], 150, 850);
       o(orb, [{ transform: 'translateY(160px) rotateX(90deg)' }, { transform: 'translateY(150px) rotateX(90deg) scale(' + os + ')' }], 150, 850);
       o(omy, [{ transform: 'translateY(160px) rotateY(315deg)' }, { transform: 'translateY(150px) rotateY(315deg) scale(' + os + ')' }], 150, 850);
+      o(orb, [{ opacity: +getComputedStyle(orb).opacity }, { opacity: 0 }], 700, 300, 'linear'); o(omy, [{ opacity: +getComputedStyle(omy).opacity }, { opacity: 0 }], 700, 300, 'linear'); /* from where VFINAL's own cycle has them */
       slabs.forEach(function (s, i) { var a = (90 + i * 360 / n) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), rot = -(i * 360 / n);
         o(s, [{ transform: m0[i], opacity: 1, offset: 0 },
               { transform: 'translate3d(' + (R * 0.45 * ca).toFixed(1) + 'px,' + (-40 - i * 6) + 'px,' + (R * 0.45 * sa).toFixed(1) + 'px) rotateY(' + (rot * 0.5).toFixed(1) + 'deg) rotateX(90deg) scale(0.62)', opacity: 1, offset: 0.42 },
@@ -879,7 +887,12 @@
       if (gv) { setView('grid'); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
     if (mode === 'projects') { try { var y = sessionStorage.getItem('w05-y'); if (y != null) { sessionStorage.removeItem('w05-y'); setTimeout(function () { window.scrollTo(0, +y); }, 60); } } catch (e) {} }
     /* leaving Projects for a case study: remember where the visitor was, so "← Projects" restores it */
-    root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#/"], a[href^="./#/"]'); if (a && mode === 'projects') { try { sessionStorage.setItem('w05-y', String(window.scrollY)); sessionStorage.setItem('w05-ret', '1'); } catch (x) {} } }, true);
+    root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#/"], a[href^="./#/"]'); if (a && mode === 'projects') { try { sessionStorage.setItem('w05-y', String(window.scrollY)); sessionStorage.setItem('w05-ret', '1');
+      var oi = orbitIdx(); if (isD && oi.i >= 0) sessionStorage.setItem('w05-sel', oi.li[oi.i].getAttribute('data-n') || ''); } catch (x) {} } }, true);
+    /* BACK to Projects on desktop (owner, 2026-12-02: "preserving their previous project selection"): the Orbit opens on
+       the project the visitor left from, only when they came back with Back (app.js sets window.__vfBack) */
+    if (isD && mode === 'projects') { try { var sn = sessionStorage.getItem('w05-sel'); sessionStorage.removeItem('w05-sel');
+      if (sn && window.__vfBack) setTimeout(function () { var o = orbitIdx(); o.li.forEach(function (l) { if (l.getAttribute('data-n') === sn) { var b = l.querySelector('.ix'); if (b && !b.hasAttribute('aria-current')) b.click(); } }); }, 120); } catch (x) {} }
   };
   /* THE NAME GOES HOME (owner, 2026-12-01). The header name, "Sarthak Sahoo / ସାର୍ଥକ ସାହୁ", leads to the Landing from every
      page. Where the boards made it a #top or ./ link it becomes a link to /; where they set it as plain text (the phone
@@ -889,7 +902,7 @@
      Loading does not replay. Keyboard and touch work as for any link. */
   W05.home = function (c) {
     var host = c && c.el; if (!host) return;
-    [].forEach.call(host.querySelectorAll('header a.idn, header a.id, header .sigw, header span.idn, #mnp a.vf-home'), function (e) {
+    [].forEach.call(host.querySelectorAll('header a.idn, header a.id, header .sigw, header span.idn').length ? [].slice.call(host.querySelectorAll('header a.idn, header a.id, header .sigw, header span.idn')).concat([].slice.call(document.querySelectorAll('a.vf-home'))) : document.querySelectorAll('a.vf-home'), function (e) {
       var a = e.tagName === 'A' ? e : e.closest('a');
       if (!a) {
         var box = e.tagName === 'SPAN' && e.parentNode && e.parentNode.tagName === 'DIV' ? e.parentNode : e;

@@ -27,6 +27,7 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
    and UI, then the city. Opacity alone; w05.js reads the same values (DUSK, DUSK_P). */
 .w05-cam .w05-dusk { opacity: .42; }
 .w05-cam .w05-plinth { opacity: .8; } /* the one base, restrained: its highlight below the artifact (Iris) */
+.w05-cam .w05-pcore { opacity: 0; } /* the base without its ring and markers: shown only at the end of the journey (w05.js) */
 /* once decoded, the night city sits at an invisible .001 so its layer is rasterised while the Landing idles, not on
    the first frame of a journey (the first-journey spike: 66-133ms) */
 .w05-cam .w05-night.w05-ready { opacity: .001; }
@@ -544,19 +545,29 @@ html[data-w05][data-w05-d] #vf .root .stage > .art[data-n="10"] { transform: sca
    neighbour thumbnails (.orbs, .r4pool), per-artwork panels, plinths and brackets leave rendering (visibility, never
    display: the board's runtime still measures them). Each .art stands on the one base: w05.js placeArt() sets four
    variables (box 360 x 420 at 1440 x k, contain, bottom-centre on the base's top face, top >= header + 24), overruling
-   the board's per-project sizing (r5weight / r5big scale, --r5dy translate, its FLIP transform). The artwork shows at a
-   uniform 65% brightness (owner; no hue change; case studies untouched). Selection: a 200 ms fade. The scroll rail is
+   the board's per-project sizing (r5weight / r5big scale, --r5dy translate, its FLIP transform). The artwork shows at its
+   own full brightness (owner, 2026-12-02: no filter, dimming or overlay on any PCV, ever; replaces the 65% brightness of
+   2026-12-01 - hierarchy comes from dimming the city, never the work). Selection: a 200 ms fade. The scroll rail is
    retired (its gesture is gone). */
 html[data-w05-d] #vf .root .stage > :is(.world, .r4pool, .orbs) { visibility: hidden !important; }
 html[data-w05-d] #vf .root .stage > .art > :is(.glass, .gsh, .plinth, .k, .x) { visibility: hidden !important; }
 html[data-w05-d] #vf .root .stage > .art { left: var(--w05-al) !important; top: var(--w05-at) !important; scale: var(--w05-as) !important; translate: none !important; transform: none !important; }
-html[data-w05-d] #vf .root .stage > .art > :is(.crop, .mat, .pf-live, .pf-prev) { filter: brightness(.65); }
 html[data-w05-d] #vf .root .stage > .art:not([hidden]) { animation: w05-art .2s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes w05-art { from { opacity: 0; } }
 html[data-w05-d] .w05-rail { display: none !important; }
 /* the header is one element in two places: the journey moves it (translate, 900-1150 ms, w05.js); the old journey's
    0.6 s top transition would move it at the wrong time and is retired on desktop */
 html[data-w05][data-w05-d] #vf .root header.hd { transition: none !important; }
-/* phones and tablets: the gallery's artwork at the same 65% (owner, 2026-12-01: typography first on every Projects) */
-html[data-w05]:not([data-w05-d]) #vf .root .vf-gal .art > :is(.crop, .mat, .pf-live, .pf-prev) { filter: brightness(.65); }
+/* phones and tablets: the artwork at full brightness too (owner, 2026-12-02; the 65% filter of 2026-12-01 is retired) */
 
+
+/* ISOMETRIC PCV (owner, 2026-12-02 addendum "Isometric PCV Presentation in VFINAL"; Figma 873:207617 section 08, variant
+   B, reviewed by Iris, Theo, Mara and Felix). Desktop Orbit only: the active PCV stands on the base along its left edge,
+   turned toward its title - the city's own 2:1 isometric angle as one affine transform on the PCV's box (cos 30, sin 30;
+   no perspective), pivoting on its foot so it keeps its contact with the top face. The prototype inside is not redrawn,
+   cropped, dimmed or filtered. While the pointer is over it or it holds keyboard focus it turns to face the viewer
+   (260 ms), so a live prototype is read and used at true size; reduced motion turns it at once. Phones, tablets and the
+   case studies keep the front-facing PCV. */
+html[data-w05-d] #vf .root .stage > .art > :is(.crop, .mat, .pf-live, .pf-prev) { transform-origin: 50% 100%; transform: matrix(.866, .5, 0, 1, 0, 0); transition: transform .26s cubic-bezier(.2,.7,.2,1); }
+html[data-w05-d] #vf .root .stage > .art:is(:hover, :focus-within) > :is(.crop, .mat, .pf-live, .pf-prev) { transform: none; }
+@media (prefers-reduced-motion: reduce) { html[data-w05-d] #vf .root .stage > .art > :is(.crop, .mat, .pf-live, .pf-prev) { transition: none; } }
