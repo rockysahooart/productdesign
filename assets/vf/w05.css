@@ -82,6 +82,17 @@ html[data-w05="projects"] .w05-night-grade { opacity: 1; }
 html[data-w05="projects"] .w05-wash, html[data-w05="projects"] .w05-glow, html[data-w05="projects"] .w05-up,
 html[data-w05="projects"] .w05-shade, html[data-w05="projects"] .w05-haze { opacity: 0; }
 html[data-w05="projects"] .w05-cam .w05-plinth, html[data-w05="projects"] .w05-cam .w05-sculpt { opacity: 0; }
+/* MEMORY FOLLOWS THE SCREEN (stability pass 2026-12-01; measured in WebKit, phone Landing at 2x: 365 MB in the web
+   content process, of it ~250 MB layer and image memory - the iPhone blank page). A layer that shows nothing still holds
+   its backing store, so what is invisible in a state is taken out of rendering in that state, never changed in
+   appearance: the Projects grades on the Landing; the Landing light on Projects; the journey sheets outside a journey
+   (they live only between hand-over and reveal); Plinth A on Projects. On phones and tablets also the night city on the
+   Landing (still decoded at idle, so a first journey has no decode hitch, but held out of rendering until a journey
+   starts) and the dusk city on Projects. */
+html[data-w05="landing"] :is(.w05-night-grade, .w05-dgrade) { visibility: hidden; }
+html[data-w05="projects"] :is(.w05-wash, .w05-glow, .w05-up, .w05-shade, .w05-haze) { visibility: hidden; }
+html:not([data-w05="travel"]) .w05-cam .w05-sculpt, html[data-w05="projects"] .w05-cam .w05-plinth { display: none; }
+html[data-w05="landing"] .w05-world.w05-narrow .w05-night, html[data-w05="projects"] .w05-world.w05-narrow .w05-dusk { display: none; }
 .w05-narrow .w05-shade { display: none; }
 .w05-narrow .w05-haze { display: block; }
 .w05-narrow .w05-floor { height: 22%; }
@@ -386,6 +397,13 @@ html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd > nav {
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd > nav a { font: 400 calc(14 * var(--F)) / calc(18 * var(--F)) Geist, system-ui, sans-serif !important; letter-spacing: 0 !important;
   padding: 0 0 calc(7 * var(--F)) !important; color: #A3A099 !important; box-shadow: none !important; }
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd > nav a:hover { color: #F2F0EC !important; }
+/* About's header names its page only to assistive tech (aria-current, no visible mark; design review 2026-12-01): the
+   Projects header's mark, a weight step and a 1px rule under the word, so the current page reads the same on both */
+/* the Orbit's stage follows the index and panel in the DOM (reading order, w05.js buildProjects); it was painted and
+   hit first, under them, so they keep that stacking explicitly - without this the stage took their clicks */
+html[data-w05-d] #vf .root > main > :is(.lc, .pns) { z-index: 1; }
+html:not([data-w05]) #vf .root > header > nav a[aria-current="page"] { color: #F2F0EC !important; font-weight: 500 !important; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 8px; text-decoration-color: rgba(230,228,223,.85); }
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd > nav a[aria-current="page"] { color: #F2F0EC !important; font-weight: 500 !important; box-shadow: inset 0 calc(-1 * var(--F)) 0 rgba(230,228,223,.85) !important; }
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root .w05-hr { gap: calc(22 * var(--F)) !important; }
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root .w05-hr .vf-tg { order: -1; }

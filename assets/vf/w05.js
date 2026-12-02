@@ -193,8 +193,8 @@
     id.textContent = idSrc ? idSrc.textContent.replace(/\s+/g, ' ').trim() : 'Sarthak Sahoo · Product Designer · Austin, TX';
     if (!/Sarthak Sahoo/.test(id.textContent)) id.textContent = 'Sarthak Sahoo · ' + id.textContent;
     var orSrc = root.querySelector('.or[lang="or"]'); if (orSrc) { var o = el('span', 'or', id); o.lang = 'or'; o.textContent = orSrc.textContent; }
-    var logos = !narrow && root.querySelector('.vf-logos'); if (logos) { logos.classList.add('w05-logos'); hero.appendChild(logos); }
-    var cta = el('a', 'w05-cta', hero); cta.href = '/projects'; cta.innerHTML = 'View Projects <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h12M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var cta = el('a', 'w05-cta', hero); /* before the logos in reading order (both are placed, not flowed) */
+    var logos = !narrow && root.querySelector('.vf-logos'); if (logos) { logos.classList.add('w05-logos'); hero.appendChild(logos); } cta.href = '/projects'; cta.innerHTML = 'View Projects <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h12M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     cta.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go('projects', true); });
     var pill = null, nav = !narrow && root.querySelector('header.hd nav');
     if (nav) {
@@ -209,7 +209,12 @@
       });
     }
     heroParts = { h: h, sub: sub, id: id, logos: logos, cta: cta, pill: pill };
-    host.insertBefore(hero, host.firstChild);
+    /* READING ORDER (stability pass 2026-12-01: keyboard focus went Trusted by -> View Projects -> the pill -> the name ->
+       pause -> theme, the header last). The hero is fixed and z-indexed, so where it sits in the DOM changes nothing on
+       screen; after the board, the header (name, pause, theme) comes first, then View Projects, Trusted by, the pill. */
+    host.appendChild(hero);
+    var mb = root.querySelector(':scope > #mnb'), ht = root.querySelector(':scope > header.top'); /* phone: the name, then Menu (fixed: no visual change) */
+    if (mb && ht && mb.compareDocumentPosition(ht) & 4) root.insertBefore(mb, ht.nextSibling);
   }
   function layoutHero() {
     var W = window.innerWidth, H = window.innerHeight, P = heroParts, c = camLanding();
@@ -282,7 +287,15 @@
          in place); placed by w05.css (Figma 03: 72 / 82) */
       ptitle = el('div', 'w05-ptitle');
       ptitle.innerHTML = '<h2>Projects</h2>' + SEG;
-      root.appendChild(ptitle); segWire(ptitle.querySelector('.w05-seg'));
+      /* reading order: the title and its Orbit | Grid switch right after the header (it was the 21st Tab stop, though
+         second on screen); the stage (artwork, pager) after the index and the project's panel, so Tab reads header ->
+         title -> filter -> projects -> the project's link -> previous / next. All are absolutely placed: no visual change. */
+      var hdr0 = root.querySelector('header.hd'); root.insertBefore(ptitle, hdr0 ? hdr0.nextSibling : root.firstChild); segWire(ptitle.querySelector('.w05-seg'));
+      /* the index and panel move in front of the stage, not the stage behind them: taking the stage out and back in
+         changed what app.js vf2Fit first measured, and its fit then held a smaller zoom at 1366x768, 1920x1080 and
+         1440-tall screens (0.70 -> 0.68 at 1920; review 2026-12-01) */
+      var mn = root.querySelector(':scope > main'), stg = mn && mn.querySelector(':scope > .stage'), pns0 = mn && mn.querySelector(':scope > .pns'), lc0 = mn && mn.querySelector(':scope > .lc');
+      if (stg && pns0 && lc0) { mn.insertBefore(lc0, stg); mn.insertBefore(pns0, stg); }
       filterPrune(); ctaLabels(); buildRail(); buildGrid();
       /* ORBIT HEADER (handoff A · Desktop 03 Orbit): the five links centred, Projects current; at the right, Book a call
          (the site's own booking link, as on About) beside the pause and theme controls, which app.js puts in the nav
@@ -293,8 +306,9 @@
         var hr = el('div', 'w05-hr', hd), bk = el('a', 'w05-book', hr);
         bk.href = 'https://calendly.com/rockysahooart/30min'; bk.target = '_blank'; bk.rel = 'noopener'; bk.textContent = 'Book a call';
         setTimeout(function () { [].forEach.call(hn.querySelectorAll('.vf-ctl'), function (b) { hr.appendChild(b); });
+          var tg = hr.querySelector('.vf-tg'), mo = hr.querySelector('.vf-motion'); if (tg) { hr.insertBefore(tg, bk); if (mo) hr.insertBefore(mo, tg); } /* the theme toggle sits left of Book a call (CSS order -1): the same in Tab order */
           /* after the board's Projects links are rewritten to /projects (below): mark the current one */
-          [].forEach.call(hn.querySelectorAll('a'), function (a) { if (/^\/projects\/?$/.test(a.getAttribute('href') || '')) a.setAttribute('aria-current', 'page'); }); }, 0);
+          [].forEach.call(hn.querySelectorAll('a'), function (a) { if (/^\/projects\/?$/.test(a.getAttribute('href') || '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }, 0); /* one current page (Start here also claimed it) */
       }
       /* "← Introduction" with the portrait, bottom right (handoff A · Desktop 03 Orbit): the visible way back to the
          Landing; the same reverse journey as Back */
@@ -500,7 +514,8 @@
   function skip() { if (travelling) travelling.skip = true; }
   function onKey(e) { if (travelling && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); skip(); } }
   function focusHeading() {
-    var t = mode === 'projects' ? (root.querySelector('.w05-ptitle h2') || root.querySelector('.vf-gal h3') || root.querySelector('h2, h3')) : heroParts.h;
+    /* phones: the gallery's own title (it was the first project's heading, off screen at 320) */
+    var t = mode === 'projects' ? (root.querySelector('.w05-ptitle h2') || root.querySelector('.w05-gtitle h2') || root.querySelector('.vf-gal h3') || root.querySelector('h2, h3')) : heroParts.h;
     if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
     var lr = document.getElementById('w05-live') || el('p', 'sr', document.body); lr.id = 'w05-live'; lr.setAttribute('aria-live', 'polite');
     lr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; lr.textContent = mode === 'projects' ? 'Projects' : 'Introduction';
@@ -510,7 +525,7 @@
     grade.style.transition = 'opacity .1s linear'; grade.style.opacity = '1';
     setTimeout(function () { setMode(to); window.scrollTo(0, 0); rest(); resetSheets(); grade.style.opacity = '0'; setTimeout(function () { grade.style.transition = ''; if (done) done(); }, 110); }, 100);
   }
-  function resetSheets() { sheets.forEach(function (s) { s.style.transform = ''; s.style.opacity = ''; }); if (sculpt) sculpt.style.opacity = ''; if (vfEmb) vfEmb.el.style.opacity = ''; }
+  function resetSheets() { sheets.forEach(function (s) { s.style.transform = ''; s.style.opacity = ''; }); if (sculpt) sculpt.style.opacity = ''; if (vfEmb) { vfEmb.el.style.opacity = ''; vfEmb.el.style.visibility = ''; } }
   function boardParts() {
     var q = function (s) { return [].slice.call(root.querySelectorAll(s)); };
     /* the stage fades as one layer (Plinth B rising); the artwork inside it resolves after it */
@@ -618,9 +633,10 @@
     J.anch.forEach(function (a) { a.e.style.transform = 'translate(' + (d[0] / a.z).toFixed(1) + 'px,' + (d[1] / a.z).toFixed(1) + 'px) scale(' + sk.toFixed(4) + ')'; });
     /* DEPARTURE: the copy exits 120-420 (stagger 40, up 12px, ease-in) */
     [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean).forEach(function (n, i) {
-      var u = seg(t, 120 + i * 40, 420 + i * 40); n.style.opacity = (1 - u).toFixed(3); n.style.translate = '0 ' + (-12 * u * u).toFixed(1) + 'px'; });
+      var u = seg(t, 120 + i * 40, 420 + i * 40); n.style.opacity = (1 - u).toFixed(3); n.style.translate = '0 ' + (-12 * u * u).toFixed(1) + 'px';
+      n.style.visibility = u >= 1 ? 'hidden' : ''; }); /* gone: out of rendering (the headline's shimmer repainted every frame under 0 opacity) */
     /* VFINAL's emblem (paused where it was) hands its stack to the journey sheets in the same place */
-    var hv = seg(t, 120, 420); if (vfEmb) vfEmb.el.style.opacity = (1 - hv).toFixed(3); if (sculpt) sculpt.style.opacity = hv.toFixed(3);
+    var hv = seg(t, 120, 420); if (vfEmb) { vfEmb.el.style.opacity = (1 - hv).toFixed(3); vfEmb.el.style.visibility = hv >= 1 ? 'hidden' : ''; } /* handed over: out of rendering (its layers held ~90 MB) */ if (sculpt) sculpt.style.opacity = hv.toFixed(3);
     /* light: dusk -> night with the camera, complete when the formation lands */
     var l = seg(t, 700, 1700);
     night.style.opacity = (l * NITE).toFixed(3); dusk.style.opacity = (DUSK * (1 - l * 0.85)).toFixed(3); if (traffic) traffic.style.opacity = (1 - l).toFixed(3); nGrade.style.opacity = l.toFixed(3); dGrade.style.opacity = l.toFixed(3);
@@ -660,7 +676,7 @@
   function jClose(end) {
     var to = end ? 'projects' : 'landing', P = J.P, pop = J.pop, user = J.goal !== null;
     [night, dusk, nGrade, dGrade, wash, glow, up, shade, haze, plinth].concat(traffic ? [traffic] : []).forEach(function (n) { n.style.opacity = ''; });
-    [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean).forEach(function (n) { n.style.opacity = ''; n.style.translate = ''; });
+    [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean).forEach(function (n) { n.style.opacity = ''; n.style.translate = ''; n.style.visibility = ''; });
     clearStyle(P); resetSheets(); J = travelling = null; arrived = performance.now();
     document.removeEventListener('keydown', onKey, true); lock(false);
     setMode(to); rest();
@@ -852,7 +868,9 @@
     try { document.fonts.ready.then(relayout); } catch (e) {}
     touchClean(); setTimeout(touchClean.again = function () { touchClean.done = false; touchClean(); }, 1500); /* again once the board's late styles are in */
     setTimeout(relayout, 450); setTimeout(relayout, 1600); /* after vf2Fit and the board's own placement */
-    try { new MutationObserver(function () { clearTimeout(relayout.m); relayout.m = setTimeout(galleryPlinths, 80); }).observe(root, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); } catch (e) {}
+    /* the phone / narrow gallery only (app.js builds .vf-gal for that board alone): on desktop this observer saw every
+       style write of the journey (each frame) and of the Orbit's FLIP, to place plinths that do not exist there */
+    if (!isD) try { new MutationObserver(function () { clearTimeout(relayout.m); relayout.m = setTimeout(galleryPlinths, 80); }).observe(root, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); } catch (e) {}
     /* the night world arrives after the Landing has painted */
     var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1800); }; idle(loadNight);
     /* the view: ?view=grid, or the Grid the visitor left for a case study (handoff M-16: back to the origin view) */

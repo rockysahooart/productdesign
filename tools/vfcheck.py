@@ -301,13 +301,35 @@ def links(b, _):
             fail('%s heading level skips %s' % (k, jumps[:3]))
 
 
+def orbit(b, _):
+    """the desktop Orbit's controls take real pointer input (2026-12-01: a reading-order DOM move left the stage on top
+    of the index, filter and View case study - keyboard worked, the mouse did nothing). Each visible control is
+    hit-tested at its centre in true screen px, then a project and its case-study link are clicked."""
+    print('orbit')
+    for w, h in ((1280, 800), (1440, 900), (1920, 1080), (2560, 1440)):
+        visit(b, w, h, 'projects', theme='dark', settle=4)
+        bad = b.eval("""(function(){var g=Element.prototype.__vfRect||Element.prototype.getBoundingClientRect;
+          return [].filter.call(document.querySelectorAll('.lc .ix, .lc .r4sel, .pns a.pc, .w05-ptitle button, .stage .pg button'),function(e){
+            var r=g.call(e);if(!r.width||getComputedStyle(e).visibility!=='visible'||e.closest('[hidden]')||getComputedStyle(e.closest('.pn')||e).display==='none')return false;
+            var x=r.left+r.width/2,y=r.top+r.height/2,t=document.elementFromPoint(x,y);return !(t&&(t===e||e.contains(t)));
+          }).map(function(e){return (e.textContent||e.getAttribute('aria-label')||e.className).trim().slice(0,24)})})()""")
+        if bad:
+            fail('orbit %dx%d controls covered: %s' % (w, h, bad[:5]))
+    for ev in ('mouseMoved', 'mousePressed', 'mouseReleased'):
+        pt = b.eval("(function(){var g=Element.prototype.__vfRect;var r=g.call(document.querySelector('.lc .idx > li:nth-child(4) .ix'));return [r.left+r.width/2,r.top+r.height/2]})()")
+        b.call('Input.dispatchMouseEvent', type=ev, x=pt[0], y=pt[1], button='left', clickCount=1)
+    b.pump(1.2)
+    if not b.eval("!!document.querySelector('.lc .idx > li:nth-child(4) .ix[aria-current]')"):
+        fail('orbit: clicking the 4th project did not select it')
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     shots = None
     if '--shots' in sys.argv:
         shots = sys.argv[sys.argv.index('--shots') + 1]
         args = [a for a in args if a != shots]
-    run = args or ['sweep', 'theme', 'loading', 'scrolltop', 'keys', 'motion', 'links']
+    run = args or ['sweep', 'theme', 'loading', 'scrolltop', 'keys', 'motion', 'links', 'orbit']
     s = serve()
     b = B()
     try:

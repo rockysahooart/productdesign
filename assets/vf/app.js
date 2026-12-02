@@ -981,6 +981,7 @@
     if (R.k === 'projects' && window.W05 && window.W05.active(theme, 'landing')) { location.replace('/projects'); return; }
     var main = document.getElementById('vf');
     var first = false;
+    phoneSite();
     first = entry();
     /* the Loading frame goes up before any page content is built, on the page's own ground, so no Landing / case
        content is ever visible before it */
@@ -1017,6 +1018,18 @@
      from 67-83ms to 33ms, nodes from 25.5k to 7.9k when it waited. So while the Loading is up that one request is held,
      and released once the Landing's entrance has run; the slots show their posters meanwhile, then go live as before. */
   var siteGate = null;
+  /* PHONES KEEP THE CRAIGSLIST CAPTURE (stability pass 2026-12-01). The gallery's one live slot (Craigslist) loads a full
+     copy of the previous site's page (vf/site.html, 2.6 MB) into a frame to show one interactive block. Measured on a
+     phone (Chrome, 390 at 3x, CPU x4, scrolling the gallery): with it, p95 frame 49.9ms, 4 long tasks up to 145ms,
+     1.91s of main thread in 4s; without it, p95 16.8ms, none, 0.32s. In WebKit it held 42 MB on average (97 at peak).
+     Below 600px that copy is never fetched, so the slot keeps its capture of the same screen; the interactive prototype
+     is in the Craigslist case study. Tablets and desktop are unchanged. Decided once, at load: a phone turned to
+     landscape keeps the capture (a resize across the 1170 range reloads the page anyway). */
+  function phoneSite() {
+    if (window.innerWidth >= 600 || !window.fetch) return;
+    var f0 = window.fetch;
+    window.fetch = function (u) { if (/(^|\/)vf\/site\.html(\?|$)/.test(String(u && u.url || u))) return new Promise(function () {}); return f0.apply(this, arguments); };
+  }
   function holdSite() {
     if (siteGate || !window.fetch) return;
     var f0 = window.fetch, open = false, waiting = [];
