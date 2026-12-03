@@ -561,13 +561,7 @@ html[data-w05][data-w05-d] #vf .root header.hd { transition: none !important; }
 /* phones and tablets: the artwork at full brightness too (owner, 2026-12-02; the 65% filter of 2026-12-01 is retired) */
 
 
-/* ISOMETRIC PCV (owner, 2026-12-02 addendum "Isometric PCV Presentation in VFINAL"; Figma 873:207617 section 08, variant
-   B, reviewed by Iris, Theo, Mara and Felix). Desktop Orbit only: the active PCV stands on the base along its left edge,
-   turned toward its title - the city's own 2:1 isometric angle as one affine transform on the PCV's box (cos 30, sin 30;
-   no perspective), pivoting on its foot so it keeps its contact with the top face. The prototype inside is not redrawn,
-   cropped, dimmed or filtered. While the pointer is over it or it holds keyboard focus it turns to face the viewer
-   (260 ms), so a live prototype is read and used at true size; reduced motion turns it at once. Phones, tablets and the
-   case studies keep the front-facing PCV. */
-html[data-w05-d] #vf .root .stage > .art > :is(.crop, .mat, .pf-live, .pf-prev) { transform-origin: 50% 100%; transform: matrix(.866, .5, 0, 1, 0, 0); transition: transform .26s cubic-bezier(.2,.7,.2,1); }
-html[data-w05-d] #vf .root .stage > .art:is(:hover, :focus-within) > :is(.crop, .mat, .pf-live, .pf-prev) { transform: none; }
-@media (prefers-reduced-motion: reduce) { html[data-w05-d] #vf .root .stage > .art > :is(.crop, .mat, .pf-live, .pf-prev) { transition: none; } }
+/* ISOMETRIC PCV retired (owner, 2026-12-02 correction "VFINAL Isometric Alignment Only"): no PCV is turned, skewed or
+   transformed anywhere; every PCV keeps its original front-facing orientation. The isometric alignment belongs to the
+   VFINAL sheets on the Landing stage only (see the VFINAL block). Replaced c93a8d0's matrix(.866,.5,0,1,0,0) on the
+   desktop Orbit PCV. */
