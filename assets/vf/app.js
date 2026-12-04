@@ -1024,7 +1024,14 @@
      520 cut-out. The PCV keeps its height on its plinth; its width follows the photograph (no crop, no stretch), and its
      glass and position follow the width so it stays centred where it was. */
   var PCV = { '05': { src: 'assets/vf/shell/65feebd71656010332e8beb9df50ba3c.webp', w: 1400, h: 1989 } };
+  /* SHARP POSTER (owner, 2026-12-04: "craigslist project is blurry upon opening"). A live PCV shows its board's poster
+     until its prototype has loaded (4-6 s on a fast line, longer on a slow one). Craigslist's poster was a 1x capture,
+     418 x 501, drawn at 622 x 747 CSS px in the Orbit at 1440 - about 3x upscaled on a retina screen. It is the same
+     frame captured again at 3x (1253 x 1503) from the same slot document, so the same aspect: only the pixels change,
+     never the box, the crop or the live prototype that replaces it. */
+  var POSTER = { '8344d28c3e4b6329ec1ef0053b9043d9.webp': 'assets/vf/shell/9cd72ce6d4a516e5fc6567b8147b1098.webp' };
   function pcv(host) {
+    [].forEach.call(host.querySelectorAll('img'), function (im) { var f = (im.getAttribute('src') || '').split('?')[0].split('/').pop(); if (POSTER[f]) im.src = POSTER[f]; });
     Object.keys(PCV).forEach(function (n) {
       [].forEach.call(host.querySelectorAll('.art[data-n="' + n + '"]'), function (a) {
         var c = a.querySelector('.crop'), cs = c && c.querySelector('.cs'), im = cs && cs.querySelector('img'); if (!im || a.__pcv) return; a.__pcv = 1;
