@@ -660,7 +660,12 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-rail button[aria-current] { background: rgba(242, 240, 236, 0.14); color: #F2F0EC; }
 /* narrower desktops: the larger bar would reach the Introduction link at the bottom right (about 150px wide, max(72px, 5vw)
    in), so the gaps close up and the bar centres in the room left of that link; the controls keep their size */
-@media (max-width: 1399px) { .pscn-nav { gap: 8px; left: calc((100vw - max(72px, 5vw) - 174px) / 2); } .pscn-all { margin-right: 4px; } .pscn-cta { margin-left: 4px; } }
+@media (max-width: 1399px) { .pscn-nav { gap: 8px; left: calc((100vw - max(72px, 5vw) - 174px) / 2); } .pscn-all { margin-right: 4px; } }
+/* View case study under the summary (owner, 2026-12-09): same pill, now the head's last line, clear of the summary by
+   more than the summary is of the title, so it reads as the next step and not as more text; replaced its place at the
+   end of the bar */
+.pscn-hd .pscn-cta { margin: clamp(18px, calc(26px * var(--u, 1)), 30px) 0 0; height: clamp(46px, calc(52px * var(--u, 1)), 55px); font-size: clamp(16px, calc(17.5px * var(--u, 1)), 18.75px); }
+.pscn-cta[hidden] { display: none; }
 .pscn-slot[data-k="ecs"] > iframe { width: 1000px; height: 626px; transform: translate(-50%, -50%) scale(var(--s)); }
 /* TexCivic (owner, 2026-12-09): its own site, live and scrollable, laid out for a 1000 px window and scaled into the
    Set-3-style rect (660 x 740 composition px, so 800 x 897: at 1000 its text was too small to read at 1440); the room dims behind it once it is on view (app.js LOOP),
@@ -695,6 +700,9 @@ html.mscn-on .closing { visibility: hidden !important; }
 .mscn-n { margin: 0; min-width: 58px; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; color: #CFCBC4; }
 .mscn-cta { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; background: #F1EEE9; color: #171412; font-size: 14.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .mscn-cta[hidden] { display: none; }
+/* on a phone View case study is the head's last line, under the summary (owner, 2026-12-09); was the bar's right end */
+.mscn-hd { --mb: clamp(44px, 12.3vw, 48px); }
+.mscn-hd .mscn-cta { margin: 14px 0 0; }
 #mscn :is(button, a):focus-visible { outline: 2px solid #F2F0EC; outline-offset: 3px; }
 @media (max-height: 740px) { /* short phones (iPhone SE, 667): the words tighten so the screen keeps its size */
   .mscn-t { font-size: 21px; } .mscn-s { margin-top: 4px; font-size: 12.5px; line-height: 1.4; } .mscn-eye { margin-bottom: 4px; font-size: 11.5px; }

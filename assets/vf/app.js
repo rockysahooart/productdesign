@@ -1255,8 +1255,8 @@
           62%), large planes by a shading gradient across them, so the band reads as an unlit corner of the same scene.
           Bubbles, labels, leaders and the screens are not touched.
        Words: the portfolio's own eyebrow, title and line sit in the Set 3 title band (the frame's title scrim), kept to
-          it so they never run over the scene; View case study is the pill in the bar below, in the same place for every
-          project.
+          it so they never run over the scene; View case study was the pill in the bar below, in the same place for every
+          project (since 2026-12-09 it is the head's last line, under the summary: see VIEW CASE STUDY UNDER THE WORDS).
        Moving: previous / next, the numbered rail, the arrow keys, a horizontal swipe on the scene; the next scene
           emerges from behind the current one (420 ms), the previous returns from in front; reduced motion swaps them.
           The wheel no longer changes project over a scene (no accidental navigation while scrolling a prototype).
@@ -1356,7 +1356,11 @@
     var stage = mk('div', 'pscn-st', L), hd = mk('div', 'pscn-hd', L);
     var eye = mk('p', 'pscn-eye', hd), ttl = mk('h2', 'pscn-t', hd), sub = mk('p', 'pscn-s', hd);
     var nav = mk('nav', 'pscn-nav', L); nav.setAttribute('aria-label', 'Projects');
-    var all = mk('button', 'pscn-all', nav), pv = mk('button', 'pscn-pv', nav), rail = mk('ol', 'pscn-rail', nav), nx = mk('button', 'pscn-nx', nav), cta = mk('a', 'pscn-cta', nav);
+    var all = mk('button', 'pscn-all', nav), pv = mk('button', 'pscn-pv', nav), rail = mk('ol', 'pscn-rail', nav), nx = mk('button', 'pscn-nx', nav), cta = mk('a', 'pscn-cta', hd);
+    /* VIEW CASE STUDY UNDER THE WORDS (owner, 2026-12-09, "PROJECTS | Navigation, Project Order, Lighting & Design
+       Refinement"): title, summary, View case study, then the illustration. It was the last pill in the bar below; it is
+       the same link, styled and wired as before, now the head's last line; the bar keeps All projects, the arrows and
+       the numbers. */
     pv.type = nx.type = all.type = 'button'; pv.setAttribute('aria-label', 'Previous project'); nx.setAttribute('aria-label', 'Next project');
     pv.innerHTML = '<span aria-hidden="true">&larr;</span>'; nx.innerHTML = '<span aria-hidden="true">&rarr;</span>'; all.textContent = 'All projects';
     var built = {}, cur = null, G = null;
@@ -1671,7 +1675,7 @@
     var h1 = mk('h1', 'w05-gsr', L); h1.textContent = 'Projects'; h1.setAttribute('tabindex', '-1'); /* as on desktop (#pscn) */
     var stage = mk('div', 'mscn-st', L), bar = mk('nav', 'mscn-bar', L); bar.setAttribute('aria-label', 'Projects');
     var marks = mk('ol', 'mscn-marks', bar); marks.setAttribute('aria-hidden', 'true');
-    var row = mk('div', 'mscn-row', bar), pv = mk('button', 'mscn-pv', row), cnt = mk('p', 'mscn-n', row), nx = mk('button', 'mscn-nx', row), cta = mk('a', 'mscn-cta', row);
+    var row = mk('div', 'mscn-row', bar), pv = mk('button', 'mscn-pv', row), cnt = mk('p', 'mscn-n', row), nx = mk('button', 'mscn-nx', row), cta = mk('a', 'mscn-cta');
     pv.type = nx.type = 'button'; pv.setAttribute('aria-label', 'Previous project'); nx.setAttribute('aria-label', 'Next project');
     pv.innerHTML = '<span aria-hidden="true">&larr;</span>'; nx.innerHTML = '<span aria-hidden="true">&rarr;</span>'; cnt.setAttribute('aria-live', 'polite');
     order.forEach(function () { mk('li', '', marks); });
@@ -1722,7 +1726,11 @@
       cnt.setAttribute('aria-label', 'Project ' + (i + 1) + ' of ' + order.length + ': ' + w.name);
       [].forEach.call(marks.children, function (m, k) { m.classList.toggle('is-on', k === i); }); pv.disabled = i <= 0; nx.disabled = i >= order.length - 1;
       var a = w.a; cta.hidden = !a; if (a) { cta.href = a.getAttribute('href'); cta.textContent = a.textContent.trim(); cta.__o = a;
-        cta.innerHTML += ' <span aria-hidden="true">&rarr;</span>'; } }
+        cta.innerHTML += ' <span aria-hidden="true">&rarr;</span>'; }
+      /* the one View case study sits under the shown project's words, not in the bar (owner, 2026-12-09, as on desktop):
+         it moves into that scene's head before show() lays the scene out, so lay() measures it and the illustration
+         starts below it, in view without scrolling */
+      var hh = built[n] && built[n].querySelector('.mscn-hd'); if (hh && cta.parentNode !== hh) hh.appendChild(cta); }
     function show(n, dir) { if (!n || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur; cur = sc; chrome(n);
       try { sessionStorage.setItem('mscn', n); } catch (e) {}
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
