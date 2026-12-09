@@ -113,7 +113,7 @@
     });
   }
 
-  /* MOTION CONTROL (R4, WCAG 2.2.2). The Morph emblem (29.4s), the sculpture turn (30s), the Scale walkthrough (~23.2s)
+  /* MOTION CONTROL (R4, WCAG 2.2.2). The Morph emblem (29.4s), the sculpture turn (30s), the Scale walkthrough (~20s)
      and the live originals loop; no board designs a control, so it is a sibling of the theme toggle with the same type.
      Paused = every CSS animation in the page and in its same-origin artifact frames holds where it is, their
      requestAnimationFrame callbacks wait at a gate (the boards' own PERF gate shape, w.__pfRaf / __pfQ / __pfPaused),
@@ -1274,8 +1274,12 @@
     '04': [{ r: [1300, 200, 560, 378], rad: 10, k: 'ofw', t: 'OptiFlow walkthrough, live: tagging review, step five' },
            { r: [1300, 640, 400, 279], rad: 10, k: 'img', t: 'OptiFlow: a reason, picked from a fixed list' }],
     '05': [], '06': [], '08': [],
+    /* Scale: Direction 3.0 (2026-12-09, "SCALE | Update the animated device mockup"). The two phones play the MVP's own
+       screens, captured while its real flow ran (assets/vf/scale3/walk.html: Discover, Guitar, Leo Park, the course,
+       Thursdays at 5:00 PM, review, the Apple Pay sheet, booked; ~20 s). It replaced the board's pre-3.0 walkthrough
+       (white cards, Playfair) here only; the boards keep theirs. The second phone opens on Pick your weekly time. */
     '10': [{ r: [1240, 300, 250, 541], rad: 22, k: 'walk', at: 0, t: 'Scale walkthrough, live: discover a teacher' },
-           { r: [1530, 300, 250, 541], rad: 22, k: 'walk', at: 9800, t: 'Scale walkthrough, live: pick a weekly time' }],
+           { r: [1530, 300, 250, 541], rad: 22, k: 'walk', at: 10500, t: 'Scale walkthrough, live: pick a weekly time' }],
     /* TexCivic: the product itself, live and interactive, opened where the reader in the scene is - What applies to you?,
        with I rent, or lack stable housing chosen (its first answer). It is the owner's site as it was published,
        self-hosted as a snapshot (assets/vf/tc/: its own build, its own data for the edition of 2026-12-09), laid out
@@ -1299,7 +1303,7 @@
     if (k === 'tc') return Promise.resolve('');
     var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">';
     if (k === 'ecs') return Promise.resolve('');
-    if (k === 'walk') return Promise.resolve(SW_SRC ? SW_SRC.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,') : null);
+    if (k === 'walk') return fetch('assets/vf/scale3/walk.html' + (VER ? '?v=' + VER : '')).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t && t.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,'); });
     return siteSrc().then(function (S) {
       if (k === 'lfx') { var e = S.doc.querySelector('.pv__embed--livefront'); if (!e) return null;
         return head + '<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}.pv__embed--livefront{width:100vw;height:100vh}</style><style>' +
@@ -1737,23 +1741,32 @@
        frames, so the phone shows the room inside its building too. OptiFlow's portrait leaves out the server racks: at
        768 they sat behind the title.
        Drawn at the window's width; the crop is centred between the words and the bar, never cut (on a window too short
-       for it, the whole portrait is scaled down and its sides meet the page colour softly). */
+       for it, the whole portrait is scaled down and its sides meet the page colour softly).
+       FULL-VIEWPORT ENVIRONMENTS (owner, 2026-12-09, "MOBILE PROJECTS | Full-viewport environmental recomposition";
+       replaces mill-NN.svg, which stays in the folder, unused, and the soft side masks above): Figma 949:345, section
+       'Mobile v3' (1089:2). Each portrait is recomposed as a whole world rather than a scene on a dark page: a 1800x3800
+       bleed with the v2 scene box at 360,1600 (1080x851; 1138 for Design System Audit). The architecture rises past the
+       top edge (the building above the room for SBL, Cryptography Explained, Carry, Specimen and Scale, three and six
+       storeys more; storeys above the archive hall for TexCivic; the operations floor's building for OptiFlow; a studio
+       round the sheets for Design System Audit; the block round the lot for Craigslist), the floor runs on past the
+       bottom and both sides (ground plus iso seams), and the light is one broad, soft falloff toward the upper left with
+       a light one under the bar, both lighter than v2's shade and title fade (owner, the same day: "reduce shadows
+       intensity throughout"). The sheets are never relit: in 06 the falloff sits under them. Exported as vector:
+       assets/vf/pcv3/mfv-NN.svg. Sized so the scene box sits between the words and the bar at the window's width or
+       less, then never smaller than the window in either direction: the bleed always covers it, so no edge, band or
+       mask is drawn. */
     function lay(sc) { if (!G) return; var n = sc.dataset.n, hd = sc.querySelector('.mscn-hd'), bd = sc.querySelector('.mscn-bd');
       var side = Math.max(16, (G.W - 560) / 2); hd.style.left = hd.style.right = side + 'px'; hd.style.top = G.top + 6 + 'px';
       var hb = G.top + 14 + hd.offsetHeight, bot = G.bar - 8, sh = MSC[n], k = Math.min(G.W / 1080, (bot - hb - 16) / sh);
-      var by = hb + Math.max(8, (bot - hb - sh * k) / 2), ew = 1080 * k, eh = 2950 * k, ex = (G.W - ew) / 2, ey = by - 1150 * k, m = [];
-      /* the portrait reaches the window's top and bottom where it is tall enough, moving the scene only within the room
-         between the words and the bar */
-      var e2 = Math.min(0, Math.max(G.H - eh, ey)), b2 = e2 + 1150 * k; if (eh >= G.H && b2 >= hb + 8 && b2 + sh * k <= bot) { ey = e2; by = b2; }
+      k = Math.max(k, G.W / 1800, G.H / 3800);
+      var by = hb + Math.max(8, (bot - hb - sh * k) / 2), ew = 1800 * k, eh = 3800 * k, ex = (G.W - ew) / 2, ey = by - 1600 * k;
+      ey = Math.min(0, Math.max(G.H - eh, ey)); by = ey + 1600 * k;
       bd.style.left = ex + 'px'; bd.style.top = ey + 'px'; bd.style.width = ew + 'px'; bd.style.height = eh + 'px';
-      /* where the window is wider than the portrait (a tablet, a phone on its side), its sides meet the page colour softly */
-      if (ex > 0.5) m.push('linear-gradient(to right,transparent,#000 8%)', 'linear-gradient(to left,transparent,#000 8%)');
-      if (ey > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (ey + eh < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
-      bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.__safe = [ex, by, ex + ew, by + sh * k]; }
+      bd.style.webkitMaskImage = bd.style.maskImage = 'none'; bd.__safe = [ex + 360 * k, by, ex + 1440 * k, by + sh * k]; }
     function build(n) { if (built[n]) return built[n]; var w = words(n);
       var sc = mk('div', 'mscn-sc', stage); sc.dataset.n = n; sc.setAttribute('role', 'group'); sc.setAttribute('aria-roledescription', 'slide');
       sc.setAttribute('aria-label', w.num + ' of ' + ('0' + order.length).slice(-2) + ': ' + w.name);
-      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mill-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
+      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mfv-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       var hd = mk('div', 'mscn-hd', sc), e = mk('p', 'mscn-eye', hd), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd);
       e.textContent = [w.num, w.cat].filter(Boolean).join(' · '); t.textContent = w.title; l.textContent = w.line;
       built[n] = sc; lay(sc); return sc; }
@@ -1773,7 +1786,7 @@
          come back and hide it, leaving the screen empty */
       [].forEach.call(stage.children, function (x) { if (x.__out) { x.__out.cancel(); x.__out = null; } });
       sc.classList.add('is-on'); lay(sc);
-      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mill-' + m + '.svg' + (VER ? '?v=' + VER : ''); } });
+      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mfv-' + m + '.svg' + (VER ? '?v=' + VER : ''); } });
       if (!old) return; var done = function () { if (old !== cur) old.classList.remove('is-on'); };
       if (RM.matches || !sc.animate) { done(); return; }
       var E = 'cubic-bezier(.2,.7,.2,1)', d = dir || 1;
