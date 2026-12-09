@@ -1320,9 +1320,9 @@
          their end for the reading, then put back), so the scene that fades in does not shift when the journey ends */
       if (h) { var an = H.getAttribute('data-w05') === 'travel' && h.getAnimations ? h.getAnimations() : [], ct = an.map(function (a) { return a.currentTime; });
         an.forEach(function (a) { a.currentTime = a.effect.getComputedTiming().endTime; }); top = R(h).bottom; an.forEach(function (a, i) { a.currentTime = ct[i]; }); }
-      return { top: top, W: W, H: Hh, nb: 92, t: fit([16, 95, 1864, 1062], W, Hh, top) };
+      return { top: top, W: W, H: Hh, nb: 108, t: fit([16, 95, 1864, 1062], W, Hh, top) };
     }
-    function fit(b, W, Hh, top) { var nb = 92, aw = W - 64, ah = Hh - top - nb - 16, bw = b[2] - b[0], bh = b[3] - b[1];
+    function fit(b, W, Hh, top) { var nb = 108, /* the bar: 40px off the bottom, 55px tall, 13px clear */ aw = W - 64, ah = Hh - top - nb - 16, bw = b[2] - b[0], bh = b[3] - b[1];
       var u = Math.min(aw / bw, ah / bh, Math.max(W / 1920, Hh / 1080));
       return { u: u, ox: 32 + (aw - bw * u) / 2 - b[0] * u, oy: top + 8 + (ah - bh * u) / 2 - b[1] * u }; }
     function gs(n) { return fit(SB[n] || [0, 0, 1920, 1080], G.W, G.H, G.top); }

@@ -637,21 +637,26 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-eye { margin: 0 0 10px; font-size: 12px; line-height: 1.3; letter-spacing: 0.02em; color: #A3A099; }
 .pscn-t { margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(26px, calc(44px * var(--u)), 52px); line-height: 1.1; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
 .pscn-s { margin: 10px 0 0; max-width: 40em; font-size: clamp(13px, calc(17px * var(--u)), 18px); line-height: 1.5; color: rgba(230, 228, 223, 0.85); }
-.pscn-cta { display: inline-flex; align-items: center; gap: 10px; margin-left: 12px; height: 44px; white-space: nowrap; padding: 0 22px 0 26px; border-radius: 999px; background: #F1EEE9; color: #171412; font-size: 15px; font-weight: 500; text-decoration: none; }
+.pscn-cta { display: inline-flex; align-items: center; gap: 12.5px; margin-left: 15px; height: 55px; white-space: nowrap; padding: 0 27.5px 0 32.5px; border-radius: 999px; background: #F1EEE9; color: #171412; font-size: 18.75px; font-weight: 500; text-decoration: none; }
 .pscn-cta:hover { background: #fff; }
 .pscn-cta:focus-visible, .pscn-nav button:focus-visible { outline: 2px solid #F2F0EC; outline-offset: 3px; }
-.pscn-nav { position: absolute; left: 50%; bottom: 24px; z-index: 3; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font-family: Geist, system-ui, sans-serif; }
-.pscn-nav > button { height: 44px; border-radius: 999px; border: 1px solid rgba(230, 228, 223, 0.45); background: rgba(0, 0, 0, 0.35); color: #F2F0EC; font: inherit; font-size: 13px; cursor: pointer; }
-.pscn-pv, .pscn-nx { width: 44px; font-size: 18px !important; }
-.pscn-all { padding: 0 18px; margin-right: 12px; white-space: nowrap; }
+/* the bar at 1.25x (owner, 2026-12-09: every size below was ×1.25 of the first bar: 44px controls, 34px numbers, 13/12/15px
+   type, 12px gaps), and lifted from 24px to 40px off the bottom; the scenes keep clear of it (nb in scenes() geo/fit) */
+.pscn-nav { position: absolute; left: 50%; bottom: 40px; z-index: 3; transform: translateX(-50%); display: flex; align-items: center; gap: 15px; font-family: Geist, system-ui, sans-serif; }
+.pscn-nav > button { height: 55px; border-radius: 999px; border: 1px solid rgba(230, 228, 223, 0.45); background: rgba(0, 0, 0, 0.35); color: #F2F0EC; font: inherit; font-size: 16.25px; cursor: pointer; }
+.pscn-pv, .pscn-nx { width: 55px; font-size: 22.5px !important; }
+.pscn-all { padding: 0 22.5px; margin-right: 15px; white-space: nowrap; }
 .pscn-nav > button:disabled { opacity: 0.35; cursor: default; }
 .pscn-nav > button:not(:disabled):hover { border-color: #F2F0EC; }
 /* the numbers sit on the same surface as the bar's other controls (2026-12-09, scene-bounds fix): with whole scenes now
    in view, the street or floor can run under the bar, and bare grey numbers were lost on it */
-.pscn-rail { display: flex; gap: 2px; margin: 0; padding: 4px; list-style: none; border-radius: 999px; border: 1px solid rgba(230, 228, 223, 0.25); background: rgba(0, 0, 0, 0.35); }
-.pscn-rail button { min-width: 34px; height: 34px; border: 0; border-radius: 999px; background: transparent; color: #B4B1AB; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pscn-rail { display: flex; gap: 2.5px; margin: 0; padding: 5px; list-style: none; border-radius: 999px; border: 1px solid rgba(230, 228, 223, 0.25); background: rgba(0, 0, 0, 0.35); }
+.pscn-rail button { min-width: 42.5px; height: 42.5px; border: 0; border-radius: 999px; background: transparent; color: #B4B1AB; font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .pscn-rail button:hover { color: #F2F0EC; }
 .pscn-rail button[aria-current] { background: rgba(242, 240, 236, 0.14); color: #F2F0EC; }
+/* narrower desktops: the larger bar would reach the Introduction link at the bottom right (about 150px wide, max(72px, 5vw)
+   in), so the gaps close up and the bar centres in the room left of that link; the controls keep their size */
+@media (max-width: 1399px) { .pscn-nav { gap: 8px; left: calc((100vw - max(72px, 5vw) - 174px) / 2); } .pscn-all { margin-right: 4px; } .pscn-cta { margin-left: 4px; } }
 .pscn-slot[data-k="ecs"] > iframe { width: 1000px; height: 626px; transform: translate(-50%, -50%) scale(var(--s)); }
 /* PROJECTS ON A PHONE: portrait scenes, left to right (owner, 2026-12-09, steer addendum; see mscenes() in app.js).
    On the frame's own colour (#15120F, Figma 949:345); the header and its menu stay above. */
