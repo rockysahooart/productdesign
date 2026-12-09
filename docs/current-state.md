@@ -54,8 +54,28 @@ As of 2026-10-24 on `main`.
 6. The quick links are hidden once the page is open between 960 and 1799 and from
    2400 up, where the margin would meet the cards; the page is its own navigation
    there.
+7. TexCivic's case study (`/texcivic/`) sets its headlines in Inter 400: Figma's display
+   face, Schibsted Grotesk (OFL), is not in the repository. Adding it needs the owner's
+   go-ahead to download the font files.
+8. `python3 tools/check.py` (every section) stops in `copy`, which still reads the old
+   `.hero__thread` landing; `routes`, the section the deploys use, passes.
+9. The OptiFlow prototype slot (`ecs`) keeps its one-time setup on the iframe element,
+   as TexCivic's did; leaving a project reloads its frame (measured on TexCivic), so its
+   setup may not run again on return. Not measured on OptiFlow.
 
 ## Recently shipped
+
+- **2026-12-09: TexCivic, the ninth project.** Projects shows TexCivic as 09 at every
+  width: a records-room illustration (Figma bPL6MGssvoxu8FVo2wGaRU, page 912:2), its
+  story, then TexCivic itself, live and opened on "I rent", with the room dimmed behind
+  it. The story replays every 9 s unless the visitor is using the product (input in the
+  last 8 s, or focus inside it); a change of project cancels it; reduced motion shows the
+  finished scene. The CTA opens `/texcivic/`, a page of its own built from Figma
+  V4wcL2bzXqhitRq1bHBD1g, "03 · Portfolio Case Study" (frames 414:2333, 416:2333,
+  416:3925); every word is the frame's, and each visual is the frame's own group exported
+  as 2x WebP. Five labels in that file wrapped mid-word because of non-breaking spaces or
+  a 1 px box; they were fixed in Figma before export. Back returns to Projects on TexCivic
+  (from Projects), or to `/` on direct entry. Rollback: `rollback/pre-texcivic-01`.
 
 - **2026-10-26: ultrawide isolation.** At 2100 and up the profile column was laid
   out (invisible) beside the centred conversation, and *Schedule a call* was visible
