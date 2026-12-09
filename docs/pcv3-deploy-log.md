@@ -108,3 +108,13 @@ Rollback: `git revert 0ec29f0` (returns deploy 2's live PNC slot).
 Owner: "the sbl lending scene doesnt need the animation, just use the exact visual from Set 3 · Scenes labelled with the real artifacts". SBL (08) is now Figma 924:2515, 'Scene+ · Securities-Based Lending' (1920 × 1080, title, banker console and collateral-account captures with their labels and leaders), as one still image, `assets/vf/pcv3/set3-08.jpg`, in a 16:9 box in the Orbit, the phone accordion and the Grid card. The PNC prototype slot and the NAT[4] runtime patch are removed. `card-08.jpg` (deploy 2) is no longer referenced but is kept.
 
 Measured: Orbit 1440×900, the image loads at 1920 px, no iframe, `scrollWidth = innerWidth`, zero errors (local and production). Phone 375×667, the figure is 327×184 (16:9), with the title below it at 352–443. Specimen is unchanged. Emulation only.
+
+## Deploy 4 · 2026-12-08 · b997aa5 · desktop Orbit, all eight as Set 3 frames
+
+Rollback: `git revert b997aa5`.
+
+Owner: "the orbit is only for desktop. i also dont see the rest of the projects updated on the orbit" → "Swap all eight now". On the desktop board every project's visual is its exact Set 3 frame (Figma section 924:2: 924:5, 924:334, 924:562, 924:1247, 924:1615, 924:1826, 924:2515, 924:3143), exported at 1920 × 1080 as `assets/vf/pcv3/set3-NN.jpg` (230–410 KB each, about 2.5 MB for all eight), and shown as one still image in a 16:9 box. Craigslist, Carry, Cryptography, OptiFlow and Scale no longer run their live prototypes in the Orbit; their case studies keep them. Carry's Orbit "Explore" button went with its prototype. The Grid cards use the same frames. Phones and tablets are unchanged: Specimen keeps its 949:345 slot composition, SBL its Set 3 still, and the other six their deploy 1 scenes and live prototypes.
+
+Measured: at 1440×900 all eight load at 1920 px, with no Orbit iframes, no overflow and zero errors, locally and in production. 1170×731 and the 2560 Grid were checked by screenshot. At 375×667, Craigslist is still the live scene. Emulation only.
+
+Note: the separate "Orbit as an isometric wheel" session is redesigning the same desktop Orbit on its own branch; merging it will need to reconcile with this.
