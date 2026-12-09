@@ -341,7 +341,7 @@
          board's live-slot loader treats a hidden ancestor as closed, so live PCVs stayed paused in an open row (owner,
          2026-12-02: Cryptography and Scale frozen, Craigslist never mounted). Whether it shows is the row's job now. */
       a.hidden = false;
-      if (PCV3[n]) { fig.classList.add('pcv3'); fig.style.backgroundImage = 'url(assets/vf/pcv3/scene-' + n + '.jpg)'; }
+      if (PCV3[n]) { fig.classList.add('pcv3'); if (!a.classList.contains('pcv3-art')) fig.style.backgroundImage = 'url(assets/vf/pcv3/scene-' + n + '.jpg)'; }
       fig.appendChild(a); inr.appendChild(fig);
       var q = document.createElement('p'); q.className = 'vf-aq'; q.textContent = MTITLE[n] ? MTITLE[n][1] : (h ? h.textContent.trim() : ''); inr.appendChild(q);
       var lead = ld.querySelector('p.lead'); if (lead) inr.appendChild(lead);
@@ -387,7 +387,7 @@
     function fit() { var cs = getComputedStyle(gal), col = gal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       [].forEach.call(gal.querySelectorAll('.vf-ch'), function (ch) { var n = ch.getAttribute('data-n'), a = ch.querySelector('.art'), f = ch.querySelector('.vf-fig'), g = a.querySelector('.glass');
         var w = size[n][0], h = size[n][1], gl = 0, gt = 0, gw = w, gh = h;
-        var r3 = PCV3[n]; if (r3) { var u = col / 1080, k3 = Math.min(r3[2] * u / w, r3[3] * u / h);
+        var r3 = a.classList.contains('pcv3-art') ? [0, 0, 1080, 720] : PCV3[n]; if (r3) { /* a scene3 artwork is the whole scene */ var u = col / 1080, k3 = Math.min(r3[2] * u / w, r3[3] * u / h);
           a.style.setProperty('--vf-k', k3.toFixed(4));
           a.style.setProperty('--pcv-x', (r3[0] * u + (r3[2] * u - w * k3) / 2).toFixed(1) + 'px');
           a.style.setProperty('--pcv-y', (r3[1] * u + (r3[3] * u - h * k3) / 2).toFixed(1) + 'px');
@@ -1045,10 +1045,59 @@
      frame captured again at 3x (1253 x 1503) from the same slot document, so the same aspect: only the pixels change,
      never the box, the crop or the live prototype that replaces it. */
   var POSTER = { '8344d28c3e4b6329ec1ef0053b9043d9.webp': 'assets/vf/shell/9cd72ce6d4a516e5fc6567b8147b1098.webp' };
+  /* PCV v3 AS THE PROJECT'S ONE VISUAL (owner, 2026-12-08 priority fix: Oncology Specimen Kit and Securities-Based
+     Lending). For these two the scene IS the artwork everywhere it appears - the desktop Orbit (standing on the base),
+     the phone and tablet accordion, the Grid card - one version, not a scene added round the old PCV in one place only.
+     Done on the parsed board before it mounts, so the board's own live-slot loader finds the new slot like any other.
+     Each .art becomes a 3:2 box (its height kept; Figma 949:345 'PCV v3 (Orbit + phones)', 1080 x 720 units): the
+     scene backdrop, and in its slot the project's authentic work, front-facing and unfiltered -
+       05  the owner's kit photograph (the PCV source above), whole, in a slot of its own aspect;
+       08  the original animated prototype 'PNC: Legacy Flow vs New Flow' (site.html's fourth preview frame, k 4) on its
+           own dark card, with its authored dark-card contrast layer (data-boost "pnc"); it replaces the static console
+           poster. Its document lays itself out for the box it is given and is authored for 1200 x 720 (the Selected Work
+           slot), so the board's unused k 4 size (640 x 1000, the old hero column) is set to that here.
+     Glass, plinth and brackets stay for the board's layout code but are not drawn (the scene has its own floor); the other six projects are untouched. */
+  var SCENE3 = { '05': [593, 48, 439, 624], '08': [432, 312, 600, 360] };
+  function scene3(doc) {
+    if (!doc || !doc.querySelector) return;
+    [].forEach.call(doc.querySelectorAll('script'), function (sc) { var t = sc.textContent;
+      if (t.indexOf('4: [640, 1000]}') > -1) sc.textContent = t.replace('4: [640, 1000]}', '4: [1200, 720]}'); });
+    Object.keys(SCENE3).forEach(function (n) {
+      [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"], .arts > .art[data-n="' + n + '"]'), function (a) {
+        var H = parseFloat(a.style.height), W0 = parseFloat(a.style.width); if (!H || !W0) return;
+        var W = H * 1.5, u = H / 720, r = SCENE3[n], px = function (v) { return v.toFixed(1) + 'px'; };
+        var alt = (a.querySelector('img') || {}).alt || '';
+        /* the board's own layout code reads the glass, its shadow, the plinth and the brackets: they stay (hidden in
+           CSS), re-measured to the new box; only the artwork content is replaced */
+        [].slice.call(a.children).forEach(function (c) { if (!/^(I|SPAN)$/.test(c.tagName) || !/\b(glass|gsh|plinth|k|x)\b/.test(c.className)) a.removeChild(c); });
+        [].forEach.call(a.querySelectorAll(':scope > .glass, :scope > .gsh'), function (g) {
+          ['g', 'l', 'c', 'k'].forEach(function (p) { g.style.setProperty('--' + p + 'x', '0px'); g.style.setProperty('--' + p + 'y', '0px');
+            g.style.setProperty('--' + p + 'w', px(W)); g.style.setProperty('--' + p + 'h', px(H)); }); g.style.setProperty('--pr', '0px'); });
+        a.classList.add('pcv3-art'); a.style.width = px(W);
+        var al = parseFloat(a.style.left); if (!isNaN(al)) a.style.left = px(al - (W - W0) / 2);
+        if (a.hasAttribute('data-w')) a.setAttribute('data-w', String(Math.round(W)));
+        var bg = doc.createElement('span'); bg.className = 'pcv3-bg'; bg.setAttribute('aria-hidden', 'true');
+        bg.style.backgroundImage = 'url(assets/vf/pcv3/scene-' + n + '.jpg)'; a.appendChild(bg);
+        var sl = doc.createElement('span'); sl.className = 'pcv3-slot';
+        sl.style.cssText = 'left:' + px(r[0] * u) + ';top:' + px(r[1] * u) + ';width:' + px(r[2] * u) + ';height:' + px(r[3] * u);
+        if (n === '08') {
+          var pf = doc.createElement('span'); pf.className = 'pf-prev'; pf.setAttribute('data-k', '4'); pf.setAttribute('data-boost', 'pnc');
+          pf.setAttribute('data-theme', 'dark'); pf.setAttribute('data-title', 'Securities-based lending: the legacy flow and the new one');
+          pf.style.cssText = 'display:block;position:relative;overflow:hidden;width:100%;height:100%;background:#121212';
+          sl.appendChild(pf);
+        } else {
+          var im = doc.createElement('img'); im.src = PCV[n].src; im.alt = alt; im.width = PCV[n].w; im.height = PCV[n].h; im.decoding = 'async';
+          sl.appendChild(im);
+        }
+        a.appendChild(sl);
+      });
+    });
+  }
   function pcv(host) {
     [].forEach.call(host.querySelectorAll('img'), function (im) { var f = (im.getAttribute('src') || '').split('?')[0].split('/').pop(); if (POSTER[f]) im.src = POSTER[f]; });
     Object.keys(PCV).forEach(function (n) {
       [].forEach.call(host.querySelectorAll('.art[data-n="' + n + '"]'), function (a) {
+        if (a.classList.contains('pcv3-art')) return; /* already its PCV v3 scene (scene3) */
         var c = a.querySelector('.crop'), cs = c && c.querySelector('.cs'), im = cs && cs.querySelector('img'); if (!im || a.__pcv) return; a.__pcv = 1;
         var H = parseFloat(c.style.height) || c.offsetHeight, w0 = parseFloat(c.style.width) || c.offsetWidth, w1 = H * PCV[n].w / PCV[n].h, d = w1 - w0, px = function (v) { return v.toFixed(1) + 'px'; };
         im.src = PCV[n].src; im.width = Math.round(w1); im.height = Math.round(H); im.style.width = px(w1); im.style.height = px(H);
@@ -1203,6 +1252,7 @@
     if (R.k === 'case' && MOB) jobs.push(load(board('about', 'm')).catch(function () { return null; })); /* the phone menu (ONE MOBILE HEADER) */
     
     Promise.all(jobs).then(function (docs) {
+      if (R.k === 'landing') scene3(docs[0]);
       cur = VFDC.mount(docs[0], main);
       pcv(cur.el); mobileHead(cur.el, docs[1]); deskHead(cur.el); homeNav(cur.el); caseTitle(cur.el);
       var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });

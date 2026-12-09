@@ -463,6 +463,7 @@
       var n = r.dataset.n, pt = root.querySelector('.pns .pn[data-n="' + n + '"] .pt'), f = r.querySelector('.f'), c = r.querySelector('.cta');
       var cap0 = r.querySelector(':scope > span > span.c.g'), tag = cap0 ? cap0.textContent : '';
       var im = root.querySelector('.stage .orbs .orb[data-n="' + n + '"] img') || root.querySelector('.stage .art[data-n="' + n + '"] img');
+      if (root.querySelector('.stage .art.pcv3-art[data-n="' + n + '"]')) im = { getAttribute: function () { return 'assets/vf/pcv3/card-' + n + '.jpg'; } }; /* PCV v3: the same scene as the Orbit (app.js scene3) */
       var li = el('li', '', ul), a = el('a', 'w05-card', li);
       a.href = r.getAttribute('href'); ['target', 'rel', 'download'].forEach(function (k) { if (r.hasAttribute(k)) a.setAttribute(k, r.getAttribute(k)); });
       var v = el('span', 'w05-cv', a);
@@ -634,7 +635,12 @@
     var ceil = (hd ? rect(hd).top + 48 * (root.__vfz || 0.5625) / 0.5625 : 48) + 24, mw = 360 / 0.8983 * k, mh = Math.min(420 / 0.8983 * k, X.by + 2 - ceil);
     var put = function (a, dx, dy) {
       var w0 = parseFloat(a.style.width) || a.offsetWidth, h0 = parseFloat(a.style.height) || a.offsetHeight; if (!w0 || !h0) return;
-      var w = mw, h = w * h0 / w0; if (h > mh) { h = mh; w = h * w0 / h0; }
+      var w = mw;
+      /* a PCV v3 scene (app.js scene3) is 3:2, not the 360 x 420 portrait box: it takes the column between the index and
+         the information panel (32 px clear of each, at most 1.6x the box width), then the same height cap */
+      if (a.classList.contains('pcv3-art')) { var lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns');
+        var room = lc && pn && rect(pn).width ? Math.min(rect(pn).left - X.bx, X.bx - rect(lc).right) - 32 : mw / 2; w = Math.max(mw, Math.min(2 * room, mw * 1.6)); }
+      var h = w * h0 / w0; if (h > mh) { h = mh; w = h * w0 / h0; }
       a.style.setProperty('--w05-as', (w / (w0 * z)).toFixed(4));
       a.style.setProperty('--w05-al', ((X.bx - sr.left) / z - w0 / 2 + dx).toFixed(1) + 'px');
       a.style.setProperty('--w05-at', ((X.by + 2 - h / 2 - sr.top) / z - h0 / 2 + dy).toFixed(1) + 'px');
