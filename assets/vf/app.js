@@ -1412,6 +1412,19 @@
        windows (wide lab bands and service ducts for Oncology, tall domestic windows and crown moulding for Scale's home),
        spliced into sbl-05/10 and mill-05/10 above the base ground only. On the phone the words now sit over that wall,
        so those two portraits take a soft top fade (88% to 0 over the top 1700 of 2950), the quiet ground the others have.
+       SBL, CRYPTOGRAPHY AND CARRY (owner, same day, "i dont see the changes in 02, 04, 05"): the same building above and
+       behind, on the same grid: the office tower's storeys darkened to its glass room (x0.62), the cafe in the domestic
+       storeys (x0.9), the clinic in the lab's. Figma 1096:2, 1096:205, 1096:445. Carry's doctor: the tablet was drawn
+       over the near forearm, so the hand read as a lone blob at its corner; the forearm is drawn again over the tablet
+       (Figma 1097:2), reaching the hand. Cryptography's Bob and Eve: their bubble tails were long slivers with a black
+       stroke; they are short unstroked wedges aimed at each head, like Alice's (Figma 1098:2, 1098:3).
+       TEXCIVIC'S DISTANCE (owner, same day, "a shadow on the project 01's bottom right corner, spread out so that the
+       shelfs fade out into the distance"): a broad radial shade from the bottom-right corner (88% easing to 0 over
+       1500x1020), under the title scrim (Figma 1098:4).
+       Oncology the same (owner, same day, "same for project 06, fade out the bottom right corner"): the racks of kits fade
+       into the corner under the same shade, in its top layer st-05-z4 (Figma 1099:2).
+       Oncology the same (owner, same day, "same for project 06, fade out the bottom right corner"): the racks of kits fade
+       into the corner under the same shade (Figma 984:3536).
        LIGHT FROM THE TOP LEFT (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": the scenes
        were too evenly dark, worst on the right). Measured cause: two flat bands in every bleed frame, the title scrim
        (full width, 97% to 47% of its height) and the artifact scrim (the right 1300 px at 80-92%), which hid the right of
@@ -1436,7 +1449,7 @@
        device or visual surface"): the screen labels are gone from every overlay and from the Figma frames, so only the
        two drawn artifacts still need a second layer; the other ovl-NN.svg files are now empty and are not requested.
        The kit sits 170 Figma px nearer the lab (x 1730, was 1900), still clear of the room's wall. */
-    var OVL = { '08': 1, '05': 1 };
+    var OVL = { '05': 1 };  /* '08' removed (owner, 2026-12-09: "remove the popup and the connector for project 02"): Securities-Based Lending is the room alone; ovl-08.svg is kept */
     /* THE ENTRANCE, IN THREE STAGES (owner, 2026-12-09, "CRITICAL | Implement and Verify the Missing Sequenced Visuals":
        "I still don't see the intended sequenced visual reveals"). Measured cause: the stages overlapped (on direct entry
        the room, the leader and the card all started inside 300 ms, so they read as one fade), and on a return to Projects
@@ -1552,8 +1565,14 @@
        towards its screen (still under reduced motion). Where a project keeps none, it has none (the owner, same day:
        Carry, Oncology Specimen Kit, Scale and Design System Audit). Securities-Based Lending lost its banker console
        capture; its collateral account now sits beside the monitors and its one leader runs from the monitor to it. */
+    /* MORE LEADERS (owner, 2026-12-09: "i also want 07, 06, 05 to have annotations (just a connector to the right place)"):
+       Carry from the patient's phone, where the recording is made, to the upload screen; Oncology from the kit on the
+       packing bench to the kit; Scale from the phone on the side table to the discover screen. Each runs to the screen's
+       near edge. Securities-Based Lending's leader went with its card the same day. */
     var WIRE = {
-      '08': ['M1154 583 L1730 592'],
+      '02': ['M978 844 L1745 737'],
+      '05': ['M1068 1014 L1745 772'],
+      '10': ['M778 870 L1745 841'],
       '01': ['M993 1008 L1720 700'],
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],

@@ -887,6 +887,9 @@
 <path id="lamp light_5" d="M562.605 1297.1L607.635 1323.1V1321.6L562.605 1295.6V1297.1Z" fill="#FFD690"/>
 </g>
 </g>
+<g id="distance shade (scene only)">
+<rect width="2880" height="1620" fill="url(#tc_distance)"/>
+</g>
 <g id="title scrim (scene only)">
 <rect width="2880" height="1620" fill="url(#paint72_radial_912_2)"/>
 <rect width="2880" height="1620" fill="url(#paint73_linear_912_2)"/>
@@ -1217,5 +1220,13 @@
 <clipPath id="clip0_912_2">
 <rect width="2880" height="1620" fill="white"/>
 </clipPath>
+<radialGradient id="tc_distance" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(2880 1520) scale(1500 1020)">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.88"/>
+<stop offset="0.3" stop-color="#15120F" stop-opacity="0.76"/>
+<stop offset="0.55" stop-color="#15120F" stop-opacity="0.52"/>
+<stop offset="0.75" stop-color="#15120F" stop-opacity="0.27"/>
+<stop offset="0.9" stop-color="#15120F" stop-opacity="0.09"/>
+<stop offset="1" stop-color="#15120F" stop-opacity="0"/>
+</radialGradient>
 </defs>
 </svg>

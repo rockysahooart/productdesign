@@ -3,7 +3,7 @@
 <g id="speech bubble" filter="url(#filter0_d_912_2)">
 <rect x="1304.78" y="668.6" width="170" height="62" rx="31" fill="#F4EFE6"/>
 </g>
-<path id="bubble tail" d="M1382.78 728.6H1396.78L1355.78 759.6L1382.78 728.6Z" fill="#F4EFE6" stroke="black"/>
+<path id="bubble tail" d="M1370 726H1394L1357 758Z" fill="#F4EFE6"/>
 <circle id="swatch" cx="1337.78" cy="699.6" r="11.5" fill="#F2C94C" stroke-width="3" stroke="#2B2621"/>
 <path id="glyph" d="M1360.11 707.674V695.142H1362.5V707.674H1360.11ZM1355.04 702.604V700.212H1367.57V702.604H1355.04Z" fill="#2B2621"/>
 <circle id="swatch_2" cx="1385.78" cy="699.6" r="11.5" fill="#2F6FD0" stroke-width="3" stroke="#2B2621"/>
