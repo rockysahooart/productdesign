@@ -1258,7 +1258,7 @@
   }
   function slotBuild(sp) { if (sp.__b) return; sp.__b = 1; var k = sp.getAttribute('data-k');
     Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs') return;
-      var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
+      var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); if (!(k === 'ecs' && sp.classList.contains('mscn-slot'))) f.setAttribute('scrolling', 'no');
       if (k !== 'ecs') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
       f.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { f.__ok = 1; slotOn(sp, !!sp.__on); }); }); });
       if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else f.srcdoc = html; sp.appendChild(f); }); }
@@ -1349,6 +1349,131 @@
     stage.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx[0], dy = t.clientY - tx[1]; tx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); });
     new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ['data-w05', 'data-w05-view'] });
     new MutationObserver(function () { if (active()) show(curN()); }).observe(host.querySelector('.lc .idx'), { subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
+    addEventListener('resize', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 80); });
+    sync();
+  }
+  /* PROJECTS ON A PHONE: PORTRAIT SCENES, LEFT TO RIGHT (owner, 2026-12-09, "MAJOR DESIGN STEER ADDENDUM | Full-Viewport
+     Mobile Projects with Horizontal Navigation"; replaces the accordion while it is up). The same presentation as the
+     desktop scenes, recomposed for portrait from Figma 949:345 ('PCV | Isometric Illustrations · Mobile portrait'), with
+     the X axis as the one way through: one project fills the screen, the next comes in from the right.
+       Composition, top to bottom: the project's number and category, its title and line on the frame's own dark band
+          (the band above the scene in every 949:345 frame, so the words never sit on illustration), the scene (the
+          frame's 'scene' with its own 'scene fade', exported on the frame colour #15120F: assets/vf/pcv3/mscn-NN.jpg),
+          and in front of the scene's lower half one large screen: the decorative scene gives up height, the work keeps it.
+       Screens: where the frame has two, one is shown at a time and a pair of buttons under the title switches them; the
+          words on the buttons are the frame's own labels (the part before ' · '; the whole label is the button's name).
+          Live where the project's prototype can show that state (the desktop scenes' rules: Craigslist and Scale both
+          screens, Carry, Cryptography Explained and OptiFlow the first); otherwise the frame's real capture
+          (assets/vf/pcv3/mcap-*.jpg, exported 3x from 949:345 without its shadow). Only the screen in view runs; the
+          others are not built, or are paused, until shown.
+       Cryptography Explained runs in its own phone layout here (the app switches to it below 560px): drawn at the screen's
+          size, unscaled, and free to scroll inside itself, as it does on a phone.
+       Moving: Previous / Next under the screen, with where you are ('02 / 08') and eight marks; a horizontal swipe that
+          starts on the scene or the words (never inside a screen, whose own taps, scrolls and drags are its own, and not
+          within 24px of either edge, which belong to the browser's back and forward); arrow keys. The incoming scene
+          slides in from the side it comes from while the one left recedes (380 ms); reduced motion swaps them.
+       The gallery stays the source: its rows give the order, words and case-study links, and its link is what View case
+          study presses, so the case study's Back finds the project left (sessionStorage 'mscn'). */
+  var MSC = {
+    '08': [{ k: 'img', i: 'mcap-08a', a: 1200 / 720, t: 'The banker console, modernized' }, { k: 'img', i: 'mcap-08b', a: 1200 / 732, t: 'Collateral account' }],
+    '01': [{ k: 'lfx', at: 0, a: 430 / 932, t: 'Home · search near you' }, { k: 'lfx', at: 1250, a: 430 / 932, t: 'Cars & trucks within 25 miles' }],
+    '03': [{ k: 'ecs', a: 0.8, t: 'Mix · choose your private colour' }, { k: 'img', i: 'mcap-03b', a: 1200 / 752, t: 'Three people, one Wi-Fi' }],
+    '02': [{ k: 'carry', a: 390 / 844, t: 'Your recording · upload it after the visit' }, { k: 'img', i: 'mcap-02b', a: 598 / 1300, t: 'After · matched to the moment' }],
+    '05': [{ k: 'img', i: 'mcap-05a', a: 860 / 1600, t: 'The redesigned kit: lid sheet and foam insert' }],
+    '10': [{ k: 'walk', at: 0, a: 390 / 844, t: 'Discover a teacher' }, { k: 'walk', at: 9800, a: 390 / 844, t: 'Pick a weekly time' }],
+    '06': [],
+    '04': [{ k: 'ofw', a: 1360 / 918, t: 'Tagging review, step five' }, { k: 'img', i: 'mcap-04b', a: 1150 / 803, t: 'A reason, picked from a fixed list' }]
+  };
+  function mscenes(host) {
+    var gal = host.querySelector('#vf-gallery'); if (mscenes.on || !gal || !window.W05) return; mscenes.on = 1;
+    var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
+    var mk = function (t, c, p) { var e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+    var rows = [].filter.call(gal.querySelectorAll('.vf-ch[data-n]'), function (c) { return MSC[c.dataset.n]; });
+    if (!rows.length) return; var order = rows.map(function (c) { return c.dataset.n; });
+    var L = mk('section', '', document.body); L.id = 'mscn'; L.setAttribute('aria-label', 'Project'); L.setAttribute('aria-roledescription', 'carousel');
+    var stage = mk('div', 'mscn-st', L), bar = mk('nav', 'mscn-bar', L); bar.setAttribute('aria-label', 'Projects');
+    var marks = mk('ol', 'mscn-marks', bar); marks.setAttribute('aria-hidden', 'true');
+    var row = mk('div', 'mscn-row', bar), pv = mk('button', 'mscn-pv', row), cnt = mk('p', 'mscn-n', row), nx = mk('button', 'mscn-nx', row), cta = mk('a', 'mscn-cta', row);
+    pv.type = nx.type = 'button'; pv.setAttribute('aria-label', 'Previous project'); nx.setAttribute('aria-label', 'Next project');
+    pv.innerHTML = '<span aria-hidden="true">&larr;</span>'; nx.innerHTML = '<span aria-hidden="true">&rarr;</span>'; cnt.setAttribute('aria-live', 'polite');
+    order.forEach(function () { mk('li', '', marks); });
+    var built = {}, cur = null, G = null;
+    function words(n) { var c = gal.querySelector('.vf-ch[data-n="' + n + '"]'), g = function (s) { var e = c.querySelector(s); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+      return { num: g('.vf-an'), name: g('.vf-am'), cat: g('.vf-ac'), title: g('.vf-aq'), line: g('.lead'), a: c.querySelector('a.pc') }; }
+    function geo() { var W = innerWidth, Hh = innerHeight, top = 64;
+      /* below everything the header draws (its name is moved down by a translate, so the header's own box is not enough) */
+      [].forEach.call(document.querySelectorAll('header.top .tr, header.top .sigw, .vf-mm-btn, header.top button'), function (e) { var r = e.getBoundingClientRect(); if (r.height && r.top < 160) top = Math.max(top, r.bottom); });
+      return { W: W, H: Hh, top: top, bar: bar.getBoundingClientRect().top || Hh - 110 }; }
+    function slotShow(sc, j) { var sl = sc.querySelectorAll('.mscn-slot'), bs = sc.querySelectorAll('.mscn-sw button');
+      [].forEach.call(sl, function (sp, k) { sp.hidden = k !== j; }); [].forEach.call(bs, function (b, k) { b.setAttribute('aria-pressed', k === j ? 'true' : 'false'); });
+      sc.__j = j; lay(sc); }
+    function lay(sc) { if (!G) return; var n = sc.dataset.n, S = MSC[n], hd = sc.querySelector('.mscn-hd'), sw = sc.querySelector('.mscn-sw'), bd = sc.querySelector('.mscn-bd');
+      var side = Math.max(16, (G.W - 560) / 2), cw = G.W - 2 * side; hd.style.left = hd.style.right = side + 'px'; hd.style.top = G.top + 6 + 'px';
+      var hb = G.top + 14 + hd.offsetHeight, bot = G.bar - 14, sh = n === '06' ? 1138 : 851, sw0 = sw ? sw.offsetHeight + 10 : 0;
+      var s = S[sc.__j || 0], aw = 0, ah = 0;
+      if (s) { var zh = bot - hb - sw0 - (G.H < 740 ? 0 : Math.min(64, (bot - hb) * 0.12)); /* a short phone gives the scene's strip to the screen */ aw = cw; ah = aw / s.a; if (ah > zh) { ah = zh; aw = ah * s.a; } }
+      var at = bot - ah, bw = Math.min(G.W, 760), bh = bw * sh / 1080, freeB = (s ? at - sw0 : bot) - hb;
+      /* the scene: under the words, centred in the room left above the screen, at most its own size; the screen covers
+         its lower part, as the screens stand in front of the scene on the desktop */
+      if (!s && bh > freeB) { bh = freeB; bw = bh * 1080 / sh; }
+      var by = hb + Math.max(6, Math.min((freeB - bh * (s ? 0.62 : 1)) / 2, freeB - bh * 0.5)); /* never up into the words */
+      bd.style.left = (G.W - bw) / 2 + 'px'; bd.style.top = by + 'px'; bd.style.width = bw + 'px'; bd.style.height = bh + 'px';
+      if (sw) { sw.style.left = side + 'px'; sw.style.right = side + 'px'; sw.style.top = at - sw0 + 'px'; }
+      [].forEach.call(sc.querySelectorAll('.mscn-slot'), function (sp) { var q = S[+sp.getAttribute('data-i')], w = cw, h = w / q.a; if (h > ah) { h = ah; w = h * q.a; }
+        sp.style.left = (G.W - w) / 2 + 'px'; sp.style.top = bot - h + 'px'; sp.style.width = w + 'px'; sp.style.height = h + 'px';
+        sp.style.borderRadius = (q.k === 'carry' ? Math.round(w * 0.15) : q.a < 0.6 ? Math.round(w * 0.075) : 10) + 'px'; /* Carry draws its own device: round to its bezel */ sp.style.setProperty('--s', String(w / 1000)); }); }
+    function build(n) { if (built[n]) return built[n]; var S = MSC[n], w = words(n);
+      var sc = mk('div', 'mscn-sc', stage); sc.dataset.n = n; sc.setAttribute('role', 'group'); sc.setAttribute('aria-roledescription', 'slide');
+      sc.setAttribute('aria-label', w.num + ' of ' + ('0' + order.length).slice(-2) + ': ' + w.name);
+      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mscn-' + n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
+      var hd = mk('div', 'mscn-hd', sc), e = mk('p', 'mscn-eye', hd), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd);
+      e.textContent = [w.num, w.cat].filter(Boolean).join(' · '); t.textContent = w.title; l.textContent = w.line;
+      if (S.length > 1) { var sw = mk('div', 'mscn-sw', sc); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Screens');
+        S.forEach(function (s, j) { var b = mk('button', '', sw); b.type = 'button'; b.textContent = s.t.split(' · ')[0]; b.setAttribute('aria-label', s.t);
+          b.addEventListener('click', function () { slotShow(sc, j); }); }); }
+      S.forEach(function (s, j) { var sp = mk('span', 'mscn-slot', sc); sp.setAttribute('data-i', String(j)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
+        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/' + s.i + '.jpg' + (VER ? '?v=' + VER : '') + ')'; } });
+      built[n] = sc; slotShow(sc, 0); return sc; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
+      if (sp.__on && !sp.__b) setTimeout(function () { if (sp.__on) slotBuild(sp); }, 480); slotOn(sp, sp.__on); }); });
+    function liveOn(sc) { [].forEach.call(sc.querySelectorAll('.mscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } }); }
+    function chrome(n) { var i = order.indexOf(n), w = words(n); cnt.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + order.length).slice(-2);
+      cnt.setAttribute('aria-label', 'Project ' + (i + 1) + ' of ' + order.length + ': ' + w.name);
+      [].forEach.call(marks.children, function (m, k) { m.classList.toggle('is-on', k === i); }); pv.disabled = i <= 0; nx.disabled = i >= order.length - 1;
+      var a = w.a; cta.hidden = !a; if (a) { cta.href = a.getAttribute('href'); cta.textContent = a.textContent.trim(); cta.__o = a;
+        cta.innerHTML += ' <span aria-hidden="true">&rarr;</span>'; } }
+    function show(n, dir) { if (!n || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur; cur = sc; chrome(n);
+      try { sessionStorage.setItem('mscn', n); } catch (e) {}
+      [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
+      sc.classList.add('is-on'); lay(sc); liveOn(sc);
+      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mscn-' + m + '.jpg' + (VER ? '?v=' + VER : ''); } });
+      if (!old) return; var done = function () { old.classList.remove('is-on'); };
+      if (RM.matches || !sc.animate) { done(); return; }
+      var E = 'cubic-bezier(.2,.7,.2,1)', d = dir || 1;
+      sc.animate([{ opacity: 0, transform: 'translateX(' + 34 * d + '%)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: E });
+      var a = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + -10 * d + '%) scale(.94)' }], { duration: 320, easing: E, fill: 'forwards' });
+      a.onfinish = function () { a.cancel(); done(); }; }
+    function step(d) { var i = order.indexOf(cur && cur.dataset.n), j = i + d; if (i < 0 || j < 0 || j >= order.length) return; show(order[j], d); }
+    function active() { return H.getAttribute('data-w05') === 'projects' && W05.range() === 'm'; }
+    function sync() { var on = active(), was = H.classList.contains('mscn-on'); H.classList.toggle('mscn-on', on); if (!on) return;
+      G = geo(); Object.keys(built).forEach(function (n) { lay(built[n]); });
+      if (!cur) { var s0 = null; try { s0 = sessionStorage.getItem('mscn'); } catch (e) {} show(order.indexOf(s0) >= 0 ? s0 : order[0]); }
+      if (!was && !RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' }); }
+    pv.addEventListener('click', function () { step(-1); }); nx.addEventListener('click', function () { step(1); });
+    cta.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !cta.__o) return; e.preventDefault(); cta.__o.click(); });
+    document.addEventListener('keydown', function (e) { if (!active() || e.altKey || e.ctrlKey || e.metaKey) return; var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(t.tagName))) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+    /* the swipe: one finger, started on the scene or the words (a screen is an iframe, whose touches never reach here;
+       the switch and the buttons are left to their taps), not on either 24px edge; it counts once it has gone 56px
+       across and at least 1.6 times further across than down, so a vertical scroll or a tap never changes project */
+    var tx = null; L.addEventListener('touchstart', function (e) { var t = e.touches[0];
+      tx = e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !(e.target.closest && e.target.closest('button, a, .mscn-slot')) ? [t.clientX, t.clientY] : null; }, { passive: true });
+    L.addEventListener('touchmove', function (e) { if (!tx) return; var t = e.touches[0], dx = t.clientX - tx[0], dy = t.clientY - tx[1]; if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) e.preventDefault(); }, { passive: false });
+    L.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx[0], dy = t.clientY - tx[1]; tx = null;
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) step(dx < 0 ? 1 : -1); });
+    L.addEventListener('touchcancel', function () { tx = null; });
+    new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ['data-w05'] });
     addEventListener('resize', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 80); });
     sync();
   }
@@ -1519,7 +1644,7 @@
       backCtl(cur.el); if (RG === 'm' || MOB) menuHome(cur.el);
       if ((R.k === 'case' || R.k === 'about') && window.W05 && window.W05.projectsNav && window.W05.active(theme, 'landing')) window.W05.projectsNav(cur);
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
-      vf2Fit(cur.el); gallery(cur); heroLight(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
+      vf2Fit(cur.el); gallery(cur); mscenes(cur.el); heroLight(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
         try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); fold(cur.el); a11yCase(cur.el); chips(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
