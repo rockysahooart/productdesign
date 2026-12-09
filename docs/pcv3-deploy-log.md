@@ -435,3 +435,28 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - On wide, short windows in the phone range, the bleed's minimum size can push the scene slightly under the words.
   - The floor below each scene, behind the navigation, is plain ground with seams, without new furniture.
   - The Audit's studio walls are the shared building, not a bespoke studio.
+
+## Deploy 28 — 86247c3 + 3aec647 (2026-12-09): the Scale device demo in Direction 3.0
+
+- Brief: the two phones in the Scale scene (project 07, id `'10'`) play the latest Scale design. Appearance comes from Figma "Flows — Direction 3.0" (Underground file, 407:439); behaviour comes from the live MVP.
+- Source: the MVP's own screens, not drawings. The MVP repository at `0aeadb1` ("Direction 3.0") was built locally; its bundles are byte-identical to the deployed prototype. The real flow ran in that build: Leo publishes Acoustic Guitar Foundations at $260 (the README's acceptance steps 1–3). Alex then goes Discover → Guitar → Leo Park → See course details → Choose a weekly time → Thursdays at 5:00 PM → Continue to review → Buy with Apple Pay → Confirm → You're booked. Each screen's markup and the MVP's stylesheet were captured.
+- `assets/vf/scale3/walk.html` (`86247c3`): nine screens, with the MVP's fonts and photos inlined, so there are no requests.
+  - It replays the flow with the board walkthrough's own engine: the same `__walk` API, play/pause messages and seek.
+  - Transitions are the MVP's own. A push slides only the new screen's content in from 28% at 0.4 opacity over 300 ms. The payment sheet rises over 350 ms under its scrim.
+  - The loop is 19.97 s (it was 23.2 s) and returns to Discover by a cross-fade, with no flash.
+  - The tap is bone on the dark ground.
+  - Reduced motion holds on Leo's profile.
+- `assets/vf/app.js` (shipped inside `3aec647`): `protoDoc('walk')` fetches the new file. The second phone starts at 10.5 s, on Pick your weekly time (it was 9.8 s). The motion-control comment now reads ~20 s. The boards' pre-3.0 walkthrough (`iframe.sw-live`) is untouched and still used by the landing boards. Phone positions, sizes and the scene are unchanged; phones still get the illustration only.
+- Figma vs MVP (the MVP is followed):
+  - Figma's S12 sheet shows Ukulele in Four Weeks at $140 under a $260 review; the MVP shows $260.
+  - Search from the Guitar tile shows "Filters · 1" and a Guitar chip in the MVP, not in Figma's S05.
+  - The MVP's S10 reveals Where and the schedule after a time is picked; Figma shows them from the start.
+- Verified:
+  - Local and production at 1280, 1440, 1920 and 2560: both phones play the new UI, 10.5 s apart.
+  - A 1:1 crop at 2560 is sharp, and every tap lands on its control.
+  - Leaving project 07 pauses both phones, and returning restarts them in step.
+  - At 390x844, no Scale prototype is mounted.
+  - `tools/check.py routes`: 0 failures. Production has no console errors except the known favicon 404.
+  - `git diff 7e06a1f -- vf/frame.html` is empty.
+- Rollback: `rollback/scale3-walk-file` (before `86247c3`); `rollback/pre-mfv` (before `3aec647`).
+- Note: the `app.js` lines went out inside the phone deploy (`3aec647`), because both sessions shared the worktree's `app.js`.
