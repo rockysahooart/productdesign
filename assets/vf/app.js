@@ -1328,13 +1328,42 @@
             460 ms where there is no leader.
        Each layer holds its hidden state from the first frame (fill backwards), so nothing shows early; a newer choice
        cancels whatever is still running; reduced motion shows every layer at once. Words and navigation are never held. */
+    /* THE STORY BEFORE THE PRODUCT (owner, 2026-12-09, "Cinematic, Illustration-Specific Sequencing"; replaced the
+       generic three stages of the same day). Each desktop scene now tells its own short story with elements of the
+       approved illustration itself, lifted out of the backdrop into their own layers (Figma 912:2: the same vectors,
+       hidden in the sbl-NN.svg export and exported alone as st-NN-x.svg, full frame, so they sit exactly where they were):
+         environment (460 ms; on a change of project the scene's own move) -> the illustrated objects act -> the scene's
+         own annotations (bubbles, diagram labels) -> a held pause (700 ms) -> the leader, where one is approved
+         (400 ms) -> the artifact or prototype (480 ms, 240 ms into the leader).
+       ST[n] lists each layer: [layer, motion, start ms, transform origin in the 2880x1620 frame]. The motions are kept
+       few and physical: 'pulse' (a recording light blinking), 'pop' (a speech bubble opening from its tail), 'fade',
+       'on' (a screen powering on), 'glow' (a light coming up), 'rise' (an object set down). The story's end, not a
+       fixed time, decides when the leader and the product may come. Every layer holds its hidden state from the first
+       frame (fill backwards); a newer choice holds an outgoing scene's waiting layers hidden; reduced motion shows the
+       finished scene at once. Words and navigation are never held. Mobile keeps its own static backdrops (mill-NN). */
+    var ST = {
+      /* Carry: the patient records the visit (the phone's light blinks), asks in a bubble that fills as it is spoken
+         (the phone, its sound, the question), and the doctor's answer, a check, comes back. */
+      '02': [['a', 'pulse', 500, [979, 841]], ['b', 'pop', 850, [903, 730]], ['c', 'fade', 1050], ['d', 'fade', 1150], ['e', 'fade', 1250],
+             ['f', 'pop', 1400, [860, 640]], ['g', 'pop', 1750, [1240, 843]]]
+    };
+    var MO = { pulse: [[{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 0.3, offset: 0.42 }, { opacity: 1, offset: 0.66 }, { opacity: 0.3, offset: 0.84 }, { opacity: 1 }], 900, 'linear'],
+      pop: [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.04)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 380, 'cubic-bezier(.2,.7,.2,1)'],
+      fade: [[{ opacity: 0 }, { opacity: 1 }], 240, 'ease-out'],
+      on: [[{ opacity: 0 }, { opacity: 0.7, offset: 0.25 }, { opacity: 0.25, offset: 0.4 }, { opacity: 1 }], 460, 'linear'],
+      glow: [[{ opacity: 0 }, { opacity: 1 }], 700, 'cubic-bezier(.4,0,.2,1)'],
+      rise: [[{ opacity: 0, transform: 'translateY(-1.1%)' }, { opacity: 1, transform: 'none' }], 420, 'cubic-bezier(.2,.7,.2,1)'] };
     function seq(sc, enter) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = [];
-      if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', bd = sc.firstChild, w = sc.querySelector('.pscn-wire'), W = WIRE[sc.dataset.n], S1 = 460, t3 = S1;
+      if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', bd = sc.firstChild, w = sc.querySelector('.pscn-wire'), W = WIRE[sc.dataset.n], S1 = 460, T = S1, t3;
       if (enter) sc.__seq.push(bd.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: S1, easing: E }));
+      [].forEach.call(sc.querySelectorAll('.pscn-ly'), function (el) { var m = MO[el.dataset.m], t = +el.dataset.t;
+        sc.__seq.push(el.animate(m[0], { duration: m[1], delay: t, easing: m[2], fill: 'backwards' })); T = Math.max(T, t + m[1]); });
+      if (T > S1) T += 700; /* the pause: the story registers before the product is shown */
+      t3 = T;
       if (w && W) { var xs = []; W.join(' ').replace(/[MLC] ?(\d+) (\d+)|(\d+) (\d+)/g, function (_, a, b, c) { xs.push(+(a || c)); });
         var x0 = Math.min.apply(0, xs) / 28.8, x1 = Math.max.apply(0, xs) / 28.8;
-        sc.__seq.push(w.animate([{ opacity: 0, clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { opacity: 1, offset: 0.12 }, { opacity: 1, clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 400, delay: S1, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
-        t3 = S1 + 240; }
+        sc.__seq.push(w.animate([{ opacity: 0, clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { opacity: 1, offset: 0.12 }, { opacity: 1, clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 400, delay: T, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
+        t3 = T + 240; }
       [].forEach.call(sc.querySelectorAll('.pscn-ov,.pscn-slot'), function (el) {
         sc.__seq.push(el.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: t3, easing: E, fill: 'backwards' })); }); }
     /* THE LEADERS MOVE (owner, 2026-12-09: "Animate the dashed lines and make them way more subtle"). The dashed leaders
@@ -1383,6 +1412,9 @@
       h.width = Math.max(320, Math.min(g.ox + 1100 * g.u - x - 48, 760)) + 'px'; L.style.setProperty('--u', String(t.u)); }
     function build(n) { if (built[n]) return built[n];
       var sc = mk('div', 'pscn-sc', stage); sc.dataset.n = n; var bd = mk('div', 'pscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', SET3[n] || '');
+      (ST[n] || []).forEach(function (l) { var d = mk('div', 'pscn-ly', bd); d.dataset.m = l[1]; d.dataset.t = String(l[2]);
+        d.style.backgroundImage = 'url(assets/vf/pcv3/st-' + n + '-' + l[0] + '.svg' + (VER ? '?v=' + VER : '') + ')';
+        if (l[3]) d.style.transformOrigin = (l[3][0] / 28.8) + '% ' + (l[3][1] / 16.2) + '%'; });
       if (OVL[n]) mk('div', 'pscn-ov', bd).style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
@@ -1409,7 +1441,7 @@
          is idle, so a prototype never starts up (a parse that can hold the page for a second) during a move. They are
          built hidden and stay paused until shown, and are never rebuilt. */
       var nb = L2.slice(Math.max(0, L2.indexOf(n) - 1), L2.indexOf(n) + 2).filter(function (m) { return m !== n; });
-      nb.forEach(function (m) { [OVL[m] ? 'ovl-' : '', 'sbl-'].forEach(function (k) { if (!k) return; var im = new Image(); im.src = 'assets/vf/pcv3/' + k + m + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }); }); /* decoded ahead: a vector backdrop is parsed once, here, not during the move */
+      nb.forEach(function (m) { [OVL[m] ? 'ovl-' + m : '', 'sbl-' + m].concat((ST[m] || []).map(function (l) { return 'st-' + m + '-' + l[0]; })).forEach(function (k) { if (!k) return; var im = new Image(); im.src = 'assets/vf/pcv3/' + k + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }); }); /* decoded ahead: a vector backdrop is parsed once, here, not during the move */
       clearTimeout(show.pre); show.pre = setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () {
         if (cur !== sc) return; nb.forEach(function (m) { [].forEach.call(build(m).querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } slotBuild(sp); }); }); }, { timeout: 2000 }); }, 1400);
       if (!old) return; var done = function () { if (old !== cur) { (old.__seq || []).forEach(function (a) { a.cancel(); }); old.__seq = []; old.classList.remove('is-on'); } old.style.transform = old.style.opacity = ''; sc.style.transform = sc.style.opacity = ''; };

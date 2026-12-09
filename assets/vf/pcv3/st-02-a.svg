@@ -1,0 +1,16 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TMP layer 02-a">
+<circle id="light" cx="978.777" cy="840.999" r="44.8" fill="url(#paint0_radial_912_2)"/>
+<circle id="Ellipse" cx="974.656" cy="840.019" r="4.48" fill="url(#paint1_linear_912_2)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(978.777 840.999) scale(44.8)">
+<stop stop-color="#E4484D" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#E4484D" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_912_2" x1="974.656" y1="835.539" x2="974.656" y2="844.499" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E75559"/>
+<stop offset="1" stop-color="#C33D41"/>
+</linearGradient>
+</defs>
+</svg>

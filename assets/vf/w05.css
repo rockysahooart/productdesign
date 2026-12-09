@@ -625,6 +625,7 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
    they replace the 2px dashed leaders and 18px anchors drawn into the backdrops */
 /* the scene's labels and drawn-in artifacts, a layer of their own so they arrive after the room (app.js, seq) */
 .pscn-ov { position: absolute; inset: 0; background: no-repeat 0 0 / 100% 100%; pointer-events: none; }
+.pscn-ly { position: absolute; inset: 0; background: no-repeat 0 0 / 100% 100%; pointer-events: none; } /* a story layer: elements of the illustration, lifted to move (app.js ST) */
 .pscn-wire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .pscn-wire path { fill: none; stroke: #F3C15A; stroke-opacity: 0.34; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 1.5 7; vector-effect: non-scaling-stroke; animation: pscn-drift 1.8s linear infinite; }
 .pscn-wire path.pscn-ws { stroke-opacity: 0.26; }
