@@ -1293,8 +1293,30 @@
     var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
       '05': [16, 95, 1830, 1062], '10': [16, 90, 1790, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970] };
     var BX = 480, BY = 270;
+    /* THE LEADERS MOVE (owner, 2026-12-09: "Animate the dashed lines and make them way more subtle"). The dashed leaders
+       and Cryptography Explained's Wi-Fi signals were drawn into the backdrops; they are now hidden there (Figma 912:2) and
+       drawn here over the environment, in its 2880x1620 coordinates, as a thin, quiet dash that drifts from the scene
+       towards its screen (still under reduced motion). Where a project keeps none, it has none (the owner, same day:
+       Carry, Oncology Specimen Kit, Scale and Design System Audit). Securities-Based Lending lost its banker console
+       capture; its collateral account now sits beside the monitors and its one leader runs from the monitor to it. */
+    var WIRE = {
+      '08': ['M1154 583 L1730 592'],
+      '01': ['M993 1008 L1720 700'],
+      '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
+             's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
+      '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'] };
+    function wire(n, bd) { var W = WIRE[n]; if (!W) return; var o = '';
+      W.forEach(function (d) { var k = d.charAt(1) === ':' ? d.charAt(0) : '', p = k ? d.slice(2) : d;
+        o += '<path class="pscn-w' + k + '" d="' + p + '"/>';
+        if (!k) { var m = p.match(/^M(\d+) (\d+)/); o += '<circle cx="' + m[1] + '" cy="' + m[2] + '" r="5"/>'; } });
+      var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'pscn-wire'); sv.setAttribute('aria-hidden', 'true');
+      sv.setAttribute('viewBox', '0 0 2880 1620'); sv.setAttribute('preserveAspectRatio', 'none'); sv.innerHTML = o; bd.appendChild(sv); }
     function geo() {
-      var W = innerWidth, Hh = innerHeight, h = host.querySelector('header.hd'), top = h ? R(h).bottom : 80;
+      var W = innerWidth, Hh = innerHeight, h = host.querySelector('header.hd'), top = 80;
+      /* mid-journey the header is still moving to its Projects place: measure it where it lands (its animations held at
+         their end for the reading, then put back), so the scene that fades in does not shift when the journey ends */
+      if (h) { var an = H.getAttribute('data-w05') === 'travel' && h.getAnimations ? h.getAnimations() : [], ct = an.map(function (a) { return a.currentTime; });
+        an.forEach(function (a) { a.currentTime = a.effect.getComputedTiming().endTime; }); top = R(h).bottom; an.forEach(function (a, i) { a.currentTime = ct[i]; }); }
       return { top: top, W: W, H: Hh, nb: 92, t: fit([16, 95, 1864, 1062], W, Hh, top) };
     }
     function fit(b, W, Hh, top) { var nb = 92, aw = W - 64, ah = Hh - top - nb - 16, bw = b[2] - b[0], bh = b[3] - b[1];
@@ -1306,7 +1328,7 @@
       if (x0 > 0.5) m.push('linear-gradient(to right,transparent,#000 6%)'); if (x0 + w < G.W - 0.5) m.push('linear-gradient(to left,transparent,#000 6%)');
       if (y0 > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (y0 + h < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
       bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
-      [].forEach.call(bd.children, function (sp) { var q = SC[sc.dataset.n][+sp.getAttribute('data-i')].r;
+      [].forEach.call(bd.querySelectorAll('.pscn-slot'), function (sp) { var q = SC[sc.dataset.n][+sp.getAttribute('data-i')].r;
         sp.style.left = (q[0] + BX) * u + 'px'; sp.style.top = (q[1] + BY) * u + 'px'; sp.style.width = q[2] * u + 'px'; sp.style.height = q[3] * u + 'px';
         sp.style.setProperty('--s', String(q[2] * u / 1000)); sp.style.borderRadius = SC[sc.dataset.n][+sp.getAttribute('data-i')].rad * u + 'px';
         if (sp.getAttribute('data-k') === 'img') { sp.style.backgroundSize = 1920 * u + 'px ' + 1080 * u + 'px'; sp.style.backgroundPosition = (-q[0] * u) + 'px ' + (-q[1] * u) + 'px'; } }); }
@@ -1319,7 +1341,7 @@
       var sc = mk('div', 'pscn-sc', stage); sc.dataset.n = n; var bd = mk('div', 'pscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', SET3[n] || '');
       SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
-      if (G) place(sc); return (built[n] = sc); }
+      wire(n, bd); if (G) place(sc); return (built[n] = sc); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
       if (sp.__on && !sp.__b) setTimeout(function () { if (sp.__on) slotBuild(sp); }, 480); /* first build after the scene has settled, never during its move */
       slotOn(sp, sp.__on); }); });
@@ -1353,7 +1375,24 @@
       a.onfinish = function () { a.cancel(); done(); }; }
     function step(d) { var L2 = lis(), i = L2.map(function (l) { return l.dataset.n; }).indexOf(cur && cur.dataset.n), j = i + d; if (i < 0 || j < 0 || j >= L2.length) return; var x = L2[j].querySelector('.ix'); if (x) x.click(); }
     function active() { return H.getAttribute('data-w05') === 'projects' && H.getAttribute('data-w05-view') !== 'grid' && W05.range() === 'd'; }
-    function sync() { var on = active(), was = H.classList.contains('pscn-on'); H.classList.toggle('pscn-on', on);
+    /* THE JOURNEY LANDS ON THE SCENE (owner, 2026-12-09: "when view projects is selected ... it lags and fragments
+       everything and then transitions into the projects page"). Measured: from 400 ms the journey faded in the project
+       board the scenes replace (the index, the carousel with its old capture, the Scenes/Grid switch), and only when it
+       ended did the scenes take over, hiding all of it and fading in over the top: two destinations, one after the other.
+       Now the board stays hidden while the journey runs (w05.css), the project's environment is decoded as it starts,
+       and the scene fades in as the camera lands (500-950 ms), so the journey ends where it arrives; the way back fades
+       the scene out first. */
+    var trip = 0;
+    function travelling() { return H.getAttribute('data-w05') === 'travel' && W05.range() === 'd' && H.getAttribute('data-w05-view') !== 'grid'; }
+    function sync() { var on = active(), was = H.classList.contains('pscn-on');
+      if (travelling()) { var fwd = /^\/projects/.test(location.pathname), t = ++trip;
+        if (fwd) { var n0 = curN() || (lis()[0] && lis()[0].dataset.n); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.jpg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
+          if (!was) setTimeout(function () { if (t !== trip || !travelling()) return; H.classList.add('pscn-on'); G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); });
+            show(curN() || (lis()[0] && lis()[0].dataset.n)); if (cur) head(cur.dataset.n);
+            if (!RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, RM.matches ? 0 : 500); }
+        else if (was) { if (!RM.matches && L.animate) L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function (e) { if (t === trip) H.classList.remove('pscn-on'); e.target.cancel(); }; else H.classList.remove('pscn-on'); }
+        return; }
+      trip++; H.classList.toggle('pscn-on', on);
       /* the view switch names what it shows now: Scenes, not the Orbit it replaced (desktop only; the switch exists there) */
       if (W05.range() === 'd') [].forEach.call(document.querySelectorAll('.w05-seg button[data-v="orbit"]'), function (b) { if (/orbit/i.test(b.textContent)) b.textContent = 'Scenes'; });
       if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); if (cur) head(cur.dataset.n);
