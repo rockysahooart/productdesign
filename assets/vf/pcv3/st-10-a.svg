@@ -1,0 +1,11 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TMP layer 10-a">
+<ellipse id="light" cx="736.291" cy="866.2" rx="61.6" ry="43.12" fill="url(#paint0_radial_912_2)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(736.291 866.2) scale(61.6 43.12)">
+<stop stop-color="#C9B2FF" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#C9B2FF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

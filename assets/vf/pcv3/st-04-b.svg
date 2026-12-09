@@ -1,0 +1,19 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TMP layer 04-b">
+<g id="Vector">
+<path d="M1094.45 742.961L1108.31 750.961L1090.3 761.361L1076.44 753.361L1094.45 742.961Z" fill="url(#paint0_linear_912_2)"/>
+<mask id="stroke0_912_2" fill="white">
+<path d="M1094.45 742.961L1108.31 750.961L1090.3 761.361L1076.44 753.361L1094.45 742.961Z"/>
+</mask>
+<path d="M1094.45 742.961L1108.31 750.961L1090.3 761.361L1076.44 753.361L1094.45 742.961Z" stroke-width="1.4" stroke="#F8F5EF" stroke-opacity="0.2" mask="url(#stroke0_912_2)"/>
+</g>
+<path id="Vector_2" d="M1093.07 746.641L1101.38 751.441" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9183"/>
+<path id="Vector_3" d="M1088.91 749.039L1097.22 753.839" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#9C9183"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_912_2" x1="1092.37" y1="742.961" x2="1092.37" y2="761.361" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CDC9C1"/>
+<stop offset="1" stop-color="#B0ACA6"/>
+</linearGradient>
+</defs>
+</svg>

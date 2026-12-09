@@ -631,6 +631,7 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-wire path.pscn-ws { stroke-opacity: 0.26; }
 .pscn-wire path.pscn-we { stroke: #E5484D; stroke-opacity: 0.42; stroke-dasharray: 4 6; animation-duration: 1.4s; }
 .pscn-wire circle { fill: #F3C15A; fill-opacity: 0.5; }
+.pscn-wire path.pscn-wm { stroke: #fff; stroke-opacity: 1; stroke-width: 40; stroke-dasharray: 1 1; stroke-dashoffset: 0; vector-effect: none; animation: none; } /* the mask that draws a signal along its path (app.js ST '~i') */
 .pscn-sc:not(.is-on) .pscn-wire path { animation-play-state: paused; }
 @keyframes pscn-drift { to { stroke-dashoffset: -17; } }
 @media (prefers-reduced-motion: reduce) { .pscn-wire path { animation: none; } }

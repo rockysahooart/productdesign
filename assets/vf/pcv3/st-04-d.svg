@@ -1,0 +1,17 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TMP layer 04-d">
+<g id="Vector">
+<path d="M1260.72 838.961L1274.58 846.961L1256.57 857.361L1242.71 849.361L1260.72 838.961Z" fill="url(#paint0_linear_912_2)"/>
+<mask id="stroke0_912_2" fill="white">
+<path d="M1260.72 838.961L1274.58 846.961L1256.57 857.361L1242.71 849.361L1260.72 838.961Z"/>
+</mask>
+<path d="M1260.72 838.961L1274.58 846.961L1256.57 857.361L1242.71 849.361L1260.72 838.961Z" stroke-width="1.4" stroke="#F8F5EF" stroke-opacity="0.2" mask="url(#stroke0_912_2)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_912_2" x1="1258.65" y1="838.961" x2="1258.65" y2="857.361" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5F0E8"/>
+<stop offset="1" stop-color="#CFCBC4"/>
+</linearGradient>
+</defs>
+</svg>

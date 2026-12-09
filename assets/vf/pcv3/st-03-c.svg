@@ -1,0 +1,22 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TMP layer 03-c">
+<g id="speech bubble" filter="url(#filter0_d_912_2)">
+<rect x="1070.19" y="840.199" width="150" height="62" rx="31" fill="#F4EFE6"/>
+</g>
+<path id="bubble tail" d="M1205.19 900.199H1219.19L1150.19 955.199L1205.19 900.199Z" fill="#F4EFE6" stroke="black"/>
+<circle id="swatch" cx="1103.19" cy="871.199" r="11.5" fill="#E9852F" stroke-width="3" stroke="#2B2621"/>
+<circle id="swatch_2" cx="1135.19" cy="871.199" r="11.5" fill="#5E9E6A" stroke-width="3" stroke="#2B2621"/>
+<path id="glyph" d="M1170.31 876.839C1170.31 874.839 1170.6 873.279 1171.19 872.159C1171.8 871.013 1172.82 870.039 1174.23 869.239C1175.24 868.653 1176.02 868.133 1176.55 867.679C1177.08 867.226 1177.43 866.746 1177.59 866.239C1177.78 865.733 1177.87 865.106 1177.87 864.359C1177.87 863.106 1177.46 862.079 1176.63 861.279C1175.8 860.453 1174.64 860.039 1173.15 860.039C1171.39 860.039 1170.03 860.506 1169.07 861.439C1168.11 862.346 1167.54 863.679 1167.35 865.439L1162.87 865.199C1163.03 863.439 1163.54 861.879 1164.39 860.519C1165.24 859.159 1166.4 858.093 1167.87 857.319C1169.36 856.546 1171.12 856.159 1173.15 856.159C1175.02 856.159 1176.63 856.519 1177.99 857.239C1179.38 857.933 1180.44 858.893 1181.19 860.119C1181.94 861.346 1182.31 862.759 1182.31 864.359C1182.31 865.506 1182.14 866.493 1181.79 867.319C1181.44 868.119 1180.9 868.866 1180.15 869.559C1179.43 870.226 1178.48 870.919 1177.31 871.639C1176.27 872.279 1175.55 872.973 1175.15 873.719C1174.78 874.439 1174.59 875.479 1174.59 876.839H1170.31ZM1169.79 885.199V880.159H1174.95V885.199H1169.79Z" fill="#C4513A"/>
+</g>
+<defs>
+<filter id="filter0_d_912_2" x="1046.19" y="826.199" width="198" height="110" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="10"/>
+<feGaussianBlur stdDeviation="12"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_912_2"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_912_2" result="shape"/>
+</filter>
+</defs>
+</svg>

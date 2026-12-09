@@ -1335,17 +1335,39 @@
          environment (460 ms; on a change of project the scene's own move) -> the illustrated objects act -> the scene's
          own annotations (bubbles, diagram labels) -> a held pause (700 ms) -> the leader, where one is approved
          (400 ms) -> the artifact or prototype (480 ms, 240 ms into the leader).
-       ST[n] lists each layer: [layer, motion, start ms, transform origin in the 2880x1620 frame]. The motions are kept
+       ST[n] lists each layer, in the illustration's own paint order: [layer, motion, start ms, transform origin in the
+       2880x1620 frame]. A lifted element is painted above the backdrop, so whatever stood in front of it in the drawing
+       (a figure, the scene's ambient shade and title scrim) is lifted too, into a 'still' layer (zN) placed after it:
+       the finished scene is the approved illustration, pixel for pixel. The motions are kept
        few and physical: 'pulse' (a recording light blinking), 'pop' (a speech bubble opening from its tail), 'fade',
-       'on' (a screen powering on), 'glow' (a light coming up), 'rise' (an object set down). The story's end, not a
+       'on' (a screen powering on), 'glow' (a light coming up), 'rise' (an object set down), and for a signal 'draw' (it travels its own path, WIRE s:/e:). The story's end, not a
        fixed time, decides when the leader and the product may come. Every layer holds its hidden state from the first
        frame (fill backwards); a newer choice holds an outgoing scene's waiting layers hidden; reduced motion shows the
        finished scene at once. Words and navigation are never held. Mobile keeps its own static backdrops (mill-NN). */
     var ST = {
+      /* SBL: the advisor's two screens come on, then the client's statement is set on the desk. */
+      '08': [['a', 'on', 480], ['b', 'on', 680], ['c', 'rise', 1000], ['z3', 'still']],
+      /* Craigslist: the shopper's phone lights up. (The lots' light pools sit under the cars and buildings, so they stay
+         in the backdrop rather than be lifted over what stands in front of them.) */
+      '01': [['a', 'glow', 480], ['z1', 'still']],
+      /* Cryptography Explained: Alice mixes her colour, it travels to the router and on to Bob, and Eve, listening,
+         sees it pass; Bob mixes his, and Eve is left with the public colours and a question. ('~i' is the i-th signal
+         path of WIRE, drawn along its length.) */
+      '03': [['a', 'pop', 480, [740, 690]], ['~0', 'draw', 760], ['~1', 'draw', 1180], ['~2', 'draw', 1220],
+             ['b', 'pop', 1560, [1360, 755]], ['c', 'pop', 1780, [1150, 950]]],
       /* Carry: the patient records the visit (the phone's light blinks), asks in a bubble that fills as it is spoken
          (the phone, its sound, the question), and the doctor's answer, a check, comes back. */
-      '02': [['a', 'pulse', 500, [979, 841]], ['b', 'pop', 850, [903, 730]], ['c', 'fade', 1050], ['d', 'fade', 1150], ['e', 'fade', 1250],
-             ['f', 'pop', 1400, [860, 640]], ['g', 'pop', 1750, [1240, 843]]]
+      '02': [['a', 'pulse', 500, [979, 841]], ['z1', 'still'], ['b', 'pop', 850, [903, 730]], ['c', 'fade', 1050], ['d', 'fade', 1150], ['e', 'fade', 1250],
+             ['f', 'pop', 1400, [860, 640]], ['g', 'pop', 1750, [1240, 843]]],
+      /* Oncology: the gate confirms the specimen in green (its light and the tray's check), then the station's checks come
+         up one by one. (The red scan stays in the backdrop: the scientist stands in front of it.) */
+      '05': [['b', 'on', 480], ['c', 'fade', 900], ['d', 'fade', 1020], ['e', 'fade', 1140], ['z4', 'still']],
+      /* Scale: the practice phone on the side table glows. */
+      '10': [['a', 'glow', 520], ['z1', 'still']],
+      /* OptiFlow: the payor's letters move down the processors, the reviewer's screen fills, the change goes through
+         (the green mark), then the diagram's own labels, in the order of the work. */
+      '04': [['b', 'rise', 600], ['z1', 'still'], ['c', 'rise', 720], ['z2', 'still'], ['d', 'rise', 840], ['z3', 'still'], ['a', 'rise', 480], ['z4', 'still'],
+             ['e', 'on', 1000], ['z5', 'still'], ['f', 'pop', 1350, [1240, 917]], ['z6', 'still'], ['g', 'fade', 1600], ['h', 'fade', 1700], ['i', 'fade', 1800], ['j', 'fade', 1900]]
     };
     var MO = { pulse: [[{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 0.3, offset: 0.42 }, { opacity: 1, offset: 0.66 }, { opacity: 0.3, offset: 0.84 }, { opacity: 1 }], 900, 'linear'],
       pop: [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.04)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 380, 'cubic-bezier(.2,.7,.2,1)'],
@@ -1354,13 +1376,15 @@
       glow: [[{ opacity: 0 }, { opacity: 1 }], 700, 'cubic-bezier(.4,0,.2,1)'],
       rise: [[{ opacity: 0, transform: 'translateY(-1.1%)' }, { opacity: 1, transform: 'none' }], 420, 'cubic-bezier(.2,.7,.2,1)'] };
     function seq(sc, enter) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = [];
-      if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', bd = sc.firstChild, w = sc.querySelector('.pscn-wire'), W = WIRE[sc.dataset.n], S1 = 460, T = S1, t3;
+      if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', bd = sc.firstChild, w = sc.querySelector('.pscn-wire:not(.pscn-sig)'), W = (WIRE[sc.dataset.n] || []).filter(function (d) { return d.charAt(1) !== ':'; }), S1 = 460, T = S1, t3;
       if (enter) sc.__seq.push(bd.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: S1, easing: E }));
-      [].forEach.call(sc.querySelectorAll('.pscn-ly'), function (el) { var m = MO[el.dataset.m], t = +el.dataset.t;
+      [].forEach.call(sc.querySelectorAll('.pscn-ly'), function (el) { var m = MO[el.dataset.m], t = +el.dataset.t; if (!m) return; /* 'still' */
         sc.__seq.push(el.animate(m[0], { duration: m[1], delay: t, easing: m[2], fill: 'backwards' })); T = Math.max(T, t + m[1]); });
+      [].forEach.call(sc.querySelectorAll('.pscn-wm'), function (el) { var t = +el.dataset.t; /* a signal travels its own path */
+        sc.__seq.push(el.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 450, delay: t, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' })); T = Math.max(T, t + 450); });
       if (T > S1) T += 700; /* the pause: the story registers before the product is shown */
       t3 = T;
-      if (w && W) { var xs = []; W.join(' ').replace(/[MLC] ?(\d+) (\d+)|(\d+) (\d+)/g, function (_, a, b, c) { xs.push(+(a || c)); });
+      if (w && W.length) { var xs = []; W.join(' ').replace(/[MLC] ?(\d+) (\d+)|(\d+) (\d+)/g, function (_, a, b, c) { xs.push(+(a || c)); });
         var x0 = Math.min.apply(0, xs) / 28.8, x1 = Math.max.apply(0, xs) / 28.8;
         sc.__seq.push(w.animate([{ opacity: 0, clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { opacity: 1, offset: 0.12 }, { opacity: 1, clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 400, delay: T, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
         t3 = T + 240; }
@@ -1378,12 +1402,17 @@
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
       '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'] };
-    function wire(n, bd) { var W = WIRE[n]; if (!W) return; var o = '';
+    function wire(n, bd) { var W = WIRE[n]; if (!W) return; var o = '', q = '', j = 0;
       W.forEach(function (d) { var k = d.charAt(1) === ':' ? d.charAt(0) : '', p = k ? d.slice(2) : d;
-        o += '<path class="pscn-w' + k + '" d="' + p + '"/>';
-        if (!k) { var m = p.match(/^M(\d+) (\d+)/); o += '<circle cx="' + m[1] + '" cy="' + m[2] + '" r="5"/>'; } });
-      var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'pscn-wire'); sv.setAttribute('aria-hidden', 'true');
-      sv.setAttribute('viewBox', '0 0 2880 1620'); sv.setAttribute('preserveAspectRatio', 'none'); sv.innerHTML = o; bd.appendChild(sv); }
+        if (!k) { var m = p.match(/^M(\d+) (\d+)/); o += '<path class="pscn-w" d="' + p + '"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="5"/>'; return; }
+        /* a signal (s: Alice and Bob's exchange, e: Eve listening) sits in its own layer, apart from the leaders, and is
+           drawn along its length through a mask, so its dashes keep drifting as before */
+        var id = 'pscn-m' + n + '-' + j, t = (ST[n] || []).filter(function (l) { return l[0] === '~' + j; })[0]; j++;
+        q += '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="2880" height="1620"><path class="pscn-wm" pathLength="1" data-t="' + (t ? t[2] : 0) + '" d="' + p + '"/></mask>' +
+          '<path class="pscn-w' + k + '" mask="url(#' + id + ')" d="' + p + '"/>'; });
+      [[q, 'pscn-wire pscn-sig'], [o, 'pscn-wire']].forEach(function (a) { if (!a[0]) return;
+        var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', a[1]); sv.setAttribute('aria-hidden', 'true');
+        sv.setAttribute('viewBox', '0 0 2880 1620'); sv.setAttribute('preserveAspectRatio', 'none'); sv.innerHTML = a[0]; bd.appendChild(sv); }); }
     function geo() {
       var W = innerWidth, Hh = innerHeight, h = host.querySelector('header.hd'), top = 80;
       /* mid-journey the header is still moving to its Projects place: measure it where it lands (its animations held at
@@ -1412,7 +1441,7 @@
       h.width = Math.max(320, Math.min(g.ox + 1100 * g.u - x - 48, 760)) + 'px'; L.style.setProperty('--u', String(t.u)); }
     function build(n) { if (built[n]) return built[n];
       var sc = mk('div', 'pscn-sc', stage); sc.dataset.n = n; var bd = mk('div', 'pscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', SET3[n] || '');
-      (ST[n] || []).forEach(function (l) { var d = mk('div', 'pscn-ly', bd); d.dataset.m = l[1]; d.dataset.t = String(l[2]);
+      (ST[n] || []).forEach(function (l) { if (l[0].charAt(0) === '~') return; var d = mk('div', 'pscn-ly', bd); d.dataset.m = l[1]; d.dataset.t = String(l[2] || 0);
         d.style.backgroundImage = 'url(assets/vf/pcv3/st-' + n + '-' + l[0] + '.svg' + (VER ? '?v=' + VER : '') + ')';
         if (l[3]) d.style.transformOrigin = (l[3][0] / 28.8) + '% ' + (l[3][1] / 16.2) + '%'; });
       if (OVL[n]) mk('div', 'pscn-ov', bd).style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
@@ -1441,7 +1470,7 @@
          is idle, so a prototype never starts up (a parse that can hold the page for a second) during a move. They are
          built hidden and stay paused until shown, and are never rebuilt. */
       var nb = L2.slice(Math.max(0, L2.indexOf(n) - 1), L2.indexOf(n) + 2).filter(function (m) { return m !== n; });
-      nb.forEach(function (m) { [OVL[m] ? 'ovl-' + m : '', 'sbl-' + m].concat((ST[m] || []).map(function (l) { return 'st-' + m + '-' + l[0]; })).forEach(function (k) { if (!k) return; var im = new Image(); im.src = 'assets/vf/pcv3/' + k + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }); }); /* decoded ahead: a vector backdrop is parsed once, here, not during the move */
+      nb.forEach(function (m) { [OVL[m] ? 'ovl-' + m : '', 'sbl-' + m].concat((ST[m] || []).filter(function (l) { return l[0].charAt(0) !== '~'; }).map(function (l) { return 'st-' + m + '-' + l[0]; })).forEach(function (k) { if (!k) return; var im = new Image(); im.src = 'assets/vf/pcv3/' + k + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }); }); /* decoded ahead: a vector backdrop is parsed once, here, not during the move */
       clearTimeout(show.pre); show.pre = setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () {
         if (cur !== sc) return; nb.forEach(function (m) { [].forEach.call(build(m).querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } slotBuild(sp); }); }); }, { timeout: 2000 }); }, 1400);
       if (!old) return; var done = function () { if (old !== cur) { (old.__seq || []).forEach(function (a) { a.cancel(); }); old.__seq = []; old.classList.remove('is-on'); } old.style.transform = old.style.opacity = ''; sc.style.transform = sc.style.opacity = ''; };

@@ -1,0 +1,28 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TMP layer 04-a">
+<g id="Vector">
+<path d="M1030.71 687.6L1044.57 695.6L1026.56 706L1012.7 698L1030.71 687.6Z" fill="url(#paint0_linear_912_2)"/>
+<mask id="stroke0_912_2" fill="white">
+<path d="M1030.71 687.6L1044.57 695.6L1026.56 706L1012.7 698L1030.71 687.6Z"/>
+</mask>
+<path d="M1030.71 687.6L1044.57 695.6L1026.56 706L1012.7 698L1030.71 687.6Z" stroke-width="1.4" stroke="#F8F5EF" stroke-opacity="0.2" mask="url(#stroke0_912_2)"/>
+</g>
+<g id="Vector_2">
+<path d="M1030.71 678L1044.57 686L1026.56 696.4L1012.7 688.4L1030.71 678Z" fill="url(#paint1_linear_912_2)"/>
+<mask id="stroke1_912_2" fill="white">
+<path d="M1030.71 678L1044.57 686L1026.56 696.4L1012.7 688.4L1030.71 678Z"/>
+</mask>
+<path d="M1030.71 678L1044.57 686L1026.56 696.4L1012.7 688.4L1030.71 678Z" stroke-width="1.4" stroke="#F8F5EF" stroke-opacity="0.2" mask="url(#stroke1_912_2)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_912_2" x1="1028.63" y1="687.6" x2="1028.63" y2="706" gradientUnits="userSpaceOnUse">
+<stop stop-color="#928E89"/>
+<stop offset="1" stop-color="#827F79"/>
+</linearGradient>
+<linearGradient id="paint1_linear_912_2" x1="1028.63" y1="678" x2="1028.63" y2="696.4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#888580"/>
+<stop offset="1" stop-color="#7B7772"/>
+</linearGradient>
+</defs>
+</svg>
