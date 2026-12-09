@@ -416,6 +416,42 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - On OptiFlow, a dim desk pod sits behind the title. The title stays legible.
 - Design-record comments in `assets/vf/app.js` (desktop backdrops and phone portraits) updated in `89ae672` (`rollback/pre-env-comments`) after TexCivic landed.
 
+## Projects: navigation, order, lighting and design refinement (2026-12-09), eight deploys before deploy 27
+
+- Brief: "PROJECTS | Navigation, Project Order, Lighting & Design Refinement", plus three mid-brief additions from the owner: TexCivic as a full environment; softer, broader shadows; and Projects 06 and 07 as full environments. Figma first throughout (file `bPL6MGssvoxu8FVo2wGaRU`, desktop bleed frames on 912:2, phone portraits on 949:345).
+- `b5956c5` (`rollback/pre-texcivic-first`): TexCivic is project 01, and Projects opens on it.
+  - `ninth()` puts id 11 first in `D.nums` and in `this.sel`, and inserts its slide before the old first.
+  - Every printed position (rail, list, gallery, `.pnn`) is renumbered from the new order. The other eight keep their order as 02-09.
+- `4906071` (`rollback/pre-cta-under-summary`): View case study moves out of the bar and sits under the summary, on desktop (`.pscn-hd .pscn-cta`) and on the phone (appended into `.mscn-hd` by `chrome(n)`).
+- `263c721` (`rollback/pre-bubbles`): the speech bubbles move clear of the relocated CTA, with tails re-anchored to the speaker. The Carry patient's bubble moves +170 x; Cryptography's Alice moves (-82, +79). The `ST` origins follow.
+- `c87c95a` (`rollback/pre-topleft-light`): light from the top left.
+  - The right-side "artifact scrim" (right 1300 px at 80-92%) is hidden in every scene.
+  - The full-width title band becomes one radial pool behind the words plus a header-deep fade (measured 290-415).
+- `54f3c8d` (`rollback/pre-texcivic-hall`): TexCivic's reading room now stands in an archive hall.
+  - Behind: stone floor, two storeys of wall meeting at a corner, windows and clerestories, a gallery ledge and seven stacks.
+  - In front: reading tables with banker's lamps, a card catalogue, a reference desk and a plant.
+  - Files: `sbl-11` and `mill-11` only; `ST['11']` is unchanged.
+- `c635d41` (`rollback/pre-soft-light`): softer, broader darkness, after the owner asked for "more subtle, broader, and more atmospheric".
+  - Measured cause: the pool held 90-95% to half its radius, then fell to 15% within the next 40%, a hard-edged blot.
+  - Now the pool is 35% wider and taller and eases from 82%. The header fade is 40% deeper but starts at 62%.
+  - Files: nine scrim layers (`st-01-z1`, `st-02-z1`, `st-04-z6`, `st-05-z4`, `st-06-z8`, `st-08-z3`, `st-10-z1`, `sbl-03`, `sbl-11`).
+- `d23ad4d` (`rollback/pre-figure-fixes`): figure fixes.
+  - An ear drawn over long hair or a hood is hidden for SBL's client, Cryptography's Eve and Scale's student. SBL's client is all hair from behind.
+  - Carry's doctor had a second, larger tablet painted over the hand. The figure's own tablet is hidden, and the hand sits on the near corner.
+  - The ties on SBL's banker and Craigslist's dealer were hairline slivers that read as a red outline; each is now a knot and blade.
+  - The same layers are patched by position in `sbl-08/02/03/10/01` and `mill-08/02/03/10`.
+- `1a56c5a` (`rollback/pre-onc-scale-building`): Oncology and Scale get the building above and behind the room.
+  - On the shared grid, P = (1020 + .866(a-b), 680 + .5(a+b) - h): floor slabs every 340 and upper storeys with night windows. Oncology gets lab bands and ducts; Scale's home gets tall windows and crown moulding.
+  - Spliced in above the base ground of `sbl-05/10` and `mill-05/10`. Those two phone portraits take a soft top fade behind the words.
+  - The phone portraits were then superseded by deploy 27's full-viewport compositions.
+- Verified:
+  - Every deploy was checked locally by screenshot at 1440x900, 1920x1080, 2560x1080/1440, 768x1024 and 390x844.
+  - Production was checked after `c635d41`, and again across all nine projects at 1440, 2560, 320 and 430 after deploy 28. There are no console errors.
+  - `tools/check.py routes`: 0 failures. `git diff 7e06a1f -- vf/frame.html` is empty.
+- Not done / known:
+  - The harness sections `copy`, `theme`, `nav`, `uw` and `keys` throw on selectors from the pre-VFINAL landing (e.g. `.hero__thread`). They throw identically at `e55f446`, before this brief, so the harness needs updating; that is out of scope here.
+  - Design System Audit (08) stays a sheet composition without a room, as decided in deploys 20-26.
+
 ## Deploy 27 — 3aec647 (2026-12-09): phone projects as full-viewport environments
 
 - Brief: on a phone, each project's illustration is the whole environment behind the header, words, View case study, marks and navigation, with no rectangular edges or empty bands. Designed in Figma first, then exported as vector.
