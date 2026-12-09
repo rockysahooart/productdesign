@@ -217,3 +217,49 @@ The question asked was whether the scenes beat the Orbit.
 - **Senior UX lead persona**, opinion: the desktop app captures (SBL, OptiFlow) are still small on phones. A tap-to-enlarge would help, but it is new interaction, so it's for the owner to decide.
 
 The Orbit is superseded on desktop by deploy 7, and the phone accordion by deploy 8. Both are still in the code, unreachable while the scenes are up.
+
+## Deploy 9: scene bounds and full-viewport phone illustration (511e34f, e7ff15f; 2026-12-09)
+
+Rollback tag: `rollback/pre-scene-bounds` (2f2c044).
+
+Owner briefs: "CRITICAL FIX | Full-Viewport Scene Cropping & Rendering Audit" and "ADDENDUM | Stronger Title Contrast Through Environmental Lighting".
+
+**Audit (measured, production 1440x900, before the fix)**
+- Every backdrop loaded and decoded at 1920x1080. There was no mask, and the scene had no overflow clip. Nothing failed to render.
+- Cause: `geo()` used cover sizing (`u = max(W/1920, H/1080)`) and pinned the right edge at x 1880. Visible source x range per scene:
+
+  | Scenes | Visible x |
+  |---|---|
+  | 08, 02, 10 | 181–1909 |
+  | 05, 04 | 177–1910 |
+  | 01, 06 | 122–1920 |
+  | 03 | 148–1920 |
+
+- At 1512x982 the left loss grows to about 244 px. Oncology lost its packing table and the room's left wall; Craigslist lost its bench and fence.
+- Phone: the scene was a panel, and the screen covered most of it. Oncology's room sat almost wholly behind the kit.
+
+**Fix**
+- Desktop: per-project scene bounds `SB` in Set 3 coordinates. Each scene is fitted between the header and the bar and never cropped.
+- The environment is `sbl-NN.jpg` (2880x1620): the approved export with its scene continued past each edge (Figma 912:2, "Bleed · NN", 984:*).
+- Titles keep one type size. The number rail gets the bar's control surface.
+- Phone: `mbg-NN.jpg` (1080x2338, Figma 949:345 section 977:2, environment 983:*) is the background of the whole screen.
+- The approved crop sits under the words, uncut. The screen covers at most the scene's floor. The screen switch moved under the words.
+- Craigslist is tucked so the shopper stays clear at 390x844.
+
+**Verification**
+- Every scene's bounds stay inside the window and every live slot clears the bar. No horizontal overflow, no 4xx.
+  - Desktop at 1170x731, 1280x800, 1440x900, 1512x982 (production) and 1920x1080.
+  - 2560x1080: the room scenes' environment ends before the window edges, so their sides fade into the page colour.
+- Phone at 390x844, 375x667 and 1024x768.
+- Contrast, worst pixel under the text against the drawn backdrop:
+
+  | Viewport | Eyebrow | Title | Subtitle |
+  |---|---|---|---|
+  | Desktop 1440x900 | ≥ 6.1:1 | ≥ 7.6:1 | ≥ 4.7:1 (p95 ≥ 7.4:1) |
+  | Phone 390x844 | ≥ 6.8:1 | ≥ 15.4:1 | ≥ 12.0:1 |
+
+- Craigslist's phone eyebrow was 4.4:1 before. It was fixed in the scene itself: a deeper relight plus a soft radial shadow inside the environment (Figma 987:2). No overlay is added over the work.
+- The routes harness passes. `git diff 7e06a1f -- vf/frame.html` is empty.
+
+**Known trade-off**
+- On a 375x667 phone, the screen keeps at least 36% of the height. Craigslist's screen then overlaps the shopper's lower half.
