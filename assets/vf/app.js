@@ -1402,6 +1402,12 @@
        second, larger tablet painted over the hand, so it floated (the figure's own tablet is hidden, the hand sits on
        the near corner); the ties on SBL's banker and Craigslist's dealer were hairline slivers that read as a red
        outline, now a knot and blade.
+       ONCOLOGY AND SCALE (owner, 2026-12-09, "projects 06 and 07 still dont have full environments"): their outer walls
+       stopped at one storey and the top half of each frame was a void. Each now has the building above and behind the
+       room on the same grid (P = 1020 + .866(a-b), 680 + .5(a+b) - h): floor slabs every 340, upper storeys with night
+       windows (wide lab bands and service ducts for Oncology, tall domestic windows and crown moulding for Scale's home),
+       spliced into sbl-05/10 and mill-05/10 above the base ground only. On the phone the words now sit over that wall,
+       so those two portraits take a soft top fade (88% to 0 over the top 1700 of 2950), the quiet ground the others have.
        LIGHT FROM THE TOP LEFT (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": the scenes
        were too evenly dark, worst on the right). Measured cause: two flat bands in every bleed frame, the title scrim
        (full width, 97% to 47% of its height) and the artifact scrim (the right 1300 px at 80-92%), which hid the right of
