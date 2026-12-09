@@ -1304,7 +1304,8 @@
        past 1920 wide, every Retina screen, browser zoom) it was enlarged. The environment is now sbl-NN.svg, Figma's own
        vector export of the same bleed frames (redrawn people, deeper environmental shadows), sharp at any size. What sits
        on the scene and is not the scene, the screen labels and the two artifacts drawn into it (Securities-Based Lending's
-       collateral account, rebuilt as vector from its capture; Oncology Specimen Kit's kit photograph), is a second layer,
+       collateral account, rebuilt as vector from its capture; Oncology Specimen Kit's kit photograph, cut out on its own
+       silhouette with its alpha haze and white card removed and a soft cast shadow under it), is a second layer,
        ovl-NN.svg, so it can arrive after the room: illustration (the scene's 420 ms move), then the leader draws from
        the scene towards its screen (380 ms, from 300 ms), then the labels, artifacts and prototypes rise in together
        (440 ms, overlapping its end). Projects without leaders go straight from the room to the work. A newer choice
