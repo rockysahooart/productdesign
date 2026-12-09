@@ -1396,6 +1396,12 @@
        a corner, tall windows and clerestories, a gallery ledge and seven archive stacks; in front, two long reading
        tables with banker's lamps and chairs, a card catalogue, a reference desk and a plant. sbl-11 and mill-11 only;
        the room, its people and ST['11'] are unchanged, and it takes the same top-left pool and header fade (700, 360).
+       FIGURES (owner, 2026-12-09, visual-quality pass; fixed in Figma, then the same layers patched in sbl-NN and mill-NN):
+       figures seen from behind with long hair or a hood had a skin ear drawn on top of it (SBL's client, Cryptography's
+       Eve, Scale's student), and SBL's client showed a strip of skin between hair cap and hair; Carry's doctor had a
+       second, larger tablet painted over the hand, so it floated (the figure's own tablet is hidden, the hand sits on
+       the near corner); the ties on SBL's banker and Craigslist's dealer were hairline slivers that read as a red
+       outline, now a knot and blade.
        LIGHT FROM THE TOP LEFT (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": the scenes
        were too evenly dark, worst on the right). Measured cause: two flat bands in every bleed frame, the title scrim
        (full width, 97% to 47% of its height) and the artifact scrim (the right 1300 px at 80-92%), which hid the right of
