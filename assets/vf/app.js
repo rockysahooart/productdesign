@@ -792,7 +792,7 @@
      team's own written reports, not reproduced), Initiative result (measured for a wider program the design was part of;
      owner's evidence interview, 2026-12-09). The figures are also set smaller, so a
      projection no longer reads as a result. Nothing else about them changes. */
-  var EVID = { carry: ['From testing', 'From testing', 'From testing'], optiflow: ['Projected', 'Projected', 'By design'],
+  var EVID = { carry: ['From testing', 'From testing', 'From testing'], optiflow: ['Internally reported', 'Internally reported', 'By design'],
     audit: ['Projected', 'Projected', 'Projected'], specimen: ['Internally reported', 'Initiative result', 'Projected'] };
   function evidence(host) {
     var E = EVID[route().s.toLowerCase()]; if (!E) return;
