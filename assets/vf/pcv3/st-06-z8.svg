@@ -1,0 +1,23 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="TMP layer 06-z8" clip-path="url(#clip0_912_2)">
+<rect id="title scrim (scene only)" width="2880" height="571" fill="url(#paint0_linear_912_2)"/>
+<rect id="artifact scrim (scene only)" x="1580" width="1300" height="1620" fill="url(#paint1_linear_912_2)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_912_2" x1="1440" y1="0" x2="1440" y2="571" gradientUnits="userSpaceOnUse">
+<stop stop-color="#15120F" stop-opacity="0.97"/>
+<stop offset="0.529412" stop-color="#15120F" stop-opacity="0.97"/>
+<stop offset="0.821176" stop-color="#15120F" stop-opacity="0.95"/>
+<stop offset="1" stop-color="#15120F" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_912_2" x1="1580" y1="810" x2="2880" y2="810" gradientUnits="userSpaceOnUse">
+<stop stop-color="#15120F" stop-opacity="0"/>
+<stop offset="0.220769" stop-color="#15120F" stop-opacity="0.8"/>
+<stop offset="0.630769" stop-color="#15120F" stop-opacity="0.92"/>
+<stop offset="1" stop-color="#15120F" stop-opacity="0.92"/>
+</linearGradient>
+<clipPath id="clip0_912_2">
+<rect width="2880" height="1620" fill="white"/>
+</clipPath>
+</defs>
+</svg>

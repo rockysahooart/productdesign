@@ -1367,7 +1367,12 @@
       /* OptiFlow: the payor's letters move down the processors, the reviewer's screen fills, the change goes through
          (the green mark), then the diagram's own labels, in the order of the work. */
       '04': [['b', 'rise', 600], ['z1', 'still'], ['c', 'rise', 720], ['z2', 'still'], ['d', 'rise', 840], ['z3', 'still'], ['a', 'rise', 480], ['z4', 'still'],
-             ['e', 'on', 1000], ['z5', 'still'], ['f', 'pop', 1350, [1240, 917]], ['z6', 'still'], ['g', 'fade', 1600], ['h', 'fade', 1700], ['i', 'fade', 1800], ['j', 'fade', 1900]]
+             ['e', 'on', 1000], ['z5', 'still'], ['f', 'pop', 1350, [1240, 917]], ['z6', 'still'], ['g', 'fade', 1600], ['h', 'fade', 1700], ['i', 'fade', 1800], ['j', 'fade', 1900]],
+      /* Design System Audit: the system's sheets are set down from the foundation up (gradients, swatches, type,
+         components), the tools come in (the toolbar, the layers panel), then the cursors land on the button and the
+         swatch. */
+      '06': [['a', 'rise', 480], ['b', 'rise', 620], ['c', 'rise', 760], ['d', 'rise', 900], ['f', 'fade', 1180], ['e', 'fade', 1280],
+             ['h', 'pop', 1480, [1612, 500]], ['g', 'pop', 1680, [1606, 976]], ['z8', 'still']]
     };
     var MO = { pulse: [[{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 0.3, offset: 0.42 }, { opacity: 1, offset: 0.66 }, { opacity: 0.3, offset: 0.84 }, { opacity: 1 }], 900, 'linear'],
       pop: [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.04)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 380, 'cubic-bezier(.2,.7,.2,1)'],
