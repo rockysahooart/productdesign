@@ -387,3 +387,31 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - Audit: findings observed, standards proposed, nothing implemented claimed.
   - Scale card: "MVP tested with users".
 - Verified on production on 24 page checks (six cases, dark and light, 1440 and 390). Rollback: `rollback/pre-cs-final28`.
+
+## Deploys 20–26 (2026-12-09): full environment refinement, six scenes
+
+- Brief: expand six illustrations from isolated dioramas into complete, physically coherent isometric environments. The core composition, the characters and the story all stay the same. Designed in Figma first, then exported as vector SVG (no flattening). Craigslist and the Design System Audit are excluded and unchanged.
+- Figma structure, file `bPL6MGssvoxu8FVo2wGaRU`:
+  - Each desktop bleed frame (page 912:2) gains two editable groups: "Environment · floor beyond the room" inserted under the room's floor, and "Environment · the building around the room" appended in front. Their ids are in root plugin data `env/<code>`.
+  - The phone portraits (page 949:345) carry scaled clones of both groups, recorded in `envm/<code>`.
+  - OptiFlow has no room, so its back group sits under the diagram's platforms and its front group stays clear of every platform and label.
+- What each scene became (only `sbl-NN.svg` and `mill-NN.svg` changed; the `st-NN-*` story layers and the paint order in `ST` are untouched, which was confirmed when each one was lifted):
+  - SBL `1c7dbb0` (`rollback/pre-env-08`): one room of a wealth-management floor, with the window wall, meeting room, open plan, lounge and corridor.
+  - Crypto `51e63b3` (`rollback/pre-env-03`): the café continues past the corner, with its chequered floor, panelled window wall, and more of its own tables and stools.
+  - Carry `a24f1d4` (`rollback/pre-env-02`): one door off a clinic corridor, with exam-room doors, handrails, waiting chairs and reception.
+  - Specimen `359c39c` (`rollback/pre-env-05`): one bay of a specimen lab, with cold storage, racks of kits, walk lanes, a prep bench and a cart.
+  - Scale `3b30b2b` (`rollback/pre-env-10`): one corner of a home, with boards running into the living room, a bookcase, a night window, a record shelf and a doorway.
+  - OptiFlow `f8e0af5` (`rollback/pre-env-04`): the workflow diagram on an operations floor, with a gridded floor, server racks and idle desk pods. `c782401` (`rollback/pre-env-04m`) removes the rack row from the portrait, because at 768 it sat behind the title.
+- Rules kept:
+  - No connectors restored on Carry, Specimen, Scale or the Audit.
+  - Prototypes are not overlaid or darkened, and titles stay clear.
+  - Nothing in the environments states a fact about the work.
+- Verified:
+  - Local: 390, 768, 1440 and 2560.
+  - Production: all eight scenes at 1440x900 and 390x844, plus 768x1024 and 2560x1080 for SBL, Carry and OptiFlow. No console errors.
+  - Each live `sbl-NN.svg` matches the committed file byte for byte. Craigslist and the Audit are unchanged.
+  - `git diff 7e06a1f -- vf/frame.html` is empty.
+- Known compromises:
+  - At 1440, the Specimen cart, the Scale sofa and the café's front tables sit low, behind the bottom navigation (as the SBL corridor already did).
+  - On OptiFlow, a dim desk pod sits behind the title. The title stays legible.
+- Not done: the design-record comments in `assets/vf/app.js` above the scene code (sbl and mill) still describe the backdrops without the environments. The TexCivic work had uncommitted edits to `app.js` in the shared worktree, so the comments wait until that lands.
