@@ -23,7 +23,8 @@
     '05': ['specimen', 'How I Redesigned a Kit to Protect Cancer Test Samples'],
     '10': [null, 'How I Designed a Marketplace for Music Students and Teachers'],
     '06': ['audit', 'How I Audited a Healthcare Portal and Wrote Clearer Rules for It'],
-    '04': ['optiflow', 'How I Designed a Way to Check AI-Generated Billing Information']
+    '04': ['optiflow', 'How I Designed a Way to Check AI-Generated Billing Information'],
+    '11': ['texcivic', 'How I Designed a Public Guide to Texas Legislation']
   };
   /* PHONES AND TABLETS for About and the case studies: below 1024px, the width at which their boards change (About's
      phone board; the case studies are fluid). Decided once, at load, like the board itself. */
@@ -345,7 +346,7 @@
       fig.appendChild(a); inr.appendChild(fig);
       var q = document.createElement('p'); q.className = 'vf-aq'; q.textContent = MTITLE[n] ? MTITLE[n][1] : (h ? h.textContent.trim() : ''); inr.appendChild(q);
       var lead = ld.querySelector('p.lead'); if (lead) inr.appendChild(lead);
-      pc.textContent = /^#\//.test(href) ? 'View case study' : (/\.pdf$/i.test(href) ? 'View project' : 'View experience');
+      pc.textContent = /^(#\/|\/texcivic\/)/.test(href) ? 'View case study' : (/\.pdf$/i.test(href) ? 'View project' : 'View experience');
       inr.appendChild(pc);
       ch.appendChild(pn);
       gal.appendChild(ch);
@@ -1075,9 +1076,50 @@
     '05': 'Oncology Specimen Kit, labelled: The redesigned kit, lid sheet and foam insert',
     '06': 'Design System Audit for EHR Systems: the design system as exploded sheets with Figma tools',
     '08': 'Securities-Based Lending, labelled: The banker console, modernized; Collateral account',
-    '10': 'Scale, labelled: Discover a teacher; Pick a weekly time' };
+    '10': 'Scale, labelled: Discover a teacher; Pick a weekly time',
+    '11': 'TexCivic: a public records reading room, labelled: Seven decades of filings; The official record; What applies to you?' };
   var SCENE3 = { '05': [593, 48, 439, 624], '08': { src: 'assets/vf/pcv3/set3-08.jpg', ar: 16 / 9,
-    alt: 'Securities-Based Lending: a banker and a client at the desk, labelled with the banker console, modernized, and a collateral account' } };
+    alt: 'Securities-Based Lending: a banker and a client at the desk, labelled with the banker console, modernized, and a collateral account' },
+    '11': { src: 'assets/vf/pcv3/set3-11.jpg', ar: 16 / 9, alt: 'TexCivic: a public records reading room, its archive and filing cabinets, and TexCivic open on the reader\u2019s laptop' } };
+  /* THE NINTH PROJECT, TEXCIVIC (owner, 2026-12-09, "TEXCIVIC | PORTFOLIO INTEGRATION & NINTH PROJECT EXPERIENCE"). The
+     boards are generated and never hand-edited, so TexCivic joins them here, on the parsed board before it mounts, the
+     way scene3 recomposes its artwork: every element the board keys to a project (index row, panel, list row, artwork,
+     ring node, wheel button, phone head and lead) is OptiFlow's, cloned under id 11 straight after it, with its words
+     replaced by TexCivic's (drawn only from its case study, Figma V4wcL2bzXqhitRq1bHBD1g 414:2333), and the board's
+     own data (D.nums, NAV9.navigationTitle, ORB.T) learns the id, so its selection, steps, counter and wheel treat it
+     as one more member. Nothing counts to eight: the scenes, the rail, the phone gallery and the Grid all read the
+     board. Its case study is its own page, /texcivic/ (no industry filter lists it: none of the board's industries is
+     true of it). */
+  var NINTH = { after: '04', n: '11', num: '09', nav: 'TexCivic', href: '/texcivic/',
+    title: 'How I designed and launched a public guide to Texas legislation',
+    tag: 'Public guide \u00b7 Texas legislation', tg: 'Public guide',
+    line: 'TexCivic shows Texans the state bills that could change their lives, in plain language, with the official record one click away.' };
+  function ninth(doc) {
+    if (!doc || !doc.querySelector || doc.querySelector('[data-n="' + NINTH.n + '"]')) return;
+    var X = NINTH, q = function (e, s) { return e.querySelector(s); }, put = function (e, s, v) { var t = e.matches && e.matches(s) ? e : q(e, s); if (t) t.textContent = v; };
+    var sc = [].filter.call(doc.querySelectorAll('script'), function (x) { return /D\.nums=\[/.test(x.textContent); })[0]; if (!sc) return;
+    var src = sc.textContent, ord = /D\.nums=\[([^\]]*)\]/.exec(src);
+    if (!ord || ord[1].indexOf('"' + X.after + '"') < 0) return;
+    src = src.replace(ord[0], ord[0].replace('"' + X.after + '"', '"' + X.after + '","' + X.n + '"'))
+      .replace('"navigationTitle": {', '"navigationTitle": {"' + X.n + '": ' + JSON.stringify(X.nav) + ', ')
+      .replace('"T": {', '"T": {"' + X.n + '": ' + JSON.stringify(X.title) + ', ');
+    sc.textContent = src;
+    [].slice.call(doc.querySelectorAll('[data-n="' + X.after + '"]')).forEach(function (o) {
+      if (o.closest('script, template')) return;
+      var c = o.cloneNode(true); c.setAttribute('data-n', X.n);
+      [].slice.call(c.querySelectorAll('*')).concat([c]).forEach(function (e) { for (var k = e.firstChild; k; ) { var nx = k.nextSibling; if (k.nodeType === 8) e.removeChild(k); k = nx; } });
+      if (c.tagName === 'LI') { put(c, '.c', X.num); put(c, '.it', X.nav); }
+      else if (c.classList.contains('pn')) { put(c, '.pnn', X.num); put(c, '.pt', X.title); put(c, '.ptag', X.tag); put(c, '.pf', X.line); }
+      else if (c.classList.contains('row')) { var sp = c.children; if (sp[0]) sp[0].textContent = X.num; put(c, '.t', X.nav); var k2 = q(c, '.t + .c'); if (k2) k2.textContent = X.tag; put(c, '.f', X.line); put(c, '.cta', 'View case study \u2192'); }
+      else if (c.classList.contains('hx')) { put(c, '.tgt', X.tg); var h = q(c, 'h3.pt'); if (h) { h.textContent = X.title; h.id = 't' + X.n; } }
+      else if (c.classList.contains('ld')) { put(c, '.pf', X.line); put(c, '.ptag', X.tag); var dd = q(c, '.dd'); if (dd) dd.id = 'd' + X.n; }
+      else if (c.classList.contains('orb')) { var im = q(c, 'img'); if (im) im.setAttribute('src', 'assets/vf/pcv3/set3-' + X.n + '.jpg'); }
+      if (c.classList.contains('row') || c.tagName === 'A') { c.setAttribute('href', X.href); c.removeAttribute('target'); c.removeAttribute('rel'); }
+      [].forEach.call(c.querySelectorAll('a.pc'), function (a) { a.setAttribute('href', X.href); a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('download'); });
+      [].forEach.call(c.querySelectorAll('[aria-controls], [aria-labelledby]'), function (e) { ['aria-controls', 'aria-labelledby'].forEach(function (k) { var v = e.getAttribute(k); if (v) e.setAttribute(k, v.replace(X.after, X.n)); }); });
+      o.parentNode.insertBefore(c, o.nextSibling);
+    });
+  }
   function scene3(doc) {
     if (!doc || !doc.querySelector) return;
     var jobs = [], swf = doc.querySelector('iframe.sw-live'); if (swf && !SW_SRC) SW_SRC = swf.getAttribute('srcdoc');
@@ -1219,7 +1261,12 @@
            { r: [1300, 640, 400, 279], rad: 10, k: 'img', t: 'OptiFlow: a reason, picked from a fixed list' }],
     '05': [], '06': [], '08': [],
     '10': [{ r: [1240, 300, 250, 541], rad: 22, k: 'walk', at: 0, t: 'Scale walkthrough, live: discover a teacher' },
-           { r: [1530, 300, 250, 541], rad: 22, k: 'walk', at: 9800, t: 'Scale walkthrough, live: pick a weekly time' }]
+           { r: [1530, 300, 250, 541], rad: 22, k: 'walk', at: 9800, t: 'Scale walkthrough, live: pick a weekly time' }],
+    /* TexCivic: the product itself, live and interactive, opened where the reader in the scene is - What applies to you?,
+       with I rent, or lack stable housing chosen (its first answer). It is the owner's site as it was published,
+       self-hosted as a snapshot (assets/vf/tc/: its own build, its own data for the edition of 2026-12-09), laid out
+       for an 800 px window and scaled into the rect. */
+    '11': [{ r: [1200, 180, 660, 740], rad: 10, k: 'tc', t: 'TexCivic, live and interactive: what applies to you?' }]
   };
   /* how much of each prototype's own frame is its screen: the instance is drawn larger and centred so the screen, and
      only the screen, fills the Set 3 rect (lfx: a 458x960 iPhone with a 430x932 screen; Scale: a 412x866 phone fitted at
@@ -1235,6 +1282,7 @@
   var ofwP = null;
   function ofwJs() { return ofwP || (ofwP = fetch('assets/app-2.js').then(function (r) { return r.text(); }).then(function (t) { var i = t.indexOf('/* ===== js/peek.js'); return i > 0 ? t.slice(0, i) : ''; })); }
   function protoDoc(k) {
+    if (k === 'tc') return Promise.resolve('');
     var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">';
     if (k === 'ecs') return Promise.resolve('');
     if (k === 'walk') return Promise.resolve(SW_SRC ? SW_SRC.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,') : null);
@@ -1256,15 +1304,30 @@
     try {
       if (k === 'lfx') d.getAnimations().forEach(function (x) { if (on) { x.currentTime = at; x.play(); } else x.pause(); });
       else if (k === 'ecs') { if (on && !f.__init && w.__go) { f.__init = 1; w.__go(2, 2060, []); setTimeout(function () { try { w.__cin('pickA'); } catch (e) {} }, 1000); } }
+      else if (k === 'tc') { if (on) {
+        /* TexCivic opens on what it is for: "I rent" chosen, "What applies to you?" under its sticky header. Set each
+           time the product comes on, and once more 700 ms later: leaving the project reloads the frame (measured), and
+           a choice made before the page has hydrated is undone by it (measured), so a one-time setup was lost on return. */
+        var pick = function () { try { var w2 = f.contentWindow, d2 = f.contentDocument, ed = d2.getElementById('your-edition');
+          var lb = [].filter.call(d2.querySelectorAll('label'), function (l) { return /^I rent, or lack stable housing/.test(l.textContent.trim()); })[0], cb = lb && lb.querySelector('input');
+          /* the scripted choice must not take the visitor's focus: clicking the label focuses its box inside the frame,
+             which also read to the loop as the visitor using the product, so the story never replayed (measured) */
+          var pa = document.activeElement; if (lb && !(cb && cb.checked)) lb.click();
+          if (document.activeElement === f) { try { d2.activeElement && d2.activeElement.blur && d2.activeElement.blur(); } catch (x) {} if (pa && pa !== f && pa !== document.body && pa.focus) pa.focus({ preventScroll: true }); else f.blur(); }
+          sp.__selfAt = Date.now(); w2.scrollTo(0, ed ? ed.getBoundingClientRect().top + w2.scrollY - 72 : 0); /* our own scroll is not the visitor's */
+          /* the visitor's own use of it: the scene's loop waits while they read or act (see LOOP); once per document */
+          if (!w2.__vfL) { w2.__vfL = 1; setTimeout(function () { ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (t) { w2.addEventListener(t, function (e) { if (e.type === 'scroll' && Date.now() - (sp.__selfAt || 0) < 400) return; sp.__act = Date.now(); }, { passive: true, capture: true }); }); }, 400); }
+        } catch (x) {} };
+        pick(); clearTimeout(sp.__tcT); sp.__tcT = setTimeout(function () { if (sp.__on) pick(); }, 700); } }
       else if (k === 'walk') { if (on && w.__walk && w.__walk.seek) w.__walk.seek(at); w.postMessage({ scale: on ? 'play' : 'pause' }, '*'); }
     } catch (e) {}
   }
   function slotBuild(sp) { if (sp.__b) return; sp.__b = 1; var k = sp.getAttribute('data-k');
-    Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs') return;
+    Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs' && k !== 'tc') return;
       var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
-      if (k !== 'ecs') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
+      if (k !== 'ecs' && k !== 'tc') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
       f.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { f.__ok = 1; slotOn(sp, !!sp.__on); }); }); });
-      if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else f.srcdoc = html; sp.appendChild(f); }); }
+      if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else if (k === 'tc') { f.removeAttribute('scrolling'); f.src = 'assets/vf/tc/index.html' + (VER ? '?v=' + VER : ''); } else f.srcdoc = html; sp.appendChild(f); }); }
   function scenes(host) {
     if (scenes.on || !window.W05 || !host.querySelector('.lc .idx > li')) return; scenes.on = 1;
     var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1297,7 +1360,8 @@
          and the project bar (never cover), and centred on it; the environment fills whatever is left. A box is never
          cut by the window, and the artifacts keep their Set 3 positions relative to the illustration. */
     var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
-      '05': [16, 95, 1830, 1062], '10': [16, 90, 1790, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970] };
+      '05': [16, 95, 1830, 1062], '10': [16, 90, 1790, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970],
+      '11': [100, 150, 1880, 1116] };
     var BX = 480, BY = 270;
     /* VECTOR AND THE REVEAL (owner, 2026-12-09, "Projects | Vector Fidelity, Character Redesign & Sequenced Reveals").
        Measured cause of the soft scenes: sbl-NN.jpg is a 2880x1620 raster drawn at 2880u px, so above u 1 (any window
@@ -1372,7 +1436,12 @@
          components), the tools come in (the toolbar, the layers panel), then the cursors land on the button and the
          swatch. */
       '06': [['a', 'rise', 480], ['b', 'rise', 620], ['c', 'rise', 760], ['d', 'rise', 900], ['f', 'fade', 1180], ['e', 'fade', 1280],
-             ['h', 'pop', 1480, [1612, 500]], ['g', 'pop', 1680, [1606, 976]], ['z8', 'still']]
+             ['h', 'pop', 1480, [1612, 500]], ['g', 'pop', 1680, [1606, 976]], ['z8', 'still']],
+      /* TexCivic (Figma 912:2, 'Bleed · 11'): the filing cabinet opens and a record rises from it, the reading lamp comes
+         up, the laptop wakes, then the room's own three labels, in the order of the story: seven decades of filings, the
+         official record, what applies to you. */
+      '11': [['b', 'rise', 520], ['z1', 'still'], ['a', 'glow', 820], ['z2', 'still'], ['c', 'on', 1100], ['z3', 'still'],
+             ['d', 'pop', 1450, [781, 920]], ['e', 'pop', 1650, [1350, 790]], ['f', 'pop', 1850, [933, 1090]]]
     };
     var MO = { pulse: [[{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 0.3, offset: 0.42 }, { opacity: 1, offset: 0.66 }, { opacity: 0.3, offset: 0.84 }, { opacity: 1 }], 900, 'linear'],
       pop: [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.04)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 380, 'cubic-bezier(.2,.7,.2,1)'],
@@ -1380,7 +1449,24 @@
       on: [[{ opacity: 0 }, { opacity: 0.7, offset: 0.25 }, { opacity: 0.25, offset: 0.4 }, { opacity: 1 }], 460, 'linear'],
       glow: [[{ opacity: 0 }, { opacity: 1 }], 700, 'cubic-bezier(.4,0,.2,1)'],
       rise: [[{ opacity: 0, transform: 'translateY(-1.1%)' }, { opacity: 1, transform: 'none' }], 420, 'cubic-bezier(.2,.7,.2,1)'] };
-    function seq(sc, enter) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = [];
+    /* A STORY THAT LOOPS (owner, 2026-12-09, TexCivic brief: environment -> objects -> annotations -> hold -> connector
+       -> the real product -> the environment dims behind it -> loop). LOOP[n] is how long the product stays on view
+       before the story plays again: the room stays, its objects and labels, the connector, the dim and the product go
+       out together (400 ms) and the story replays. While the visitor is using the product (any input in it within the
+       last 8 s, or focus inside it) the loop waits and looks again 3 s later; a change of project, leaving Projects or
+       a newer run cancels it (a run token, so a timer from an earlier run does nothing); reduced motion shows the
+       finished scene, dimmed, and never loops. */
+    var LOOP = { '11': 9000 }, lpT = 0;
+    function loop(sc, at) { var tk = sc.__lpT = ++lpT; clearTimeout(sc.__lp);
+      var tick = function () { if (sc.__lpT !== tk || cur !== sc || !active()) return;
+        var busy = [].some.call(sc.querySelectorAll('.pscn-slot'), function (sp) { var f = sp.querySelector('iframe');
+          return (sp.__act && Date.now() - sp.__act < 8000) || (f && document.activeElement === f); });
+        if (busy) { sc.__lp = setTimeout(tick, 3000); return; }
+        var out = sc.querySelectorAll('.pscn-ly, .pscn-wire, .pscn-dim, .pscn-slot, .pscn-ov'), k = out.length;
+        if (!k) return; [].forEach.call(out, function (el) { var a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease-in', fill: 'forwards' });
+          sc.__seq.push(a); a.onfinish = function () { if (--k === 0 && sc.__lpT === tk && cur === sc) seq(sc, false); }; }); };
+      sc.__lp = setTimeout(tick, at); }
+    function seq(sc, enter) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = []; sc.__lpT = 0; clearTimeout(sc.__lp);
       if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', bd = sc.firstChild, w = sc.querySelector('.pscn-wire:not(.pscn-sig)'), W = (WIRE[sc.dataset.n] || []).filter(function (d) { return d.charAt(1) !== ':'; }), S1 = 460, T = S1, t3;
       if (enter) sc.__seq.push(bd.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: S1, easing: E }));
       [].forEach.call(sc.querySelectorAll('.pscn-ly'), function (el) { var m = MO[el.dataset.m], t = +el.dataset.t; if (!m) return; /* 'still' */
@@ -1394,7 +1480,9 @@
         sc.__seq.push(w.animate([{ opacity: 0, clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { opacity: 1, offset: 0.12 }, { opacity: 1, clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 400, delay: T, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
         t3 = T + 240; }
       [].forEach.call(sc.querySelectorAll('.pscn-ov,.pscn-slot'), function (el) {
-        sc.__seq.push(el.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: t3, easing: E, fill: 'backwards' })); }); }
+        sc.__seq.push(el.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: t3, easing: E, fill: 'backwards' })); });
+      [].forEach.call(sc.querySelectorAll('.pscn-dim'), function (el) { sc.__seq.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: t3 + 240, easing: 'ease-out', fill: 'backwards' })); });
+      if (LOOP[sc.dataset.n]) loop(sc, t3 + 480 + LOOP[sc.dataset.n]); }
     /* THE LEADERS MOVE (owner, 2026-12-09: "Animate the dashed lines and make them way more subtle"). The dashed leaders
        and Cryptography Explained's Wi-Fi signals were drawn into the backdrops; they are now hidden there (Figma 912:2) and
        drawn here over the environment, in its 2880x1620 coordinates, as a thin, quiet dash that drifts from the scene
@@ -1406,7 +1494,8 @@
       '01': ['M993 1008 L1720 700'],
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
-      '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'] };
+      '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'],
+      '11': ['M1062 990 L1668 780'] };
     function wire(n, bd) { var W = WIRE[n]; if (!W) return; var o = '', q = '', j = 0;
       W.forEach(function (d) { var k = d.charAt(1) === ':' ? d.charAt(0) : '', p = k ? d.slice(2) : d;
         if (!k) { var m = p.match(/^M(\d+) (\d+)/); o += '<path class="pscn-w" d="' + p + '"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="5"/>'; return; }
@@ -1449,6 +1538,7 @@
       (ST[n] || []).forEach(function (l) { if (l[0].charAt(0) === '~') return; var d = mk('div', 'pscn-ly', bd); d.dataset.m = l[1]; d.dataset.t = String(l[2] || 0);
         d.style.backgroundImage = 'url(assets/vf/pcv3/st-' + n + '-' + l[0] + '.svg' + (VER ? '?v=' + VER : '') + ')';
         if (l[3]) d.style.transformOrigin = (l[3][0] / 28.8) + '% ' + (l[3][1] / 16.2) + '%'; });
+      if (LOOP[n]) mk('div', 'pscn-dim', bd).setAttribute('aria-hidden', 'true'); /* under the product, over the room */
       if (OVL[n]) mk('div', 'pscn-ov', bd).style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
@@ -1550,7 +1640,7 @@
      Studies"; supersedes the screens above). Each project on a phone is its isometric illustration, its words and the
      bar: no prototype, capture or screen is built here, so nothing is mounted and nothing runs. The live work is in each
      case study. MSC gives each scene's height in its 1080-wide 949:345 crop. */
-  var MSC = { '08': 851, '01': 851, '03': 851, '02': 851, '05': 851, '10': 851, '06': 1138, '04': 851 };
+  var MSC = { '08': 851, '01': 851, '03': 851, '02': 851, '05': 851, '10': 851, '06': 1138, '04': 851, '11': 851 };
   function mscenes(host) {
     var gal = host.querySelector('#vf-gallery'); if (mscenes.on || !gal || !window.W05) return; mscenes.on = 1;
     var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1738,7 +1828,10 @@
   var HERE = location.pathname + location.hash, BACK = false;
   function trail() { var t = []; try { t = JSON.parse(sessionStorage.getItem('vf-trail') || '[]'); } catch (e) {} return Array.isArray(t) ? t : []; }
   function trailIn() {
-    try { BACK = sessionStorage.getItem('vf-back') === '1'; sessionStorage.removeItem('vf-back'); window.__vfBack = BACK;
+    try { BACK = sessionStorage.getItem('vf-back') === '1'; sessionStorage.removeItem('vf-back');
+      /* the browser's own Back / Forward counts too (TexCivic's case study is a page of its own, not a hash route) */
+      if (!BACK && performance.getEntriesByType) { var nv = performance.getEntriesByType('navigation')[0]; BACK = !!nv && nv.type === 'back_forward'; }
+      window.__vfBack = BACK;
       var t = trail(); if (t[t.length - 1] !== HERE) t.push(HERE); sessionStorage.setItem('vf-trail', JSON.stringify(t.slice(-30))); } catch (e) {}
     /* a hash route changes the address before the page unloads: keep the scroll under the page that is being left */
     var lastY = 0; window.addEventListener('scroll', function () { lastY = window.scrollY; }, { passive: true }); /* the router may reset the scroll before hashchange */
@@ -1807,7 +1900,7 @@
     if (R.k === 'case' && MOB) jobs.push(load(board('about', 'm')).catch(function () { return null; })); /* the phone menu (ONE MOBILE HEADER) */
     
     Promise.all(jobs).then(function (docs) {
-      if (R.k === 'landing') scene3(docs[0]);
+      if (R.k === 'landing') { ninth(docs[0]); scene3(docs[0]); }
       cur = VFDC.mount(docs[0], main);
       pcv(cur.el); twin(cur.el); if (R.k === 'landing') scenes(cur.el); mobileHead(cur.el, docs[1]); deskHead(cur.el); homeNav(cur.el); caseTitle(cur.el);
       var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });

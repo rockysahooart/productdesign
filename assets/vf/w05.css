@@ -662,6 +662,12 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
    in), so the gaps close up and the bar centres in the room left of that link; the controls keep their size */
 @media (max-width: 1399px) { .pscn-nav { gap: 8px; left: calc((100vw - max(72px, 5vw) - 174px) / 2); } .pscn-all { margin-right: 4px; } .pscn-cta { margin-left: 4px; } }
 .pscn-slot[data-k="ecs"] > iframe { width: 1000px; height: 626px; transform: translate(-50%, -50%) scale(var(--s)); }
+/* TexCivic (owner, 2026-12-09): its own site, live and scrollable, laid out for a 1000 px window and scaled into the
+   Set-3-style rect (660 x 740 composition px, so 800 x 897: at 1000 its text was too small to read at 1440); the room dims behind it once it is on view (app.js LOOP),
+   the product itself never dimmed or filtered */
+.pscn-slot[data-k="tc"] { background: #FAFAF8; }
+.pscn-slot[data-k="tc"] > iframe { width: 800px; height: 897px; transform: translate(-50%, -50%) scale(calc(var(--s) * 1.25)); }
+.pscn-dim { position: absolute; inset: 0; background: rgba(11, 9, 7, 0.46); pointer-events: none; }
 /* PROJECTS ON A PHONE: portrait scenes, left to right (owner, 2026-12-09, steer addendum; see mscenes() in app.js).
    On the frame's own colour (#15120F, Figma 949:345); the header and its menu stay above. */
 #mscn { display: none; position: fixed; inset: 0; z-index: 2; background: #15120F; color: #F2F0EC; overflow: hidden; touch-action: pan-y; overscroll-behavior: contain; font-family: Geist, system-ui, sans-serif; }

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TexCivic, a case study · Sarthak Sahoo, Product Designer</title>
+<meta name="description" content="I researched, designed and launched a public guide to Texas legislation that shows each reader the bills relevant to their life, in plain language, with the official record one click away.">
+<link rel="canonical" href="https://www.rockysahoo.space/texcivic/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TexCivic, a case study · Sarthak Sahoo">
+<meta property="og:description" content="I researched, designed and launched a public guide to Texas legislation that shows each reader the bills relevant to their life, in plain language, with the official record one click away.">
+<meta property="og:url" content="https://www.rockysahoo.space/texcivic/">
+<meta property="og:image" content="https://www.rockysahoo.space/assets/vf/pcv3/set3-11.jpg">
+<meta name="theme-color" content="#FAFAF8">
+<!--
+  TexCivic's case study (owner's brief, 2026-12-09: "TexCivic | Figma-First Design to Production Implementation").
+  A page of its own, not a hash route: it carries TexCivic's identity, Administrative Modernism and Editorial Cobalt,
+  rather than the portfolio's. Built from Figma V4wcL2bzXqhitRq1bHBD1g, section "03 · Portfolio Case Study":
+  frame 414:2333 (1440) is the base, 416:2333 (2560) the wide layout from 2200 px, 416:3925 (390) the phone layout,
+  whose visuals become swipe strips at 0.7 scale. Every word is the frame's own; the visuals are the frame's own
+  groups, exported from Figma and rasterised at 2x (texcivic/img/cs-<node>.webp, named by Figma node id), and each
+  alt text is the visual's own text, read from its layers.
+  Fonts are self-hosted from the TexCivic snapshot (assets/vf/tc): Inter 400 and IBM Plex Mono 400. Figma's display
+  face, Schibsted Grotesk, is not in the repository; headlines fall back to Inter 400 until it is added (OFL).
+-->
+<style>
+@font-face { font-family: "TC Sans"; src: url(/assets/vf/tc/_next/static/immutable/media/inter_latin_400_normal-s.p.08vufg9rbrtqu.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "TC Mono"; src: url(/assets/vf/tc/_next/static/immutable/media/ibm_plex_mono_latin_400_normal-s.p.19gbeb610ur4n.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+  --paper: #FAFAF8; --ink: #16191D; --slate: #515A67; --muted: #5E6978; --rule: #D3D7DD; --cobalt: #254FA0;
+  --sans: "TC Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --display: "Schibsted Grotesk", "TC Sans", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "TC Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  /* phone, frame 416:3925 */
+  --g: 24px; --top: 20px;
+  --t-title: 48px/56px; --t-lede: 18px/27px; --t-lab: 12px/18px; --t-val: 16px/22px; --t-toc: 15px/22px;
+  --t-hd: 28px/34px; --t-sub: 22px/28px; --t-cap: 11px/16px; --t-end: 28px/34px; --t-link: 20px/26px;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; font-family: var(--sans); font-weight: 400; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:focus-visible, .strip:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3, p, figure, ul { margin: 0; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; font: var(--t-lab) var(--mono); }
+.skip:focus { left: 8px; z-index: 2; }
+.wrap { padding: 0 var(--g); max-width: 2560px; margin: 0 auto; }
+.mono { font-family: var(--mono); color: var(--muted); }
+.back { display: inline-block; margin-top: var(--top); padding: 8px 0; font: 14px/20px var(--mono); color: var(--muted); }
+.back:hover { color: var(--ink); }
+
+/* header */
+.eyebrow { font: var(--t-lab) var(--mono); color: var(--muted); margin-top: 20px; }
+h1 { font: var(--t-title) var(--display); letter-spacing: 0; margin-top: 12px; }
+.lede { font: var(--t-lede) var(--sans); color: var(--slate); margin-top: 16px; max-width: 980px; }
+.meta { display: grid; grid-template-columns: 96px 1fr; gap: 12px 0; margin-top: 36px; }
+.meta dt { font: var(--t-lab) var(--mono); color: var(--muted); padding-top: 2px; }
+.meta dd { margin: 0; font: var(--t-val) var(--sans); }
+.toc-l { font: var(--t-lab) var(--mono); color: var(--muted); margin-top: 48px; }
+.toc { list-style: none; padding: 0; margin-top: 10px; font: var(--t-toc) var(--sans); color: var(--slate); }
+.toc li { padding: 3px 0; }
+.toc span { display: inline-block; min-width: 2.2em; font-variant-numeric: tabular-nums; }
+
+/* sections */
+.sec { border-top: 1px solid var(--rule); margin-top: 80px; padding-top: 20px; }
+.sec:first-of-type { margin-top: 64px; }
+.lab { font: var(--t-lab) var(--mono); color: var(--muted); }
+.hd { font: var(--t-hd) var(--display); margin-top: 14px; max-width: 1040px; }
+.sub { font: var(--t-sub) var(--display); margin-top: 48px; max-width: 1040px; }
+.fig { margin-top: 24px; }
+figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12px; max-width: 1200px; }
+.strip img { display: block; height: auto; }
+.swipe { display: none; font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12px; }
+/* phone and tablet: the visual keeps Figma's 0.7 scale and swipes sideways (frame 416:3925, "Swipe strip") */
+@media (max-width: 1023px) {
+  .strip { margin: 0 calc(-1 * var(--g)); padding: 0 var(--g); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip img { width: calc(var(--w) * 0.7px); max-width: none; flex: none; } /* a lazy image has no size of its own yet: never let the strip squeeze it */
+  .strip::after { content: ""; display: block; width: 1px; height: 1px; } /* keeps the right gutter when scrolled to the end */
+  .strip { display: flex; }
+  .ov .swipe { display: block; }
+}
+.end { border-top: 1px solid var(--ink); margin-top: 96px; padding: 40px 0 96px; }
+.end p { font: var(--t-end) var(--display); max-width: 1040px; }
+.end a { display: inline-block; margin-top: 24px; font: var(--t-link) var(--sans); color: var(--cobalt); }
+
+/* 768 to 1023: the desktop column, smaller */
+@media (min-width: 768px) {
+  :root { --g: 48px; --top: 40px;
+    --t-title: 72px/80px; --t-lede: 24px/34px; --t-lab: 14px/20px; --t-val: 18px/26px; --t-toc: 17px/25px;
+    --t-hd: 40px/50px; --t-sub: 28px/38px; --t-cap: 13px/20px; --t-end: 40px/50px; --t-link: 22px/30px; }
+  .meta { grid-template-columns: repeat(3, minmax(0, 360px)); grid-auto-flow: column; grid-template-rows: auto auto; gap: 8px 40px; }
+  .toc { columns: 2; column-gap: 40px; max-width: 1160px; }
+  .toc li { break-inside: avoid; }
+  .sec { margin-top: 120px; padding-top: 28px; }
+  .hd { margin-top: 20px; } .fig { margin-top: 40px; } figcaption { margin-top: 20px; }
+}
+/* 1024 and up: frame 414:2333 (1440), a 1200 px column with a 120 px margin at 1440 */
+@media (min-width: 1024px) {
+  :root { --g: max(48px, calc((100vw - 1200px) / 2)); --top: 56px;
+    --t-title: 96px/104px; --t-lede: 28px/40px; --t-lab: 16px/24px; --t-val: 20px/28px; --t-toc: 18px/26px;
+    --t-hd: 48px/58px; --t-sub: 32px/42px; --t-cap: 13px/20px; --t-end: 48px/58px; --t-link: 24px/32px; }
+  .wrap { max-width: none; }
+  .eyebrow { margin-top: 64px; } .head > .eyebrow { margin-top: 64px; } h1 { margin-top: 32px; } .lede { margin-top: 24px; }
+  .meta { margin-top: 40px; grid-template-columns: repeat(3, minmax(0, 360px)); gap: 8px 40px; }
+  .meta dt { font: 14px/20px var(--mono); }
+  .toc-l { margin-top: 64px; font: 14px/20px var(--mono); } .toc { margin-top: 16px; columns: 2; column-gap: 40px; }
+  .toc li { padding: 3px 0; }
+  .sec { margin-top: 140px; padding-top: 32px; }
+  .sec:first-of-type { margin-top: 206px; }
+  .hd { margin-top: 24px; } .sub { margin-top: 96px; } .fig { margin-top: 48px; } figcaption { margin-top: 24px; }
+  .strip img { width: calc(var(--w) / 1200 * 100%); max-width: 100%; }
+  .end { margin-top: 224px; padding: 64px 0 168px; } .end a { margin-top: 40px; }
+}
+/* 2200 and up: frame 416:2333 (2560), labels in their own column, the work in a 1440 px column at 2560 */
+@media (min-width: 2200px) {
+  :root { --g: 9.375vw;
+    --t-title: 128px/136px; --t-lede: 32px/46px; --t-lab: 18px/26px; --t-val: 22px/30px; --t-toc: 20px/28px;
+    --t-hd: 56px/66px; --t-sub: 36px/46px; --t-cap: 14px/22px; --t-end: 56px/66px; --t-link: 28px/36px; }
+  .head, .sec { display: grid; grid-template-columns: 30.77% 1fr; column-gap: 0; }
+  .head > * { grid-column: 2; } .head > .eyebrow, .head > .toc-l { grid-column: 1; }
+  .head > .eyebrow { grid-row: 1; align-self: start; margin-top: 30px; } .head > h1 { grid-row: 1; margin-top: 0; }
+  .head > .toc-l { grid-row: 4; margin-top: 98px; } .head > .toc { grid-row: 4; margin-top: 98px; }
+  .head > .lede { grid-row: 2; } .head > .meta { grid-row: 3; } .head { margin-top: 70px; }
+  .meta { grid-template-columns: repeat(3, 440px); gap: 8px 40px; margin-top: 56px; } .meta dt { font: 16px/22px var(--mono); }
+  .toc-l { font: 16px/22px var(--mono); }
+  .lab { grid-column: 1; padding-top: 16px; } .col { grid-column: 2; }
+  .sec { margin-top: 160px; padding-top: 40px; } .sec:first-of-type { margin-top: 230px; }
+  .hd { margin-top: 0; max-width: 1300px; } .sub { margin-top: 120px; max-width: 1300px; } .fig { margin-top: 56px; } figcaption { margin-top: 28px; max-width: none; }
+  .strip img { width: calc(var(--w) / 1200 * 100%); }
+  .end { display: grid; grid-template-columns: 30.77% 1fr; margin-top: 260px; padding: 80px 0 200px; }
+  .end > * { grid-column: 2; } .end p { max-width: 1300px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<a class="back" id="back" href="/">← Back</a>
+<header class="head">
+<p class="eyebrow">Case study · 2026</p>
+<h1>TexCivic</h1>
+<p class="lede">I researched, designed and launched a public guide to Texas legislation that shows each reader the bills relevant to their life, in plain language, with the official record one click away.</p>
+<dl class="meta">
+<dt>Role</dt><dd>Research, design and product lead</dd>
+<dt>Timeline</dt><dd>Nov 26 – Dec 9, 2026</dd>
+<dt>Live</dt><dd><a href="https://texascivic.org/" rel="noopener">texascivic.org</a></dd>
+</dl>
+<p class="toc-l" id="toc-l">Contents</p>
+<ul class="toc" aria-labelledby="toc-l">
+<li><a href="#s01"><span>01</span>Introduction and demo</a></li>
+<li><a href="#s02"><span>02</span>My role</a></li>
+<li><a href="#s03"><span>03</span>The people–policy distance</a></li>
+<li><a href="#s04"><span>04</span>Documented consequences</a></li>
+<li><a href="#s05"><span>05</span>Historical case studies</a></li>
+<li><a href="#s06"><span>06</span>Foundational research</a></li>
+<li><a href="#s07"><span>07</span>Competitive analysis and benchmarking</a></li>
+<li><a href="#s08"><span>08</span>Synthesis and opportunity</a></li>
+<li><a href="#s09"><span>09</span>From search-first to relevance-first</a></li>
+<li><a href="#s10"><span>10</span>Information architecture explorations</a></li>
+<li><a href="#s11"><span>11</span>Personalization and taxonomy</a></li>
+<li><a href="#s12"><span>12</span>Sequential discovery</a></li>
+<li><a href="#s13"><span>13</span>Core journeys</a></li>
+<li><a href="#s14"><span>14</span>Administrative Modernism and Editorial Cobalt</a></li>
+<li><a href="#s15"><span>15</span>Responsive design and accessibility</a></li>
+<li><a href="#s16"><span>16</span>Architecture</a></li>
+<li><a href="#s17"><span>17</span>Data governance and summary validation</a></li>
+<li><a href="#s18"><span>18</span>AI-assisted development and human decisions</a></li>
+<li><a href="#s19"><span>19</span>Financial sustainability</a></li>
+<li><a href="#s20"><span>20</span>Launch outcomes</a></li>
+<li><a href="#s21"><span>21</span>Usability findings and shortcomings</a></li>
+<li><a href="#s22"><span>22</span>Future direction and targets</a></li>
+</ul>
+</header>
+<main id="main">
+<section class="sec" id="s01" aria-labelledby="h01">
+<p class="lab">01 · Introduction and demo</p>
+<div class="col">
+<h2 id="h01" class="hd">TexCivic shows Texans the state bills that could change their lives, in plain language, with the official record one click away.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2368.webp" width="1200" height="416" alt="1,870; bills at launch: 1,855 from the 90th Legislature and a 15-bill sample from the 89th; 583; plain-language summaries, each checked against the bill text; 0; accounts: choices stay in the reader’s browser; Front page, 1440 px; Phone, 390 px, reduced motion" loading="eager" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Live site, texascivic.org, captured Dec 9, 2026 · Counts at launch, Dec 8, 2026 (launch audit) · Not live counts</figcaption></figure>
+</div></section>
+<section class="sec" id="s02" aria-labelledby="h02">
+<p class="lab">02 · My role</p>
+<div class="col">
+<h2 id="h02" class="hd">I led the research, design and every decision; research assistants and Claude Code worked under my direction.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2386.webp" width="1200" height="396" alt="Framing; Recruiting; Sessions; Analysis; Design; Code and tests; Summaries; Decisions; Me; Led; Led; Led; Led; Led; Directed and reviewed; Approved; Made; Research assistants; Supported; Supported; Claude Code; Drafted options; Wrote the code; Drafted; Led or decided; Supported, drafted or implemented under direction" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>My account of the team and of the work · AI attribution and summary review governance in the speaker notes</figcaption></figure>
+</div></section>
+<section class="sec" id="s03" aria-labelledby="h03">
+<p class="lab">03 · The people–policy distance</p>
+<div class="col">
+<h2 id="h03" class="hd">Between a law and the people it affects, I mapped seven information barriers.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2436.webp" width="1200" height="332" alt="Information barriers; Public policy; People; Legislative incomprehension; Legislation; I rent, or lack stable housing; Information inaccessibility; I’m raising children or expecting; Existing statutes; I work in health care; Poor discoverability; Amendments; I have Medicaid or CHIP; Administrative requirements; Political misinformation; I run a business; Judicial decisions; I care about voting, privacy and equal treatment; Institutional miscommunication; Changes in eligibility; Outdated information; Difficulty verifying claims; The distance a reader has to cross on their own" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>A conceptual map from my research synthesis, not a measurement. Barriers and examples documented in the V6 evidence register (E05–E22). Circumstance labels from the live front page, Dec 9, 2026.</figcaption></figure>
+</div></section>
+<section class="sec" id="s04" aria-labelledby="h04">
+<p class="lab">04 · Documented consequences</p>
+<div class="col">
+<h2 id="h04" class="hd">I found that when Texans miss a rule that applies to them, they pay for it.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2482.webp" width="1200" height="250" alt="Misinformation; Administrative burden; Legislative unawareness; Unclaimed benefits; $173M; 2.1M; 12.4%; 113,000; in added Texas hospital costs from COVID-19 vaccine misinformation, 2021; Texans denied Medicaid at renewal; 65% of denials were procedural; of mail ballots rejected after a new ID rule, March 2022 primary; Harris County homeowners who may qualify for a homestead exemption and haven’t claimed it" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>HHSC unwinding data through Apr 10, 2024 · Texas Tribune, Apr 6, 2022 and Oct 20, 2026 · Health Affairs Scholar, Feb 16, 2026 (modelled).</figcaption></figure>
+</div></section>
+<section class="sec" id="s05" aria-labelledby="h05">
+<p class="lab">05 · Historical case studies</p>
+<div class="col">
+<h2 id="h05" class="hd">I examined what happens when public policy becomes hard to understand.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2503.webp" width="1200" height="165" alt="One Texas tuition policy, 2001 to 2026; 2001; 2005; 2014; 2025; 2026; Passed with bipartisan votes; Residency rules rewritten; Misdescribed in a campaign ad; Ruled against in federal court; Debated again for 2027" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Sources: Texas Legislature Online (HB 1403, 2001; SB 1528, 2005) · PolitiFact, May 15, 2014 · Texas Tribune, Jun 4, 2025 and Dec 8, 2026</figcaption></figure>
+</div></section>
+<section class="sec" id="s06" aria-labelledby="h06">
+<p class="lab">06 · Foundational research</p>
+<div class="col">
+<h2 id="h06" class="hd">I chose each study to answer the question the previous one left open.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2525.webp" width="1200" height="362" alt="Stage 01; Stage 02; Stage 03; Stage 04; Stage 06; Foundational; Competitive analysis; Competitive usability; Financial viability; Product usability; What do people need to know?; What do existing products offer?; How well do existing sites work?; Can it stay free?; How well does TexCivic work?; Questionnaire, 14 questions; Public pages, 15 capabilities; Moderated tasks on TLO and CORA; Cost audit of the live system; Moderated tasks on texascivic.org; 15 people; 6 products; 10 people; Recorded spend; 10 people, 5 recorded; Self-reported; Observed; Observed; Actual and projected; Observed" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stages 01–06, Dec 2026. Small samples, used for direction and comparison, not population estimates.</figcaption></figure>
+<h3 class="sub">I found that every person I surveyed wanted to know how a bill could affect their work.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2580.webp" width="1200" height="517" alt="What people want to know; 15 of 15; How it could affect my profession; 15 of 15; How it could affect me or my family; 14 of 15; Whether a bill has become law; 8 of 15; What a bill means; 3 of 15; Verification of political claims; 2 of 15; How to participate; 1 of 15; How representatives vote; 1 of 15" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stage 01 questionnaire, Q12, 15 people, self-reported, Dec 2026. More than one answer allowed.</figcaption></figure>
+</div></section>
+<section class="sec" id="s07" aria-labelledby="h07">
+<p class="lab">07 · Competitive analysis and benchmarking</p>
+<div class="col">
+<h2 id="h07" class="hd">I found that no product I reviewed filtered bills by the people they affect.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2610.webp" width="1200" height="521" alt="Texas Legislature Online; CivicTexas.com; CORA; DossierTexas; LegiScan; TexCivic; Official legislative authority; Search and tracking; Plain-language summaries; Personal impact filtering; Professional relevance; Representative discovery; Visualizations; Contextual help; Civic education; Participation guidance; Local government; Spanish; Professional subscriptions; Developer APIs; Sponsorship" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stage 02 review of public pages, 6 products × 15 capabilities, Dec 3 and 6, 2026.</figcaption></figure>
+<h3 class="sub">I watched one person in ten find a named bill on the official site without help.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2728.webp" width="1200" height="325" alt="1 of 10; 6 of 10; found a named bill without help on Texas Legislature Online, the official site.; found it without help on CORA, an independent site." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stage 03 moderated benchmark, 10 people, data received Dec 6, 2026. Observed, unaided.</figcaption></figure>
+</div></section>
+<section class="sec" id="s08" aria-labelledby="h08">
+<p class="lab">08 · Synthesis and opportunity</p>
+<div class="col">
+<h2 id="h08" class="hd">Two findings set my direction: people want relevance, and search fails when they don’t know what to ask.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2757.webp" width="1200" height="517" alt="Stage 03 · Texas Legislature Online; 1 in 10; found a bill unaided on the official site. Search works when people know what to ask, so I put choices about life and work first and moved search one step back." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stage 03 competitive usability report · Stage 01 Q12 · Research-to-design traceability, Figma frame 161:2723</figcaption></figure>
+<h3 class="sub">I designed TexCivic to act on the barriers, before their consequences compound.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2764.webp" width="1200" height="399" alt="What TexCivic does; Information barriers; Consequences; TexCivic acts before these compound. It can’t guarantee preventing them.; Plain-language explanations; Legislative incomprehension; Information inaccessibility; Contextual impact lines; Poor discoverability; Participation guidance; Immediate: misunderstood rights, wrong eligibility assumptions, missed deadlines, unclaimed benefits, administrative errors, uninformed decisions.; Political misinformation; Outside TexCivic’s reach; Personalized discovery; Institutional miscommunication; Downstream: financial hardship, missed opportunities, health care barriers, reduced participation, distrust, division, threats, safety risks." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Capabilities as shipped on texascivic.org, Dec 8, 2026. Barriers and consequences from my research synthesis.</figcaption></figure>
+</div></section>
+<section class="sec" id="s09" aria-labelledby="h09">
+<p class="lab">09 · From search-first to relevance-first</p>
+<div class="col">
+<h2 id="h09" class="hd">I set my first build aside because search only helps people who know what to ask.</h2>
+<figure class="fig" style="--w:1201"><div class="strip"><img src="img/cs-2811.webp" width="1201" height="425" alt="Before · Dec 3; After · live Dec 7" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Civic Texas as built, Dec 3, 2026 · live front page, Dec 7, 2026.</figcaption></figure>
+</div></section>
+<section class="sec" id="s10" aria-labelledby="h10">
+<p class="lab">10 · Information architecture explorations</p>
+<div class="col">
+<h2 id="h10" class="hd">I explored six information architectures and chose the one built around people’s lives.</h2>
+<figure class="fig" style="--w:1142"><div class="strip"><img src="img/cs-2821.webp" width="1142" height="566" alt="Explorations E1 to E6 of the information architecture, each a TexCivic front page with its own navigation" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Figma page “Research-Driven Product Evolution”, Dec 7, 2026: explorations E1–E6 and their evaluation.</figcaption></figure>
+</div></section>
+<section class="sec" id="s11" aria-labelledby="h11">
+<p class="lab">11 · Personalization and taxonomy</p>
+<div class="col">
+<h2 id="h11" class="hd">I reduced 52 detailed choices to four everyday areas.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3283.webp" width="1200" height="376" alt="Dec 4 · PR #42; Dec 7 · PR #52; Dec 7 · PR #55; Dec 7 · PR #65; 36; 23; 52; 4; population groups in 9 categories, for a directory filter; categories for life and work; 11 could never show a bill; detailed choices over 45 populations; all 23 categories reachable; areas holding 28 plain options; Home &amp; family; Health &amp; wellbeing; Money &amp; everyday life; Work &amp; business; Renting · Owning a home · Raising children; Medicaid or CHIP · Medicare · Disability; A limited income · Utility bills · Taxes; Running a business · Health care · Education" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Pull requests #42, #52, #55 and #65, Dec 4–7, 2026 · taxonomy.json.</figcaption></figure>
+<h3 class="sub">I made every match traceable to a cited section of the bill.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3311.webp" width="1200" height="286" alt="The option; The detailed choice; SB 237’s summary; The result; I rent, or lack stable housing; I rent: the renters population, the words tenant and renter; vehicles, equipment and rent-to-own excluded; Renters, direct effect, Sec. 491.0054. Named group: residential tenants; Shown to this reader, matched twice" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>web/src/lib/impact/preferences.json and choices.ts evidenceFor · SB 237 summary on the live site, Dec 8, 2026 · Option label as worded on the live site, Dec 9, 2026</figcaption></figure>
+</div></section>
+<section class="sec" id="s12" aria-labelledby="h12">
+<p class="lab">12 · Sequential discovery</p>
+<div class="col">
+<h2 id="h12" class="hd">I turned the front page into three steps: an introduction, your circumstances, and the bills they find.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3331.webp" width="1200" height="318" alt="1 · An introduction; 2 · Your circumstances; 3 · The bills they find; One question, one sentence and one action: Find bills for you.; Four everyday areas open one at a time, with 28 first-person circumstances.; Bills appear beside your choices at once: 46 for “I rent, or lack stable housing”." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Live front page at 1440 px, captured Dec 9, 2026 · docs/design-system.md (front page, Dec 9, 2026) · components/edition/discovery.tsx</figcaption></figure>
+<h3 class="sub">On a phone, each step stays in one column: the introduction, the areas, then the bills under the circumstances.</h3>
+<figure class="fig" style="--w:1202"><div class="strip"><img src="img/cs-3343.webp" width="1202" height="565" alt="1 · Introduction; 2 · Areas; 3 · Circumstance chosen; 4 · Bills inline; 5 · Second circumstance" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Live front page at 390 px, captured Dec 9, 2026. Introduction shown with reduced motion.</figcaption></figure>
+</div></section>
+<section class="sec" id="s13" aria-labelledby="h13">
+<p class="lab">13 · Core journeys</p>
+<div class="col">
+<h2 id="h13" class="hd">When I choose “I rent”, TexCivic shows the bills whose cited impacts name renters.</h2>
+<figure class="fig" style="--w:1202"><div class="strip"><img src="img/cs-3359.webp" width="1202" height="493" alt="1 · Discover; Choose “I rent”; 2 · Personal impact; What it means for me; 3 · Comprehension; Plain language, cited; 4 · Status; Plain-language status; 5 · Verification; Official record, linked; 6 · Participation; When I can take part" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Live captures, Dec 7, 2026: front page, SB 237 bill page, calendar.</figcaption></figure>
+</div></section>
+<section class="sec" id="s14" aria-labelledby="h14">
+<p class="lab">14 · Administrative Modernism and Editorial Cobalt</p>
+<div class="col">
+<h2 id="h14" class="hd">I designed a quiet public-document style and kept cobalt for the interface, with two reviewed exceptions.</h2>
+<figure class="fig" style="--w:1201"><div class="strip"><img src="img/cs-3382.webp" width="1201" height="403" alt="1440 px · bill page, Dec 9, 2026; Type; 72 · 24 · 16; Three sizes per width: titles at 72 from 1440 px, 60 from 768, 40 on phones.; Colour; Paper; Ink; Slate; Rule; Cobalt; Cobalt marks the interface. Two reviewed exceptions: “you” in the front-page headline and up to two keywords in a bill’s headline. Each party has its own colour." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>docs/design-system.md, Dec 9, 2026 · live capture, Dec 9, 2026 · Figma page “04 · Administrative Modernism”</figcaption></figure>
+<h3 class="sub">I kept the type system small: three sizes per width, two reading weights and one bold title face.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3404.webp" width="1200" height="333" alt="Navigation tabs only; IBM Plex Mono 400 · 16 · the one place a monospace appears; Page title · one per page; Helvetica Bold 700, the reader’s own system face · 72 from 1440 px, 60 for bill headlines and from 768, 40 on phones; Everything you read and use; The Legislature’s own words; Inter 400 and 500 · 24 and 16; Source Serif 4 400 · official captions and bill text" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Crops of the live HB 1373 page at 1440 px, Dec 9, 2026 · docs/design-system.md (type, Dec 8–9, 2026) · typography tests in src/lib and web/e2e</figcaption></figure>
+</div></section>
+<section class="sec" id="s15" aria-labelledby="h15">
+<p class="lab">15 · Responsive design and accessibility</p>
+<div class="col">
+<h2 id="h15" class="hd">I checked that one hierarchy holds from a 390-pixel phone to a 3,440-pixel screen.</h2>
+<figure class="fig" style="--w:1201"><div class="strip"><img src="img/cs-3421.webp" width="1201" height="386" alt="390 px · phone; 2560 px · wide desktop; Widths checked; 390 · 1440 · 1920 · 2560 · 3440; No horizontal scroll at 375 pixels. The same hierarchy at every width.; Automated accessibility; 0 violations; axe-core in Playwright, automated rules only. Not a conformance claim; testing with assistive‑technology users is next." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Live captures, Dec 7–8, 2026 · docs/design-system.md · launch build test suite, Dec 8, 2026.</figcaption></figure>
+<h3 class="sub">I built accessibility into the structure: Help Mode, keyboard paths, reduced motion and automated checks.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3436.webp" width="1200" height="275" alt="On my machine; Before each merge; Help Mode; Keyboard paths; Reduced motion; Automated checks; A switch on every page adds short explanations beside terms and records.; Skip to content comes first; focus is always visible in cobalt.; The loader and typed headline stand still; the still sentence is what screen readers hear.; axe rules, keyboard journeys and five widths in my Playwright suite, run on a production build on my machine. Not yet in CI." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Live captures, Dec 9, 2026 · web/e2e (Playwright with axe), run locally on next start · docs/design-system.md · No WCAG conformance claimed</figcaption></figure>
+</div></section>
+<section class="sec" id="s16" aria-labelledby="h16">
+<p class="lab">16 · Architecture</p>
+<div class="col">
+<h2 id="h16" class="hd">TexCivic reads the official record, explains it, and sends every reader back to it.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3455.webp" width="1200" height="306" alt="01; 02; 03; 04; 05; 06; Official record; Ingestion; Database; Summaries; Web; Your browser; Council bulk files, House Journal, committee notices; Python jobs every 3 hours on GitHub Actions; PostgreSQL on Supabase, row-level security; Claude drafts, checks validate, I approve; Next.js on Vercel, reads as the public role; Matches your choices on your device; Product decision; Information integrity; Technical constraint; Reader outcome; Build on the official record, never beside it; Official text is stored once, hashed and never edited; Free tiers and scheduled jobs at launch; Every page links back to the record it came from" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Repository on main, Dec 9, 2026: ingestion/, summarization/, web/, supabase/migrations, .github/workflows.</figcaption></figure>
+<h3 class="sub">I designed the database so an unapproved summary can never reach a page.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3499.webp" width="1200" height="525" alt="Official sources; GitHub Actions; Supabase; Vercel; Reader’s browser; Public, no key; Python jobs; PostgreSQL; Next.js 16, iad1; React 19; Legislative Council; Sync, every 3 hours; 22 tables; Pages; Front page; Bulk bill files over FTP; Validates XML, derives status, hashes and appends text; Rendered on each request, queried as the public role; The public edition arrives as HTML; bills, actions, versions; source_documents, append-only; House Journal; Record votes; ai_summaries, review status; Follow-up steps; /api/edition; Matching; Read; Write; Read; Serve; sync_runs, sync_state; Documents, votes, calendar, party; Choices meet cited evidence here; The same" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Repository docs and sync workflows, Dec 8, 2026. Spot checks: 8 of 8 Council records, 148 of 148 House votes.</figcaption></figure>
+</div></section>
+<section class="sec" id="s17" aria-labelledby="h17">
+<p class="lab">17 · Data governance and summary validation</p>
+<div class="col">
+<h2 id="h17" class="hd">I treated the official record as untouchable and kept facts, AI explanations and community content apart.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3590.webp" width="1200" height="308" alt="Official record; AI explanations; Community content; bills · bill_versions · source_documents; ai_summaries; separate tables; Stored once with a content hash. A database trigger refuses edits; new text becomes a new version.; Tied to one text version by its hash. Public only once approved; superseded when new text arrives.; Kept apart from the record and the explanations, and unused at launch.; Written only by the ingest role, which cannot touch summaries.; Written by my summarization runs; published only on my approval.; Readers report mistakes through one rate-limited function that stores only an IP hash.; The public role reads the record and approved summaries only. It has no" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>supabase/migrations, Nov 26 – Dec 7, 2026 (initial schema, restricted roles, immutable source documents) · web/src/lib/db.ts · docs/architecture.md</figcaption></figure>
+<h3 class="sub">A summary has to pass automated checks and my approval before anyone sees it.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3609.webp" width="1200" height="306" alt="01; 02; 03; 04; 05; Draft; Seven checks; Pending review; My approval; Published; From the current text; Section exists, quote found, in that section, cited, not presented as law, neutral, fiscal sourced; Failures are rejected automatically; 24 compared statement by statement; 559 approved in bulk; Visible only once approved; Product decision; Information integrity; Technical constraint; Reader outcome; Nothing publishes without passing the checks and my approval; Bulk approvals are recorded and disclosed on the site; Reviewer time costs more than the model; Readers can see how each summary was checked" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>summarization/civictexas_summarize/validate.py; docs/summarization.md (human review); live /transparency.</figcaption></figure>
+<h3 class="sub">I validate every summary automatically, and I disclose which ones I approved in bulk.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3648.webp" width="1200" height="345" alt="559 of 583; published summaries were approved in bulk, without being read one at a time; 24 checked statement by statement with AI assistance; 559 approved in three bulk runs" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>docs/summarization.md and PR #47 · Live /transparency, Dec 8, 2026 · Calculated: 181 + 343 + 35 = 559</figcaption></figure>
+</div></section>
+<section class="sec" id="s18" aria-labelledby="h18">
+<p class="lab">18 · AI-assisted development and human decisions</p>
+<div class="col">
+<h2 id="h18" class="hd">I made the decisions; Claude Code wrote code and drafts under my direction.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3659.webp" width="1200" height="306" alt="01; 02; 03; 04; Me; Claude Code; Checks; Me; Research, briefs, acceptance criteria, design decisions; Code, tests and pull-request descriptions; CI on GitHub, then my Playwright suite on a production build; Review, merge and approval of every published summary; Product decision; Information integrity; Technical constraint; Reader outcome; I set the brief and the acceptance criteria; Every merge and every published summary is my decision; Bulk approvals are disclosed, not hidden; Speed without handing over judgement" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Git history and pull requests #1–#95, Nov 26 – Dec 9, 2026; docs/summarization.md.</figcaption></figure>
+<h3 class="sub">I made the product decisions and directed Claude Code through briefs and pull requests.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3693.webp" width="1200" height="495" alt="Me; Brief and acceptance criteria; Approves 343 summaries from the coverage run; Merge decision, under my account; Decisions and reviews; Claude Code; Edits code on a branch and runs the checks; Opens PR #55 at 10:21 UTC; Fixes a conflict, empty categories, a flaky test; Follow-up PR #57 at 11:13 UTC; Implementation; Automated; CI passes; Vercel builds a preview; Merged 10:51:44, live 10:52:15; Watchdog checks freshness every 30 min; Checks and deploy; Dec 7, 2026; $ cd web &amp;&amp; npm run lint &amp;&amp; npm run typecheck &amp;&amp; npm test &amp;&amp; npm run build; Style, types, unit tests, production build; $ npm run start · npx playwright test; Browser and accessibility tests on the build; $ py" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Git history and PR #55, Dec 7, 2026 · first commit Nov 26, 2026.</figcaption></figure>
+</div></section>
+<section class="sec" id="s19" aria-labelledby="h19">
+<p class="lab">19 · Financial sustainability</p>
+<div class="col">
+<h2 id="h19" class="hd">I priced TexCivic to stay free: about 17 cents a summary and nothing a month to host at launch.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3738.webp" width="1200" height="340" alt="$98.40; $0.17; $0; recorded API spend for 583 summaries; per published summary: $98.40 ÷ 583; a month for infrastructure on launch day; Indicator; Status; How it will be measured; Cost per accurate summary; Next; Summary accuracy review; Cost per informed reader; Next; Understanding-rate study; Time saved finding a bill; Next; Controlled comparison" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>docs/summarization.md, recorded total Dec 7, 2026 · Calculated: $98.40 ÷ 583 published summaries · Spend computed from token counts</figcaption></figure>
+<h3 class="sub">The technology is cheap; careful review is the real cost.</h3>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3763.webp" width="1200" height="326" alt="01; 02; 03; 04; 05; Summaries; Hosting at launch; Minimum compliant stack; 100,000 readers; Reviewer time; $98.40 recorded for 583, once; $0 a month on free tiers; About $150 a month, projected; $4,000–54,000 a session, projected; About $46 a month; Product decision; Information integrity; Technical constraint; Reader outcome; Launch on free tiers, with a priced path to paid plans; Projections are labelled as projections; The free hosting plan is for non-commercial use, and the free database has no backups; TexCivic can stay free to read" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>docs/audits/operating-cost-audit.md (Dec 7, 2026); docs/summarization.md. Projections, not invoices.</figcaption></figure>
+</div></section>
+<section class="sec" id="s20" aria-labelledby="h20">
+<p class="lab">20 · Launch outcomes</p>
+<div class="col">
+<h2 id="h20" class="hd">I launched with 1,870 bills and 583 summaries for $98 in API spend.</h2>
+<figure class="fig" style="--w:1201"><div class="strip"><img src="img/cs-3804.webp" width="1201" height="486" alt="1,870; 583; bills tracked on launch day; with a plain-language summary; 23 of 23; 3 hours; categories reachable; between syncs, checked every 30 minutes; 73; 8 of 8; pull requests merged in 12 days; sampled records matched the official files; SB 237 on texascivic.org" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Launch audit and docs/summarization.md, Dec 8, 2026. Launch-day figures, not live counts.</figcaption></figure>
+</div></section>
+<section class="sec" id="s21" aria-labelledby="h21">
+<p class="lab">21 · Usability findings and shortcomings</p>
+<div class="col">
+<h2 id="h21" class="hd">I watched people complete 35 of 50 tasks on the live site without help.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3829.webp" width="1200" height="463" alt="Stage 06 · 10 people · 5 recorded evaluations · 50 task attempts; Ratings, out of 5; 35 of 50; 4.8; Ease of use; 4.8; Confidence in the information; task attempts succeeded without help on the live site; 5.0; Confidence in the status; Worked for all five people; 4.8; Intention to return; Legislative status; Source verification; Bill search; First impression; Follow-up · 5 new people; 5 of 5 named personal relevance the most important part of TexCivic, and easy to understand." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stage 06, 5 recorded moderated sessions, 50 task attempts, Dec 2026. Ratings are self-reported.</figcaption></figure>
+<h3 class="sub">People rated the explanations clear, yet none met my comprehension criterion without help.</h3>
+<figure class="fig" style="--w:799"><div class="strip"><img src="img/cs-3864.webp" width="799" height="448" alt="Rated the explanation 5 of 5 for clarity; 5 of 5; Met the comprehension criterion without help; 0 of 5" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stage 06 aggregate records: moderated Zoom group call, 5 recorded evaluations, 50 attempts</figcaption></figure>
+</div></section>
+<section class="sec" id="s22" aria-labelledby="h22">
+<p class="lab">22 · Future direction and targets</p>
+<div class="col">
+<h2 id="h22" class="hd">I set targets to close the gaps the study found, starting with comprehension.</h2>
+<figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-3883.webp" width="1200" height="405" alt="From the benchmark to targets; Overall, unaided; 35 of 50 → 43 of 50; Finding; Comprehension; 0 of 5 → 3 of 5; Discovery; 2 of 5 → 4 of 5; Controlled comparison; Personal relevance; 3.8 → 4.3; Retest; Design; Same tasks on TexCivic, Texas Legislature Online and CORA; Status and source; 5 of 5 → Hold; Build" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p></figure>
+</div></section>
+<footer class="end">
+<p>Public policy shapes people’s lives whether they understand it or not. I designed TexCivic to make that relationship visible, understandable and independently verifiable.</p>
+<a href="https://texascivic.org/" rel="noopener">texascivic.org</a>
+</footer>
+</main>
+</div>
+<script>
+/* Back: a visitor who came here from the portfolio goes back through the browser's history, so Projects reopens
+   on TexCivic (w05.js saved the selection on the way out; app.js reads vf-back, or the browser's own back_forward).
+   Anyone who arrived directly, or from another site, goes to the portfolio's front page. */
+(function () {
+  var a = document.getElementById('back');
+  a.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    var r = null; try { r = new URL(document.referrer); } catch (x) {}
+    if (r && r.origin === location.origin && r.pathname !== location.pathname && history.length > 1) {
+      e.preventDefault();
+      try { sessionStorage.setItem('vf-back', '1'); } catch (x) {}
+      history.back();
+    }
+  });
+  /* "Swipe to see all of it" shows only under a visual that is wider than the screen */
+  var figs = document.querySelectorAll('.fig');
+  function ov() { for (var i = 0; i < figs.length; i++) { var s = figs[i].firstChild; var o = s.scrollWidth > s.clientWidth + 1; figs[i].classList.toggle('ov', o); if (o) s.setAttribute('tabindex', '0'); else s.removeAttribute('tabindex'); } }
+  ov(); window.addEventListener('resize', ov); window.addEventListener('load', ov);
+})();
+</script>
+</body>
+</html>

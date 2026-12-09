@@ -998,7 +998,7 @@
       if (gv) { setView('grid'); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
     if (mode === 'projects') { try { var y = sessionStorage.getItem('w05-y'); if (y != null) { sessionStorage.removeItem('w05-y'); setTimeout(function () { window.scrollTo(0, +y); }, 60); } } catch (e) {} }
     /* leaving Projects for a case study: remember where the visitor was, so "← Projects" restores it */
-    root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#/"], a[href^="./#/"]'); if (a && mode === 'projects') { try { sessionStorage.setItem('w05-y', String(window.scrollY)); sessionStorage.setItem('w05-ret', '1');
+    root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#/"], a[href^="./#/"], a[href^="/texcivic/"]'); if (a && mode === 'projects') { try { sessionStorage.setItem('w05-y', String(window.scrollY)); sessionStorage.setItem('w05-ret', '1');
       var oi = orbitIdx(); if (isD && oi.i >= 0) sessionStorage.setItem('w05-sel', oi.li[oi.i].getAttribute('data-n') || ''); } catch (x) {} } }, true);
     /* BACK to Projects on desktop (owner, 2026-12-02: "preserving their previous project selection"): the Orbit opens on
        the project the visitor left from, only when they came back with Back (app.js sets window.__vfBack) */

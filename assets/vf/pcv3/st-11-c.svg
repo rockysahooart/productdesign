@@ -1,0 +1,15 @@
+<svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1082.2 1009.8L1038.55 1035L1031.93 999.677L1075.58 974.477L1082.2 1009.8Z" fill="#FAFAF8"/>
+<path d="M1073.01 983.786L1037.16 1004.49L1036.49 1000.96L1072.35 980.258L1073.01 983.786Z" fill="#242E3B"/>
+<path d="M1074.07 989.435L1049.13 1003.84L1048.73 1001.72L1073.67 987.32L1074.07 989.435Z" fill="#505D70"/>
+<path d="M1075.66 997.919L1064.74 1004.22L1063.95 999.98L1074.86 993.68L1075.66 997.919Z" fill="#254FA0"/>
+<path d="M1062.41 1005.57L1039.8 1018.62L1039.01 1014.38L1061.61 1001.33L1062.41 1005.57Z" fill="#E6EDF9"/>
+<path d="M1077.51 1007.82L1041.67 1028.52L1040.47 1022.15L1076.32 1001.45L1077.51 1007.82Z" fill="#F6F2E9"/>
+<ellipse cx="1057.26" cy="1004.4" rx="63" ry="41.4" fill="url(#paint0_radial_1054_1534)"/>
+<defs>
+<radialGradient id="paint0_radial_1054_1534" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1057.26 1004.4) scale(63 41.4)">
+<stop stop-color="#DFE8F8" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#DFE8F8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
