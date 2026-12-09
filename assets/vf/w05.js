@@ -588,8 +588,12 @@
   function onKey(e) { if (travelling && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); skip(); } }
   function focusHeading() {
     /* phones: the gallery's own title (it was the first project's heading, off screen at 320) */
-    var t = mode === 'projects' ? (root.querySelector('.w05-ptitle h2') || root.querySelector('.w05-gtitle h2') || root.querySelector('.vf-gal h3') || root.querySelector('h2, h3')) : heroParts.h;
-    if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } }
+    /* while the scenes are up the board's title is hidden and cannot take focus: their own Projects heading does
+       (review, 2026-12-09; focus used to fall to the body) */
+    var sh = mode === 'projects' && (W05.range() === 'd' ? H5().getAttribute('data-w05-view') !== 'grid' && document.querySelector('#pscn > h1') : document.querySelector('#mscn > h1'));
+    var t = sh || (mode === 'projects' ? (root.querySelector('.w05-ptitle h2') || root.querySelector('.w05-gtitle h2') || root.querySelector('.vf-gal h3') || root.querySelector('h2, h3')) : heroParts.h);
+    var fo = function () { if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } } };
+    if (sh) requestAnimationFrame(fo); else fo(); /* the scenes view is shown by an observer of this same mode change: a frame later */
     var lr = document.getElementById('w05-live') || el('p', 'sr', document.body); lr.id = 'w05-live'; lr.setAttribute('aria-live', 'polite');
     lr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)'; lr.textContent = mode === 'projects' ? 'Projects' : 'Introduction';
   }

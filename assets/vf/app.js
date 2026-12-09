@@ -1270,6 +1270,9 @@
     var lis = function () { return [].filter.call(host.querySelectorAll('.lc .idx > li'), function (l) { return !l.hidden && SC[l.dataset.n]; }); };
     var curN = function () { var l = host.querySelector('.lc .idx > li .ix[aria-current]'); l = l && l.closest('li'); return l && l.dataset.n; };
     var L = mk('section', '', document.body); L.id = 'pscn'; L.setAttribute('aria-label', 'Project');
+    /* the page's heading (review, 2026-12-09: Projects had no h1 while the scenes are up, and the journey's focus went to
+       the board's hidden title, so it fell to the body); read, not shown, and where the journey hands focus (w05.js) */
+    var h1 = mk('h1', 'w05-gsr', L); h1.textContent = 'Projects'; h1.setAttribute('tabindex', '-1');
     var stage = mk('div', 'pscn-st', L), hd = mk('div', 'pscn-hd', L);
     var eye = mk('p', 'pscn-eye', hd), ttl = mk('h2', 'pscn-t', hd), sub = mk('p', 'pscn-s', hd);
     var nav = mk('nav', 'pscn-nav', L); nav.setAttribute('aria-label', 'Projects');
@@ -1446,6 +1449,7 @@
     var rows = [].filter.call(gal.querySelectorAll('.vf-ch[data-n]'), function (c) { return MSC[c.dataset.n]; });
     if (!rows.length) return; var order = rows.map(function (c) { return c.dataset.n; });
     var L = mk('section', '', document.body); L.id = 'mscn'; L.setAttribute('aria-label', 'Project'); L.setAttribute('aria-roledescription', 'carousel');
+    var h1 = mk('h1', 'w05-gsr', L); h1.textContent = 'Projects'; h1.setAttribute('tabindex', '-1'); /* as on desktop (#pscn) */
     var stage = mk('div', 'mscn-st', L), bar = mk('nav', 'mscn-bar', L); bar.setAttribute('aria-label', 'Projects');
     var marks = mk('ol', 'mscn-marks', bar); marks.setAttribute('aria-hidden', 'true');
     var row = mk('div', 'mscn-row', bar), pv = mk('button', 'mscn-pv', row), cnt = mk('p', 'mscn-n', row), nx = mk('button', 'mscn-nx', row), cta = mk('a', 'mscn-cta', row);
