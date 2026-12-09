@@ -79,3 +79,24 @@ Verified on production after the deploy, emulating 375 × 667:
 - **Kenji (responsive):** one 3:2 rule from 327 to 560px wide, and no per-device offsets.
 - **Felix (QA):** the measurements above. Hardware is not covered.
 - **Paul (system):** phone and tablet now share the Set 3 language; desktop is the gap.
+
+## Deploy 2 · 2026-12-08 · 6c843bf · Specimen (05) and SBL (08) everywhere
+
+Rollback: `git revert 6c843bf` (or tag `rollback/pre-pcv3` for everything PCV v3).
+
+**What changed.** `app.js scene3()` converts the board's 05 and 08 artworks before mount, on the desktop board (`.stage`) and the phone board (`.arts`), into the 3:2 Set 3 scene with the artifact in its Figma slot (frames 964:2 and 964:3204). The SBL slot is the original PNC prototype (`pf-prev` k4, dark, `DIAG.pnc` layer; NAT[4] patched to 1200×720 at runtime, unused by any other slot). Specimen's slot is the 1400×1989 kit photograph, the only authentic artwork in the repo (no animated prototype exists). Glass, shadow, plinth and brackets stay in the DOM because the board's `top0`/`glass()`/`r5*` code reads them, and are hidden. `w05.js placeArt()` gives a 3:2 scene the column between index and panel (32 px clear, ≤1.6× the box). Grid cards 05 and 08 use `assets/vf/pcv3/card-05.jpg` / `card-08.jpg` (Figma exports). The other six projects, the Landing VFINAL and `vf/frame.html` are unchanged.
+
+**Measured (local, then production).**
+- Desktop 1170×731, 1440×900, 2560×1440: scene clear of index and panel; `scrollWidth = innerWidth`; zero console errors on the current build.
+- SBL live in the Orbit: 3–7 animations running when selected; 0 running, iframe `visibility: hidden` after selecting Carry. Carry still live.
+- Phones 375×667 and 390×844: art fills the 3:2 figure (327×218 / 342×228), titles at the same rows as deploy 1 (bottom 446–477 at 375), SBL running while its row is open, 0 when closed.
+- Home route unchanged, no errors.
+
+**Limits.** Emulation only (built-in browser), no hardware. The Orbit page has no light variant to check. The OptiFlow last-row scroll item from deploy 1 is still open.
+
+**Team review (simulated personas; opinion unless marked evidence).**
+- Iris (visual), opinion: the two scenes now read as one family with the phones; the dark PNC card is small at Grid size.
+- Theo (animation), evidence: prototype internals untouched; play/pause measured as above.
+- Kenji (responsive), evidence: no overflow at any width tested.
+- Felix (QA), evidence: zero errors on the current build, desktop and phone, local and production.
+- Paul (system), opinion: 05 and 08 now differ from the six city-plinth arts on desktop; consistent once those move too (on hold by brief).
