@@ -691,3 +691,18 @@ html.mscn-on .closing { visibility: hidden !important; }
 @media (max-height: 740px) { /* short phones (iPhone SE, 667): the words tighten so the screen keeps its size */
   .mscn-t { font-size: 21px; } .mscn-s { margin-top: 4px; font-size: 12.5px; line-height: 1.4; } .mscn-eye { margin-bottom: 4px; font-size: 11.5px; }
   .mscn-marks { margin-bottom: 6px; } .mscn-bar { padding-top: 4px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); } }
+/* THE BAR, LARGER (owner, 2026-12-09, "MOBILE PROJECTS | Navigation Size & Spacing Refinement": about 25% larger,
+   the progress marks further from the controls). Measured: the controls are 25% larger at 390 and up (44 -> 55 px
+   buttons and CTA height), scaled with the width below that so the row still fits one line (at 320 the old row already
+   ran 8 px off each side; now it fits); the count never wraps or shrinks into the arrows; the marks sit 28 px above the
+   row (was 10), 18 px on short phones (was 6). Desktop is untouched. */
+.mscn-bar { --mb: clamp(44px, 14.1vw, 55px); }
+.mscn-marks { gap: 6px; margin: 0 0 28px; }
+.mscn-marks li { width: 17px; height: 4px; }
+.mscn-marks li.is-on { width: 32px; }
+.mscn-row { gap: clamp(5px, 1.6vw, 8px); }
+.mscn-row > button { width: var(--mb); height: var(--mb); font-size: calc(var(--mb) * 0.41); }
+.mscn-n { min-width: 0; padding: 0 2px; white-space: nowrap; flex: none; font-size: clamp(12.5px, 3.8vw, 16px); }
+.mscn-cta { height: var(--mb); padding: 0 clamp(11px, 3.6vw, 22px); gap: 8px; font-size: clamp(14px, 4.1vw, 17px); }
+@media (max-width: 340px) { .mscn-row { gap: 4px; } .mscn-n { font-size: 12px; } .mscn-cta { gap: 5px; padding: 0 10px; font-size: 13.5px; } }
+@media (max-height: 740px) { .mscn-marks { margin-bottom: 18px; } }
