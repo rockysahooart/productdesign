@@ -631,8 +631,10 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-all { padding: 0 18px; margin-right: 12px; white-space: nowrap; }
 .pscn-nav > button:disabled { opacity: 0.35; cursor: default; }
 .pscn-nav > button:not(:disabled):hover { border-color: #F2F0EC; }
-.pscn-rail { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.pscn-rail button { min-width: 34px; height: 34px; border: 0; border-radius: 999px; background: transparent; color: #8C8983; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; }
+/* the numbers sit on the same surface as the bar's other controls (2026-12-09, scene-bounds fix): with whole scenes now
+   in view, the street or floor can run under the bar, and bare grey numbers were lost on it */
+.pscn-rail { display: flex; gap: 2px; margin: 0; padding: 4px; list-style: none; border-radius: 999px; border: 1px solid rgba(230, 228, 223, 0.25); background: rgba(0, 0, 0, 0.35); }
+.pscn-rail button { min-width: 34px; height: 34px; border: 0; border-radius: 999px; background: transparent; color: #B4B1AB; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .pscn-rail button:hover { color: #F2F0EC; }
 .pscn-rail button[aria-current] { background: rgba(242, 240, 236, 0.14); color: #F2F0EC; }
 .pscn-slot[data-k="ecs"] > iframe { width: 1000px; height: 626px; transform: translate(-50%, -50%) scale(var(--s)); }
@@ -645,7 +647,7 @@ html.mscn-on #vf-gallery, html.mscn-on #vf .root.vf-gallery :is(.w05-gtitle, .w0
 .mscn-st, .mscn-sc { position: absolute; inset: 0; }
 .mscn-sc { display: none; }
 .mscn-sc.is-on { display: block; }
-.mscn-bd { position: absolute; background: no-repeat 50% 50% / 100% 100%; }
+.mscn-bd { position: absolute; background: no-repeat 0 0 / 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
 .mscn-hd { position: absolute; z-index: 2; }
 .mscn-eye { margin: 0 0 6px; font-size: 12px; line-height: 1.3; letter-spacing: 0.02em; color: #A3A099; }
 .mscn-t { margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(23px, 6.6vw, 30px); line-height: 1.12; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }

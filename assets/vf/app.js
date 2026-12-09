@@ -1277,22 +1277,44 @@
     pv.type = nx.type = all.type = 'button'; pv.setAttribute('aria-label', 'Previous project'); nx.setAttribute('aria-label', 'Next project');
     pv.innerHTML = '<span aria-hidden="true">&larr;</span>'; nx.innerHTML = '<span aria-hidden="true">&rarr;</span>'; all.textContent = 'All projects';
     var built = {}, cur = null, G = null;
+    /* SCENE BOUNDS (owner, 2026-12-09, "CRITICAL FIX | Full-Viewport Scene Cropping & Rendering Audit"). Measured cause of
+       the cut-off scenes: geo() sized every scene to cover the window (u = max(W/1920, H/1080)) and pinned its right edge
+       at x 1880, so on any window wider in proportion than 16:9 is tall (1440x900, 1512x982, 1280x800) the composition was
+       scaled past the window and its left 180-250 px fell off the screen: Oncology Specimen Kit lost its packing table and
+       the room's left wall, Craigslist its bench and fence. Nothing failed to load (every backdrop decoded 1920x1080; no
+       mask, no overflow clip on the scene). Replaced by two layers kept apart:
+         the environment, assets/vf/pcv3/sbl-NN.jpg: the approved export with its own scene continued 480 px past each side
+         and 270 px above and below (Figma 912:2, 'Bleed · NN'; 2880x1620, the 1920x1080 composition untouched at its
+         centre), so the atmosphere reaches the window's edges at any proportion without being stretched;
+         the meaningful scene, SB[n]: per project, the box in Set 3 coordinates that holds the people, the room, the
+         product and its screens and labels. Each scene is scaled to fit its own box inside the space between the header
+         and the project bar (never cover), and centred on it; the environment fills whatever is left. A box is never
+         cut by the window, and the artifacts keep their Set 3 positions relative to the illustration. */
+    var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
+      '05': [16, 95, 1830, 1062], '10': [16, 90, 1790, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970] };
+    var BX = 480, BY = 270;
     function geo() {
-      var W = innerWidth, Hh = innerHeight, h = host.querySelector('header.hd'), top = h ? R(h).bottom : 80, nb = 92;
-      var u = Math.min(Math.max(W / 1920, Hh / 1080), (Hh - top - 16 - nb) / 755);
-      var ox = Math.max(W - 1920 * u, Math.min((W - 1920 * u) / 2, W - 1880 * u - 24));
-      var oy = Math.max(Math.min((Hh - 1080 * u) / 2, Hh - nb - 925 * u), top + 8 - 170 * u);
-      return { u: u, ox: ox, oy: oy, top: top, W: W, H: Hh };
+      var W = innerWidth, Hh = innerHeight, h = host.querySelector('header.hd'), top = h ? R(h).bottom : 80;
+      return { top: top, W: W, H: Hh, nb: 92, t: fit([16, 95, 1864, 1062], W, Hh, top) };
     }
-    function place(sc) { var g = G, bd = sc.firstChild, m = [];
-      bd.style.cssText = 'left:' + g.ox + 'px;top:' + g.oy + 'px;width:' + 1920 * g.u + 'px;height:' + 1080 * g.u + 'px;background-image:url(assets/vf/pcv3/scn-' + sc.dataset.n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
-      if (g.ox > 0.5) m.push('linear-gradient(to right,transparent,#000 9%)'); if (g.ox + 1920 * g.u < g.W - 0.5) m.push('linear-gradient(to left,transparent,#000 9%)');
-      if (g.oy > 0.5) m.push('linear-gradient(to bottom,transparent,#000 9%)'); if (g.oy + 1080 * g.u < g.H - 0.5) m.push('linear-gradient(to top,transparent,#000 9%)');
+    function fit(b, W, Hh, top) { var nb = 92, aw = W - 64, ah = Hh - top - nb - 16, bw = b[2] - b[0], bh = b[3] - b[1];
+      var u = Math.min(aw / bw, ah / bh, Math.max(W / 1920, Hh / 1080));
+      return { u: u, ox: 32 + (aw - bw * u) / 2 - b[0] * u, oy: top + 8 + (ah - bh * u) / 2 - b[1] * u }; }
+    function gs(n) { return fit(SB[n] || [0, 0, 1920, 1080], G.W, G.H, G.top); }
+    function place(sc) { var g = gs(sc.dataset.n), u = g.u, bd = sc.firstChild, m = [], x0 = g.ox - BX * u, y0 = g.oy - BY * u, w = 2880 * u, h = 1620 * u;
+      bd.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px;background-image:url(assets/vf/pcv3/sbl-' + sc.dataset.n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
+      if (x0 > 0.5) m.push('linear-gradient(to right,transparent,#000 6%)'); if (x0 + w < G.W - 0.5) m.push('linear-gradient(to left,transparent,#000 6%)');
+      if (y0 > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (y0 + h < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
       bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
-      [].forEach.call(bd.children, function (sp) { var q = SC[sc.dataset.n][+sp.getAttribute('data-i')].r, u = g.u;
-        sp.style.left = q[0] * u + 'px'; sp.style.top = q[1] * u + 'px'; sp.style.width = q[2] * u + 'px'; sp.style.height = q[3] * u + 'px';
+      [].forEach.call(bd.children, function (sp) { var q = SC[sc.dataset.n][+sp.getAttribute('data-i')].r;
+        sp.style.left = (q[0] + BX) * u + 'px'; sp.style.top = (q[1] + BY) * u + 'px'; sp.style.width = q[2] * u + 'px'; sp.style.height = q[3] * u + 'px';
         sp.style.setProperty('--s', String(q[2] * u / 1000)); sp.style.borderRadius = SC[sc.dataset.n][+sp.getAttribute('data-i')].rad * u + 'px';
         if (sp.getAttribute('data-k') === 'img') { sp.style.backgroundSize = 1920 * u + 'px ' + 1080 * u + 'px'; sp.style.backgroundPosition = (-q[0] * u) + 'px ' + (-q[1] * u) + 'px'; } }); }
+    /* the words sit where the project's own scene keeps them calm (its relit band, Set 3's 96,118), at one type size for
+       every project (the full-frame fit), so the title does not change size from project to project */
+    function head(n) { var g = gs(n), t = G.t, h = hd.style, x = Math.max(40, g.ox + 96 * g.u);
+      h.left = x + 'px'; h.top = Math.max(G.top + 20, g.oy + 96 * g.u) + 'px';
+      h.width = Math.max(320, Math.min(g.ox + 1100 * g.u - x - 48, 760)) + 'px'; L.style.setProperty('--u', String(t.u)); }
     function build(n) { if (built[n]) return built[n];
       var sc = mk('div', 'pscn-sc', stage); sc.dataset.n = n; var bd = mk('div', 'pscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', SET3[n] || '');
       SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
@@ -1312,14 +1334,14 @@
         b.addEventListener('click', function () { var x = l.querySelector('.ix'); if (x) x.click(); }); });
       var i = L2.map(function (l) { return l.dataset.n; }).indexOf(n); pv.disabled = i <= 0; nx.disabled = i < 0 || i >= L2.length - 1; }
     function show(n) { if (!n || !SC[n] || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur, L2 = lis().map(function (l) { return l.dataset.n; });
-      var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n);
+      var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G) head(n);
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
       sc.classList.add('is-on'); liveOn(sc); stage.appendChild(old || sc); if (old) stage.insertBefore(sc, old);
       /* the neighbours, ahead of time: their backdrops at once; their prototypes once this scene has settled and the page
          is idle, so a prototype never starts up (a parse that can hold the page for a second) during a move. They are
          built hidden and stay paused until shown, and are never rebuilt. */
       var nb = L2.slice(Math.max(0, L2.indexOf(n) - 1), L2.indexOf(n) + 2).filter(function (m) { return m !== n; });
-      nb.forEach(function (m) { var im = new Image(); im.src = 'assets/vf/pcv3/scn-' + m + '.jpg' + (VER ? '?v=' + VER : ''); });
+      nb.forEach(function (m) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + m + '.jpg' + (VER ? '?v=' + VER : ''); });
       clearTimeout(show.pre); show.pre = setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () {
         if (cur !== sc) return; nb.forEach(function (m) { [].forEach.call(build(m).querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } slotBuild(sp); }); }); }, { timeout: 2000 }); }, 1400);
       if (!old) return; var done = function () { old.classList.remove('is-on'); old.style.transform = old.style.opacity = ''; sc.style.transform = sc.style.opacity = ''; };
@@ -1334,8 +1356,7 @@
     function sync() { var on = active(), was = H.classList.contains('pscn-on'); H.classList.toggle('pscn-on', on);
       /* the view switch names what it shows now: Scenes, not the Orbit it replaced (desktop only; the switch exists there) */
       if (W05.range() === 'd') [].forEach.call(document.querySelectorAll('.w05-seg button[data-v="orbit"]'), function (b) { if (/orbit/i.test(b.textContent)) b.textContent = 'Scenes'; });
-      if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); var h = hd.style; h.left = Math.max(40, G.ox + 96 * G.u) + 'px'; h.top = Math.max(G.top + 20, G.oy + 96 * G.u) + 'px';
-        h.width = Math.max(320, Math.min(G.ox + 1100 * G.u - Math.max(40, G.ox + 96 * G.u) - 48, 760)) + 'px'; L.style.setProperty('--u', String(G.u));
+      if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); if (cur) head(cur.dataset.n);
         show(curN() || (lis()[0] && lis()[0].dataset.n));
         if (!was && !RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } }
     pv.addEventListener('click', function () { step(-1); }); nx.addEventListener('click', function () { step(1); });
@@ -1357,9 +1378,9 @@
      desktop scenes, recomposed for portrait from Figma 949:345 ('PCV | Isometric Illustrations · Mobile portrait'), with
      the X axis as the one way through: one project fills the screen, the next comes in from the right.
        Composition, top to bottom: the project's number and category, its title and line on the frame's own dark band
-          (the band above the scene in every 949:345 frame, so the words never sit on illustration), the scene (the
-          frame's 'scene' with its own 'scene fade', exported on the frame colour #15120F: assets/vf/pcv3/mscn-NN.jpg),
-          and in front of the scene's lower half one large screen: the decorative scene gives up height, the work keeps it.
+          (the band above the scene in every 949:345 frame, so the words never sit on illustration), the scene, and in
+          front of the scene's floor one large screen. The scene was first a panel (mscn-NN.jpg); since 2026-12-09 it is
+          the whole background (see lay() below).
        Screens: where the frame has two, one is shown at a time and a pair of buttons under the title switches them; the
           words on the buttons are the frame's own labels (the part before ' · '; the whole label is the button's name).
           Live where the project's prototype can show that state (the desktop scenes' rules: Craigslist and Scale both
@@ -1407,25 +1428,47 @@
     function slotShow(sc, j) { var sl = sc.querySelectorAll('.mscn-slot'), bs = sc.querySelectorAll('.mscn-sw button');
       [].forEach.call(sl, function (sp, k) { sp.hidden = k !== j; }); [].forEach.call(bs, function (b, k) { b.setAttribute('aria-pressed', k === j ? 'true' : 'false'); });
       sc.__j = j; lay(sc); }
+    /* THE ILLUSTRATION IS THE PHONE'S WHOLE BACKGROUND (owner, 2026-12-09, "the illustration is the environmental backdrop
+       for the whole viewport. It should not appear as a contained panel", then "CRITICAL FIX | Full-Viewport Scene
+       Cropping"; Figma 949:345, section 'Mobile · full-viewport stage', frames 977:*). Replaces the scene panel
+       (mscn-NN.jpg, the 949:345 crop drawn as a box between the words and the screen, which the screen then covered:
+       Oncology Specimen Kit's room sat almost wholly behind the kit). Now:
+         the environment, assets/vf/pcv3/mbg-NN.jpg: each frame's own scene at 1:1, continued above and below to a
+         1080x2338 portrait (390x844 at 2.77x), lit darker where the words and the bar sit (no overlay: the scene's own
+         fills, as on the desktop; Design System Audit's sheets are the work and are never relit). It is drawn at the
+         window's width, behind the header, the words, the screen and the bar;
+         the meaningful scene: the approved 949:345 crop, 1080 wide and 851 tall (1138 for Design System Audit) at y 650
+         of the portrait. It is placed directly under the words and is never cut by the window; the screen stands in front
+         of no more than its lower third (the floor in every frame) unless the phone is too short to give the screen a
+         third of its height, and a landscape screen, short at full width, leaves the whole scene clear. */
     function lay(sc) { if (!G) return; var n = sc.dataset.n, S = MSC[n], hd = sc.querySelector('.mscn-hd'), sw = sc.querySelector('.mscn-sw'), bd = sc.querySelector('.mscn-bd');
       var side = Math.max(16, (G.W - 560) / 2), cw = G.W - 2 * side; hd.style.left = hd.style.right = side + 'px'; hd.style.top = G.top + 6 + 'px';
       var hb = G.top + 14 + hd.offsetHeight, bot = G.bar - 14, sh = n === '06' ? 1138 : 851, sw0 = sw ? sw.offsetHeight + 10 : 0;
-      var s = S[sc.__j || 0], aw = 0, ah = 0;
-      if (s) { var zh = bot - hb - sw0 - (G.H < 740 ? 0 : Math.min(64, (bot - hb) * 0.12)); /* a short phone gives the scene's strip to the screen */ aw = cw; ah = aw / s.a; if (ah > zh) { ah = zh; aw = ah * s.a; } }
-      var at = bot - ah, bw = Math.min(G.W, 760), bh = bw * sh / 1080, freeB = (s ? at - sw0 : bot) - hb;
-      /* the scene: under the words, centred in the room left above the screen, at most its own size; the screen covers
-         its lower part, as the screens stand in front of the scene on the desktop */
-      if (!s && bh > freeB) { bh = freeB; bw = bh * 1080 / sh; }
-      var by = hb + Math.max(6, Math.min((freeB - bh * (s ? 0.62 : 1)) / 2, freeB - bh * 0.5)); /* never up into the words */
-      bd.style.left = (G.W - bw) / 2 + 'px'; bd.style.top = by + 'px'; bd.style.width = bw + 'px'; bd.style.height = bh + 'px';
-      if (sw) { sw.style.left = side + 'px'; sw.style.right = side + 'px'; sw.style.top = at - sw0 + 'px'; }
+      var s = S[sc.__j || 0], k = Math.min(G.W, 600) / 1080, aw = 0, ah = 0, by;
+      /* per scene, where its people stand: Craigslist's shopper stands two thirds down its crop, so its top fifth (back rows
+         of parked cars, in shadow) tucks under the words and the screen keeps clear of the top four fifths */
+      var T = { '01': [0.2, 0.8] }[n] || [0, 0.68];
+      if (!s) { k = Math.min(k, (bot - hb - 8) / sh); by = hb + Math.max(4, (bot - hb - sh * k) / 2); } else by = hb + 4 - T[0] * sh * k;
+      /* the portrait reaches both edges of the window where it is tall enough, moving the scene a little if it must but
+         never up into the words */
+      var eh = 2338 * k, ey = Math.min(0, Math.max(G.H - eh, by - 650 * k)); if (eh >= G.H && ey + 650 * k >= hb - T[0] * sh * k) by = ey + 650 * k;
+      if (s) { ah = Math.min(Math.max(bot - (by + sh * k * T[1]), G.H * 0.36), bot - hb - sw0 - 8); aw = ah * s.a; if (aw > cw) { aw = cw; ah = aw / s.a; } }
+      var at = bot - ah, ew = 1080 * k, ex = (G.W - ew) / 2, m = []; ey = by - 650 * k;
+      bd.style.left = ex + 'px'; bd.style.top = ey + 'px'; bd.style.width = ew + 'px'; bd.style.height = eh + 'px';
+      /* where a wide window (a tablet held in portrait) is wider than the portrait, its sides meet the page colour softly */
+      if (ex > 0.5) m.push('linear-gradient(to right,transparent,#000 8%)', 'linear-gradient(to left,transparent,#000 8%)');
+      if (ey > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (ey + eh < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
+      bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
+      bd.__safe = [ex, by, ex + ew, by + sh * k];
+      /* the screen switch sits under the words, over the scene's back edge, so it never hides the people in the scene */
+      if (sw) { sw.style.left = side + 'px'; sw.style.right = side + 'px'; sw.style.top = hb + 'px'; }
       [].forEach.call(sc.querySelectorAll('.mscn-slot'), function (sp) { var q = S[+sp.getAttribute('data-i')], w = cw, h = w / q.a; if (h > ah) { h = ah; w = h * q.a; }
         sp.style.left = (G.W - w) / 2 + 'px'; sp.style.top = bot - h + 'px'; sp.style.width = w + 'px'; sp.style.height = h + 'px';
         sp.style.borderRadius = (q.k === 'carry' ? Math.round(w * 0.15) : q.a < 0.6 ? Math.round(w * 0.075) : 10) + 'px'; /* Carry draws its own device: round to its bezel */ sp.style.setProperty('--s', String(w / 1000)); }); }
     function build(n) { if (built[n]) return built[n]; var S = MSC[n], w = words(n);
       var sc = mk('div', 'mscn-sc', stage); sc.dataset.n = n; sc.setAttribute('role', 'group'); sc.setAttribute('aria-roledescription', 'slide');
       sc.setAttribute('aria-label', w.num + ' of ' + ('0' + order.length).slice(-2) + ': ' + w.name);
-      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mscn-' + n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
+      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mbg-' + n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
       var hd = mk('div', 'mscn-hd', sc), e = mk('p', 'mscn-eye', hd), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd);
       e.textContent = [w.num, w.cat].filter(Boolean).join(' · '); t.textContent = w.title; l.textContent = w.line;
       if (S.length > 1) { var sw = mk('div', 'mscn-sw', sc); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Screens');
@@ -1446,7 +1489,7 @@
       try { sessionStorage.setItem('mscn', n); } catch (e) {}
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
       sc.classList.add('is-on'); lay(sc); liveOn(sc);
-      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mscn-' + m + '.jpg' + (VER ? '?v=' + VER : ''); } });
+      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mbg-' + m + '.jpg' + (VER ? '?v=' + VER : ''); } });
       if (!old) return; var done = function () { old.classList.remove('is-on'); };
       if (RM.matches || !sc.animate) { done(); return; }
       var E = 'cubic-bezier(.2,.7,.2,1)', d = dir || 1;
