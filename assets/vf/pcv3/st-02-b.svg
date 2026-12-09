@@ -1,11 +1,13 @@
 <svg width="2880" height="1620" viewBox="0 0 2880 1620" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="TMP layer 02-b">
+<g transform="translate(170 0)">
 <g id="speech bubble" filter="url(#filter0_d_912_2)">
 <rect x="733.555" y="601" width="168" height="78" rx="39" fill="#F4EFE6"/>
 </g>
-<path id="bubble tail" d="M810.555 677H824.555L903.555 730L810.555 677Z" fill="#F4EFE6"/>
+<path id="bubble tail" d="M760 677H778L733 730Z" fill="#F4EFE6"/>
 <rect id="glyph" x="765.055" y="619.5" width="23" height="41" rx="4.5" stroke-width="3" stroke="#2B2621"/>
 <circle id="glyph_2" cx="776.555" cy="640" r="6" fill="#E5484D"/>
+</g>
 </g>
 <defs>
 <filter id="filter0_d_912_2" x="709.555" y="587" width="216" height="126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">

@@ -1441,12 +1441,17 @@
       /* Cryptography Explained: Alice mixes her colour, it travels to the router and on to Bob, and Eve, listening,
          sees it pass; Bob mixes his, and Eve is left with the public colours and a question. ('~i' is the i-th signal
          path of WIRE, drawn along its length.) */
-      '03': [['a', 'pop', 480, [740, 690]], ['~0', 'draw', 760], ['~1', 'draw', 1180], ['~2', 'draw', 1220],
+      '03': [['a', 'pop', 480, [770, 708]], ['~0', 'draw', 760], ['~1', 'draw', 1180], ['~2', 'draw', 1220],
              ['b', 'pop', 1560, [1360, 755]], ['c', 'pop', 1780, [1150, 950]]],
       /* Carry: the patient records the visit (the phone's light blinks), asks in a bubble that fills as it is spoken
-         (the phone, its sound, the question), and the doctor's answer, a check, comes back. */
+         (the phone, its sound, the question), and the doctor's answer, a check, comes back.
+         (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": with View case study under the
+         words, the patient's bubble sat under the button; it now opens above and to the right of her head, its tail
+         redrawn to the same point at her mouth (903, 730), so b keeps its origin and f moved with it. Cryptography:
+         Alice's bubble moved down to the left of her head for the same reason, its tail re-anchored to her head and its
+         stray 1px black outline removed; Figma 984:3229-3235.) */
       '02': [['a', 'pulse', 500, [979, 841]], ['z1', 'still'], ['b', 'pop', 850, [903, 730]], ['c', 'fade', 1050], ['d', 'fade', 1150], ['e', 'fade', 1250],
-             ['f', 'pop', 1400, [860, 640]], ['g', 'pop', 1750, [1240, 843]]],
+             ['f', 'pop', 1400, [1030, 640]], ['g', 'pop', 1750, [1240, 843]]],
       /* Oncology: the gate confirms the specimen in green (its light and the tray's check), then the station's checks come
          up one by one. (The red scan stays in the backdrop: the scientist stands in front of it.) */
       '05': [['b', 'on', 480], ['c', 'fade', 900], ['d', 'fade', 1020], ['e', 'fade', 1140], ['z4', 'still']],
