@@ -313,3 +313,39 @@ Brief: "MAJOR MOBILE DESIGN STEER | Illustration-Only Projects, Interactive Case
 
   *Opinion:* None.
 - Paul (hiring readiness). *Opinion:* The overview is calmer and faster on phones. Whether the missing product preview costs recruiter attention is the owner's call.
+
+## Deploy 11: quiet animated leaders, scene edits, View Projects lands on the scene (184f224; 2026-12-09)
+
+Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (26123b2).
+
+**Scenes (desktop; Figma 912:2 bleed frames re-exported as `sbl-NN.jpg`)**
+- The dashed leaders, their 18px anchors and Cryptography Explained's Wi-Fi signals are hidden in the backdrops. They are now drawn in code (`WIRE` in `app.js`, `.pscn-wire` in `w05.css`):
+  - a 1.25px dash at 34% opacity (signals 26%, Eve's red 42%), with a 5px anchor;
+  - the dash drifts towards the screen, and stays still under reduced motion.
+- Securities-Based Lending:
+  - The banker console capture is removed.
+  - The collateral account moves up beside the monitors (Figma y 870 → 470).
+  - One leader runs from the monitor to the collateral account.
+- Carry, Oncology Specimen Kit, Scale and Design System Audit have no leaders.
+- Oncology Specimen Kit: the 17 shipping boxes are 50% smaller, each scaled about its own footprint. This applies to the phone backdrop too (`mill-05.jpg`).
+- Design System Audit:
+  - The four dashed guides are removed, also on the phone (`mill-06.jpg`).
+  - The layer panel is 180px lower, so it no longer sits under the subtitle.
+
+**View Projects transition (desktop)**
+- Measured cause:
+  - From 400ms the journey faded in the project board that the scenes replace: the index, the carousel with the old capture, and the Scenes/Grid switch.
+  - When the journey ended, the scene view hid all of that and faded in over it. The visitor saw two destinations, one after the other.
+- Fix:
+  - The board stays hidden while the journey runs.
+  - The project's environment is decoded as the journey starts.
+  - The scene crossfades in as the camera lands (500–950ms).
+  - The scene's geometry is measured at the header's landing place, so nothing shifts when the journey ends. Before the fix it moved about 20px.
+  - The way back fades the scene out first.
+
+**Verified**
+- Headless Chrome at 1440x900, 1920x1080 and 1280x800: the words' position is identical mid-journey and at rest.
+- All eight scenes were screenshotted, and the way back to Home was checked.
+- The routes harness passes. `git diff 7e06a1f -- vf/frame.html` is empty.
+- Production (`app.js?v=e751ed0194`): the journey lands on the scene with its leader, the board stays hidden, and there are no console errors.
+- Not measured on real hardware: the headless frame timings are not a GPU measurement.
