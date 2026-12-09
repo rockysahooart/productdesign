@@ -496,3 +496,22 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - `git diff 7e06a1f -- vf/frame.html` is empty.
 - Rollback: `rollback/scale3-walk-file` (before `86247c3`); `rollback/pre-mfv` (before `3aec647`).
 - Note: the `app.js` lines went out inside the phone deploy (`3aec647`), because both sessions shared the worktree's `app.js`.
+
+## Deploys 29–30 (2026-12-09): the rest of the buildings, connectors, corner shades, landing title
+
+- `6d2894b` (`rollback/pre-sbl-crypto-carry-building`), owner: "i dont see the changes in 02, 04, 05", plus mid-task requests.
+  - SBL (02), Cryptography (04) and Carry (05) now get the building above and behind the room, on the shared grid, as Oncology and Scale did (`1a56c5a`). The office tower is darkened to its glass room (x0.62), the cafe uses domestic storeys (x0.9) and the clinic uses lab storeys. Figma 1096:2, 1096:205, 1096:445; desktop backdrops `sbl-08/03/02`.
+  - Carry's doctor: the tablet covered the near forearm, so the hand read as a lone blob. The forearm is drawn again over the tablet (Figma 1097:2).
+  - Cryptography: Bob's and Eve's bubble tails were long slivers with a black stroke. They are now short, unstroked wedges aimed at each head, like Alice's (`st-03-b/c`; Figma 1098:2, 1098:3).
+  - Connectors ("just a connector to the right place"), drawn in code (`WIRE`):
+    - Carry: from the patient's phone to the upload screen.
+    - Oncology: from the kit on the bench to the kit, ending high enough to clear the fridges in the front layer.
+    - Scale: from the side-table phone to the discover screen.
+  - SBL ("remove the popup and the connector for project 02"): the collateral card and its leader are gone. `OVL` drops '08' and `ovl-08.svg` is kept; Figma 1007:2 and its leader are hidden.
+  - Corner shades: TexCivic (in `sbl-11`, Figma 1098:4) and Oncology (in its top layer `st-05-z4`, Figma 1099:2) get a broad radial shade from the bottom-right corner (88% easing to 0 over 1500x1020), so the shelves and racks fade into the distance.
+- `23cb91a` (`rollback/pre-no-title-light`): the Landing title no longer reacts to the cursor. The backlit headline (`heroLight`) is not called; its function and CSS are kept.
+- Verified on production at 1920x1080:
+  - all six changed scenes, by screenshot;
+  - hovering the Landing title adds 0 light layers (it added 3 before).
+  - `check.py routes` passes; the first deploy attempt hit a Chrome connection drop (EOFError) and passed on retry. `git diff 7e06a1f -- vf/frame.html` is empty.
+- Not changed: the phone backdrops (`mfv-NN.svg`, deploy 27) keep their own compositions; the new buildings, the forearm and the corner shades are desktop only.
