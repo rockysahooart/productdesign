@@ -349,3 +349,10 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
 - The routes harness passes. `git diff 7e06a1f -- vf/frame.html` is empty.
 - Production (`app.js?v=e751ed0194`): the journey lands on the scene with its leader, the board stays hidden, and there are no console errors.
 - Not measured on real hardware: the headless frame timings are not a GPU measurement.
+
+## Deploy 12 — de53789 (2026-12-09): final design review, Projects heading and focus
+
+- Final review found that after View Projects focus fell to `<body>` and Projects had no h1 (desktop and phone).
+- Each scenes view now carries a visually hidden h1 "Projects"; the journey focuses it (one frame later on phones).
+- Verified on production at 1440x900 and 390x844, including reduced motion. Rollback: `rollback/pre-review-a11y` (bef2a55).
+- The rest of the review is documentation only. The case-study number contradictions (Carry, Specimen, OptiFlow, SBL) are left for the owner's copy pass.
