@@ -356,3 +356,22 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
 - Each scenes view now carries a visually hidden h1 "Projects"; the journey focuses it (one frame later on phones).
 - Verified on production at 1440x900 and 390x844, including reduced motion. Rollback: `rollback/pre-review-a11y` (bef2a55).
 - The rest of the review is documentation only. The case-study number contradictions (Carry, Specimen, OptiFlow, SBL) are left for the owner's copy pass.
+
+## Deploys 13–18 (2026-12-09): case-study credibility refinement
+
+- Copy-only revisions from the owner's evidence interview. Each one separates observed, internally reported, projected and target figures, and separates his role from team outcomes. No em dashes, nothing labelled "verified".
+- SBL `ff5e25d` (rollback `rollback/pre-cs-sbl`): PNC engagement framing, workstream sole designer, +55% / −30% labelled internally reported.
+- Carry `2ee21d4` (`rollback/pre-cs-carry`): three separately measured pilot figures, the projection removed, testing credited to teammates.
+- Specimen `c47b968` (`rollback/pre-cs-specimen`): scoped outcomes (internally reported, initiative result, projected), and the instructions went into manufactured kits.
+- OptiFlow `bcc8b89` (`rollback/pre-cs-optiflow`): supporting designer to a design lead, observed in production, 70% and 5× as two distinct internally reported measures.
+- Craigslist and Audit `425d36f` (`rollback/pre-cs-craigslist-audit`):
+  - Craigslist: independent LiveFront challenge, about 15 research participants and about 11–15 usability participants, no timings quoted.
+  - Audit: ≈20% and ≈25% removed; ≈15% labelled a design target.
+- Crypto `7bbc844` (`rollback/pre-cs-crypto`): category line "Interactive explainer · Startup contract".
+- New evidence labels: Internally reported, Initiative result and Scope (solid border); Design target (dashed border).
+- Verified on production in dark and light at 1440 and 390, every expected phrase present and none of the superseded ones:
+  - no overflow
+  - no console errors
+  - no visible em dash
+  - `git diff 7e06a1f -- vf/frame.html` empty
+- The claim register and open evidence gaps are in the owner's handoff folder, not committed.
