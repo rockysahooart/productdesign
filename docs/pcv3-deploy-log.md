@@ -415,3 +415,23 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - At 1440, the Specimen cart, the Scale sofa and the café's front tables sit low, behind the bottom navigation (as the SBL corridor already did).
   - On OptiFlow, a dim desk pod sits behind the title. The title stays legible.
 - Design-record comments in `assets/vf/app.js` (desktop backdrops and phone portraits) updated in `89ae672` (`rollback/pre-env-comments`) after TexCivic landed.
+
+## Deploy 27 — 3aec647 (2026-12-09): phone projects as full-viewport environments
+
+- Brief: on a phone, each project's illustration is the whole environment behind the header, words, View case study, marks and navigation, with no rectangular edges or empty bands. Designed in Figma first, then exported as vector.
+- Figma: page 949:345, section `Mobile v3 · full-viewport environments` (1089:2), one 1800x3800 bleed frame per project (1089:3 SBL, 1089:1126 Craigslist, 1089:3219 Crypto, 1089:4458 Carry, 1089:5640 Specimen, 1089:6629 Scale, 1089:7480 Audit, 1089:7638 OptiFlow, 1089:8266 TexCivic). The v2 scene box sits at 360,1600 (1080x851; 1138 for the Audit).
+- What each portrait gained (all editable vector groups):
+  - Ground to every edge, plus iso floor seams where the floor is plain (SBL, Crypto, Carry, Specimen, Scale, Audit).
+  - Architecture past the top edge: the building above the room plus three and six more storeys (SBL, Crypto, Carry, Specimen, Scale); storeys above the archive hall at 0.9 (TexCivic); the operations floor's building (OptiFlow); a studio around the sheets (Audit); the block around the lot at 0.45, with walls along both edges of the lot (Craigslist).
+  - Light: one broad, soft falloff toward the upper left and a light one under the navigation. The v2 ambient shade, title fades and Craigslist's header shadow are gone (owner, mid-brief: "reduce shadows intensity throughout"). On the Audit the falloff sits under the sheets, so they are never relit.
+- Craigslist: the yellow ring around the highlighted car was removed (owner, mid-brief: "remove it on all resolutions and widths"). It was only in the phone portraits, v2 989:1537 and v3. The desktop frame has only a hidden leader, which is not exported; checked at 1440 and 1920.
+- Code: `lay()` in `assets/vf/app.js` draws `mfv-NN.svg`. The scene box fits between the words and the bar at the window's width or less, then the bleed is never smaller than the window, so the side and top masks are gone. `w05.css` gives the words a soft text shadow and makes the art `pointer-events: none`. `mill-NN.svg` stays in the folder, unused.
+- Verified:
+  - Local: all nine at 390x844; TexCivic, Craigslist and Audit at 320x568, 375x667, 430x932; Craigslist at 1440x900.
+  - Production: TexCivic, Craigslist and Audit at 390x844, and Craigslist at 1920x1080. No console errors (except the known favicon 404), and the live `mfv-NN.svg` matches the committed files.
+  - `git diff 7e06a1f -- vf/frame.html` is empty.
+- Rollback: `rollback/pre-mfv`.
+- Known compromises:
+  - On wide, short windows in the phone range, the bleed's minimum size can push the scene slightly under the words.
+  - The floor below each scene, behind the navigation, is plain ground with seams, without new furniture.
+  - The Audit's studio walls are the shared building, not a bespoke studio.
