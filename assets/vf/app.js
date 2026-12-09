@@ -1080,6 +1080,7 @@
     var jobs = [];
     Object.keys(SET3).forEach(function (n) { [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"]'), function (a) { a.setAttribute('data-card', 'assets/vf/pcv3/set3-' + n + '.jpg'); }); });
     Object.keys(SCENE3).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"], .arts > .art[data-n="' + n + '"]', n, SCENE3[n]]); });
+    Object.keys(LIVE2).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"]', n, { live: n, ar: 16 / 9 }]); });
     jobs.forEach(function (j) { var n = j[1];
       [].forEach.call(doc.querySelectorAll(j[0]), function (a) {
         var H = parseFloat(a.style.height), W0 = parseFloat(a.style.width); if (!H || !W0) return;
@@ -1094,6 +1095,16 @@
         a.classList.add('pcv3-art'); a.style.width = px(W); a.setAttribute('data-ar', (W / H).toFixed(4));
         var al = parseFloat(a.style.left); if (!isNaN(al)) a.style.left = px(al - (W - W0) / 2);
         if (a.hasAttribute('data-w')) a.setAttribute('data-w', String(Math.round(W)));
+        if (r.live) { var L2 = LIVE2[n], u2 = H / 1080;
+          var bd = doc.createElement('span'); bd.className = 'pcv3-bg'; bd.setAttribute('aria-hidden', 'true');
+          bd.style.backgroundImage = 'url(assets/vf/pcv3/live-' + n + '.jpg)'; a.appendChild(bd);
+          var sh = doc.createElement('img'); sh.className = 'pcv3-full pcv3-sheet'; sh.src = 'assets/vf/pcv3/set3-' + n + '.jpg'; sh.alt = '';
+          sh.width = 1920; sh.height = 1080; sh.decoding = 'async'; a.appendChild(sh); /* the wheel's sheet for this project when it is not in front */
+          L2.slots.forEach(function (q, i) { var sp = doc.createElement('span'); sp.className = 'pcv3-slot pcv3-live';
+            sp.setAttribute('data-live', n); sp.setAttribute('data-i', String(i));
+            sp.style.cssText = 'left:' + px(q[0] * u2) + ';top:' + px(q[1] * u2) + ';width:' + px(q[2] * u2) + ';height:' + px(q[3] * u2);
+            a.appendChild(sp); });
+          return; }
         if (r.src) { var fr = doc.createElement('img'); fr.className = 'pcv3-bg pcv3-full'; fr.src = r.src; fr.alt = r.alt; fr.width = 1920; fr.height = 1080;
           fr.decoding = 'async'; if (!a.hasAttribute('data-card')) a.setAttribute('data-card', r.src); a.appendChild(fr); return; }
         var bg = doc.createElement('span'); bg.className = 'pcv3-bg'; bg.setAttribute('aria-hidden', 'true');
@@ -1105,6 +1116,63 @@
         a.appendChild(sl);
       });
     });
+  }
+  /* THE SET 3 SCENES, LIVE (owner, 2026-12-09: "Animate the Original Product Artifacts Inside the New PCVs", and its
+     correction: "Preserve Both Set 3 Screens and Integrate Live Prototypes"). The scene composition is the visual source
+     of truth, the original prototype the functional one. On the desktop board each of these projects is its Set 3 frame
+     (Figma 924:2) with its two labelled screens kept where Set 3 puts them, labels and leaders included: the backdrop is
+     that frame exported with only the two static captures hidden (Figma 967:312, 967:2351, 967:2630, 967:3073, 967:2,
+     'Export · live-device backdrop'), and in each screen's place runs an instance of the project's own prototype, built
+     from vf/site.html as the site already serves it (its markup and its CSS, never copied here, never edited), started
+     at the state that screen shows. An instance is built the first time its screen is on view, paused (every animation
+     in it) whenever it is not, and set back to its own state each time it returns, so the two screens always open on
+     what their labels say. When the project is not in front, the wheel shows the Set 3 frame itself (img.pcv3-sheet).
+       01 Craigslist: the original iPhone (.pv__embed--livefront: the real Figma screens in one iPhone, CSS keyframes over
+          --lfx-t 6.6 s). Two instances: 'Home · search near you' from the start of its loop, 'Cars & trucks within 25
+          miles' from 18.94 % of it, where its keyframes have the Cars and trucks screen fully in. Its own pace, taps and
+          reduced-motion rule are untouched. */
+  var LIVE2 = {
+    '01': { slots: [[1250, 250, 260, 564], [1560, 250, 260, 564]], at: [0, 0.1894 * 6600],
+      title: ['Craigslist prototype, live: Home, search near you', 'Craigslist prototype, live: Cars and trucks within 25 miles'],
+      doc: function (S) { var e = S.doc.querySelector('.pv__embed--livefront'); if (!e) return null;
+        return { css: S.pick(/lfx|pv__embed--livefront/), body: '<div class="pv__embed pv__embed--livefront" role="img" aria-label="' +
+          (e.getAttribute('aria-label') || '').replace(/"/g, '&quot;') + '">' + e.innerHTML + '</div>',
+          extra: '.pv__embed--livefront{width:100vw;height:100vh}' }; } }
+  };
+  var siteP = null;
+  function siteSrc() {
+    if (siteP) return siteP;
+    siteP = fetch('vf/site.html').then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), sheet = null;
+      try { sheet = new CSSStyleSheet(); sheet.replaceSync([].map.call(d.querySelectorAll('style'), function (x) { return x.textContent; }).join('\n')); } catch (e) { sheet = null; }
+      function pick(re) { var out = [];
+        function walk(rules, into) { [].forEach.call(rules, function (r) {
+          if (r.selectorText !== undefined) { if (re.test(r.selectorText)) into.push(r.cssText); }
+          else if (r.type === 7 /* keyframes */) { if (re.test(r.name)) into.push(r.cssText); }
+          else if (r.cssRules && r.conditionText !== undefined) { var inner = []; walk(r.cssRules, inner);
+            if (inner.length) into.push('@media ' + r.conditionText + '{' + inner.join('\n') + '}'); } }); }
+        if (sheet) walk(sheet.cssRules, out); return out.join('\n'); }
+      return { doc: d, pick: pick };
+    });
+    return siteP;
+  }
+  function twin(host) {
+    var spots = host.querySelectorAll('.pcv3-live'); if (!spots.length || !('IntersectionObserver' in window)) return;
+    function anims(sp) { var f = sp.querySelector('iframe'); try { return f && f.contentDocument ? f.contentDocument.getAnimations() : []; } catch (e) { return []; } }
+    function rewind(sp) { var t = +sp.getAttribute('data-at') || 0; anims(sp).forEach(function (x) { try { x.currentTime = t; x.play(); } catch (e) {} }); }
+    function build(sp) { if (sp.__built) return; sp.__built = 1; var n = sp.getAttribute('data-live'), i = +sp.getAttribute('data-i'), L2 = LIVE2[n];
+      sp.setAttribute('data-at', String(L2.at[i] || 0));
+      siteSrc().then(function (S) { var d = L2.doc(S); if (!d) return;
+        var f = document.createElement('iframe'); f.title = L2.title[i]; f.setAttribute('tabindex', '-1'); f.setAttribute('scrolling', 'no');
+        f.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">' +
+          '<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}' + (d.extra || '') + '</style><style>' + d.css + '</style></head><body>' +
+          d.body + '</body></html>';
+        f.addEventListener('load', function () { rewind(sp); if (!sp.__on) anims(sp).forEach(function (x) { x.pause(); }); });
+        sp.appendChild(f); }); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target;
+      sp.__on = e.isIntersecting;
+      if (e.isIntersecting) { build(sp); rewind(sp); } else anims(sp).forEach(function (x) { try { x.pause(); } catch (er) {} }); }); });
+    [].forEach.call(spots, function (sp) { io.observe(sp); });
   }
   function pcv(host) {
     [].forEach.call(host.querySelectorAll('img'), function (im) { var f = (im.getAttribute('src') || '').split('?')[0].split('/').pop(); if (POSTER[f]) im.src = POSTER[f]; });
@@ -1267,7 +1335,7 @@
     Promise.all(jobs).then(function (docs) {
       if (R.k === 'landing') scene3(docs[0]);
       cur = VFDC.mount(docs[0], main);
-      pcv(cur.el); mobileHead(cur.el, docs[1]); deskHead(cur.el); homeNav(cur.el); caseTitle(cur.el);
+      pcv(cur.el); twin(cur.el); mobileHead(cur.el, docs[1]); deskHead(cur.el); homeNav(cur.el); caseTitle(cur.el);
       var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });
       if (R.k === 'case' && window.W05) window.W05.caseNav(cur);
       backCtl(cur.el); if (RG === 'm' || MOB) menuHome(cur.el);

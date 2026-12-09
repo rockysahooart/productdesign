@@ -601,3 +601,6 @@ html:not([data-w05-d]) #vf .root .stage > .w05-wheel { display: none; }
    black behind the wheel, the index and the panel. The Landing keeps its city. Temporary by the owner's words. */
 html[data-w05="projects"] .w05-world { background: #000 !important; }
 html[data-w05="projects"] .w05-world > * { visibility: hidden !important; }
+/* THE SET 3 SCENES, LIVE (app.js LIVE2): the wheel's sheet image is not drawn on the live scene; each screen's slot holds its prototype instance. */
+#vf .art.pcv3-art > img.pcv3-sheet { display: none !important; }
+#vf .art.pcv3-art > .pcv3-live > iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
