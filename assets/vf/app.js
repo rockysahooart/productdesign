@@ -1089,7 +1089,13 @@
      own data (D.nums, NAV9.navigationTitle, ORB.T) learns the id, so its selection, steps, counter and wheel treat it
      as one more member. Nothing counts to eight: the scenes, the rail, the phone gallery and the Grid all read the
      board. Its case study is its own page, /texcivic/ (no industry filter lists it: none of the board's industries is
-     true of it). */
+     true of it).
+     FIRST (owner, 2026-12-09, "PROJECTS | Navigation, Project Order, Lighting & Design Refinement"): TexCivic is project
+     01, the one Projects opens on. It leads D.nums, takes the board's first selection (this.sel) and is placed before
+     the old first in every keyed list (index, panels, rows, artworks), so the rail, arrows, swipe, counter, phone
+     gallery and Grid read it first; every printed number is then rewritten from the index, so the other eight keep
+     their order and move one later. Selection is kept by id (sessionStorage), so a return lands on the same project.
+     Was: straight after OptiFlow, as 09. */
   var NINTH = { after: '04', n: '11', num: '09', nav: 'TexCivic', href: '/texcivic/',
     title: 'How I designed and launched a public guide to Texas legislation',
     tag: 'Public guide \u00b7 Texas legislation', tg: 'Public guide',
@@ -1100,7 +1106,9 @@
     var sc = [].filter.call(doc.querySelectorAll('script'), function (x) { return /D\.nums=\[/.test(x.textContent); })[0]; if (!sc) return;
     var src = sc.textContent, ord = /D\.nums=\[([^\]]*)\]/.exec(src);
     if (!ord || ord[1].indexOf('"' + X.after + '"') < 0) return;
-    src = src.replace(ord[0], ord[0].replace('"' + X.after + '"', '"' + X.after + '","' + X.n + '"'))
+    var s0 = /this\.sel='(\d+)'/.exec(src), first = s0 ? s0[1] : '';
+    src = src.replace(ord[0], 'D.nums=["' + X.n + '",' + ord[1] + ']')
+      .replace("this.sel='" + first + "'", "this.sel='" + X.n + "'")
       .replace('"navigationTitle": {', '"navigationTitle": {"' + X.n + '": ' + JSON.stringify(X.nav) + ', ')
       .replace('"T": {', '"T": {"' + X.n + '": ' + JSON.stringify(X.title) + ', ');
     sc.textContent = src;
@@ -1117,8 +1125,14 @@
       if (c.classList.contains('row') || c.tagName === 'A') { c.setAttribute('href', X.href); c.removeAttribute('target'); c.removeAttribute('rel'); }
       [].forEach.call(c.querySelectorAll('a.pc'), function (a) { a.setAttribute('href', X.href); a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('download'); });
       [].forEach.call(c.querySelectorAll('[aria-controls], [aria-labelledby]'), function (e) { ['aria-controls', 'aria-labelledby'].forEach(function (k) { var v = e.getAttribute(k); if (v) e.setAttribute(k, v.replace(X.after, X.n)); }); });
-      o.parentNode.insertBefore(c, o.nextSibling);
+      var f = first && [].filter.call(o.parentNode.children, function (e) { return e.getAttribute('data-n') === first && e.tagName === o.tagName; })[0];
+      o.parentNode.insertBefore(c, f || o.nextSibling);
     });
+    /* every printed position follows the new order: TexCivic 01, the others one later (the hidden two keep theirs) */
+    [].forEach.call(doc.querySelectorAll('.idx > li[data-n]:not([hidden])'), function (li, i) { var v = ('0' + (i + 1)).slice(-2), n = li.getAttribute('data-n');
+      var set = function (e) { if (e && /^\s*\d\d\s*$/.test(e.textContent)) e.textContent = v; };
+      set(q(li, '.c')); [].forEach.call(doc.querySelectorAll('.pn[data-n="' + n + '"] .pnn'), set);
+      [].forEach.call(doc.querySelectorAll('a.row[data-n="' + n + '"]'), function (r) { set(r.children[0]); }); });
   }
   function scene3(doc) {
     if (!doc || !doc.querySelector) return;
