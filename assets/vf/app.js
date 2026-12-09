@@ -790,7 +790,7 @@
      (a calculation over stated assumptions), Estimate (a cost range or amount at risk), From testing (observed in the
      project's own testing), By design (true of the design by construction). The figures are also set smaller, so a
      projection no longer reads as a result. Nothing else about them changes. */
-  var EVID = { carry: ['Projected', 'From testing', 'From testing'], optiflow: ['Projected', 'Projected', 'By design'],
+  var EVID = { carry: ['From testing', 'From testing', 'From testing'], optiflow: ['Projected', 'Projected', 'By design'],
     audit: ['Projected', 'Projected', 'Projected'], specimen: ['Modelled', 'Estimate', 'Estimate', 'Projected', 'Projected'] };
   function evidence(host) {
     var E = EVID[route().s.toLowerCase()]; if (!E) return;
