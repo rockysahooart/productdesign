@@ -746,7 +746,9 @@
      a near-white source - and the second, lightly blurred, lets a soft halo escape just past the letter edges near the
      source. Entering blooms the light outward and lets it settle; leaving fades it. One rAF-throttled pointer handler
      writes two custom properties. Desktop pointers only (hover + fine), never for reduced motion or touch. CSS in
-     index.html (#vf .vf-bl). */
+     index.html (#vf .vf-bl).
+     OFF (owner, 2026-12-09: "remove the cursor interaction when the cursor goes over title text on the landing page"):
+     the Landing no longer calls it, so the headline stays still under the pointer; the function and its CSS are kept. */
   function heroLight(host) {
     if (RG === 'm' || R.k !== 'landing') return;
     var fine = false, rm = false;
@@ -2006,7 +2008,7 @@
       backCtl(cur.el); if (RG === 'm' || MOB) menuHome(cur.el);
       if ((R.k === 'case' || R.k === 'about') && window.W05 && window.W05.projectsNav && window.W05.active(theme, 'landing')) window.W05.projectsNav(cur);
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
-      vf2Fit(cur.el); gallery(cur); mscenes(cur.el); heroLight(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
+      vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
         try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); fold(cur.el); a11yCase(cur.el); chips(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
