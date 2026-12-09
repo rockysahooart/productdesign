@@ -1258,7 +1258,7 @@
   }
   function slotBuild(sp) { if (sp.__b) return; sp.__b = 1; var k = sp.getAttribute('data-k');
     Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs') return;
-      var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); if (!(k === 'ecs' && sp.classList.contains('mscn-slot'))) f.setAttribute('scrolling', 'no');
+      var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
       if (k !== 'ecs') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
       f.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { f.__ok = 1; slotOn(sp, !!sp.__on); }); }); });
       if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else f.srcdoc = html; sp.appendChild(f); }); }
@@ -1395,16 +1395,11 @@
           slides in from the side it comes from while the one left recedes (380 ms); reduced motion swaps them.
        The gallery stays the source: its rows give the order, words and case-study links, and its link is what View case
           study presses, so the case study's Back finds the project left (sessionStorage 'mscn'). */
-  var MSC = {
-    '08': [{ k: 'img', i: 'mcap-08a', a: 1200 / 720, t: 'The banker console, modernized' }, { k: 'img', i: 'mcap-08b', a: 1200 / 732, t: 'Collateral account' }],
-    '01': [{ k: 'lfx', at: 0, a: 430 / 932, t: 'Home · search near you' }, { k: 'lfx', at: 1250, a: 430 / 932, t: 'Cars & trucks within 25 miles' }],
-    '03': [{ k: 'ecs', a: 0.8, t: 'Mix · choose your private colour' }, { k: 'img', i: 'mcap-03b', a: 1200 / 752, t: 'Three people, one Wi-Fi' }],
-    '02': [{ k: 'carry', a: 390 / 844, t: 'Your recording · upload it after the visit' }, { k: 'img', i: 'mcap-02b', a: 598 / 1300, t: 'After · matched to the moment' }],
-    '05': [{ k: 'img', i: 'mcap-05a', a: 860 / 1600, t: 'The redesigned kit: lid sheet and foam insert' }],
-    '10': [{ k: 'walk', at: 0, a: 390 / 844, t: 'Discover a teacher' }, { k: 'walk', at: 9800, a: 390 / 844, t: 'Pick a weekly time' }],
-    '06': [],
-    '04': [{ k: 'ofw', a: 1360 / 918, t: 'Tagging review, step five' }, { k: 'img', i: 'mcap-04b', a: 1150 / 803, t: 'A reason, picked from a fixed list' }]
-  };
+  /* ILLUSTRATION ONLY (owner, 2026-12-09, "MAJOR MOBILE DESIGN STEER | Illustration-Only Projects, Interactive Case
+     Studies"; supersedes the screens above). Each project on a phone is its isometric illustration, its words and the
+     bar: no prototype, capture or screen is built here, so nothing is mounted and nothing runs. The live work is in each
+     case study. MSC gives each scene's height in its 1080-wide 949:345 crop. */
+  var MSC = { '08': 851, '01': 851, '03': 851, '02': 851, '05': 851, '10': 851, '06': 1138, '04': 851 };
   function mscenes(host) {
     var gal = host.querySelector('#vf-gallery'); if (mscenes.on || !gal || !window.W05) return; mscenes.on = 1;
     var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1425,61 +1420,36 @@
       /* below everything the header draws (its name is moved down by a translate, so the header's own box is not enough) */
       [].forEach.call(document.querySelectorAll('header.top .tr, header.top .sigw, .vf-mm-btn, header.top button'), function (e) { var r = e.getBoundingClientRect(); if (r.height && r.top < 160) top = Math.max(top, r.bottom); });
       return { W: W, H: Hh, top: top, bar: bar.getBoundingClientRect().top || Hh - 110 }; }
-    function slotShow(sc, j) { var sl = sc.querySelectorAll('.mscn-slot'), bs = sc.querySelectorAll('.mscn-sw button');
-      [].forEach.call(sl, function (sp, k) { sp.hidden = k !== j; }); [].forEach.call(bs, function (b, k) { b.setAttribute('aria-pressed', k === j ? 'true' : 'false'); });
-      sc.__j = j; lay(sc); }
-    /* THE ILLUSTRATION IS THE PHONE'S WHOLE BACKGROUND (owner, 2026-12-09, "the illustration is the environmental backdrop
+    /* THE ILLUSTRATION IS THE PHONE'S WHOLE BACKGROUND (owner, 2026-12-09: "the illustration is the environmental backdrop
        for the whole viewport. It should not appear as a contained panel", then "CRITICAL FIX | Full-Viewport Scene
-       Cropping"; Figma 949:345, section 'Mobile · full-viewport stage', frames 977:*). Replaces the scene panel
-       (mscn-NN.jpg, the 949:345 crop drawn as a box between the words and the screen, which the screen then covered:
-       Oncology Specimen Kit's room sat almost wholly behind the kit). Now:
-         the environment, assets/vf/pcv3/mbg-NN.jpg: each frame's own scene at 1:1, continued above and below to a
-         1080x2338 portrait (390x844 at 2.77x), lit darker where the words and the bar sit (no overlay: the scene's own
-         fills, as on the desktop; Design System Audit's sheets are the work and are never relit). It is drawn at the
-         window's width, behind the header, the words, the screen and the bar;
-         the meaningful scene: the approved 949:345 crop, 1080 wide and 851 tall (1138 for Design System Audit) at y 650
-         of the portrait. It is placed directly under the words and is never cut by the window; the screen stands in front
-         of no more than its lower third (the floor in every frame) unless the phone is too short to give the screen a
-         third of its height, and a landscape screen, short at full width, leaves the whole scene clear. */
-    function lay(sc) { if (!G) return; var n = sc.dataset.n, S = MSC[n], hd = sc.querySelector('.mscn-hd'), sw = sc.querySelector('.mscn-sw'), bd = sc.querySelector('.mscn-bd');
-      var side = Math.max(16, (G.W - 560) / 2), cw = G.W - 2 * side; hd.style.left = hd.style.right = side + 'px'; hd.style.top = G.top + 6 + 'px';
-      var hb = G.top + 14 + hd.offsetHeight, bot = G.bar - 14, sh = n === '06' ? 1138 : 851, sw0 = sw ? sw.offsetHeight + 10 : 0;
-      var s = S[sc.__j || 0], k = Math.min(G.W, 600) / 1080, aw = 0, ah = 0, by;
-      /* per scene, where its people stand: Craigslist's shopper stands two thirds down its crop, so its top fifth (back rows
-         of parked cars, in shadow) tucks under the words and the screen keeps clear of the top four fifths */
-      var T = { '01': [0.2, 0.8] }[n] || [0, 0.68];
-      if (!s) { k = Math.min(k, (bot - hb - 8) / sh); by = hb + Math.max(4, (bot - hb - sh * k) / 2); } else by = hb + 4 - T[0] * sh * k;
-      /* the portrait reaches both edges of the window where it is tall enough, moving the scene a little if it must but
-         never up into the words */
-      var eh = 2338 * k, ey = Math.min(0, Math.max(G.H - eh, by - 650 * k)); if (eh >= G.H && ey + 650 * k >= hb - T[0] * sh * k) by = ey + 650 * k;
-      if (s) { ah = Math.min(Math.max(bot - (by + sh * k * T[1]), G.H * 0.36), bot - hb - sw0 - 8); aw = ah * s.a; if (aw > cw) { aw = cw; ah = aw / s.a; } }
-      var at = bot - ah, ew = 1080 * k, ex = (G.W - ew) / 2, m = []; ey = by - 650 * k;
+       Cropping", then "MAJOR MOBILE DESIGN STEER | Illustration-Only Projects"). Figma 949:345, section 'Mobile v2 ·
+       illustration only' (989:*): each frame's own scene at 1:1 in a 1080x2950 portrait, its crop (1080x851, 1138 for
+       Design System Audit) at y 1150, the scene continued above and below; the caption labels (OptiFlow's) left out. Above
+       the crop, where the header and the words sit, and below it, where the bar sits, the scene's own fills are lit
+       darker with a long falloff (Craigslist, whose street runs to the top, also has a soft shadow drawn into its
+       environment); Design System Audit's sheets are the work and are never relit. Exported at 1.5x (1620x4425) so the
+       people stay sharp on a 3x phone: assets/vf/pcv3/mill-NN.jpg. Replaces mbg-NN.jpg (the crop at y 650, under a screen).
+       Drawn at the window's width; the crop is centred between the words and the bar, never cut (on a window too short
+       for it, the whole portrait is scaled down and its sides meet the page colour softly). */
+    function lay(sc) { if (!G) return; var n = sc.dataset.n, hd = sc.querySelector('.mscn-hd'), bd = sc.querySelector('.mscn-bd');
+      var side = Math.max(16, (G.W - 560) / 2); hd.style.left = hd.style.right = side + 'px'; hd.style.top = G.top + 6 + 'px';
+      var hb = G.top + 14 + hd.offsetHeight, bot = G.bar - 8, sh = MSC[n], k = Math.min(G.W / 1080, (bot - hb - 16) / sh);
+      var by = hb + Math.max(8, (bot - hb - sh * k) / 2), ew = 1080 * k, eh = 2950 * k, ex = (G.W - ew) / 2, ey = by - 1150 * k, m = [];
+      /* the portrait reaches the window's top and bottom where it is tall enough, moving the scene only within the room
+         between the words and the bar */
+      var e2 = Math.min(0, Math.max(G.H - eh, ey)), b2 = e2 + 1150 * k; if (eh >= G.H && b2 >= hb + 8 && b2 + sh * k <= bot) { ey = e2; by = b2; }
       bd.style.left = ex + 'px'; bd.style.top = ey + 'px'; bd.style.width = ew + 'px'; bd.style.height = eh + 'px';
-      /* where a wide window (a tablet held in portrait) is wider than the portrait, its sides meet the page colour softly */
+      /* where the window is wider than the portrait (a tablet, a phone on its side), its sides meet the page colour softly */
       if (ex > 0.5) m.push('linear-gradient(to right,transparent,#000 8%)', 'linear-gradient(to left,transparent,#000 8%)');
       if (ey > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (ey + eh < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
-      bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
-      bd.__safe = [ex, by, ex + ew, by + sh * k];
-      /* the screen switch sits under the words, over the scene's back edge, so it never hides the people in the scene */
-      if (sw) { sw.style.left = side + 'px'; sw.style.right = side + 'px'; sw.style.top = hb + 'px'; }
-      [].forEach.call(sc.querySelectorAll('.mscn-slot'), function (sp) { var q = S[+sp.getAttribute('data-i')], w = cw, h = w / q.a; if (h > ah) { h = ah; w = h * q.a; }
-        sp.style.left = (G.W - w) / 2 + 'px'; sp.style.top = bot - h + 'px'; sp.style.width = w + 'px'; sp.style.height = h + 'px';
-        sp.style.borderRadius = (q.k === 'carry' ? Math.round(w * 0.15) : q.a < 0.6 ? Math.round(w * 0.075) : 10) + 'px'; /* Carry draws its own device: round to its bezel */ sp.style.setProperty('--s', String(w / 1000)); }); }
-    function build(n) { if (built[n]) return built[n]; var S = MSC[n], w = words(n);
+      bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.__safe = [ex, by, ex + ew, by + sh * k]; }
+    function build(n) { if (built[n]) return built[n]; var w = words(n);
       var sc = mk('div', 'mscn-sc', stage); sc.dataset.n = n; sc.setAttribute('role', 'group'); sc.setAttribute('aria-roledescription', 'slide');
       sc.setAttribute('aria-label', w.num + ' of ' + ('0' + order.length).slice(-2) + ': ' + w.name);
-      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mbg-' + n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
+      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mill-' + n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
       var hd = mk('div', 'mscn-hd', sc), e = mk('p', 'mscn-eye', hd), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd);
       e.textContent = [w.num, w.cat].filter(Boolean).join(' · '); t.textContent = w.title; l.textContent = w.line;
-      if (S.length > 1) { var sw = mk('div', 'mscn-sw', sc); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Screens');
-        S.forEach(function (s, j) { var b = mk('button', '', sw); b.type = 'button'; b.textContent = s.t.split(' · ')[0]; b.setAttribute('aria-label', s.t);
-          b.addEventListener('click', function () { slotShow(sc, j); }); }); }
-      S.forEach(function (s, j) { var sp = mk('span', 'mscn-slot', sc); sp.setAttribute('data-i', String(j)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
-        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/' + s.i + '.jpg' + (VER ? '?v=' + VER : '') + ')'; } });
-      built[n] = sc; slotShow(sc, 0); return sc; }
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
-      if (sp.__on && !sp.__b) setTimeout(function () { if (sp.__on) slotBuild(sp); }, 480); slotOn(sp, sp.__on); }); });
-    function liveOn(sc) { [].forEach.call(sc.querySelectorAll('.mscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } }); }
+      built[n] = sc; lay(sc); return sc; }
     function chrome(n) { var i = order.indexOf(n), w = words(n); cnt.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + order.length).slice(-2);
       cnt.setAttribute('aria-label', 'Project ' + (i + 1) + ' of ' + order.length + ': ' + w.name);
       [].forEach.call(marks.children, function (m, k) { m.classList.toggle('is-on', k === i); }); pv.disabled = i <= 0; nx.disabled = i >= order.length - 1;
@@ -1488,14 +1458,17 @@
     function show(n, dir) { if (!n || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur; cur = sc; chrome(n);
       try { sessionStorage.setItem('mscn', n); } catch (e) {}
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
-      sc.classList.add('is-on'); lay(sc); liveOn(sc);
-      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mbg-' + m + '.jpg' + (VER ? '?v=' + VER : ''); } });
-      if (!old) return; var done = function () { old.classList.remove('is-on'); };
+      /* a scene that is still leaving (a quick back-and-forth) stops leaving: its exit would otherwise end after it has
+         come back and hide it, leaving the screen empty */
+      [].forEach.call(stage.children, function (x) { if (x.__out) { x.__out.cancel(); x.__out = null; } });
+      sc.classList.add('is-on'); lay(sc);
+      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mill-' + m + '.jpg' + (VER ? '?v=' + VER : ''); } });
+      if (!old) return; var done = function () { if (old !== cur) old.classList.remove('is-on'); };
       if (RM.matches || !sc.animate) { done(); return; }
       var E = 'cubic-bezier(.2,.7,.2,1)', d = dir || 1;
       sc.animate([{ opacity: 0, transform: 'translateX(' + 34 * d + '%)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: E });
       var a = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + -10 * d + '%) scale(.94)' }], { duration: 320, easing: E, fill: 'forwards' });
-      a.onfinish = function () { a.cancel(); done(); }; }
+      old.__out = a; a.onfinish = function () { a.cancel(); if (old.__out === a) old.__out = null; done(); }; }
     function step(d) { var i = order.indexOf(cur && cur.dataset.n), j = i + d; if (i < 0 || j < 0 || j >= order.length) return; show(order[j], d); }
     function active() { return H.getAttribute('data-w05') === 'projects' && W05.range() === 'm'; }
     function sync() { var on = active(), was = H.classList.contains('mscn-on'); H.classList.toggle('mscn-on', on); if (!on) return;
@@ -1511,7 +1484,7 @@
        the switch and the buttons are left to their taps), not on either 24px edge; it counts once it has gone 56px
        across and at least 1.6 times further across than down, so a vertical scroll or a tap never changes project */
     var tx = null; L.addEventListener('touchstart', function (e) { var t = e.touches[0];
-      tx = e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !(e.target.closest && e.target.closest('button, a, .mscn-slot')) ? [t.clientX, t.clientY] : null; }, { passive: true });
+      tx = e.touches.length === 1 && t.clientX > 24 && t.clientX < innerWidth - 24 && !(e.target.closest && e.target.closest('button, a')) ? [t.clientX, t.clientY] : null; }, { passive: true });
     L.addEventListener('touchmove', function (e) { if (!tx) return; var t = e.touches[0], dx = t.clientX - tx[0], dy = t.clientY - tx[1]; if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) e.preventDefault(); }, { passive: false });
     L.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx[0], dy = t.clientY - tx[1]; tx = null;
       if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) step(dx < 0 ? 1 : -1); });

@@ -644,6 +644,9 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 html.mscn-on #mscn { display: block; }
 html.mscn-on, html.mscn-on body { overflow: hidden !important; }
 html.mscn-on #vf-gallery, html.mscn-on #vf .root.vf-gallery :is(.w05-gtitle, .w05-ptitle) { visibility: hidden !important; }
+/* the page's closing block stacks above the scenes (z-index 3) wherever the window is taller than the page above it
+   (a tablet in portrait): it is under the scenes, like the gallery, while they are up (2026-12-09) */
+html.mscn-on .closing { visibility: hidden !important; }
 .mscn-st, .mscn-sc { position: absolute; inset: 0; }
 .mscn-sc { display: none; }
 .mscn-sc.is-on { display: block; }
@@ -652,13 +655,6 @@ html.mscn-on #vf-gallery, html.mscn-on #vf .root.vf-gallery :is(.w05-gtitle, .w0
 .mscn-eye { margin: 0 0 6px; font-size: 12px; line-height: 1.3; letter-spacing: 0.02em; color: #A3A099; }
 .mscn-t { margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(23px, 6.6vw, 30px); line-height: 1.12; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
 .mscn-s { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(230, 228, 223, 0.85); text-wrap: pretty; }
-.mscn-sw { position: absolute; z-index: 2; display: flex; justify-content: center; gap: 6px; }
-.mscn-sw button { flex: 0 1 auto; min-width: 0; max-width: 50%; min-height: 34px; padding: 6px 14px; border-radius: 17px; border: 1px solid rgba(230, 228, 223, 0.35); background: rgba(21, 18, 15, 0.72); color: #CFCBC4; font: 500 12.5px/1.2 Geist, system-ui, sans-serif; text-wrap: balance; cursor: pointer; }
-.mscn-sw button[aria-pressed="true"] { background: #F1EEE9; border-color: #F1EEE9; color: #171412; }
-.mscn-slot { position: absolute; z-index: 1; overflow: hidden; background: #000 no-repeat 50% 50% / cover; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55); isolation: isolate; }
-.mscn-slot[hidden] { display: none; }
-.mscn-slot > iframe { position: absolute; left: 50%; top: 50%; border: 0; display: block; background: transparent; transform: translate(-50%, -50%); }
-.mscn-slot[data-k="ecs"] > iframe { width: 100%; height: 100%; }
 .mscn-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); }
 .mscn-marks { display: flex; justify-content: center; gap: 5px; margin: 0 0 10px; padding: 0; list-style: none; }
 .mscn-marks li { width: 14px; height: 3px; border-radius: 2px; background: rgba(242, 240, 236, 0.22); transition: background 0.2s, width 0.2s; }
