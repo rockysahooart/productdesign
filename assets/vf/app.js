@@ -1299,6 +1299,25 @@
     var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
       '05': [16, 95, 1830, 1062], '10': [16, 90, 1790, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970] };
     var BX = 480, BY = 270;
+    /* VECTOR AND THE REVEAL (owner, 2026-12-09, "Projects | Vector Fidelity, Character Redesign & Sequenced Reveals").
+       Measured cause of the soft scenes: sbl-NN.jpg is a 2880x1620 raster drawn at 2880u px, so above u 1 (any window
+       past 1920 wide, every Retina screen, browser zoom) it was enlarged. The environment is now sbl-NN.svg, Figma's own
+       vector export of the same bleed frames (redrawn people, deeper environmental shadows), sharp at any size. What sits
+       on the scene and is not the scene, the screen labels and the two artifacts drawn into it (Securities-Based Lending's
+       collateral account, rebuilt as vector from its capture; Oncology Specimen Kit's kit photograph), is a second layer,
+       ovl-NN.svg, so it can arrive after the room: illustration (the scene's 420 ms move), then the leader draws from
+       the scene towards its screen (380 ms, from 300 ms), then the labels, artifacts and prototypes rise in together
+       (440 ms, overlapping its end). Projects without leaders go straight from the room to the work. A newer choice
+       cancels whatever is still running; reduced motion shows every layer at once. Words and navigation are never held. */
+    var OVL = { '08': 1, '01': 1, '03': 1, '02': 1, '05': 1, '10': 1, '04': 1 };
+    function seq(sc, t0) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = [];
+      if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', w = sc.querySelector('.pscn-wire'), W = WIRE[sc.dataset.n], t2 = t0 + 330;
+      if (w && W) { var xs = []; W.join(' ').replace(/[MLC] ?(\d+) (\d+)|(\d+) (\d+)/g, function (_, a, b, c) { xs.push(+(a || c)); });
+        var x0 = Math.min.apply(0, xs) / 28.8, x1 = Math.max.apply(0, xs) / 28.8;
+        sc.__seq.push(w.animate([{ clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 380, delay: t0 + 300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
+        t2 = t0 + 560; }
+      [].forEach.call(sc.querySelectorAll('.pscn-ov,.pscn-slot'), function (el) {
+        sc.__seq.push(el.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 440, delay: t2, easing: E, fill: 'backwards' })); }); }
     /* THE LEADERS MOVE (owner, 2026-12-09: "Animate the dashed lines and make them way more subtle"). The dashed leaders
        and Cryptography Explained's Wi-Fi signals were drawn into the backdrops; they are now hidden there (Figma 912:2) and
        drawn here over the environment, in its 2880x1620 coordinates, as a thin, quiet dash that drifts from the scene
@@ -1330,7 +1349,7 @@
       return { u: u, ox: 32 + (aw - bw * u) / 2 - b[0] * u, oy: top + 8 + (ah - bh * u) / 2 - b[1] * u }; }
     function gs(n) { return fit(SB[n] || [0, 0, 1920, 1080], G.W, G.H, G.top); }
     function place(sc) { var g = gs(sc.dataset.n), u = g.u, bd = sc.firstChild, m = [], x0 = g.ox - BX * u, y0 = g.oy - BY * u, w = 2880 * u, h = 1620 * u;
-      bd.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px;background-image:url(assets/vf/pcv3/sbl-' + sc.dataset.n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
+      bd.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px;background-image:url(assets/vf/pcv3/sbl-' + sc.dataset.n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       if (x0 > 0.5) m.push('linear-gradient(to right,transparent,#000 6%)'); if (x0 + w < G.W - 0.5) m.push('linear-gradient(to left,transparent,#000 6%)');
       if (y0 > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (y0 + h < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
       bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
@@ -1345,6 +1364,7 @@
       h.width = Math.max(320, Math.min(g.ox + 1100 * g.u - x - 48, 760)) + 'px'; L.style.setProperty('--u', String(t.u)); }
     function build(n) { if (built[n]) return built[n];
       var sc = mk('div', 'pscn-sc', stage); sc.dataset.n = n; var bd = mk('div', 'pscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', SET3[n] || '');
+      if (OVL[n]) mk('div', 'pscn-ov', bd).style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
       wire(n, bd); if (G) place(sc); return (built[n] = sc); }
@@ -1365,11 +1385,12 @@
       var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G) head(n);
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
       sc.classList.add('is-on'); liveOn(sc); stage.appendChild(old || sc); if (old) stage.insertBefore(sc, old);
+      if (old) (old.__seq || []).forEach(function (a) { a.cancel(); }); seq(sc, 0);
       /* the neighbours, ahead of time: their backdrops at once; their prototypes once this scene has settled and the page
          is idle, so a prototype never starts up (a parse that can hold the page for a second) during a move. They are
          built hidden and stay paused until shown, and are never rebuilt. */
       var nb = L2.slice(Math.max(0, L2.indexOf(n) - 1), L2.indexOf(n) + 2).filter(function (m) { return m !== n; });
-      nb.forEach(function (m) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + m + '.jpg' + (VER ? '?v=' + VER : ''); });
+      nb.forEach(function (m) { [OVL[m] ? 'ovl-' : '', 'sbl-'].forEach(function (k) { if (!k) return; var im = new Image(); im.src = 'assets/vf/pcv3/' + k + m + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }); }); /* decoded ahead: a vector backdrop is parsed once, here, not during the move */
       clearTimeout(show.pre); show.pre = setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () {
         if (cur !== sc) return; nb.forEach(function (m) { [].forEach.call(build(m).querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } slotBuild(sp); }); }); }, { timeout: 2000 }); }, 1400);
       if (!old) return; var done = function () { old.classList.remove('is-on'); old.style.transform = old.style.opacity = ''; sc.style.transform = sc.style.opacity = ''; };
@@ -1392,7 +1413,7 @@
     function travelling() { return H.getAttribute('data-w05') === 'travel' && W05.range() === 'd' && H.getAttribute('data-w05-view') !== 'grid'; }
     function sync() { var on = active(), was = H.classList.contains('pscn-on');
       if (travelling()) { var fwd = /^\/projects/.test(location.pathname), t = ++trip;
-        if (fwd) { var n0 = curN() || (lis()[0] && lis()[0].dataset.n); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.jpg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
+        if (fwd) { var n0 = curN() || (lis()[0] && lis()[0].dataset.n); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
           if (!was) setTimeout(function () { if (t !== trip || !travelling()) return; H.classList.add('pscn-on'); G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); });
             show(curN() || (lis()[0] && lis()[0].dataset.n)); if (cur) head(cur.dataset.n);
             if (!RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, RM.matches ? 0 : 500); }
@@ -1475,6 +1496,9 @@
        darker with a long falloff (Craigslist, whose street runs to the top, also has a soft shadow drawn into its
        environment); Design System Audit's sheets are the work and are never relit. Exported at 1.5x (1620x4425) so the
        people stay sharp on a 3x phone: assets/vf/pcv3/mill-NN.jpg. Replaces mbg-NN.jpg (the crop at y 650, under a screen).
+       VECTOR (owner, 2026-12-09, "Vector Fidelity, Character Redesign & Sequenced Reveals"): now mill-NN.svg, the same
+       frames exported as vector with the redrawn people and the deeper environmental shadows, so the scene is sharp at
+       any zoom and on any screen; the 1.5x JPEGs stay in the folder, unused.
        Drawn at the window's width; the crop is centred between the words and the bar, never cut (on a window too short
        for it, the whole portrait is scaled down and its sides meet the page colour softly). */
     function lay(sc) { if (!G) return; var n = sc.dataset.n, hd = sc.querySelector('.mscn-hd'), bd = sc.querySelector('.mscn-bd');
@@ -1492,7 +1516,7 @@
     function build(n) { if (built[n]) return built[n]; var w = words(n);
       var sc = mk('div', 'mscn-sc', stage); sc.dataset.n = n; sc.setAttribute('role', 'group'); sc.setAttribute('aria-roledescription', 'slide');
       sc.setAttribute('aria-label', w.num + ' of ' + ('0' + order.length).slice(-2) + ': ' + w.name);
-      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mill-' + n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
+      var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mill-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       var hd = mk('div', 'mscn-hd', sc), e = mk('p', 'mscn-eye', hd), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd);
       e.textContent = [w.num, w.cat].filter(Boolean).join(' · '); t.textContent = w.title; l.textContent = w.line;
       built[n] = sc; lay(sc); return sc; }
@@ -1508,7 +1532,7 @@
          come back and hide it, leaving the screen empty */
       [].forEach.call(stage.children, function (x) { if (x.__out) { x.__out.cancel(); x.__out = null; } });
       sc.classList.add('is-on'); lay(sc);
-      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mill-' + m + '.jpg' + (VER ? '?v=' + VER : ''); } });
+      var i = order.indexOf(n); [order[i - 1], order[i + 1]].forEach(function (m) { if (m) { var im = new Image(); im.src = 'assets/vf/pcv3/mill-' + m + '.svg' + (VER ? '?v=' + VER : ''); } });
       if (!old) return; var done = function () { if (old !== cur) old.classList.remove('is-on'); };
       if (RM.matches || !sc.animate) { done(); return; }
       var E = 'cubic-bezier(.2,.7,.2,1)', d = dir || 1;
