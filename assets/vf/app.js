@@ -1309,8 +1309,12 @@
        ovl-NN.svg, so it can arrive after the room: illustration (the scene's 420 ms move), then the leader draws from
        the scene towards its screen (380 ms, from 300 ms), then the labels, artifacts and prototypes rise in together
        (440 ms, overlapping its end). Projects without leaders go straight from the room to the work. A newer choice
-       cancels whatever is still running; reduced motion shows every layer at once. Words and navigation are never held. */
-    var OVL = { '08': 1, '01': 1, '03': 1, '02': 1, '05': 1, '10': 1, '04': 1 };
+       cancels whatever is still running; reduced motion shows every layer at once. Words and navigation are never held.
+       Labels (owner, 2026-12-09, illustration refinement pass: "Remove all prototype labels that sit outside of the
+       device or visual surface"): the screen labels are gone from every overlay and from the Figma frames, so only the
+       two drawn artifacts still need a second layer; the other ovl-NN.svg files are now empty and are not requested.
+       The kit sits 170 Figma px nearer the lab (x 1730, was 1900), still clear of the room's wall. */
+    var OVL = { '08': 1, '05': 1 };
     function seq(sc, t0) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = [];
       if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', w = sc.querySelector('.pscn-wire'), W = WIRE[sc.dataset.n], t2 = t0 + 330;
       if (w && W) { var xs = []; W.join(' ').replace(/[MLC] ?(\d+) (\d+)|(\d+) (\d+)/g, function (_, a, b, c) { xs.push(+(a || c)); });
