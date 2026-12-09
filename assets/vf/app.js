@@ -1077,7 +1077,7 @@
     alt: 'Securities-Based Lending: a banker and a client at the desk, labelled with the banker console, modernized, and a collateral account' } };
   function scene3(doc) {
     if (!doc || !doc.querySelector) return;
-    var jobs = [];
+    var jobs = [], swf = doc.querySelector('iframe.sw-live'); if (swf && !SW_SRC) SW_SRC = swf.getAttribute('srcdoc');
     Object.keys(SET3).forEach(function (n) { [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"]'), function (a) { a.setAttribute('data-card', 'assets/vf/pcv3/set3-' + n + '.jpg'); }); });
     Object.keys(SCENE3).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"], .arts > .art[data-n="' + n + '"]', n, SCENE3[n]]); });
     Object.keys(LIVE2).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"]', n, { live: n, ar: 16 / 9 }]); });
@@ -1173,6 +1173,184 @@
       sp.__on = e.isIntersecting;
       if (e.isIntersecting) { build(sp); rewind(sp); } else anims(sp).forEach(function (x) { try { x.pause(); } catch (er) {} }); }); });
     [].forEach.call(spots, function (sp) { io.observe(sp); });
+  }
+  /* PROJECTS AS FULL-VIEWPORT SCENES (owner, 2026-12-09, "MAJOR DESIGN STEER | Full-Viewport Project Scenes Replace the
+     Persistent Orbit": "The portfolio should showcase the work, not make the visitor work to see it."). On a desktop
+     (W05.range 'd') the settled Projects page is no longer the wheel of eight sheets: it is one project at a time, its
+     Set 3 scene (Figma 924:2) filling the viewport, the scene as the environment and the real interfaces as the focus.
+       Backdrop: the Set 3 frame exported with only its title hidden (the portfolio's own title sits in that place), and,
+          where a screen runs live, its static capture hidden too (Figma 967:312, 967:2351, 967:2630, 967:3073, 967:2,
+          968:2, 968:410, 968:572 'Export · ...'): assets/vf/pcv3/scn-NN.jpg. Labels, leaders, gradients untouched.
+       Screens: each Set 3 artifact keeps its Figma place, size, radius and shadow, and holds the project's own prototype,
+          started at the state that screen shows (owner's correction 2026-12-09, "Preserve Both Set 3 Screens"): two live
+          instances where the source can show both, otherwise one live instance and the authentic Set 3 capture for the
+          other (rule 5 of that correction; never an invented state). The prototypes are the site's own sources, read at
+          runtime (vf/site.html, assets/app-2.js, the board's Scale walkthrough), never copied here, never edited, drawn
+          flat, untransformed and unfiltered once a scene has settled, at the device's own pixel ratio.
+       Fit: the frame is scaled so the artifact zone (frame x 1180-1880, y 170-925) always fits between the header and
+          the navigation, covering the viewport where that allows; any edge the frame does not reach fades into the
+          page's black (the backdrop only, never a screen). The frame's right side, where the work is, is kept.
+       Legibility (owner, 2026-12-09, "Title legibility pass"): behind the title band each export is relit in the
+          illustration itself, no overlay: every environment surface within reach of the band (frame x 80-1040, y 60-350,
+          falling off over 190) is taken toward the scene's deepest shadow (#0E0C0A), highlights more than shadows (up to
+          62%), large planes by a shading gradient across them, so the band reads as an unlit corner of the same scene.
+          Bubbles, labels, leaders and the screens are not touched.
+       Words: the portfolio's own eyebrow, title and line sit in the Set 3 title band (the frame's title scrim), kept to
+          it so they never run over the scene; View case study is the pill in the bar below, in the same place for every
+          project.
+       Moving: previous / next, the numbered rail, the arrow keys, a horizontal swipe on the scene; the next scene
+          emerges from behind the current one (420 ms), the previous returns from in front; reduced motion swaps them.
+          The wheel no longer changes project over a scene (no accidental navigation while scrolling a prototype).
+       The board's own selection stays the source of truth: the index's buttons (.lc .idx .ix), its panels (.pns .pn)
+          and its case-study links are reused by forwarding, so the case-study Back returns to the project left. The
+          wheel, the index and the panel are hidden while the scenes are up; Grid is unchanged. */
+  var SW_SRC = null;
+  var SC = {
+    '01': [{ r: [1250, 250, 260, 564], rad: 30, k: 'lfx', at: 0, t: 'Craigslist prototype, live: Home, search near you' },
+           { r: [1560, 250, 260, 564], rad: 30, k: 'lfx', at: 1250, t: 'Craigslist prototype, live: Cars and trucks within 25 miles' }],
+    '02': [{ r: [1270, 230, 300, 649], rad: 40, k: 'carry', t: 'Carry prototype, live: your recording, upload it after the visit' },
+           { r: [1620, 330, 230, 500], rad: 28, k: 'img', t: 'Carry: after, each question matched to the moment' }],
+    '03': [{ r: [1300, 200, 500, 313], rad: 10, k: 'ecs', t: 'Cryptography Explained, live and interactive: send Bob something private, choose your private colour' },
+           { r: [1300, 580, 500, 313], rad: 10, k: 'img', t: 'Cryptography Explained: three people, one Wi-Fi' }],
+    '04': [{ r: [1300, 200, 560, 378], rad: 10, k: 'ofw', t: 'OptiFlow walkthrough, live: tagging review, step five' },
+           { r: [1300, 640, 400, 279], rad: 10, k: 'img', t: 'OptiFlow: a reason, picked from a fixed list' }],
+    '05': [], '06': [], '08': [],
+    '10': [{ r: [1240, 300, 250, 541], rad: 22, k: 'walk', at: 0, t: 'Scale walkthrough, live: discover a teacher' },
+           { r: [1530, 300, 250, 541], rad: 22, k: 'walk', at: 9800, t: 'Scale walkthrough, live: pick a weekly time' }]
+  };
+  /* how much of each prototype's own frame is its screen: the instance is drawn larger and centred so the screen, and
+     only the screen, fills the Set 3 rect (lfx: a 458x960 iPhone with a 430x932 screen; Scale: a 412x866 phone fitted at
+     94%; Carry: a 390x844 screen fitted at 94%). Cryptography Explained is the owner's own app (encryption-coffee-shop,
+     its /film/ page, self-hosted unchanged as assets/vf/ecs/film.html, byte-identical to the deployed build bc9b5f7): it
+     is laid out for a 1000x626 window and below 560px switches to its phone layout, so it is drawn at 1000x626 and
+     scaled to the Set 3 rect, opened by its own harness on 'Send Bob something private.' (__go(2, 2060), then the
+     pickA beat) and left to the visitor: it is interactive. Its second screen, 'Three people, one Wi-Fi.', is a paused
+     moment of act one that its own Play does not resume, so it stays the Set 3 capture. Carry's 'After' screen is not
+     reachable in its prototype (its checked state never applies) and OptiFlow's reason dialog is a moment the walkthrough
+     only passes through, so those two are their Set 3 captures as well. */
+  var FX = { lfx: [458 / 430, 960 / 932], walk: [412 / (390 * 0.94), 866 / (844 * 0.94)], carry: [1 / 0.94, 1 / 0.94], ofw: [1, 1] };
+  var ofwP = null;
+  function ofwJs() { return ofwP || (ofwP = fetch('assets/app-2.js').then(function (r) { return r.text(); }).then(function (t) { var i = t.indexOf('/* ===== js/peek.js'); return i > 0 ? t.slice(0, i) : ''; })); }
+  function protoDoc(k) {
+    var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">';
+    if (k === 'ecs') return Promise.resolve('');
+    if (k === 'walk') return Promise.resolve(SW_SRC ? SW_SRC.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,') : null);
+    return siteSrc().then(function (S) {
+      if (k === 'lfx') { var e = S.doc.querySelector('.pv__embed--livefront'); if (!e) return null;
+        return head + '<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}.pv__embed--livefront{width:100vw;height:100vh}</style><style>' +
+          S.pick(/lfx|pv__embed--livefront/) + '</style></head><body><div class="pv__embed pv__embed--livefront" aria-hidden="true">' + e.innerHTML + '</div></body></html>'; }
+      if (k === 'carry') { var c = [].filter.call(S.doc.querySelectorAll('iframe.pv__frame'), function (f) { return /^Carry/.test(f.getAttribute('title') || ''); })[0];
+        return c ? c.getAttribute('srcdoc') : null; }
+      if (k === 'ofw') { var o = S.doc.querySelector('figure[data-ofw]'); if (!o) return null;
+        return ofwJs().then(function (js) { if (!js) return null;
+          return head + '<style>' + S.pick(/^(:root|html)\b/) + '\n' + S.pick(/ofw/) + '</style><style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}' +
+            'figure.ofw{margin:0}.ofw>:not(.ofw__stage){display:none!important}.ofw__stage{width:100vw!important;max-width:none!important;margin:0!important}</style></head><body>' +
+            o.outerHTML + '<script>window.PF=window.PF||{};<\/script><script>' + js.replace(/<\/script/gi, '<\\/script') + '<\/script></body></html>'; }); }
+      return null;
+    });
+  }
+  function slotOn(sp, on) { var f = sp.querySelector('iframe'); if (!f || !f.__ok) return; var k = sp.getAttribute('data-k'), at = +sp.getAttribute('data-at') || 0, w = f.contentWindow, d = f.contentDocument;
+    try {
+      if (k === 'lfx') d.getAnimations().forEach(function (x) { if (on) { x.currentTime = at; x.play(); } else x.pause(); });
+      else if (k === 'ecs') { if (on && !f.__init && w.__go) { f.__init = 1; w.__go(2, 2060, []); setTimeout(function () { try { w.__cin('pickA'); } catch (e) {} }, 1000); } }
+      else if (k === 'walk') { if (on && w.__walk && w.__walk.seek) w.__walk.seek(at); w.postMessage({ scale: on ? 'play' : 'pause' }, '*'); }
+    } catch (e) {}
+  }
+  function slotBuild(sp) { if (sp.__b) return; sp.__b = 1; var k = sp.getAttribute('data-k');
+    Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs') return;
+      var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
+      if (k !== 'ecs') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
+      f.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { f.__ok = 1; slotOn(sp, !!sp.__on); }); }); });
+      if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else f.srcdoc = html; sp.appendChild(f); }); }
+  function scenes(host) {
+    if (scenes.on || !window.W05 || !host.querySelector('.lc .idx > li')) return; scenes.on = 1;
+    var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
+    var R = function (e) { return (Element.prototype.__vfRect || Element.prototype.getBoundingClientRect).call(e); };
+    var mk = function (t, c, p) { var e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+    var lis = function () { return [].filter.call(host.querySelectorAll('.lc .idx > li'), function (l) { return !l.hidden && SC[l.dataset.n]; }); };
+    var curN = function () { var l = host.querySelector('.lc .idx > li .ix[aria-current]'); l = l && l.closest('li'); return l && l.dataset.n; };
+    var L = mk('section', '', document.body); L.id = 'pscn'; L.setAttribute('aria-label', 'Project');
+    var stage = mk('div', 'pscn-st', L), hd = mk('div', 'pscn-hd', L);
+    var eye = mk('p', 'pscn-eye', hd), ttl = mk('h2', 'pscn-t', hd), sub = mk('p', 'pscn-s', hd);
+    var nav = mk('nav', 'pscn-nav', L); nav.setAttribute('aria-label', 'Projects');
+    var all = mk('button', 'pscn-all', nav), pv = mk('button', 'pscn-pv', nav), rail = mk('ol', 'pscn-rail', nav), nx = mk('button', 'pscn-nx', nav), cta = mk('a', 'pscn-cta', nav);
+    pv.type = nx.type = all.type = 'button'; pv.setAttribute('aria-label', 'Previous project'); nx.setAttribute('aria-label', 'Next project');
+    pv.innerHTML = '<span aria-hidden="true">&larr;</span>'; nx.innerHTML = '<span aria-hidden="true">&rarr;</span>'; all.textContent = 'All projects';
+    var built = {}, cur = null, G = null;
+    function geo() {
+      var W = innerWidth, Hh = innerHeight, h = host.querySelector('header.hd'), top = h ? R(h).bottom : 80, nb = 92;
+      var u = Math.min(Math.max(W / 1920, Hh / 1080), (Hh - top - 16 - nb) / 755);
+      var ox = Math.max(W - 1920 * u, Math.min((W - 1920 * u) / 2, W - 1880 * u - 24));
+      var oy = Math.max(Math.min((Hh - 1080 * u) / 2, Hh - nb - 925 * u), top + 8 - 170 * u);
+      return { u: u, ox: ox, oy: oy, top: top, W: W, H: Hh };
+    }
+    function place(sc) { var g = G, bd = sc.firstChild, m = [];
+      bd.style.cssText = 'left:' + g.ox + 'px;top:' + g.oy + 'px;width:' + 1920 * g.u + 'px;height:' + 1080 * g.u + 'px;background-image:url(assets/vf/pcv3/scn-' + sc.dataset.n + '.jpg' + (VER ? '?v=' + VER : '') + ')';
+      if (g.ox > 0.5) m.push('linear-gradient(to right,transparent,#000 9%)'); if (g.ox + 1920 * g.u < g.W - 0.5) m.push('linear-gradient(to left,transparent,#000 9%)');
+      if (g.oy > 0.5) m.push('linear-gradient(to bottom,transparent,#000 9%)'); if (g.oy + 1080 * g.u < g.H - 0.5) m.push('linear-gradient(to top,transparent,#000 9%)');
+      bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
+      [].forEach.call(bd.children, function (sp) { var q = SC[sc.dataset.n][+sp.getAttribute('data-i')].r, u = g.u;
+        sp.style.left = q[0] * u + 'px'; sp.style.top = q[1] * u + 'px'; sp.style.width = q[2] * u + 'px'; sp.style.height = q[3] * u + 'px';
+        sp.style.setProperty('--s', String(q[2] * u / 1000)); sp.style.borderRadius = SC[sc.dataset.n][+sp.getAttribute('data-i')].rad * u + 'px';
+        if (sp.getAttribute('data-k') === 'img') { sp.style.backgroundSize = 1920 * u + 'px ' + 1080 * u + 'px'; sp.style.backgroundPosition = (-q[0] * u) + 'px ' + (-q[1] * u) + 'px'; } }); }
+    function build(n) { if (built[n]) return built[n];
+      var sc = mk('div', 'pscn-sc', stage); sc.dataset.n = n; var bd = mk('div', 'pscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', SET3[n] || '');
+      SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
+        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
+      if (G) place(sc); return (built[n] = sc); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
+      if (sp.__on && !sp.__b) setTimeout(function () { if (sp.__on) slotBuild(sp); }, 480); /* first build after the scene has settled, never during its move */
+      slotOn(sp, sp.__on); }); });
+    function liveOn(sc) { [].forEach.call(sc.querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } }); }
+    function text(n) { var p = host.querySelector('.pns .pn[data-n="' + n + '"]'); if (!p) return; var g = function (s) { return p.querySelector(s); };
+      var a = g('.pnn'), b = g('.ptag'); eye.textContent = [a && a.textContent.trim(), b && b.textContent.trim()].filter(Boolean).join(' · ');
+      ttl.innerHTML = g('.pt') ? g('.pt').innerHTML : ''; sub.textContent = g('.pf') ? g('.pf').textContent.trim() : '';
+      var c = g('a.pc'); cta.hidden = !c; if (c) { cta.href = c.getAttribute('href'); cta.innerHTML = c.innerHTML; ['target', 'rel', 'download'].forEach(function (k) { if (c.hasAttribute(k)) cta.setAttribute(k, c.getAttribute(k)); else cta.removeAttribute(k); }); cta.__o = c; } }
+    function railSync(n) { var L2 = lis(); rail.innerHTML = '';
+      L2.forEach(function (l, k) { var li = mk('li', '', rail), b = mk('button', '', li), nm = (l.querySelector('.ix') || l).textContent.replace(/\s+/g, ' ').trim().replace(/^\d+\s*/, '');
+        b.type = 'button'; b.textContent = (k < 9 ? '0' : '') + (k + 1); b.setAttribute('aria-label', nm); b.title = nm; if (l.dataset.n === n) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', function () { var x = l.querySelector('.ix'); if (x) x.click(); }); });
+      var i = L2.map(function (l) { return l.dataset.n; }).indexOf(n); pv.disabled = i <= 0; nx.disabled = i < 0 || i >= L2.length - 1; }
+    function show(n) { if (!n || !SC[n] || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur, L2 = lis().map(function (l) { return l.dataset.n; });
+      var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n);
+      [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
+      sc.classList.add('is-on'); liveOn(sc); stage.appendChild(old || sc); if (old) stage.insertBefore(sc, old);
+      /* the neighbours, ahead of time: their backdrops at once; their prototypes once this scene has settled and the page
+         is idle, so a prototype never starts up (a parse that can hold the page for a second) during a move. They are
+         built hidden and stay paused until shown, and are never rebuilt. */
+      var nb = L2.slice(Math.max(0, L2.indexOf(n) - 1), L2.indexOf(n) + 2).filter(function (m) { return m !== n; });
+      nb.forEach(function (m) { var im = new Image(); im.src = 'assets/vf/pcv3/scn-' + m + '.jpg' + (VER ? '?v=' + VER : ''); });
+      clearTimeout(show.pre); show.pre = setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () {
+        if (cur !== sc) return; nb.forEach(function (m) { [].forEach.call(build(m).querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } slotBuild(sp); }); }); }, { timeout: 2000 }); }, 1400);
+      if (!old) return; var done = function () { old.classList.remove('is-on'); old.style.transform = old.style.opacity = ''; sc.style.transform = sc.style.opacity = ''; };
+      if (RM.matches || !sc.animate) { done(); return; }
+      var E = 'cubic-bezier(.2,.7,.2,1)';
+      sc.animate([{ opacity: 0, transform: 'scale(' + (dir > 0 ? 0.955 : 1.045) + ')' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: E });
+      var a = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(' + (dir > 0 ? 1.045 : 0.955) + ')' }], { duration: 320, easing: E, fill: 'forwards' });
+      hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: E });
+      a.onfinish = function () { a.cancel(); done(); }; }
+    function step(d) { var L2 = lis(), i = L2.map(function (l) { return l.dataset.n; }).indexOf(cur && cur.dataset.n), j = i + d; if (i < 0 || j < 0 || j >= L2.length) return; var x = L2[j].querySelector('.ix'); if (x) x.click(); }
+    function active() { return H.getAttribute('data-w05') === 'projects' && H.getAttribute('data-w05-view') !== 'grid' && W05.range() === 'd'; }
+    function sync() { var on = active(), was = H.classList.contains('pscn-on'); H.classList.toggle('pscn-on', on);
+      /* the view switch names what it shows now: Scenes, not the Orbit it replaced (desktop only; the switch exists there) */
+      if (W05.range() === 'd') [].forEach.call(document.querySelectorAll('.w05-seg button[data-v="orbit"]'), function (b) { if (/orbit/i.test(b.textContent)) b.textContent = 'Scenes'; });
+      if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); var h = hd.style; h.left = Math.max(40, G.ox + 96 * G.u) + 'px'; h.top = Math.max(G.top + 20, G.oy + 96 * G.u) + 'px';
+        h.width = Math.max(320, Math.min(G.ox + 1100 * G.u - Math.max(40, G.ox + 96 * G.u) - 48, 760)) + 'px'; L.style.setProperty('--u', String(G.u));
+        show(curN() || (lis()[0] && lis()[0].dataset.n));
+        if (!was && !RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } }
+    pv.addEventListener('click', function () { step(-1); }); nx.addEventListener('click', function () { step(1); });
+    all.addEventListener('click', function () { var b = document.querySelector('.w05-ptitle .w05-seg button[data-v="grid"]'); if (b) b.click(); });
+    cta.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !cta.__o) return; e.preventDefault(); cta.__o.click(); });
+    L.addEventListener('wheel', function (e) { e.stopPropagation(); if (!e.ctrlKey) e.preventDefault(); }, { passive: false });
+    document.addEventListener('keydown', function (e) { if (!active() || e.altKey || e.ctrlKey || e.metaKey) return; var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(t.tagName))) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (t && t.closest && t.closest('.pscn-rail, [role="radiogroup"]')) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+    var tx = null; stage.addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    stage.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx[0], dy = t.clientY - tx[1]; tx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); });
+    new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ['data-w05', 'data-w05-view'] });
+    new MutationObserver(function () { if (active()) show(curN()); }).observe(host.querySelector('.lc .idx'), { subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
+    addEventListener('resize', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 80); });
+    sync();
   }
   function pcv(host) {
     [].forEach.call(host.querySelectorAll('img'), function (im) { var f = (im.getAttribute('src') || '').split('?')[0].split('/').pop(); if (POSTER[f]) im.src = POSTER[f]; });
@@ -1335,7 +1513,7 @@
     Promise.all(jobs).then(function (docs) {
       if (R.k === 'landing') scene3(docs[0]);
       cur = VFDC.mount(docs[0], main);
-      pcv(cur.el); twin(cur.el); mobileHead(cur.el, docs[1]); deskHead(cur.el); homeNav(cur.el); caseTitle(cur.el);
+      pcv(cur.el); twin(cur.el); if (R.k === 'landing') scenes(cur.el); mobileHead(cur.el, docs[1]); deskHead(cur.el); homeNav(cur.el); caseTitle(cur.el);
       var w05 = w05on(); if (w05) window.W05.mount(cur, { RG: RG, projects: window.W05.isProjects(), ver: VER });
       if (R.k === 'case' && window.W05) window.W05.caseNav(cur);
       backCtl(cur.el); if (RG === 'm' || MOB) menuHome(cur.el);
