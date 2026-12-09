@@ -100,3 +100,11 @@ Rollback: `git revert 6c843bf` (or tag `rollback/pre-pcv3` for everything PCV v3
 - Kenji (responsive), evidence: no overflow at any width tested.
 - Felix (QA), evidence: zero errors on the current build, desktop and phone, local and production.
 - Paul (system), opinion: 05 and 08 now differ from the six city-plinth arts on desktop; consistent once those move too (on hold by brief).
+
+## Deploy 3 · 2026-12-08 · 0ec29f0 · SBL as the exact Set 3 frame
+
+Rollback: `git revert 0ec29f0` (returns deploy 2's live PNC slot).
+
+Owner: "the sbl lending scene doesnt need the animation, just use the exact visual from Set 3 · Scenes labelled with the real artifacts". SBL (08) is now Figma 924:2515, 'Scene+ · Securities-Based Lending' (1920 × 1080, title, banker console and collateral-account captures with their labels and leaders), as one still image, `assets/vf/pcv3/set3-08.jpg`, in a 16:9 box in the Orbit, the phone accordion and the Grid card. The PNC prototype slot and the NAT[4] runtime patch are removed. `card-08.jpg` (deploy 2) is no longer referenced but is kept.
+
+Measured: Orbit 1440×900, the image loads at 1920 px, no iframe, `scrollWidth = innerWidth`, zero errors (local and production). Phone 375×667, the figure is 327×184 (16:9), with the title below it at 352–443. Specimen is unchanged. Emulation only.
