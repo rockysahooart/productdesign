@@ -463,7 +463,7 @@
       var n = r.dataset.n, pt = root.querySelector('.pns .pn[data-n="' + n + '"] .pt'), f = r.querySelector('.f'), c = r.querySelector('.cta');
       var cap0 = r.querySelector(':scope > span > span.c.g'), tag = cap0 ? cap0.textContent : '';
       var im = root.querySelector('.stage .orbs .orb[data-n="' + n + '"] img') || root.querySelector('.stage .art[data-n="' + n + '"] img');
-      var a3 = root.querySelector('.stage .art.pcv3-art[data-n="' + n + '"]'); if (a3) im = { getAttribute: function () { return a3.getAttribute('data-card') || 'assets/vf/pcv3/card-' + n + '.jpg'; } }; /* PCV v3: the same scene as the Orbit (app.js scene3) */
+      var a3 = root.querySelector('.stage .art.pcv3-art[data-n="' + n + '"], .stage .art[data-card][data-n="' + n + '"]'); if (a3) im = { getAttribute: function () { return a3.getAttribute('data-card') || 'assets/vf/pcv3/card-' + n + '.jpg'; } }; /* PCV v3: the same scene as the Orbit (app.js scene3); since the wheel (2026-12-08) every card is its Set 3 frame (data-card) while the Orbit shows the live PCVs */
       var li = el('li', '', ul), a = el('a', 'w05-card', li);
       a.href = r.getAttribute('href'); ['target', 'rel', 'download'].forEach(function (k) { if (r.hasAttribute(k)) a.setAttribute(k, r.getAttribute(k)); });
       var v = el('span', 'w05-cv', a);
@@ -626,31 +626,129 @@
   function wheelR(k) { var R = 353, lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns');
     if (lc && pn && rect(pn).width) { var room = Math.min(rect(pn).left - innerWidth / 2, innerWidth / 2 - rect(lc).right) - 54; if (room > 40) R = Math.min(R, room / k); }
     return R; }
-  /* the featured artifact stands on the base: the board's own .art (its live frames are never moved out of the board),
-     placed by four CSS variables - box 360 x 420 px at 1440 (x k / 0.8983), contain, bottom-centre on the base's top face,
+  /* the featured artifact stands at the wheel's front (THE WHEEL; it stood on the base until 2026-12-08): the board's own
+     .art (its live frames are never moved out of the board), placed by four CSS variables - box 360 x 420 px at 1440
+     (x k / 0.8983), contain, bottom-centre on the wheel's front foot (wheelFit),
      its top never above the header + 24 px; the board's per-project sizing is overruled in w05.css */
+  /* the artwork's box on screen (px), shared by placeArt and the wheel's sheets so a sheet lands in exactly its
+     artwork's box: contain in mw x mh. A PCV v3 scene (app.js scene3) is 3:2 or 16:9, not the 360 x 420 portrait box:
+     it takes the column between the index and the information panel (32 px clear of each, at most 1.6x the box width),
+     then the same height cap */
+  function artFit(a, X, mw, mh) {
+    var w0 = a && (parseFloat(a.style.width) || a.offsetWidth), h0 = a && (parseFloat(a.style.height) || a.offsetHeight); if (!w0 || !h0) return [mw, mw];
+    var w = mw;
+    if (a.classList.contains('pcv3-art')) { var lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns');
+      var room = lc && pn && rect(pn).width ? Math.min(rect(pn).left - X.bx, X.bx - rect(lc).right) - 32 : mw / 2; w = Math.max(mw, Math.min(2 * room, mw * 1.6)); }
+    var h = w * h0 / w0; if (h > mh) { h = mh; w = h * w0 / h0; }
+    return [w, h];
+  }
   function placeArt() {
     if (!isD) return; var st = root.querySelector('.stage'); if (!st) return;
     var X = camX(camP()), k = X.k, sr = rect(st), z = st.offsetWidth ? sr.width / st.offsetWidth : 1, hd = root.querySelector('header.hd');
-    var ceil = (hd ? rect(hd).top + 48 * (root.__vfz || 0.5625) / 0.5625 : 48) + 24, mw = 360 / 0.8983 * k, mh = Math.min(420 / 0.8983 * k, X.by + 2 - ceil);
+    var ceil = (hd ? rect(hd).top + 48 * (root.__vfz || 0.5625) / 0.5625 : 48) + 24, mw = 360 / 0.8983 * k, G = wheelFit(st, X, mw), FY = G.fy, mh = Math.min(420 / 0.8983 * k, FY - ceil);
     var put = function (a, dx, dy) {
       var w0 = parseFloat(a.style.width) || a.offsetWidth, h0 = parseFloat(a.style.height) || a.offsetHeight; if (!w0 || !h0) return;
-      var w = mw;
-      /* a PCV v3 scene (app.js scene3) is 3:2, not the 360 x 420 portrait box: it takes the column between the index and
-         the information panel (32 px clear of each, at most 1.6x the box width), then the same height cap */
-      if (a.classList.contains('pcv3-art')) { var lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns');
-        var room = lc && pn && rect(pn).width ? Math.min(rect(pn).left - X.bx, X.bx - rect(lc).right) - 32 : mw / 2; w = Math.max(mw, Math.min(2 * room, mw * 1.6)); }
-      var h = w * h0 / w0; if (h > mh) { h = mh; w = h * w0 / h0; }
+      var b = artFit(a, X, mw, mh), w = b[0], h = b[1];
       a.style.setProperty('--w05-as', (w / (w0 * z)).toFixed(4));
       a.style.setProperty('--w05-al', ((X.bx - sr.left) / z - w0 / 2 + dx).toFixed(1) + 'px');
-      a.style.setProperty('--w05-at', ((X.by + 2 - h / 2 - sr.top) / z - h0 / 2 + dy).toFixed(1) + 'px');
+      a.style.setProperty('--w05-at', ((FY - h / 2 - sr.top) / z - h0 / 2 + dy).toFixed(1) + 'px');
     };
     /* each artwork's box sits in the board with its own offset (its own margins and classes): the shown one is measured
        after placing and corrected, so its foot is exactly on the base (re-run when the selection changes) */
     [].forEach.call(st.querySelectorAll(':scope > .art'), function (a) { put(a, 0, 0);
-      if (!a.hidden) { var r = rect(a); if (r.width) put(a, (X.bx - (r.left + r.width / 2)) / z, (X.by + 2 - r.bottom) / z); } });
+      if (!a.hidden) { var r = rect(a); if (r.width) put(a, (X.bx - (r.left + r.width / 2)) / z, (FY - r.bottom) / z); } });
     if (!st.__w05mo) { st.__w05mo = new MutationObserver(function () { if (mode === 'projects' && !(J && J.running)) placeArt(); });
       st.__w05mo.observe(st, { subtree: false, childList: false, attributes: true, attributeFilter: ['hidden'], attributeOldValue: false }); [].forEach.call(st.querySelectorAll(':scope > .art'), function (a) { st.__w05mo.observe(a, { attributes: true, attributeFilter: ['hidden'] }); }); }
+    wheelLay(st, X, sr, z, mw, mh, ceil, G);
+  }
+  /* ================================================================ THE WHEEL (owner, 2026-12-08 "Isometric Wheel of
+     Standing Project Sheets", its depth update and the active-PCV fidelity addendum; replaces ONE BASE's single
+     artwork on the base). Every listed project is an upright sheet on an invisible wheel lying in the city's ground,
+     drawn through the city's own camera: no perspective, yaw 45deg, elevation asin(KY / KX) = 35.264deg, uprights
+     scaled by KZ (0.8165), so the wheel is an ellipse of 1 : 0.577 and the slots at 45deg run along the streets (30deg
+     on screen). The selected project stands at the wheel's front, stepped forward off the rim (P), facing the viewer;
+     the others stand behind it, radial - each sheet's plane holds the wheel's radius, so its inner edge points at the
+     centre - seen from their readable side (never mirrored), smaller (q), and ordered by depth. Selecting turns the
+     wheel the shortest way round (420 ms + 180 per step, at most 1 s; rAF on one variable, every sheet re-posed from
+     it); the sheet arriving at the front turns to face the viewer and grows to the artwork's own box as it lands.
+     The live PCV is never in the wheel: the board's own .art (its frames, prototypes, controls) stays where placeArt
+     puts it, untransformed, at full resolution and brightness. Its sheet is the capture the Grid and the old
+     neighbours show (no live frame is duplicated or remounted); while the wheel turns, the sheets carry the motion and
+     the .art is held out of view; on landing it fades in over its own sheet in exactly the box its sheet arrived in,
+     and the sheet is then put away. Reduced motion and the pause control: the wheel jumps. */
+  var SE = KY / KX, CE = 0.8165, WH = { el: null, sh: [], th: null, from: 0, to: 0, t0: 0, dur: 0, raf: 0, g: null, n: 0, hold: 0 };
+  function wheelEase(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function wheelList() { return WH.sh.filter(function (s) { return !s.__li.hidden; }); }
+  function wheelBuild(st) {
+    if (WH.el && WH.el.parentNode === st) return;
+    WH.el = el('div', 'w05-wheel'); WH.el.setAttribute('aria-hidden', 'true'); st.insertBefore(WH.el, st.firstChild);
+    WH.sh = [].map.call(root.querySelectorAll('.lc .idx > li'), function (l) {
+      var n = l.getAttribute('data-n'), a = st.querySelector(':scope > .art[data-n="' + n + '"]'),
+        im = st.querySelector('.orbs .orb[data-n="' + n + '"] img') || (a && a.querySelector('img'));
+      /* a PCV v3 scene (05, 08) is its own visual: its sheet is that scene (the Set 3 frame, or the scene's card) */
+      if (a && a.classList.contains('pcv3-art')) { var f3 = a.querySelector('img.pcv3-full'), u3 = f3 ? f3.getAttribute('src') : 'assets/vf/pcv3/card-' + n + '.jpg'; im = { getAttribute: function () { return u3; } }; }
+      var s = el('div', 'w05-sheet', WH.el); s.setAttribute('data-n', n); s.__li = l; s.__a = a;
+      if (im) { var i = el('img', '', s); i.alt = ''; i.decoding = 'async'; i.draggable = false; i.src = im.getAttribute('src'); }
+      s.addEventListener('click', function () { var b = l.querySelector('.ix'); if (b && !b.hasAttribute('aria-current')) b.click(); });
+      return s; });
+    try { new MutationObserver(wheelSel).observe(root.querySelector('.lc .idx'), { subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] }); } catch (e) {}
+  }
+  function wheelCur() { var L = wheelList(), i = -1; L.forEach(function (s, k) { if (s.__li.querySelector('.ix[aria-current]')) i = k; }); return { L: L, i: i }; }
+  /* the geometry (screen px). The wheel lies on the city's own plaza: its centre is square A's centre on the ground
+     (meta A, the point the base stood on), so its ellipse is concentric with the plaza's ring road. The radius fills
+     the room between the index and the information column (24 px clear, a side sheet's half-width included); the
+     front sheet steps forward 0.14 R off the rim, and the front foot - the live artwork's foot - stays 28 px above the
+     pager (the step, then the radius, give way). Sheets shrink below q = 0.44 only if the highest one (one slot from
+     the back; the back one is edge-on) would reach the header's ceiling. */
+  function wheelFit(st, X, mw) {
+    var lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns'), pg = st.querySelector('.pg'), cx = X.bx, gy = X.by + (M.A[1] - M.plinth.top[1]) * X.k, q = 0.44;
+    var room = Math.min(pn && rect(pn).width ? rect(pn).left - cx : 1e4, lc && rect(lc).width ? cx - rect(lc).right : 1e4) - 24;
+    var R = Math.max(0.55 * mw, Math.min(1.15 * mw, room - q * mw / 2)), P = 0.14 * R, fy = gy + (R + P) * SE, lim = pg && rect(pg).height ? rect(pg).top - 28 : 1e4;
+    if (fy > lim) { fy = lim; P = Math.max(0, (fy - gy) / SE - R); if (!P) R = Math.max(0, (fy - gy) / SE); }
+    return { cx: cx, cy: gy, fy: fy, R: R, P: P, q: q };
+  }
+  function wheelLay(st, X, sr, z, mw, mh, ceil, G) {
+    wheelBuild(st);
+    var hmax = 0;
+    WH.sh.forEach(function (s) { var b = artFit(s.__a, X, mw, mh); s.__w = b[0]; s.__h = b[1]; if (!s.__li.hidden) hmax = Math.max(hmax, b[1]); });
+    var L = wheelList(), n = Math.max(1, L.length), step = 360 / n;
+    var q = Math.max(0.25, Math.min(G.q, (G.cy - G.R * Math.cos(step * Math.PI / 180) * SE - ceil) / ((hmax || 1) * CE)));
+    WH.g = { cx: G.cx, cy: G.cy, R: G.R, P: G.P, q: q, z: z, sl: sr.left, st: sr.top, step: step };
+    if (WH.th === null || L.length !== WH.n) { var c = wheelCur(); WH.th = WH.to = Math.max(0, c.i); WH.n = L.length; }
+    wheelDraw();
+  }
+  function wheelDraw() {
+    var g = WH.g; if (!g || !WH.el) return; var L = wheelList(), n = L.length; if (!n) return;
+    WH.sh.forEach(function (s) { s.style.display = s.__li.hidden ? 'none' : ''; });
+    L.forEach(function (s, k) {
+      var f = ((k - WH.th) * g.step) % 360; if (f > 180) f -= 360; if (f <= -180) f += 360;
+      var p = f * Math.PI / 180, sn = Math.sin(p), cs = Math.cos(p), c = Math.max(0, 1 - Math.abs(f) / g.step), e = c * c * (3 - 2 * c);
+      var sg = sn >= 0 ? 1 : -1, al = Math.atan2(sg * cs, sg * sn) * (1 - e), q = g.q + (1 - g.q) * e, dv = CE + (1 - CE) * e;
+      var bx = g.cx + g.R * sn, by = g.cy + (g.R * cs + g.P * e) * SE, w = s.__w / g.z, h = s.__h / g.z;
+      s.style.width = w.toFixed(1) + 'px'; s.style.height = h.toFixed(1) + 'px'; s.style.left = (-w / 2).toFixed(1) + 'px'; s.style.top = (-h).toFixed(1) + 'px';
+      s.style.transform = 'translate(' + ((bx - g.sl) / g.z).toFixed(2) + 'px,' + ((by - g.st) / g.z).toFixed(2) + 'px) matrix(' +
+        [q * Math.cos(al), q * Math.sin(al) * SE, 0, q * dv, 0, 0].map(function (v) { return v.toFixed(5); }).join(',') + ')';
+      s.style.zIndex = String(Math.round(2000 + g.R * cs + g.P * e));
+      s.classList.toggle('w05-front', Math.abs(f) < 0.5);
+    });
+  }
+  function wheelSel() {
+    var c = wheelCur(), st = WH.el && WH.el.parentNode; if (c.i < 0 || !WH.g || !st) return;
+    if (c.L.length !== WH.n || WH.th === null || RM || mode !== 'projects' || H5().classList.contains('vf-still')) {
+      if (WH.raf) cancelAnimationFrame(WH.raf); WH.raf = 0; WH.n = c.L.length; WH.th = WH.to = c.i; st.classList.remove('w05-turning'); wheelDraw(); return; }
+    var n = WH.n, d = c.i - WH.th; d -= n * Math.round(d / n); /* the shortest way round */
+    if (Math.abs(d) < 1e-3) return;
+    WH.from = WH.th; WH.to = WH.th + d; WH.t0 = performance.now(); WH.dur = Math.min(1000, 420 + 180 * Math.abs(d));
+    clearTimeout(WH.hold); WH.el.classList.remove('w05-landing'); st.classList.add('w05-turning');
+    if (!WH.raf) WH.raf = requestAnimationFrame(wheelTick);
+  }
+  function wheelTick(now) {
+    var t = Math.min(1, (now - WH.t0) / WH.dur); WH.th = WH.from + (WH.to - WH.from) * wheelEase(t); wheelDraw();
+    if (t < 1) { WH.raf = requestAnimationFrame(wheelTick); return; }
+    WH.raf = 0; WH.th = WH.to = ((Math.round(WH.to) % WH.n) + WH.n) % WH.n; wheelDraw();
+    /* landing: the live artwork fades in (w05-art, 200 ms) over its sheet, which is put away after it */
+    WH.el.classList.add('w05-landing'); WH.el.parentNode.classList.remove('w05-turning');
+    WH.hold = setTimeout(function () { WH.el.classList.remove('w05-landing'); }, 240);
   }
   function heroList() { return [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean); }
   function uiList() { return [].slice.call(root.querySelectorAll('.pns, .lc, .w05-ptitle, header.hd nav > a, header.hd .w05-book')).concat([].slice.call(document.querySelectorAll('.w05-intro'))); }
@@ -672,7 +770,9 @@
     o(plinth, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700);
     /* the ring, its markers and VFINAL's own rings resolve away as the wheel lands (700-1000): the base crossfades to its
        ring-free twin, the sculpture's rings fade; the rest is the finished Projects view */
-    if (pcore) { o(pcore, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700); o(pcore, [{ opacity: 0 }, { opacity: 0.8 }], 700, 300, 'linear'); o(plinth, [{ opacity: 0.8 }, { opacity: 0 }], 700, 300, 'linear'); }
+    /* NO BASE ON PROJECTS (owner, 2026-12-08 wheel brief: "No plinth. No central pedestal."): the base fades out as the
+       wheel lands and its ring-free twin is no longer shown (it rose to 0.8); the Landing's base is unchanged */
+    if (pcore) { o(pcore, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700); o(plinth, [{ opacity: 0.8 }, { opacity: 0 }], 700, 300, 'linear'); }
     if (jg) {
       var os = (2 * R / 470).toFixed(3);
       o(jg, [{ transform: 'scale(0.4) rotateX(-14deg)' }, { transform: 'scale(0.4) rotateX(-35.264deg)' }], 150, 850);
@@ -684,7 +784,7 @@
       slabs.forEach(function (s, i) { var a = (90 + i * 360 / n) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), rot = -(i * 360 / n);
         o(s, [{ transform: m0[i], opacity: 1, offset: 0 },
               { transform: 'translate3d(' + (R * 0.45 * ca).toFixed(1) + 'px,' + (-40 - i * 6) + 'px,' + (R * 0.45 * sa).toFixed(1) + 'px) rotateY(' + (rot * 0.5).toFixed(1) + 'deg) rotateX(90deg) scale(0.62)', opacity: 1, offset: 0.42 },
-              { transform: 'translate3d(' + (R * ca).toFixed(1) + 'px,150px,' + (R * sa).toFixed(1) + 'px) rotateY(' + rot.toFixed(1) + 'deg) rotateX(90deg) scale(0.45)', opacity: 0.7, offset: 1 }], 150, 850); });
+              { transform: 'translate3d(' + (R * ca).toFixed(1) + 'px,150px,' + (R * sa).toFixed(1) + 'px) rotateY(' + rot.toFixed(1) + 'deg) rotateX(90deg) scale(0.45)', opacity: 0, offset: 1 }], 150, 850); }); /* they settled flat on the ring at 0.7 until the wheel of standing sheets (2026-12-08) took its place: now they fade as they reach it */
     }
     heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 250, 'ease-in'); });
     if (hd && Math.abs(hdy) > 0.5) o(hd, [{ translate: '0 ' + hdy.toFixed(1) + 'px' }, { translate: '0 0' }], 900, 250, EO);

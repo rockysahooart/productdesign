@@ -1058,11 +1058,13 @@
            in a slot of the 949:345 scene.
      Glass, plinth and brackets stay for the board's layout code but are not drawn (the scene has its own floor).
      THE DESKTOP ORBIT, ALL EIGHT (owner, 2026-12-08: "i also dont see the rest of the projects updated on the orbit" -
-     "Swap all eight now"). On the desktop board every project's visual is its exact Set 3 frame (Figma section 924:2,
-     'Scene+ · <project>', 1920 x 1080) as one still image, as 08 above. That replaced the city-plinth artworks and, for
-     Craigslist, Carry, Cryptography, OptiFlow and Scale, their live prototypes in the Orbit (the case studies keep
-     theirs). The phone and tablet accordion is not the Orbit and keeps its own versions (05 and 08 as above, the other
-     six the deploy 1 scenes round their artwork). */
+     "Swap all eight now") made every desktop Orbit visual its Set 3 frame as one still image (b997aa5). LIVE PCVs IN
+     THE WHEEL (owner, 2026-12-08, the Orbit wheel brief and its fidelity addendum: the active project is its live
+     prototype, never a still; asked which wins, the owner chose "Live PCVs", Set 3 kept on phones, tablets and the
+     Grid): the Orbit is back to the visuals above - Craigslist, Carry, Cryptography, OptiFlow and Scale live, 05 and 08
+     their scenes - and the Set 3 frames stay the Grid cards (data-card on each Orbit .art, read by w05.js buildGrid).
+     The phone and tablet accordion is not the Orbit and keeps its own versions (05 and 08 as above, the other six the
+     deploy 1 scenes round their artwork). */
   var SET3 = { '01': 'Used-Car Discovery on Craigslist, labelled: Home, search near you; Cars and trucks within 25 miles',
     '02': 'Carry, labelled: Your recording, upload it after the visit; After, each question matched to the moment',
     '03': 'Cryptography Explained, labelled: Mix, choose your private colour; Three people, one Wi-Fi',
@@ -1076,9 +1078,8 @@
   function scene3(doc) {
     if (!doc || !doc.querySelector) return;
     var jobs = [];
-    Object.keys(SET3).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"]', n,
-      { src: 'assets/vf/pcv3/set3-' + n + '.jpg', ar: 16 / 9, alt: SET3[n] }]); });
-    Object.keys(SCENE3).forEach(function (n) { jobs.push(['.arts > .art[data-n="' + n + '"]', n, SCENE3[n]]); });
+    Object.keys(SET3).forEach(function (n) { [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"]'), function (a) { a.setAttribute('data-card', 'assets/vf/pcv3/set3-' + n + '.jpg'); }); });
+    Object.keys(SCENE3).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"], .arts > .art[data-n="' + n + '"]', n, SCENE3[n]]); });
     jobs.forEach(function (j) { var n = j[1];
       [].forEach.call(doc.querySelectorAll(j[0]), function (a) {
         var H = parseFloat(a.style.height), W0 = parseFloat(a.style.width); if (!H || !W0) return;
@@ -1094,7 +1095,7 @@
         var al = parseFloat(a.style.left); if (!isNaN(al)) a.style.left = px(al - (W - W0) / 2);
         if (a.hasAttribute('data-w')) a.setAttribute('data-w', String(Math.round(W)));
         if (r.src) { var fr = doc.createElement('img'); fr.className = 'pcv3-bg pcv3-full'; fr.src = r.src; fr.alt = r.alt; fr.width = 1920; fr.height = 1080;
-          fr.decoding = 'async'; a.setAttribute('data-card', r.src); a.appendChild(fr); return; }
+          fr.decoding = 'async'; if (!a.hasAttribute('data-card')) a.setAttribute('data-card', r.src); a.appendChild(fr); return; }
         var bg = doc.createElement('span'); bg.className = 'pcv3-bg'; bg.setAttribute('aria-hidden', 'true');
         bg.style.backgroundImage = 'url(assets/vf/pcv3/scene-' + n + '.jpg)'; a.appendChild(bg);
         var sl = doc.createElement('span'); sl.className = 'pcv3-slot';

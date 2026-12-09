@@ -561,6 +561,19 @@ html[data-w05][data-w05-d] #vf .root header.hd { transition: none !important; }
 /* phones and tablets: the artwork at full brightness too (owner, 2026-12-02; the 65% filter of 2026-12-01 is retired) */
 
 
+/* THE WHEEL (owner, 2026-12-08; w05.js THE WHEEL). The sheets stand behind the live artwork in the stage, posed by
+   w05.js (translate + one 2D matrix each: the city's camera has no perspective, so a standing sheet is exactly an
+   affine map - no 3D context, no rasterised surface). Each sheet's image is the project's capture at its own
+   brightness: no filter, opacity or overlay. While the wheel turns, the live .art is out of view (its sheet carries it);
+   on landing it fades in again (w05-art restarts) and its own sheet is put away once that fade is done. */
+html[data-w05-d] #vf .root .stage > .w05-wheel { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; pointer-events: none; }
+html[data-w05-d] #vf .root .stage > .w05-wheel > .w05-sheet { position: absolute; transform-origin: 50% 100%; pointer-events: none; }
+html[data-w05-d] #vf .root .stage > .w05-wheel > .w05-sheet > img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: auto; cursor: pointer; }
+html[data-w05-d] #vf .root .stage.w05-turning > .w05-wheel > .w05-sheet { will-change: transform; }
+html[data-w05-d] #vf .root .stage.w05-turning > .art { visibility: hidden !important; animation: none !important; }
+html[data-w05-d] #vf .root .stage:not(.w05-turning) > .w05-wheel:not(.w05-landing) > .w05-sheet.w05-front { visibility: hidden; }
+html:not([data-w05-d]) #vf .root .stage > .w05-wheel { display: none; }
+
 /* ISOMETRIC PCV retired (owner, 2026-12-02 correction "VFINAL Isometric Alignment Only"): no PCV is turned, skewed or
    transformed anywhere; every PCV keeps its original front-facing orientation. The isometric alignment belongs to the
    VFINAL sheets on the Landing stage only (see the VFINAL block). Replaced c93a8d0's matrix(.866,.5,0,1,0,0) on the
