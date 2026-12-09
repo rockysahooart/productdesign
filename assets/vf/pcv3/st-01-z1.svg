@@ -23,7 +23,10 @@
 <path id="Vector_21" d="M944.598 979.299L945.298 980.399L946.498 976.799L949.698 980.299L951.498 977.399L952.698 978.299L954.098 975.999L958.798 977.999L959.098 976.699L961.298 976.899L963.998 976.099L965.798 974.199L966.398 972.499L966.598 973.499L966.698 972.499L966.198 969.499L964.498 966.099L961.298 962.999L957.398 961.299L952.998 961.199L949.398 962.599L946.298 965.199L943.798 969.799L943.398 975.099L944.598 979.299Z" fill="url(#paint32_radial_912_2)" stroke-width="0.4" stroke-linejoin="round" stroke="url(#paint33_radial_912_2)"/>
 <path id="Vector_22" d="M960.899 975.5L963.699 974.4L965.399 972.9L966.099 971L965.399 969L963.899 968.1L961.899 968L959.799 968.7L957.299 970.5L956.699 972.4L957.399 974.4L958.899 975.4L960.899 975.5Z" fill="url(#paint34_radial_912_2)" stroke-width="0.4" stroke-linejoin="round" stroke="url(#paint35_radial_912_2)"/>
 <path id="Vector_23" d="M946.599 979.8L947.799 980L948.999 979.1L949.199 976.6L947.899 975.5L946.699 975.8L945.699 977.4L946.599 979.8Z" fill="url(#paint36_radial_912_2)" stroke-width="0.4" stroke-linejoin="round" stroke="url(#paint37_radial_912_2)"/>
-<rect id="title scrim (scene only)" width="2880" height="885" fill="url(#paint38_linear_912_2)"/>
+<g id="title scrim (scene only)">
+<rect width="2880" height="1620" fill="url(#paint38_linear_912_2)"/>
+<rect width="2880" height="460" fill="url(#paint38_linear_912_2_band)"/>
+</g>
 </g>
 <defs>
 <linearGradient id="paint0_linear_912_2" x1="948.499" y1="1047.3" x2="960.099" y2="1046.9" gradientUnits="userSpaceOnUse">
@@ -216,10 +219,16 @@
 <stop offset="0.55" stop-color="#A97D60"/>
 <stop offset="1" stop-color="#795C50"/>
 </radialGradient>
-<linearGradient id="paint38_linear_912_2" x1="1440" y1="0" x2="1440" y2="885" gradientUnits="userSpaceOnUse">
-<stop stop-color="#15120F" stop-opacity="0.97"/>
-<stop offset="0.341772" stop-color="#15120F" stop-opacity="0.97"/>
-<stop offset="0.749873" stop-color="#15120F" stop-opacity="0.95"/>
+<radialGradient id="paint38_linear_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 400) scale(1300 520)">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.95"/>
+<stop offset="0.5" stop-color="#15120F" stop-opacity="0.9"/>
+<stop offset="0.75" stop-color="#15120F" stop-opacity="0.5"/>
+<stop offset="0.9" stop-color="#15120F" stop-opacity="0.15"/>
+<stop offset="1" stop-color="#15120F" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint38_linear_912_2_band" x1="0" y1="0" x2="0" y2="460" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.82"/>
+<stop offset="0.55" stop-color="#15120F" stop-opacity="0.7"/>
 <stop offset="1" stop-color="#15120F" stop-opacity="0"/>
 </linearGradient>
 </defs>

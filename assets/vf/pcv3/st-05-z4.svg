@@ -126,7 +126,10 @@
 <circle id="Ellipse_5" cx="1110.21" cy="1004.8" r="2.52" fill="#9AA6B0"/>
 <ellipse id="light" cx="1061.22" cy="1051" rx="112" ry="89.6" fill="url(#paint17_radial_912_2)"/>
 <rect id="ambient shade (scene only)" width="2880" height="1620" fill="url(#paint18_radial_912_2)"/>
-<rect id="title scrim (scene only)" width="2880" height="638" fill="url(#paint19_linear_912_2)"/>
+<g id="title scrim (scene only)">
+<rect width="2880" height="1620" fill="url(#paint19_linear_912_2)"/>
+<rect width="2880" height="380" fill="url(#paint19_linear_912_2_band)"/>
+</g>
 </g>
 <defs>
 <linearGradient id="paint0_linear_912_2" x1="1080.62" y1="974" x2="1080.62" y2="1167.2" gradientUnits="userSpaceOnUse">
@@ -207,10 +210,16 @@
 <stop offset="0.78" stop-color="#15120F" stop-opacity="0.22"/>
 <stop offset="1" stop-color="#15120F" stop-opacity="0.34"/>
 </radialGradient>
-<linearGradient id="paint19_linear_912_2" x1="1440" y1="0" x2="1440" y2="638" gradientUnits="userSpaceOnUse">
-<stop stop-color="#15120F" stop-opacity="0.97"/>
-<stop offset="0.473684" stop-color="#15120F" stop-opacity="0.97"/>
-<stop offset="0.8" stop-color="#15120F" stop-opacity="0.95"/>
+<radialGradient id="paint19_linear_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 330) scale(1300 520)">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.95"/>
+<stop offset="0.5" stop-color="#15120F" stop-opacity="0.9"/>
+<stop offset="0.75" stop-color="#15120F" stop-opacity="0.5"/>
+<stop offset="0.9" stop-color="#15120F" stop-opacity="0.15"/>
+<stop offset="1" stop-color="#15120F" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint19_linear_912_2_band" x1="0" y1="0" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.82"/>
+<stop offset="0.55" stop-color="#15120F" stop-opacity="0.7"/>
 <stop offset="1" stop-color="#15120F" stop-opacity="0"/>
 </linearGradient>
 <clipPath id="clip0_912_2">

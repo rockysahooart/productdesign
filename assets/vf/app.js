@@ -1390,7 +1390,17 @@
        and the building around it (in front, kept clear of the story layers and labels): SBL's wealth-management floor,
        the café past the corner, Carry's clinic corridor, Oncology's specimen lab, Scale's home, OptiFlow's operations
        floor. Only sbl-NN.svg changed; the st-NN-* layers and ST's paint order are the same (checked at each lift).
-       Craigslist (01) and Design System Audit (06) are excluded and unchanged. What sits
+       Craigslist (01) and Design System Audit (06) are excluded and unchanged.
+       LIGHT FROM THE TOP LEFT (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": the scenes
+       were too evenly dark, worst on the right). Measured cause: two flat bands in every bleed frame, the title scrim
+       (full width, 97% to 47% of its height) and the artifact scrim (the right 1300 px at 80-92%), which hid the right of
+       every environment. Now, in Figma and in the files: the artifact scrim is hidden (sbl-NN, st-06-z8, and TexCivic's
+       sbl-11); the title scrim is one radial pool centred behind the words (700, 330 in the 2880x1620 frame; 860, 410 for
+       OptiFlow and 700, 400 for Craigslist, whose words sit lower; 1300 x 520, held near 90% to half its radius, gone at
+       its edge, smaller for Design System Audit so it never reaches the sheets) plus a fade along the top only as deep
+       as the header reaches in that scene (measured 290-415 at 1280-2560 wide), so the links stay readable and the
+       upper right of each building stays lit. The prototypes are untouched; the temporary dim while one is open
+       (pscn-dim) is unchanged. What sits
        on the scene and is not the scene, the screen labels and the two artifacts drawn into it (Securities-Based Lending's
        collateral account, rebuilt as vector from its capture; Oncology Specimen Kit's kit photograph, cut out on its own
        silhouette with its alpha haze and white card removed and a soft cast shadow under it), is a second layer,
