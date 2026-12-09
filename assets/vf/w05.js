@@ -526,6 +526,7 @@
     if (window.ResizeObserver && !galleryPlinths.ro) galleryPlinths.ro = new ResizeObserver(function () { clearTimeout(galleryPlinths.t); galleryPlinths.t = setTimeout(galleryPlinths, 40); });
     [].forEach.call(figs, function (f) {
       var a = f.querySelector('.art'); if (!a) return;
+      if (f.classList.contains('pcv3')) { var p0 = f.querySelector('.w05-cplinth'); if (p0) p0.remove(); f.style.marginBottom = ''; return; } /* a PCV v3 scene has its own floor (app.js gallery) */
       if (galleryPlinths.ro && !a.__w05ro) { a.__w05ro = 1; galleryPlinths.ro.observe(a); }
       var p = f.querySelector('.w05-cplinth') || el('img', 'w05-cplinth', f);
       if (!p.src) { p.alt = ''; p.src = BASE + 'plinth-compact.svg' + (ver ? '?v=' + ver : ''); }

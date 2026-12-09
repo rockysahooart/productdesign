@@ -565,3 +565,13 @@ html[data-w05][data-w05-d] #vf .root header.hd { transition: none !important; }
    transformed anywhere; every PCV keeps its original front-facing orientation. The isometric alignment belongs to the
    VFINAL sheets on the Landing stage only (see the VFINAL block). Replaced c93a8d0's matrix(.866,.5,0,1,0,0) on the
    desktop Orbit PCV. */
+
+/* PCV v3 SCENES (owner, 2026-12-08; app.js gallery, Figma 949:345 'Mobile PCV v3'). Phones and tablets: the 3:2 isometric
+   scene is the figure; the project's own artwork stands in its slot at --pcv-x / --pcv-y, scaled about its top-left
+   corner, front-facing and at full brightness (no filter, overlay or transform beyond the uniform fit). Its own glass
+   and plinth make way for the scene's floor. */
+#vf .vf-gal .vf-fig.pcv3 { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0 0 24px; border-radius: 14px; overflow: hidden;
+  background: #15120F center / cover no-repeat; }
+#vf .root .vf-gal .vf-fig.pcv3 > .art.art { position: absolute !important; left: var(--pcv-x, 0px) !important; top: var(--pcv-y, 0px) !important;
+  margin: 0 !important; translate: none !important; transform-origin: 0 0 !important; }
+#vf .vf-gal .vf-fig.pcv3 > .art > :is(.glass, .gsh, .plinth) { visibility: hidden !important; }

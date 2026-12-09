@@ -295,6 +295,8 @@
      sized by the board's own apply() exactly as when selected, then scaled to one rhythm: the 345px column or 440px
      tall), its title, its subtitle and one CTA named for where it goes. Nothing is rebuilt: the board's elements are
      moved, not copied. Scrolling only; the CTA is the only link; interactive artifacts keep their own input. */
+  var PCV3 = { '08': [492, 90, 540, 540], '01': [513, 48, 519, 624], '03': [521, 48, 511, 624], '02': [548, 48, 484, 624],
+    '05': [660, 48, 372, 624], '10': [735, 48, 297, 624], '06': [492, 110, 540, 500], '04': [492, 90, 540, 540] };
   function gallery(c) {
     var host = c && c.el, comp = c && c.comp; if (!host || !comp || RG !== 'm' || R.k !== 'landing') return;
     var root = host.querySelector('.root'), st = root && root.querySelector('.stage'), sec = st && st.parentNode;
@@ -339,6 +341,7 @@
          board's live-slot loader treats a hidden ancestor as closed, so live PCVs stayed paused in an open row (owner,
          2026-12-02: Cryptography and Scale frozen, Craigslist never mounted). Whether it shows is the row's job now. */
       a.hidden = false;
+      if (PCV3[n]) { fig.classList.add('pcv3'); fig.style.backgroundImage = 'url(assets/vf/pcv3/scene-' + n + '.jpg)'; }
       fig.appendChild(a); inr.appendChild(fig);
       var q = document.createElement('p'); q.className = 'vf-aq'; q.textContent = MTITLE[n] ? MTITLE[n][1] : (h ? h.textContent.trim() : ''); inr.appendChild(q);
       var lead = ld.querySelector('p.lead'); if (lead) inr.appendChild(lead);
@@ -374,9 +377,21 @@
        its top sits 24px into the figure. The text below starts on the column's edge. Refitted when a slot goes live (the
        glass changes shape) and on resize. */
     var PAD = 24;
+    /* PCV v3 SCENES (owner, 2026-12-08; Figma 949:345 'Mobile PCV v3', recomposed from the desktop Set 3 scenes). On
+       phones and tablets each project's display is a 3:2 isometric scene with the project's own artwork standing in it,
+       front-facing, unfiltered and still live: the board's .art (poster, live prototype or SVG) is moved into the scene's
+       slot whole, only scaled to fit, never cropped or restyled. 3:2 replaces the 440px-tall plinth figure so the row,
+       the title and the impact line fit on an iPhone SE screen with the artwork (owner brief: title and subtitle visible
+       without scrolling). The scene carries its own floor, so no Glass Plinth is seated under it (w05.js). Slots are
+       [x, y, w, h] in the 1080 x 720 Figma frame; each matches its artwork's aspect. */
     function fit() { var cs = getComputedStyle(gal), col = gal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       [].forEach.call(gal.querySelectorAll('.vf-ch'), function (ch) { var n = ch.getAttribute('data-n'), a = ch.querySelector('.art'), f = ch.querySelector('.vf-fig'), g = a.querySelector('.glass');
         var w = size[n][0], h = size[n][1], gl = 0, gt = 0, gw = w, gh = h;
+        var r3 = PCV3[n]; if (r3) { var u = col / 1080, k3 = Math.min(r3[2] * u / w, r3[3] * u / h);
+          a.style.setProperty('--vf-k', k3.toFixed(4));
+          a.style.setProperty('--pcv-x', (r3[0] * u + (r3[2] * u - w * k3) / 2).toFixed(1) + 'px');
+          a.style.setProperty('--pcv-y', (r3[1] * u + (r3[3] * u - h * k3) / 2).toFixed(1) + 'px');
+          f.style.height = Math.round(col * 720 / 1080) + 'px'; return; }
         if (g && g.offsetWidth) { gl = g.offsetLeft; gt = g.offsetTop; gw = g.offsetWidth; gh = g.offsetHeight; }
         var k = Math.min(col / gw, 440 / gh);
         a.style.setProperty('--vf-k', k.toFixed(4));
