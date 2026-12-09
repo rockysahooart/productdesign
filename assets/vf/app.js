@@ -1391,6 +1391,11 @@
        the café past the corner, Carry's clinic corridor, Oncology's specimen lab, Scale's home, OptiFlow's operations
        floor. Only sbl-NN.svg changed; the st-NN-* layers and ST's paint order are the same (checked at each lift).
        Craigslist (01) and Design System Audit (06) are excluded and unchanged.
+       TEXCIVIC (owner, 2026-12-09, "a full environmental composition ... not like a partial cutout"): the reading room
+       now stands in an archive hall, the same two groups: behind, the hall's stone floor, two storeys of wall meeting at
+       a corner, tall windows and clerestories, a gallery ledge and seven archive stacks; in front, two long reading
+       tables with banker's lamps and chairs, a card catalogue, a reference desk and a plant. sbl-11 and mill-11 only;
+       the room, its people and ST['11'] are unchanged, and it takes the same top-left pool and header fade (700, 360).
        LIGHT FROM THE TOP LEFT (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": the scenes
        were too evenly dark, worst on the right). Measured cause: two flat bands in every bleed frame, the title scrim
        (full width, 97% to 47% of its height) and the artifact scrim (the right 1300 px at 80-92%), which hid the right of
