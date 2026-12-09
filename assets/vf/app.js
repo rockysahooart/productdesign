@@ -1425,6 +1425,9 @@
        1500x1020), under the title scrim (Figma 1098:4).
        Oncology the same (owner, same day, "same for project 06, fade out the bottom right corner"): the racks of kits fade
        into the corner under the same shade, in its top layer st-05-z4 (Figma 1099:2).
+       ON THE PHONE TOO (owner, same day, "Yes, phones too"): the phone portraits already had their buildings; mfv-02 gets the
+       forearm over the tablet, mfv-03 the three corrected bubble tails, mfv-11 and mfv-05 a corner shade on the visible
+       bottom right of a phone (1520,2760, 700x760). Figma 1100:2-7.
        Oncology the same (owner, same day, "same for project 06, fade out the bottom right corner"): the racks of kits fade
        into the corner under the same shade (Figma 984:3536).
        LIGHT FROM THE TOP LEFT (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": the scenes

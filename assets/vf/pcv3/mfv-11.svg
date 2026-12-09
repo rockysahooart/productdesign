@@ -978,6 +978,7 @@
 <rect id="Light &#194;&#183; broad falloff toward the upper left (phone v3, soft)" width="1800" height="3800" fill="url(#paint169_radial_949_345)"/>
 <rect id="Light &#194;&#183; soft floor falloff under the navigation (phone v3)" y="2900" width="1800" height="900" fill="url(#paint170_linear_949_345)"/>
 </g>
+<rect id="distance shade (phone)" width="1800" height="3800" fill="url(#tcm_distance)"/>
 </g>
 <defs>
 <linearGradient id="paint0_linear_949_345" x1="900" y1="0" x2="900" y2="3800" gradientUnits="userSpaceOnUse">
@@ -1743,5 +1744,13 @@
 <clipPath id="clip0_949_345">
 <rect width="1800" height="3800" fill="white"/>
 </clipPath>
+<radialGradient id="tcm_distance" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1520 2760) scale(700 760)">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.86"/>
+<stop offset="0.3" stop-color="#15120F" stop-opacity="0.72"/>
+<stop offset="0.55" stop-color="#15120F" stop-opacity="0.48"/>
+<stop offset="0.75" stop-color="#15120F" stop-opacity="0.24"/>
+<stop offset="0.9" stop-color="#15120F" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#15120F" stop-opacity="0"/>
+</radialGradient>
 </defs>
 </svg>
