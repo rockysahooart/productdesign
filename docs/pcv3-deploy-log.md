@@ -515,3 +515,13 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - hovering the Landing title adds 0 light layers (it added 3 before).
   - `check.py routes` passes; the first deploy attempt hit a Chrome connection drop (EOFError) and passed on retry. `git diff 7e06a1f -- vf/frame.html` is empty.
 - Not changed: the phone backdrops (`mfv-NN.svg`, deploy 27) keep their own compositions; the new buildings, the forearm and the corner shades are desktop only.
+
+## Deploy 31 — 197bb55 (2026-12-09): the same fixes on the phone
+
+- Owner: "Yes, phones too". The phone portraits (`mfv-NN.svg`, deploy 27) already had their buildings, so only the fixes carry over:
+  - `mfv-02`: Carry's doctor gets the forearm over the tablet.
+  - `mfv-03`: the three bubble tails become the desktop wedges, mapped onto the phone (x0.915254 - 79.32, y0.915254 + 1215.6).
+  - `mfv-11` and `mfv-05`: TexCivic and Oncology get a corner shade on the visible bottom right of a phone (radial at 1520,2760, 700x760, 86% easing to 0).
+  - Figma 1100:2–7 in the Mobile v3 section (1089:2).
+- Connectors and popups stay desktop only; phones show the illustration alone.
+- Verified locally at 320x640, 390x844 and 430x932, and on production at 375x812. No console errors. Rollback: `rollback/pre-phone-fixes`.
