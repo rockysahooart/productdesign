@@ -463,7 +463,7 @@
       var n = r.dataset.n, pt = root.querySelector('.pns .pn[data-n="' + n + '"] .pt'), f = r.querySelector('.f'), c = r.querySelector('.cta');
       var cap0 = r.querySelector(':scope > span > span.c.g'), tag = cap0 ? cap0.textContent : '';
       var im = root.querySelector('.stage .orbs .orb[data-n="' + n + '"] img') || root.querySelector('.stage .art[data-n="' + n + '"] img');
-      if (root.querySelector('.stage .art.pcv3-art[data-n="' + n + '"]')) im = { getAttribute: function () { return 'assets/vf/pcv3/card-' + n + '.jpg'; } }; /* PCV v3: the same scene as the Orbit (app.js scene3) */
+      var a3 = root.querySelector('.stage .art.pcv3-art[data-n="' + n + '"]'); if (a3) im = { getAttribute: function () { return a3.getAttribute('data-card') || 'assets/vf/pcv3/card-' + n + '.jpg'; } }; /* PCV v3: the same scene as the Orbit (app.js scene3) */
       var li = el('li', '', ul), a = el('a', 'w05-card', li);
       a.href = r.getAttribute('href'); ['target', 'rel', 'download'].forEach(function (k) { if (r.hasAttribute(k)) a.setAttribute(k, r.getAttribute(k)); });
       var v = el('span', 'w05-cv', a);

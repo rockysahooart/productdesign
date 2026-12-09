@@ -387,11 +387,11 @@
     function fit() { var cs = getComputedStyle(gal), col = gal.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       [].forEach.call(gal.querySelectorAll('.vf-ch'), function (ch) { var n = ch.getAttribute('data-n'), a = ch.querySelector('.art'), f = ch.querySelector('.vf-fig'), g = a.querySelector('.glass');
         var w = size[n][0], h = size[n][1], gl = 0, gt = 0, gw = w, gh = h;
-        var r3 = a.classList.contains('pcv3-art') ? [0, 0, 1080, 720] : PCV3[n]; if (r3) { /* a scene3 artwork is the whole scene */ var u = col / 1080, k3 = Math.min(r3[2] * u / w, r3[3] * u / h);
+        var ar3 = parseFloat(a.getAttribute('data-ar')) || 1.5, r3 = a.classList.contains('pcv3-art') ? [0, 0, 1080, 1080 / ar3] : PCV3[n]; if (r3) { /* a scene3 artwork is the whole scene */ var u = col / 1080, k3 = Math.min(r3[2] * u / w, r3[3] * u / h);
           a.style.setProperty('--vf-k', k3.toFixed(4));
           a.style.setProperty('--pcv-x', (r3[0] * u + (r3[2] * u - w * k3) / 2).toFixed(1) + 'px');
           a.style.setProperty('--pcv-y', (r3[1] * u + (r3[3] * u - h * k3) / 2).toFixed(1) + 'px');
-          f.style.height = Math.round(col * 720 / 1080) + 'px'; return; }
+          f.style.height = Math.round(col * r3[3] / 1080) + 'px'; return; }
         if (g && g.offsetWidth) { gl = g.offsetLeft; gt = g.offsetTop; gw = g.offsetWidth; gh = g.offsetHeight; }
         var k = Math.min(col / gw, 440 / gh);
         a.style.setProperty('--vf-k', k.toFixed(4));
@@ -1052,20 +1052,19 @@
      Each .art becomes a 3:2 box (its height kept; Figma 949:345 'PCV v3 (Orbit + phones)', 1080 x 720 units): the
      scene backdrop, and in its slot the project's authentic work, front-facing and unfiltered -
        05  the owner's kit photograph (the PCV source above), whole, in a slot of its own aspect;
-       08  the original animated prototype 'PNC: Legacy Flow vs New Flow' (site.html's fourth preview frame, k 4) on its
-           own dark card, with its authored dark-card contrast layer (data-boost "pnc"); it replaces the static console
-           poster. Its document lays itself out for the box it is given and is authored for 1200 x 720 (the Selected Work
-           slot), so the board's unused k 4 size (640 x 1000, the old hero column) is set to that here.
+       08  the exact Set 3 frame, 'Scene+ · Securities-Based Lending' (Figma 924:2515, 1920 x 1080, so a 16:9 box): the
+           banker and client with the two labelled real captures, as one still image. It replaced (owner, 2026-12-08:
+           "doesnt need the animation, just use the exact visual from Set 3") the live PNC prototype that deploy 2 put
+           in a slot of the 949:345 scene.
      Glass, plinth and brackets stay for the board's layout code but are not drawn (the scene has its own floor); the other six projects are untouched. */
-  var SCENE3 = { '05': [593, 48, 439, 624], '08': [432, 312, 600, 360] };
+  var SCENE3 = { '05': [593, 48, 439, 624], '08': { src: 'assets/vf/pcv3/set3-08.jpg', ar: 16 / 9,
+    alt: 'Securities-Based Lending: a banker and a client at the desk, labelled with the banker console, modernized, and a collateral account' } };
   function scene3(doc) {
     if (!doc || !doc.querySelector) return;
-    [].forEach.call(doc.querySelectorAll('script'), function (sc) { var t = sc.textContent;
-      if (t.indexOf('4: [640, 1000]}') > -1) sc.textContent = t.replace('4: [640, 1000]}', '4: [1200, 720]}'); });
     Object.keys(SCENE3).forEach(function (n) {
       [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"], .arts > .art[data-n="' + n + '"]'), function (a) {
         var H = parseFloat(a.style.height), W0 = parseFloat(a.style.width); if (!H || !W0) return;
-        var W = H * 1.5, u = H / 720, r = SCENE3[n], px = function (v) { return v.toFixed(1) + 'px'; };
+        var r = SCENE3[n], W = H * (r.ar || 1.5), u = H / 720, px = function (v) { return v.toFixed(1) + 'px'; };
         var alt = (a.querySelector('img') || {}).alt || '';
         /* the board's own layout code reads the glass, its shadow, the plinth and the brackets: they stay (hidden in
            CSS), re-measured to the new box; only the artwork content is replaced */
@@ -1073,22 +1072,17 @@
         [].forEach.call(a.querySelectorAll(':scope > .glass, :scope > .gsh'), function (g) {
           ['g', 'l', 'c', 'k'].forEach(function (p) { g.style.setProperty('--' + p + 'x', '0px'); g.style.setProperty('--' + p + 'y', '0px');
             g.style.setProperty('--' + p + 'w', px(W)); g.style.setProperty('--' + p + 'h', px(H)); }); g.style.setProperty('--pr', '0px'); });
-        a.classList.add('pcv3-art'); a.style.width = px(W);
+        a.classList.add('pcv3-art'); a.style.width = px(W); a.setAttribute('data-ar', (W / H).toFixed(4));
         var al = parseFloat(a.style.left); if (!isNaN(al)) a.style.left = px(al - (W - W0) / 2);
         if (a.hasAttribute('data-w')) a.setAttribute('data-w', String(Math.round(W)));
+        if (r.src) { var fr = doc.createElement('img'); fr.className = 'pcv3-bg pcv3-full'; fr.src = r.src; fr.alt = r.alt; fr.width = 1920; fr.height = 1080;
+          fr.decoding = 'async'; a.setAttribute('data-card', r.src); a.appendChild(fr); return; }
         var bg = doc.createElement('span'); bg.className = 'pcv3-bg'; bg.setAttribute('aria-hidden', 'true');
         bg.style.backgroundImage = 'url(assets/vf/pcv3/scene-' + n + '.jpg)'; a.appendChild(bg);
         var sl = doc.createElement('span'); sl.className = 'pcv3-slot';
         sl.style.cssText = 'left:' + px(r[0] * u) + ';top:' + px(r[1] * u) + ';width:' + px(r[2] * u) + ';height:' + px(r[3] * u);
-        if (n === '08') {
-          var pf = doc.createElement('span'); pf.className = 'pf-prev'; pf.setAttribute('data-k', '4'); pf.setAttribute('data-boost', 'pnc');
-          pf.setAttribute('data-theme', 'dark'); pf.setAttribute('data-title', 'Securities-based lending: the legacy flow and the new one');
-          pf.style.cssText = 'display:block;position:relative;overflow:hidden;width:100%;height:100%;background:#121212';
-          sl.appendChild(pf);
-        } else {
-          var im = doc.createElement('img'); im.src = PCV[n].src; im.alt = alt; im.width = PCV[n].w; im.height = PCV[n].h; im.decoding = 'async';
-          sl.appendChild(im);
-        }
+        var im = doc.createElement('img'); im.src = PCV[n].src; im.alt = alt; im.width = PCV[n].w; im.height = PCV[n].h; im.decoding = 'async';
+        sl.appendChild(im);
         a.appendChild(sl);
       });
     });

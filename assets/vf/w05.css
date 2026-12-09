@@ -582,3 +582,4 @@ html[data-w05][data-w05-d] #vf .root header.hd { transition: none !important; }
 #vf .art.pcv3-art > .pcv3-slot > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 #vf .art.pcv3-art > .pcv3-slot > .pf-prev { border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
 #vf .art.pcv3-art > :is(.glass, .gsh, .plinth, .k, .x) { visibility: hidden !important; }
+#vf .art.pcv3-art > img.pcv3-full { display: block; width: 100%; height: 100%; object-fit: cover; } /* 08: the Set 3 frame itself, whole */
