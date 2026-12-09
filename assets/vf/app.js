@@ -1056,15 +1056,33 @@
            banker and client with the two labelled real captures, as one still image. It replaced (owner, 2026-12-08:
            "doesnt need the animation, just use the exact visual from Set 3") the live PNC prototype that deploy 2 put
            in a slot of the 949:345 scene.
-     Glass, plinth and brackets stay for the board's layout code but are not drawn (the scene has its own floor); the other six projects are untouched. */
+     Glass, plinth and brackets stay for the board's layout code but are not drawn (the scene has its own floor).
+     THE DESKTOP ORBIT, ALL EIGHT (owner, 2026-12-08: "i also dont see the rest of the projects updated on the orbit" -
+     "Swap all eight now"). On the desktop board every project's visual is its exact Set 3 frame (Figma section 924:2,
+     'Scene+ · <project>', 1920 x 1080) as one still image, as 08 above. That replaced the city-plinth artworks and, for
+     Craigslist, Carry, Cryptography, OptiFlow and Scale, their live prototypes in the Orbit (the case studies keep
+     theirs). The phone and tablet accordion is not the Orbit and keeps its own versions (05 and 08 as above, the other
+     six the deploy 1 scenes round their artwork). */
+  var SET3 = { '01': 'Used-Car Discovery on Craigslist, labelled: Home, search near you; Cars and trucks within 25 miles',
+    '02': 'Carry, labelled: Your recording, upload it after the visit; After, each question matched to the moment',
+    '03': 'Cryptography Explained, labelled: Mix, choose your private colour; Three people, one Wi-Fi',
+    '04': 'OptiFlow, labelled: Tagging review, step five; A reason, picked from a fixed list',
+    '05': 'Oncology Specimen Kit, labelled: The redesigned kit, lid sheet and foam insert',
+    '06': 'Design System Audit for EHR Systems: the design system as exploded sheets with Figma tools',
+    '08': 'Securities-Based Lending, labelled: The banker console, modernized; Collateral account',
+    '10': 'Scale, labelled: Discover a teacher; Pick a weekly time' };
   var SCENE3 = { '05': [593, 48, 439, 624], '08': { src: 'assets/vf/pcv3/set3-08.jpg', ar: 16 / 9,
     alt: 'Securities-Based Lending: a banker and a client at the desk, labelled with the banker console, modernized, and a collateral account' } };
   function scene3(doc) {
     if (!doc || !doc.querySelector) return;
-    Object.keys(SCENE3).forEach(function (n) {
-      [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"], .arts > .art[data-n="' + n + '"]'), function (a) {
+    var jobs = [];
+    Object.keys(SET3).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"]', n,
+      { src: 'assets/vf/pcv3/set3-' + n + '.jpg', ar: 16 / 9, alt: SET3[n] }]); });
+    Object.keys(SCENE3).forEach(function (n) { jobs.push(['.arts > .art[data-n="' + n + '"]', n, SCENE3[n]]); });
+    jobs.forEach(function (j) { var n = j[1];
+      [].forEach.call(doc.querySelectorAll(j[0]), function (a) {
         var H = parseFloat(a.style.height), W0 = parseFloat(a.style.width); if (!H || !W0) return;
-        var r = SCENE3[n], W = H * (r.ar || 1.5), u = H / 720, px = function (v) { return v.toFixed(1) + 'px'; };
+        var r = j[2], W = H * (r.ar || 1.5), u = H / 720, px = function (v) { return v.toFixed(1) + 'px'; };
         var alt = (a.querySelector('img') || {}).alt || '';
         /* the board's own layout code reads the glass, its shadow, the plinth and the brackets: they stay (hidden in
            CSS), re-measured to the new box; only the artwork content is replaced */
