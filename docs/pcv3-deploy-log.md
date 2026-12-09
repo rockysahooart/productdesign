@@ -263,3 +263,53 @@ Owner briefs: "CRITICAL FIX | Full-Viewport Scene Cropping & Rendering Audit" an
 
 **Known trade-off**
 - On a 375x667 phone, the screen keeps at least 36% of the height. Craigslist's screen then overlaps the shopper's lower half.
+
+## Deploy 10: phones show the illustration only (2a40ae6; 2026-12-09)
+
+Brief: "MAJOR MOBILE DESIGN STEER | Illustration-Only Projects, Interactive Case Studies". Rollback tag: `rollback/pre-mobile-illustration` (19dd589).
+
+**What changed (phones and tablets, below the desktop range)**
+- Each Projects scene now shows only its isometric illustration, its words (index, title, subtitle), the header and the bar (Previous/Next, progress marks, the CTA).
+- The screens, captures, the screen switch and the live frames are removed from the phone code, not hidden. `MSC` now only gives each scene's height. Nothing is mounted, so nothing runs.
+- New backdrops `assets/vf/pcv3/mill-NN.jpg` (1620x4425, the 1080x2950 Figma frames at 1.5x) come from 949:345, section "Mobile v2 · illustration only" (989:*). The caption labels are left out. The environment is relit darker above (header and words) and below (bar). Design System Audit's sheets are not relit.
+- Layout: the scene crop is centred between the words and the bar and is never cut. The portrait reaches the window's edges where it is tall enough. Where the window is wider than the portrait (tablets), its sides fade softly into the page colour.
+- Fixed: a quick back-and-forth could leave the screen empty, because a scene's exit animation finished after it had come back. Fixed: on a 768x1024 tablet, the page's closing block showed through over the bar.
+- `mbg-NN.jpg` and `mcap-*.jpg` are now unused. They stay in the repository and are not deleted.
+
+**Verified (measured)**
+- At 375x667, 390x844, 412x915, 430x932 and 768x1024: all eight scenes sit between the words and the bar, nothing is cut sideways, and there is no horizontal overflow.
+- There are 0 iframes under `#mscn`.
+- Text contrast at 390x844, worst pixel under the eyebrow, title and subtitle: 6.8 to 7.1:1.
+- Twenty random rapid Previous/Next taps end on one visible scene, with the counter and marks matching.
+- Case studies at 390px:
+  - Craigslist: its live embed is running (11 animations).
+  - Carry: its `cu-embed` prototypes are present.
+  - OptiFlow: its walkthrough figure is present.
+  - Cryptography Explained and Scale: the CTA opens their live experiences, unchanged.
+- Desktop at 1440x900: the desktop range, the scenes and both live slots for Securities-Based Lending are unchanged.
+- The routes harness passes. `git diff 7e06a1f -- vf/frame.html` is empty.
+- Production: the new `app.js?v=8e16e76f8d` is live, all eight `mill-` images return 200, and there are no console errors.
+
+**Team review (simulated personas: opinions, not scores; only the owner sets scores)**
+- Iris (illustration). *Evidence:*
+  - The illustration fills the phone.
+  - The full rooms are visible.
+  - The labels are gone.
+
+  *Opinion:* The darkened sky and floor read as the scene's own light, not as an overlay. Craigslist's back row is still the busiest area behind the eyebrow.
+- Kenji (mobile). *Evidence:*
+  - The safe box is inside at every tested size.
+  - The bar and CTA stay in view.
+  - Swipe uses 24px edge guards, so it doesn't conflict with the browser's back gesture.
+
+  *Opinion:* On tablets in portrait, the scene could be larger. It is capped at the window's width, so the illustration sits in about the middle third.
+- Ada (accessibility). *Evidence:* contrast is at least 6.8:1; each scene keeps `role="img"` with its description; the slide group has a label; reduced motion skips the slide.
+
+  *Opinion:* Fine as it is.
+- Theo (prototypes). *Evidence:* the case-study prototypes are as listed above, unchanged by this deploy.
+
+  *Opinion:* The overview no longer previews the work, so the CTA carries more weight.
+- Felix (regression). *Evidence:* desktop, Loading, Landing and the routes are unchanged.
+
+  *Opinion:* None.
+- Paul (hiring readiness). *Opinion:* The overview is calmer and faster on phones. Whether the missing product preview costs recruiter attention is the owner's call.
