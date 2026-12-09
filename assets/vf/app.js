@@ -1404,7 +1404,10 @@
        OptiFlow and 700, 400 for Craigslist, whose words sit lower; 1300 x 520, held near 90% to half its radius, gone at
        its edge, smaller for Design System Audit so it never reaches the sheets) plus a fade along the top only as deep
        as the header reaches in that scene (measured 290-415 at 1280-2560 wide), so the links stay readable and the
-       upper right of each building stays lit. The prototypes are untouched; the temporary dim while one is open
+       upper right of each building stays lit. SOFTER (owner, same day: "more subtle, broader, and more atmospheric"): the
+       pool held 90-95% to half its radius then fell to 15% within 40% more, a hard-edged blot; now it is 35% wider and
+       taller and eases from 82% (76, 62, 42, 26, 11, 0 at .2/.4/.6/.75/.88/1), and the header fade is 40% deeper but
+       lighter (62%, 45, 18, 0), so the darkness reads as a vignette rather than an overlay. The prototypes are untouched; the temporary dim while one is open
        (pscn-dim) is unchanged. What sits
        on the scene and is not the scene, the screen labels and the two artifacts drawn into it (Securities-Based Lending's
        collateral account, rebuilt as vector from its capture; Oncology Specimen Kit's kit photograph, cut out on its own

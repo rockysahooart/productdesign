@@ -1199,16 +1199,19 @@
 <stop stop-color="#FFD180" stop-opacity="0.34"/>
 <stop offset="1" stop-color="#FFD180" stop-opacity="0"/>
 </radialGradient>
-<radialGradient id="paint72_radial_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 360) scale(1300 520)">
-<stop stop-color="#15120F" stop-opacity="0.95"/>
-<stop offset="0.5" stop-color="#15120F" stop-opacity="0.9"/>
-<stop offset="0.75" stop-color="#15120F" stop-opacity="0.5"/>
-<stop offset="0.9" stop-color="#15120F" stop-opacity="0.15"/>
+<radialGradient id="paint72_radial_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 360) scale(1755 702)">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.82"/>
+<stop offset="0.2" stop-color="#15120F" stop-opacity="0.76"/>
+<stop offset="0.4" stop-color="#15120F" stop-opacity="0.62"/>
+<stop offset="0.6" stop-color="#15120F" stop-opacity="0.42"/>
+<stop offset="0.75" stop-color="#15120F" stop-opacity="0.26"/>
+<stop offset="0.88" stop-color="#15120F" stop-opacity="0.11"/>
 <stop offset="1" stop-color="#15120F" stop-opacity="0"/>
 </radialGradient>
-<linearGradient id="paint73_linear_912_2" x1="1440" y1="0" x2="1440" y2="435" gradientUnits="userSpaceOnUse">
-<stop stop-color="#15120F" stop-opacity="0.82"/>
-<stop offset="0.55" stop-color="#15120F" stop-opacity="0.7"/>
+<linearGradient id="paint73_linear_912_2" x1="1440" y1="0" x2="1440" y2="609" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.62"/>
+<stop offset="0.35" stop-color="#15120F" stop-opacity="0.45"/>
+<stop offset="0.7" stop-color="#15120F" stop-opacity="0.18"/>
 <stop offset="1" stop-color="#15120F" stop-opacity="0"/>
 </linearGradient>
 <clipPath id="clip0_912_2">

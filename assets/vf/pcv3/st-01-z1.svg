@@ -25,7 +25,7 @@
 <path id="Vector_23" d="M946.599 979.8L947.799 980L948.999 979.1L949.199 976.6L947.899 975.5L946.699 975.8L945.699 977.4L946.599 979.8Z" fill="url(#paint36_radial_912_2)" stroke-width="0.4" stroke-linejoin="round" stroke="url(#paint37_radial_912_2)"/>
 <g id="title scrim (scene only)">
 <rect width="2880" height="1620" fill="url(#paint38_linear_912_2)"/>
-<rect width="2880" height="460" fill="url(#paint38_linear_912_2_band)"/>
+<rect width="2880" height="644" fill="url(#paint38_linear_912_2_band)"/>
 </g>
 </g>
 <defs>
@@ -219,16 +219,19 @@
 <stop offset="0.55" stop-color="#A97D60"/>
 <stop offset="1" stop-color="#795C50"/>
 </radialGradient>
-<radialGradient id="paint38_linear_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 400) scale(1300 520)">
-<stop offset="0" stop-color="#15120F" stop-opacity="0.95"/>
-<stop offset="0.5" stop-color="#15120F" stop-opacity="0.9"/>
-<stop offset="0.75" stop-color="#15120F" stop-opacity="0.5"/>
-<stop offset="0.9" stop-color="#15120F" stop-opacity="0.15"/>
+<radialGradient id="paint38_linear_912_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 400) scale(1755 702)">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.82"/>
+<stop offset="0.2" stop-color="#15120F" stop-opacity="0.76"/>
+<stop offset="0.4" stop-color="#15120F" stop-opacity="0.62"/>
+<stop offset="0.6" stop-color="#15120F" stop-opacity="0.42"/>
+<stop offset="0.75" stop-color="#15120F" stop-opacity="0.26"/>
+<stop offset="0.88" stop-color="#15120F" stop-opacity="0.11"/>
 <stop offset="1" stop-color="#15120F" stop-opacity="0"/>
 </radialGradient>
-<linearGradient id="paint38_linear_912_2_band" x1="0" y1="0" x2="0" y2="460" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#15120F" stop-opacity="0.82"/>
-<stop offset="0.55" stop-color="#15120F" stop-opacity="0.7"/>
+<linearGradient id="paint38_linear_912_2_band" x1="0" y1="0" x2="0" y2="644" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.62"/>
+<stop offset="0.35" stop-color="#15120F" stop-opacity="0.45"/>
+<stop offset="0.7" stop-color="#15120F" stop-opacity="0.18"/>
 <stop offset="1" stop-color="#15120F" stop-opacity="0"/>
 </linearGradient>
 </defs>
