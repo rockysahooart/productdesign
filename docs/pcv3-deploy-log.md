@@ -118,3 +118,102 @@ Owner: "the orbit is only for desktop. i also dont see the rest of the projects 
 Measured: at 1440×900 all eight load at 1920 px, with no Orbit iframes, no overflow and zero errors, locally and in production. 1170×731 and the 2560 Grid were checked by screenshot. At 375×667, Craigslist is still the live scene. Emulation only.
 
 Note: the separate "Orbit as an isometric wheel" session is redesigning the same desktop Orbit on its own branch; merging it will need to reconcile with this.
+
+## Deploy 5 · 2026-12-09 · 19649c0 · Projects on black
+
+Rollback: `git revert 19649c0`. Owner: "on the projects page, eliminate the city background and replace it with black for now". The Projects page draws no city; its ground is black. Landing is unchanged.
+
+## Deploy 6 · 2026-12-09 · 36d54e6 · Craigslist's two Set 3 screens live
+
+Rollback: `git revert 36d54e6`. Owner's correction "Preserve Both Set 3 Screens". The board's Craigslist art runs two instances of the case study's own iPhone prototype (Home at 0 s; Cars & trucks at 1.25 s) in the two Set 3 rects (`twin()`, LIVE2).
+
+## Deploy 7 · 2026-12-09 · 907be98 · desktop: full-viewport scenes replace the Orbit
+
+Rollback: `git revert 907be98`, or tag `rollback/pre-scenes` (= 36d54e6).
+
+Owner steer "Full-Viewport Project Scenes Replace the Persistent Orbit", plus the correction "Preserve Both Set 3 Screens" and the "Title legibility pass". On a desktop (W05.range 'd', ≥1170×731) the settled Projects page shows one project at a time, as its Set 3 frame across the viewport. No wheel, no plinth. Details are in the `scenes()` comment in `assets/vf/app.js`.
+
+- **Backdrops.** `scn-NN.jpg`, exported from Figma clones 967:*/968:*. The title is hidden, and so is the static capture wherever a screen runs live.
+- **Relit title band.** Every environment surface within the band (frame x 80–1040, y 60–350, falloff 190) is darkened toward #0E0C0A, highlights more than shadows (up to 62%). Large planes get a shading gradient. Bubbles, labels, leaders and screens are untouched, and there is no overlay.
+- **Live screens.**
+
+| Project | First screen | Second screen |
+|---|---|---|
+| Craigslist | live | live |
+| Scale | live | live |
+| Carry | live | Set 3 capture: its checked state never applies |
+| Cryptography Explained | live: the owner's encryption-coffee-shop film page, self-hosted unchanged as `assets/vf/ecs/film.html`, identical to deployed bc9b5f7 | Set 3 capture: a paused moment its own Play does not resume |
+| OptiFlow | live: the case-study walkthrough | Set 3 capture: the reason dialog is only passed through |
+
+  Specimen, DSA and SBL are their approved Set 3 frames.
+- **Navigation.** All projects (Grid), previous/next, a numbered rail, arrow keys and horizontal swipe. The wheel no longer changes project over a scene. Transitions run 420 ms; reduced motion swaps instantly.
+- **Case studies.** The View case study pill forwards to the panel's own link, so the case study's Back returns to the same project.
+
+Measured (emulation):
+- Transitions: 334–368 ms, worst frame 18–41 ms, with the pane visible.
+- Fit: no screen crosses the header or the bar, and `scrollWidth = innerWidth`, at 1170×731, 1440×900, 1920×1080, 2560×1080 and 2560×1440.
+- Travel and navigation: Landing → View Projects takes about 0.9 s, then the scene appears. Carry → case study → Back lands on Carry. Grid → Scenes keeps the project. ←/→/↓ step.
+- Below the desktop range: 1024×768 used the accordion at this deploy.
+- Errors and requests: no 4xx and no external requests while cycling all eight scenes.
+- Harness: `tools/check.py routes` passes. The `theme` section still asserts the old forced-light rule, which was replaced by Dark first on 2026-11-21, so it fails on main as well. That is stale, not a regression.
+- Production: verified with three scenes live.
+
+## Deploy 8 · 2026-12-09 · 18db621 · phones: portrait scenes, left to right
+
+Rollback: `git revert 18db621`, or tag `rollback/pre-mscenes` (= 907be98).
+
+Owner addendum "Full-Viewport Mobile Projects with Horizontal Navigation". Below the desktop range the Projects page is one portrait scene at a time, recomposed from Figma 949:345, not the desktop layout shrunk. The accordion is hidden while the scenes are up. Details are in the `mscenes()` comment.
+
+- **Composition.** Top to bottom:
+  1. The project's number and category, its title and its line, on the frame's own dark band. The words never sit on illustration, so legibility comes from the composition and the scene needs no relighting here.
+  2. The scene: the frame's own 'scene' and 'scene fade', exported on #15120F as `mscn-NN.jpg`, from clones 975:*.
+  3. One large screen standing in front of the scene's lower half.
+- **Screens.** Two-screen projects get a switch, labelled with the frame's own labels.
+  - Live: Craigslist and Scale both screens; Carry, Cryptography Explained and OptiFlow the first.
+  - Cryptography runs in its own phone layout, unscaled, and can scroll inside itself.
+  - Everything else is the frame's real capture, exported 3× without its shadow as `mcap-*.jpg` from clones 976:*.
+  - Only the screen in view runs.
+- **Navigation.** Previous / Next, '02 / 08' with eight marks, and arrow keys. A swipe counts only if it:
+  - starts on the scene or the words, never inside a screen or on a button;
+  - starts more than 24 px from either edge, which belongs to the browser's back and forward;
+  - travels 56 px, at least 1.6× more across than down.
+  
+  The incoming scene slides in from its side while the old one recedes (380 ms); reduced motion swaps instantly.
+- **Header and case studies.** The header and menu stay above the scenes. Case-study Back returns to the project (sessionStorage `mscn`).
+
+Measured (emulation):
+- No overflow at 375×667, 390×844, 430×932 or 1024×768. Titles and lines are never clipped.
+- Screen sizes at 390×844: phones 192×416, landscape screens 358 wide. At 375×667, phones are 146–159 wide; the words tighten below 740 px tall.
+- Swipe tests at 375×667: left → next, right → previous. A vertical drag, a start at the edge, a start on a button and a 50 px drag all do nothing.
+- The screen switch shows one screen and sets `aria-pressed`. The menu opens over the scenes.
+- Landing → View Projects → scenes works. Carry → case study → Back lands on Carry. Desktop is unchanged (no `#mscn` is built there).
+- Production: verified at 390×844, all eight stepped, 5 instances built, no 4xx.
+- The Loading animation is untouched (`git diff 7e06a1f -- vf/frame.html` is empty).
+
+**Limits.**
+- Emulation only, no hardware. iOS Safari's toolbar resizing and safe-area insets are untested on a device.
+- OptiFlow and SBL are desktop applications, so their text stays small at phone width. They are shown flat and unfiltered; their case studies carry them at size.
+- 1024×768 tablets get the portrait composition, centred, with the scene at most 760 wide.
+
+**Team review (simulated personas; evidence = measured above, opinion = judgment).**
+
+The question asked was whether the scenes beat the Orbit.
+
+- **Paul** (system), opinion: yes, for the brief's own reason. The work is the first thing seen at a usable size: Craigslist's phones went from about 0.4× to 217×470 at 1440, and the visitor never operates a wheel to reach it. The risk is sameness across eight full-bleed scenes. The Set 3 compositions differ enough to carry it.
+- **Iris** (visual), opinion: the relit title band reads as the room's own shadow, not a scrim. Crypto's bubbles stay bright. On phones the band-then-scene order of 949:345 keeps the titles calm. The scene's hard top edge on phones is the Figma composition's, kept on purpose.
+- **Mara** (motion), opinion and evidence: desktop scenes move in depth (emerge from behind), phones move across (from the side they come from). The two are related but distinct, as briefed. Timings measured above.
+- **Theo** (engineering), evidence: prototypes are read from the site at runtime and never copied or edited. Each builds 480 ms after its scene settles, so no parse lands mid-transition. Hidden instances pause.
+- **Kenji** (responsive and gestures), evidence: the fit and swipe matrix is above. iframes receive their own touches, so a prototype's scroll or tap can't page the project.
+- **Ada** (accessibility), evidence:
+  - Scenes are groups with an 'n of 8' label. The counter is a polite live region.
+  - The screen switch uses `aria-pressed`, and its buttons are named with the full labels.
+  - Every control is at least 44 px except the switch (34 px tall).
+  - Focus rings are visible, and reduced motion is honoured.
+  
+  Opinion: the eight marks are decorative (aria-hidden); the counter carries position.
+- **Felix** (QA), evidence: routes harness passes; no console errors from the scenes (the only errors are the pre-existing dc.js `top0`/`num` ones from earlier loads); no 4xx. Production verified after both deploys.
+- **Recruiter persona**, opinion: titles say what was done in plain words, and View case study is always in the same place.
+- **Hiring manager persona**, opinion: the live prototypes on the first screen prove craft faster than stills did.
+- **Senior UX lead persona**, opinion: the desktop app captures (SBL, OptiFlow) are still small on phones. A tap-to-enlarge would help, but it is new interaction, so it's for the owner to decide.
+
+The Orbit is superseded on desktop by deploy 7, and the phone accordion by deploy 8. Both are still in the code, unreachable while the scenes are up.
