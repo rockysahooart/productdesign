@@ -1366,7 +1366,13 @@
     /* VECTOR AND THE REVEAL (owner, 2026-12-09, "Projects | Vector Fidelity, Character Redesign & Sequenced Reveals").
        Measured cause of the soft scenes: sbl-NN.jpg is a 2880x1620 raster drawn at 2880u px, so above u 1 (any window
        past 1920 wide, every Retina screen, browser zoom) it was enlarged. The environment is now sbl-NN.svg, Figma's own
-       vector export of the same bleed frames (redrawn people, deeper environmental shadows), sharp at any size. What sits
+       vector export of the same bleed frames (redrawn people, deeper environmental shadows), sharp at any size.
+       ENVIRONMENTS (owner, 2026-12-09, "Full Environment Refinement"): for 08, 03, 02, 05, 10 and 04 the room is no longer
+       a diorama in the dark. Each bleed frame gains two editable Figma groups, the floor beyond the room (under its slab)
+       and the building around it (in front, kept clear of the story layers and labels): SBL's wealth-management floor,
+       the café past the corner, Carry's clinic corridor, Oncology's specimen lab, Scale's home, OptiFlow's operations
+       floor. Only sbl-NN.svg changed; the st-NN-* layers and ST's paint order are the same (checked at each lift).
+       Craigslist (01) and Design System Audit (06) are excluded and unchanged. What sits
        on the scene and is not the scene, the screen labels and the two artifacts drawn into it (Securities-Based Lending's
        collateral account, rebuilt as vector from its capture; Oncology Specimen Kit's kit photograph, cut out on its own
        silhouette with its alpha haze and white card removed and a soft cast shadow under it), is a second layer,
@@ -1674,6 +1680,9 @@
        VECTOR (owner, 2026-12-09, "Vector Fidelity, Character Redesign & Sequenced Reveals"): now mill-NN.svg, the same
        frames exported as vector with the redrawn people and the deeper environmental shadows, so the scene is sharp at
        any zoom and on any screen; the 1.5x JPEGs stay in the folder, unused.
+       ENVIRONMENTS (owner, 2026-12-09): the portraits carry scaled copies of the same environment groups as the desktop
+       frames, so the phone shows the room inside its building too. OptiFlow's portrait leaves out the server racks: at
+       768 they sat behind the title.
        Drawn at the window's width; the crop is centred between the words and the bar, never cut (on a window too short
        for it, the whole portrait is scaled down and its sides meet the page colour softly). */
     function lay(sc) { if (!G) return; var n = sc.dataset.n, hd = sc.querySelector('.mscn-hd'), bd = sc.querySelector('.mscn-bd');
