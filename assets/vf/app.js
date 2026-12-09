@@ -788,10 +788,12 @@
   /* EVIDENCE LABELS (owner, 2026-11-24, credibility pass). Every headline figure on a case study says what kind of number
      it is, read from its own "How this is calculated" text: Projected (the case the design makes; not measured), Modelled
      (a calculation over stated assumptions), Estimate (a cost range or amount at risk), From testing (observed in the
-     project's own testing), By design (true of the design by construction). The figures are also set smaller, so a
+     project's own testing), By design (true of the design by construction), Internally reported (measured, from the
+     team's own written reports, not reproduced), Initiative result (measured for a wider program the design was part of;
+     owner's evidence interview, 2026-12-09). The figures are also set smaller, so a
      projection no longer reads as a result. Nothing else about them changes. */
   var EVID = { carry: ['From testing', 'From testing', 'From testing'], optiflow: ['Projected', 'Projected', 'By design'],
-    audit: ['Projected', 'Projected', 'Projected'], specimen: ['Modelled', 'Estimate', 'Estimate', 'Projected', 'Projected'] };
+    audit: ['Projected', 'Projected', 'Projected'], specimen: ['Internally reported', 'Initiative result', 'Projected'] };
   function evidence(host) {
     var E = EVID[route().s.toLowerCase()]; if (!E) return;
     [].forEach.call(host.querySelectorAll('.bim'), function (bim) {
