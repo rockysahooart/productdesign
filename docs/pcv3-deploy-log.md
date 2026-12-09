@@ -375,3 +375,15 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - no visible em dash
   - `git diff 7e06a1f -- vf/frame.html` empty
 - The claim register and open evidence gaps are in the owner's handoff folder, not committed.
+
+## Deploy 19 — 59bf09d (2026-12-09): final credibility pass, the owner's 28 answers
+
+- What changed:
+  - SBL: results reframed as an internal controlled pilot.
+  - OptiFlow: exact metric definitions (cases requiring manual review; documents per reviewer per hour, same window).
+  - Specimen: the labor projection scoped to the tasks the instructions improved (about $7.50–$9.00 a kit, arithmetic only; model not reproduced). Foam insert manufactured but not engineered by him. Team standardized.
+  - Carry: about 11–15 participants, prototype evaluation only.
+  - Craigslist: consistently faster on the timed tasks, no averages quoted.
+  - Audit: findings observed, standards proposed, nothing implemented claimed.
+  - Scale card: "MVP tested with users".
+- Verified on production on 24 page checks (six cases, dark and light, 1440 and 390). Rollback: `rollback/pre-cs-final28`.
