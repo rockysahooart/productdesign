@@ -414,4 +414,4 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
 - Known compromises:
   - At 1440, the Specimen cart, the Scale sofa and the café's front tables sit low, behind the bottom navigation (as the SBL corridor already did).
   - On OptiFlow, a dim desk pod sits behind the title. The title stays legible.
-- Not done: the design-record comments in `assets/vf/app.js` above the scene code (sbl and mill) still describe the backdrops without the environments. The TexCivic work had uncommitted edits to `app.js` in the shared worktree, so the comments wait until that lands.
+- Design-record comments in `assets/vf/app.js` (desktop backdrops and phone portraits) updated in `89ae672` (`rollback/pre-env-comments`) after TexCivic landed.
