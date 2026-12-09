@@ -1315,14 +1315,28 @@
        two drawn artifacts still need a second layer; the other ovl-NN.svg files are now empty and are not requested.
        The kit sits 170 Figma px nearer the lab (x 1730, was 1900), still clear of the room's wall. */
     var OVL = { '08': 1, '05': 1 };
-    function seq(sc, t0) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = [];
-      if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', w = sc.querySelector('.pscn-wire'), W = WIRE[sc.dataset.n], t2 = t0 + 330;
+    /* THE ENTRANCE, IN THREE STAGES (owner, 2026-12-09, "CRITICAL | Implement and Verify the Missing Sequenced Visuals":
+       "I still don't see the intended sequenced visual reveals"). Measured cause: the stages overlapped (on direct entry
+       the room, the leader and the card all started inside 300 ms, so they read as one fade), and on a return to Projects
+       (Home, then Projects; Grid, then Scenes) show() kept the scene it already had and ran nothing, so it arrived whole.
+       Now every activation runs the same three stages, and each starts once the one before it has landed:
+         1. the illustration: 460 ms, a fade with a slight settle (on a change of project the scene's own 420 ms move is
+            this stage);
+         2. the leader, where the project keeps one: drawn out from its anchor in the scene towards the screen, 400 ms
+            from 460 ms;
+         3. the artifact or prototype: a fade with a 12 px rise, 480 ms, from 700 ms (part-way into the leader), or from
+            460 ms where there is no leader.
+       Each layer holds its hidden state from the first frame (fill backwards), so nothing shows early; a newer choice
+       cancels whatever is still running; reduced motion shows every layer at once. Words and navigation are never held. */
+    function seq(sc, enter) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = [];
+      if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', bd = sc.firstChild, w = sc.querySelector('.pscn-wire'), W = WIRE[sc.dataset.n], S1 = 460, t3 = S1;
+      if (enter) sc.__seq.push(bd.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: S1, easing: E }));
       if (w && W) { var xs = []; W.join(' ').replace(/[MLC] ?(\d+) (\d+)|(\d+) (\d+)/g, function (_, a, b, c) { xs.push(+(a || c)); });
         var x0 = Math.min.apply(0, xs) / 28.8, x1 = Math.max.apply(0, xs) / 28.8;
-        sc.__seq.push(w.animate([{ clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 380, delay: t0 + 300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
-        t2 = t0 + 560; }
+        sc.__seq.push(w.animate([{ opacity: 0, clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { opacity: 1, offset: 0.12 }, { opacity: 1, clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 400, delay: S1, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
+        t3 = S1 + 240; }
       [].forEach.call(sc.querySelectorAll('.pscn-ov,.pscn-slot'), function (el) {
-        sc.__seq.push(el.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 440, delay: t2, easing: E, fill: 'backwards' })); }); }
+        sc.__seq.push(el.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: t3, easing: E, fill: 'backwards' })); }); }
     /* THE LEADERS MOVE (owner, 2026-12-09: "Animate the dashed lines and make them way more subtle"). The dashed leaders
        and Cryptography Explained's Wi-Fi signals were drawn into the backdrops; they are now hidden there (Figma 912:2) and
        drawn here over the environment, in its 2880x1620 coordinates, as a thin, quiet dash that drifts from the scene
@@ -1390,7 +1404,7 @@
       var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G) head(n);
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
       sc.classList.add('is-on'); liveOn(sc); stage.appendChild(old || sc); if (old) stage.insertBefore(sc, old);
-      if (old) (old.__seq || []).forEach(function (a) { a.cancel(); }); seq(sc, 0);
+      if (old) (old.__seq || []).forEach(function (a) { a.pause(); }); seq(sc, !old); /* held, not cancelled: a layer still waiting stays hidden while its scene leaves (cancelling showed it at full strength) */
       /* the neighbours, ahead of time: their backdrops at once; their prototypes once this scene has settled and the page
          is idle, so a prototype never starts up (a parse that can hold the page for a second) during a move. They are
          built hidden and stay paused until shown, and are never rebuilt. */
@@ -1398,7 +1412,7 @@
       nb.forEach(function (m) { [OVL[m] ? 'ovl-' : '', 'sbl-'].forEach(function (k) { if (!k) return; var im = new Image(); im.src = 'assets/vf/pcv3/' + k + m + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }); }); /* decoded ahead: a vector backdrop is parsed once, here, not during the move */
       clearTimeout(show.pre); show.pre = setTimeout(function () { (window.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () {
         if (cur !== sc) return; nb.forEach(function (m) { [].forEach.call(build(m).querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } slotBuild(sp); }); }); }, { timeout: 2000 }); }, 1400);
-      if (!old) return; var done = function () { old.classList.remove('is-on'); old.style.transform = old.style.opacity = ''; sc.style.transform = sc.style.opacity = ''; };
+      if (!old) return; var done = function () { if (old !== cur) { (old.__seq || []).forEach(function (a) { a.cancel(); }); old.__seq = []; old.classList.remove('is-on'); } old.style.transform = old.style.opacity = ''; sc.style.transform = sc.style.opacity = ''; };
       if (RM.matches || !sc.animate) { done(); return; }
       var E = 'cubic-bezier(.2,.7,.2,1)';
       sc.animate([{ opacity: 0, transform: 'scale(' + (dir > 0 ? 0.955 : 1.045) + ')' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: E });
@@ -1420,15 +1434,15 @@
       if (travelling()) { var fwd = /^\/projects/.test(location.pathname), t = ++trip;
         if (fwd) { var n0 = curN() || (lis()[0] && lis()[0].dataset.n); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
           if (!was) setTimeout(function () { if (t !== trip || !travelling()) return; H.classList.add('pscn-on'); G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); });
-            show(curN() || (lis()[0] && lis()[0].dataset.n)); if (cur) head(cur.dataset.n);
+            var k0 = cur; show(curN() || (lis()[0] && lis()[0].dataset.n)); if (cur) { head(cur.dataset.n); if (cur === k0) seq(cur, 1); }
             if (!RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, RM.matches ? 0 : 500); }
         else if (was) { if (!RM.matches && L.animate) L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function (e) { if (t === trip) H.classList.remove('pscn-on'); e.target.cancel(); }; else H.classList.remove('pscn-on'); }
         return; }
-      trip++; H.classList.toggle('pscn-on', on);
+      trip++; H.classList.toggle('pscn-on', on); if (!on && cur) (cur.__seq || []).forEach(function (a) { a.cancel(); }); /* leaving: stop it; the return runs it again */
       /* the view switch names what it shows now: Scenes, not the Orbit it replaced (desktop only; the switch exists there) */
       if (W05.range() === 'd') [].forEach.call(document.querySelectorAll('.w05-seg button[data-v="orbit"]'), function (b) { if (/orbit/i.test(b.textContent)) b.textContent = 'Scenes'; });
       if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); if (cur) head(cur.dataset.n);
-        show(curN() || (lis()[0] && lis()[0].dataset.n));
+        var k1 = cur; show(curN() || (lis()[0] && lis()[0].dataset.n)); if (!was && cur && cur === k1) seq(cur, 1);
         if (!was && !RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } }
     pv.addEventListener('click', function () { step(-1); }); nx.addEventListener('click', function () { step(1); });
     all.addEventListener('click', function () { var b = document.querySelector('.w05-ptitle .w05-seg button[data-v="grid"]'); if (b) b.click(); });
