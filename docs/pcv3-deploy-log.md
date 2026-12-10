@@ -557,3 +557,12 @@ Terms (owner, 2026-12-09): a **Project Display Scene (PDS)** is the whole compos
   - The screens already draw their status bar, Dynamic Island and home indicator, so the UI is untouched.
   - Scale's pair is 54 px apart (scene box to 1870), so the rims do not touch.
 - **Not on phones yet:** the phone Projects view (`mscenes`) shows its own portrait scenes and was not changed.
+
+## Deploy 39 (2026-12-09): first-person subtitles, TexCivic lowered, connector pulsing
+
+- **df22af3 · subtitles.** The owner approved the nine first-person subtitles, written for hiring managers in at most 4 sentences from the case studies' own figures.
+  - Eight are in the six VF2-2-Landing boards (`.pf`).
+  - TexCivic's is in app.js (`NINTH.line`).
+  - Carry, the Design System Audit and OptiFlow run 5 to 9 lines at 1440 and on a 390 phone. They fit, but they are the longest.
+- **TexCivic.** Both devices are lowered by 50 (laptop y 188.3, phone 440.3). The connector now ends at 1350,968.
+- **TexCivic connector.** It is brighter (opacity .95, 2 px) and pulses: a 1.6 s opacity swell with a soft gold glow over the usual drift. The change is scoped to `[data-n="11"]`, and reduced motion stops both.
