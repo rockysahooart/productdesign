@@ -578,7 +578,7 @@
         'main.vf-dk-on>.cs-wrap>:not(section.vf-faq){display:none!important}',
         'main.vf-dk-on>.cs-wrap{padding-top:clamp(48px,8vh,96px)}',
         'main.vf-dk-off>.vf-dk{display:none}',
-        '.vf-dk{grid-column:1/-1;position:relative;width:100%;min-width:0;font-family:var(--dk-sans);color:var(--dk-ink)}',
+        'main>.vf-dk{grid-column:1/-1!important;max-width:none!important;margin-left:0!important;margin-right:0!important}.vf-dk{grid-column:1/-1;position:relative;width:100%;min-width:0;font-family:var(--dk-sans);color:var(--dk-ink)}',
         '.vf-dk__back{display:none}main.vf-dk-off .vf-dk-return{display:inline-flex}',
         '.vf-dk-return{display:none;all:unset;cursor:pointer;margin:0 0 32px;padding:10px 16px;border:1px solid var(--dk-rule);border-radius:999px;font:14px var(--dk-sans);color:var(--dk-ink)}',
         '.vf-dk__track{position:relative}',
@@ -589,10 +589,10 @@
         '.vf-dk__rail{position:relative;padding-left:14px}',
         '.vf-dk__bar{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--dk-rule);border-radius:2px}.vf-dk__bar i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--dk-ink);border-radius:2px;transition:height .25s}',
         '.vf-dk__secs{list-style:none;margin:0;padding:0;display:grid;gap:10px}',
-        '.vf-dk__secs a{all:unset;cursor:pointer;display:block;font:13px/1.3 var(--dk-sans);color:var(--dk-muted);transition:color .2s}.vf-dk__secs a:hover{color:var(--dk-ink)}.vf-dk__secs a[aria-current=true]{color:var(--dk-ink)}',
+        '.vf-dk__secs a{all:unset;cursor:pointer;display:block;font:13px/1.3 var(--dk-sans)!important;color:var(--dk-muted);transition:color .2s}.vf-dk__secs a:hover{color:var(--dk-ink)}.vf-dk__secs a[aria-current=true]{color:var(--dk-ink)}',
         '.vf-dk__ticks{display:flex;gap:3px;margin-top:5px}.vf-dk__ticks i{width:6px;height:2px;background:var(--dk-rule)}.vf-dk__ticks i.on{background:var(--dk-ink)}',
         '.vf-dk__tools{display:grid;gap:8px;justify-items:start}',
-        '.vf-dk__tools>*{all:unset;cursor:pointer;font:12px/1.3 var(--dk-sans);color:var(--dk-muted);border-bottom:1px solid var(--dk-rule);padding-bottom:1px}.vf-dk__tools>*:hover{color:var(--dk-ink)}',
+        '.vf-dk__tools>*{all:unset;cursor:pointer;font:12px/1.3 var(--dk-sans)!important;color:var(--dk-muted);border-bottom:1px solid var(--dk-rule);padding-bottom:1px}.vf-dk__tools>*:hover{color:var(--dk-ink)}',
         '.vf-dk a:focus-visible,.vf-dk button:focus-visible,.vf-dk-return:focus-visible{outline:2px solid var(--dk-ink);outline-offset:3px;border-radius:2px}',
         /* the slides: every one the same grid in the same place */
         '.vf-dk__body{grid-column:2;position:relative;min-width:0}',
@@ -603,10 +603,11 @@
         '.vf-dk__sub{margin:0;font:16px/1.5 var(--dk-sans);color:var(--dk-ink);opacity:.86}',
         '.vf-dk__c{margin:0;font:13px/1.5 var(--dk-sans);color:var(--dk-muted);min-height:0;overflow:hidden}.vf-dk__c p{margin:0 0 6px}.vf-dk__c a{color:inherit;text-decoration:underline;text-underline-offset:2px}',
         '.vf-dk__c dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.vf-dk__c dt{color:var(--dk-ink)}.vf-dk__c dd{margin:0}',
-        '.vf-dk__more{all:unset;cursor:pointer;align-self:start;font:12px/1.3 var(--dk-sans);color:var(--dk-ink);border-bottom:1px solid var(--dk-rule);display:none}.vf-dk__s.is-over .vf-dk__more{display:inline-block}',
+        '.vf-dk__more{all:unset;cursor:pointer;align-self:start;font:12px/1.3 var(--dk-sans)!important;color:var(--dk-ink);border-bottom:1px solid var(--dk-rule);display:none}.vf-dk__s.is-over .vf-dk__more{display:inline-block}',
         '.vf-dk__v{grid-area:v;position:relative;overflow:hidden;min-height:0}',
         '.vf-dk__f{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .6s ' + EASE + '}',
         '.vf-dk__f>img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--dk-rule)}',
+        '.vf-dk__v--full{position:fixed!important;inset:0;z-index:2147483000;background:var(--dk-bg);opacity:1!important;pointer-events:auto!important}.vf-dk__x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;padding:8px 14px;border:1px solid var(--dk-rule);border-radius:999px;font:13px var(--dk-sans);color:var(--dk-ink);background:var(--dk-bg)}' +
         '.vf-dk__hl{position:absolute;border:3px solid var(--dk-ink);border-radius:10px;opacity:0;transition:opacity .35s;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.35)}.vf-dk__hl.on{opacity:1}',
         '.vf-dk__k,.vf-dk__h,.vf-dk__t{opacity:0;transition:opacity .4s ' + EASE + '}',
         '.vf-dk__s.is-on .vf-dk__k,.vf-dk__s.is-on .vf-dk__h,.vf-dk__s.is-on .vf-dk__t{opacity:1;pointer-events:auto}',
@@ -624,7 +625,7 @@
         '.vf-dk__s{grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--dk-hh) var(--dk-th) minmax(0,1fr) auto;grid-template-areas:"k" "h" "t" "v" "m";row-gap:10px}',
         '.vf-dk__t{height:var(--dk-th)}.vf-dk__c{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.vf-dk__s .vf-dk__more{display:none}',
         '.vf-dk__mob{grid-area:m;display:flex;gap:14px;align-items:center;justify-content:space-between;opacity:0;pointer-events:none}.vf-dk__s.is-on .vf-dk__mob{opacity:1;pointer-events:auto}',
-        '.vf-dk__mob>*{all:unset;cursor:pointer;font:13px/1.3 var(--dk-sans);color:var(--dk-ink);border-bottom:1px solid var(--dk-rule)}',
+        '.vf-dk__mob>*{all:unset;cursor:pointer;font:13px/1.3 var(--dk-sans)!important;color:var(--dk-ink);border-bottom:1px solid var(--dk-rule)}',
         ':is(.vf-dk__f,.vf-dk__dlg) table.st,:is(.vf-dk__f,.vf-dk__dlg) table.st :is(thead,tbody,tr,th,td){display:block;width:auto;min-width:0}:is(.vf-dk__f,.vf-dk__dlg) table.st tr{padding:10px 0;border-bottom:1px solid var(--dk-rule)}:is(.vf-dk__f,.vf-dk__dlg) table.st :is(th,td){padding:2px 0;border:0;white-space:normal;min-width:0;max-width:none;font-size:13px;line-height:1.4}:is(.vf-dk__f,.vf-dk__dlg) table.st td:first-child{color:var(--dk-muted)}:is(.vf-dk__f,.vf-dk__dlg) table.st thead{display:none}:is(.vf-dk__f,.vf-dk__dlg) table.st td:first-child::before{content:"Before: "}:is(.vf-dk__f,.vf-dk__dlg) table.st td+td::before{content:"After: "}' +
         '.vf-dk__list{font-size:16px;gap:12px}.vf-dk__list li{grid-template-columns:32px 1fr;padding-top:12px}.vf-dk__big{font-size:38px}' +
         '.vf-dk__h{font-size:clamp(22px,5.4vw,34px)}.vf-dk__sub{font-size:15px}.vf-dk__stat b{font-size:64px}}',
@@ -632,7 +633,7 @@
         /* read as a page: the same states, still */
         '.vf-dk--flat .vf-dk__track{height:auto!important}.vf-dk--flat .vf-dk__stage{position:static;height:auto;overflow:visible;display:block;padding-top:24px}',
         '.vf-dk--flat .vf-dk__prog{display:none}.vf-dk--flat .vf-dk__body{position:static}.vf-dk--flat .vf-dk__flatbar{display:flex}',
-        '.vf-dk__flatbar{display:none;gap:20px;margin:0 0 24px}.vf-dk__flatbar>*{all:unset;cursor:pointer;font:13px var(--dk-sans);color:var(--dk-ink);border-bottom:1px solid var(--dk-rule)}',
+        '.vf-dk__flatbar{display:none;gap:20px;margin:0 0 24px}.vf-dk__flatbar>*{all:unset;cursor:pointer;font:13px var(--dk-sans)!important;color:var(--dk-ink);border-bottom:1px solid var(--dk-rule)}',
         '.vf-dk--flat .vf-dk__s{position:static;display:block;margin:0 0 clamp(56px,8vw,96px);pointer-events:auto}',
         '.vf-dk--flat .vf-dk__s>*{opacity:1!important}.vf-dk--flat .vf-dk__s>:not(.vf-dk__v){height:auto!important;max-width:60rem}.vf-dk--flat .vf-dk__h{margin:10px 0 12px}.vf-dk--flat .vf-dk__t{margin-bottom:20px}.vf-dk--flat .vf-dk__c{position:static;width:auto;height:auto;clip:auto}',
         '.vf-dk--flat .vf-dk__v{position:relative;opacity:1}.vf-dk--flat .vf-dk__more,.vf-dk--flat .vf-dk__mob{display:none}.vf-dk--flat .vf-dk__hl.mine{opacity:1}',
@@ -669,8 +670,9 @@
     tools.appendChild(bFlat); tools.appendChild(bSkip); tools.appendChild(bFull);
     prog.appendChild(cnt); prog.appendChild(rail); prog.appendChild(tools);
     /* the slides */
-    var vo = [], arts = [], fits = [];
+    var vo = [], arts = [], fits = [], moved = [];
     var dlg = E('dialog', 'vf-dk__dlg');
+    var pre = S.map(function (s) { return s.v && s.v.node ? s.v.node(main) : null; });
     S.forEach(function (s, i) {
       vo[i] = s.same && i ? vo[i - 1] : i;
       var a = E('article', 'vf-dk__s'); a.setAttribute('role', 'group'); a.setAttribute('aria-roledescription', 'slide');
@@ -684,14 +686,16 @@
       if (!s.same) {
         var v = E('div', 'vf-dk__v'); f = E('div', 'vf-dk__f');
         if (s.v.img) { var im = E('img'); im.src = s.v.img; im.alt = s.v.alt || ''; im.width = s.v.w; im.height = s.v.h; im.decoding = 'async'; f.appendChild(im); }
-        else if (s.v.node) { var nd = s.v.node(main); if (nd) { nd = nd.cloneNode(true); [].forEach.call([nd].concat([].slice.call(nd.querySelectorAll('[id]'))), function (x) { x.removeAttribute && x.removeAttribute('id'); }); f.appendChild(nd); } }
+        else if (s.v.node) { var nd = pre[i]; if (nd && s.v.move) { var ph = document.createComment('vf-dk'); nd.parentNode.insertBefore(ph, nd); moved.push([nd, ph, f]); f.appendChild(nd); }
+          else if (nd) { nd = nd.cloneNode(true); [].forEach.call([nd].concat([].slice.call(nd.querySelectorAll('[id]'))), function (x) { x.removeAttribute && x.removeAttribute('id'); }); f.appendChild(nd); } }
         else if (s.v.html) f.innerHTML = s.v.html;
         v.appendChild(f); a.appendChild(v);
       }
       fits[i] = f;
       var mob = E('div', 'vf-dk__mob'); a.appendChild(mob);
-      if (c || (s.v && s.v.node)) { var md = E('button', null, s.v && s.v.node ? 'Open the table' : 'Details'); md.type = 'button'; md.addEventListener('click', function () { open(i); }); mob.appendChild(md); }
-      if (s.v && s.v.img) { var mi = E('button', null, 'Full size'); mi.type = 'button'; mi.addEventListener('click', function () { inspect(s.v); }); mob.appendChild(mi); }
+      /* on a phone every state has Details: the whole subtitle and context, whatever the stage had room for */
+      if (true) { var md = E('button', null, 'Details'); md.type = 'button'; md.addEventListener('click', function () { open(i); }); mob.appendChild(md); }
+      if (s.v) { var mi = E('button', null, 'Full size'); mi.type = 'button'; mi.addEventListener('click', function () { if (s.v.img) inspect(s.v); else full(i, mi); }); mob.appendChild(mi); }
       var mf = E('button', null, 'Read as a page'); mf.type = 'button'; mf.addEventListener('click', function () { mode('flat'); }); mob.appendChild(mf);
       more.addEventListener('click', function () { open(i); });
       a.addEventListener('focusin', function () { if (!dk.classList.contains('vf-dk--flat') && cur !== i) jump(i, false); });
@@ -714,10 +718,16 @@
       try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
     }
     dlg.addEventListener('close', function () { dlg.classList.remove('vf-dk__dlg--img'); });
+    function full(i, from) {
+      var v = fits[i].parentNode, x = E('button', 'vf-dk__x', 'Close'); x.type = 'button'; v.classList.add('vf-dk__v--full'); v.appendChild(x); frame(i, i);
+      function done() { v.classList.remove('vf-dk__v--full'); x.remove(); removeEventListener('keydown', esc); frame(i, i); try { from.focus(); } catch (e) {} }
+      function esc(e) { if (e.key === 'Escape') done(); }
+      x.addEventListener('click', done); addEventListener('keydown', esc); x.focus();
+    }
     function open(i) {
       var s = S[i]; dlg.innerHTML = ''; dlg.appendChild(E('h3', null, s.h)); dlg.appendChild(E('p', null, s.s));
       if (s.c) { var d = E('div'); d.innerHTML = s.c; dlg.appendChild(d); }
-      if (s.v && s.v.node && fits[i]) dlg.appendChild(fits[i].firstChild.cloneNode(true));
+      if (s.v && s.v.node && s.v.fluid && fits[i]) dlg.appendChild(fits[i].firstChild.cloneNode(true));
       var x = E('button', null, 'Close'); x.type = 'button'; x.addEventListener('click', function () { dlg.close(); }); dlg.appendChild(x);
       try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
     }
@@ -740,9 +750,9 @@
       var nz = natural(f, s, bw), W = nz[0], H = nz[1]; f.style.width = W + 'px';
       var z = null;
       if (flat) { var kf = Math.min(1, bw / W); box.style.height = Math.round(H * kf) + 'px'; f.style.transform = 'scale(' + kf + ')'; return; }
-      box.style.height = ''; var bh = box.clientHeight; if (!bw || !bh) return;
+      box.style.height = ''; var bh = box.clientHeight, fl = box.classList.contains('vf-dk__v--full'); if (fl) bh -= 56; if (!bw || !bh) return;
       var r = z || [0, 0, W, H], k = Math.min(bw / r[2], bh / r[3], 1);
-      var tx = bw / 2 - (r[0] + r[2] / 2) * k, ty = wide ? bh / 2 - (r[1] + r[3] / 2) * k : 0;
+      var tx = bw / 2 - (r[0] + r[2] / 2) * k, ty = wide || fl ? bh / 2 - (r[1] + r[3] / 2) * k : 0; if (fl) ty += 56;
       if (z) { tx = Math.min(0, Math.max(bw - W * k, tx)); ty = Math.min(0, Math.max(bh - H * k, ty)); if (W * k < bw) tx = (bw - W * k) / 2; if (H * k < bh) ty = (bh - H * k) / 2; }
       f.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px) scale(' + k + ')';
       [].forEach.call(f.querySelectorAll('.vf-dk__hl'), function (o) { o.style.borderWidth = Math.max(2, Math.round(3 / k)) + 'px'; o.style.borderRadius = Math.round(10 / k) + 'px'; });
@@ -758,7 +768,7 @@
     function layout() {
       wide = innerWidth >= 1024; var vh = document.documentElement.clientHeight || innerHeight;
       dk.style.setProperty('--dk-hh', wide ? Math.round(Math.max(120, Math.min(210, vh * 0.2))) + 'px' : Math.round(Math.max(72, Math.min(130, vh * 0.12))) + 'px');
-      dk.style.setProperty('--dk-th', Math.round(Math.max(80, Math.min(160, vh * 0.14))) + 'px');
+      dk.style.setProperty('--dk-th', Math.round(Math.max(96, Math.min(210, vh * 0.21))) + 'px');
       step = Math.max(320, Math.round(vh * 0.62));
       track.style.height = dk.classList.contains('vf-dk--flat') ? '' : (vh + (n - 0.5) * step) + 'px';
       arts.forEach(fitText); fits.forEach(function (f, i) { if (f) frame(i, cur >= 0 && vo[cur] === i ? cur : i); });
@@ -789,6 +799,7 @@
     function mode(m) {
       try { sessionStorage.setItem('vf-dk-mode', m); } catch (e) {}
       dk.classList.toggle('vf-dk--flat', m === 'flat'); main.classList.toggle('vf-dk-on', m !== 'full'); main.classList.toggle('vf-dk-off', m === 'full');
+      home(m === 'full');
       layout(); dispatchEvent(new Event('resize'));
       var to = m === 'full' ? ret : m === 'flat' ? fb1 : bFlat; scrollTo({ top: (m === 'full' ? main : dk).getBoundingClientRect().top + pageYOffset - 16, behavior: 'auto' });
       try { to.focus({ preventScroll: true }); } catch (x) {}
@@ -799,8 +810,10 @@
     function sch() { if (!q) q = requestAnimationFrame(tick); }
     /* a phone's address bar changes the height as you scroll: only a real resize re-lays the stage */
     function rs() { if (innerWidth === lw && Math.abs(innerHeight - lh) < 120) return; lw = innerWidth; lh = innerHeight; clearTimeout(rq); rq = setTimeout(layout, 120); }
+    /* the live demos are moved, not copied, so they keep working; the full write-up gets them back in place */
+    function home(back) { moved.forEach(function (x) { if (back) { if (x[1].parentNode) x[1].parentNode.insertBefore(x[0], x[1]); x[0].style.removeProperty('margin'); } else { x[2].insertBefore(x[0], x[2].firstChild); x[0].style.setProperty('margin', '0', 'important'); } }); }
     var m0 = 'deck'; try { m0 = sessionStorage.getItem('vf-dk-mode') || 'deck'; } catch (e) {}
-    dk.classList.toggle('vf-dk--flat', m0 === 'flat'); main.classList.add(m0 === 'full' ? 'vf-dk-off' : 'vf-dk-on');
+    dk.classList.toggle('vf-dk--flat', m0 === 'flat'); main.classList.add(m0 === 'full' ? 'vf-dk-off' : 'vf-dk-on'); home(m0 === 'full');
     layout();
     [].forEach.call(dk.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { layout(); }, { once: true }); });
     addEventListener('scroll', sch, { passive: true }); addEventListener('resize', rs);
@@ -870,6 +883,39 @@
       v: { html: '<p class="vf-dk__big">Consistently faster across the measured tasks, including used-car discovery</p>', w: 900, fluid: 1 } },
     { sec: 'Reflection', h: 'What I learned: show fewer findings I can trace', s: 'Revising this project changed how I present research. I’d rather show fewer findings I can trace to their source than numbers I can’t stand behind.',
       c: '<p>I narrowed a marketplace to the one journey that mattered, used research to find where people hesitated, and kept every claim to what I can trace.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/12d471814688.webp" width="430" height="932" alt="Redesign: Home in Minneapolis"><img src="assets/vf/cs/craigslist/99e70b62d143.webp" width="430" height="932" alt="Redesign: Cars and trucks browsing"><img src="assets/vf/cs/craigslist/f009f85f2577.webp" width="430" height="932" alt="Redesign: results for Volkswagen Golf"><img src="assets/vf/cs/craigslist/1579b4e217c7.webp" width="430" height="932" alt="Redesign: the four results up to $10,000"><img src="assets/vf/cs/craigslist/47888859f3ab.webp" width="430" height="932" alt="Redesign: the 2016 Volkswagen Golf item details"></div>', w: 2262 } }
+  ] };
+
+
+  /* Carry, as I understand it from the page, its FAQ and its live demos: one of three designers, three weeks, a patient
+     tool inside PatientX that it could not change. The spine of the story is one judgement (quote the recording, never
+     generate an answer) and the states that follow from taking patients' control seriously. Teammates ran the testing;
+     I synthesized it. The first build never shipped. The demos are moved into the stage, not copied, so they still work. */
+  function dq(i) { return function (m) { return m.querySelectorAll('section.ar-demo')[i]; }; }
+  DECKS.carry = { states: [
+    { sec: 'Overview', h: 'I designed how patients carry a care conversation home', s: 'Carry connects what patients want to ask before a follow-up appointment with what they need to remember afterward.',
+      c: '<dl><dt>Role</dt><dd>Product designer: research synthesis, patient flow, interaction design, states, prototype</dd><dt>Team</dt><dd>Three designers, inside a larger healthcare technology client</dd><dt>Time</dt><dd>3 weeks leading into the design workshop</dd></dl>',
+      v: { node: function (m) { return m.querySelector('.cs-mastimg'); }, move: 1, w: 1200 } },
+    { sec: 'The problem', h: 'Patients lose the whole fifteen minutes, not one fact', s: 'The feedback the team held rarely described forgetting one detail; it described losing the conversation. I mapped how confidence drops after a visit, through proto personas built from pilot behaviour.',
+      v: { node: function (m) { return m.querySelector('figure.pp__flow'); }, move: 1, w: 1200 } },
+    { sec: 'The problem', h: 'I mapped what PatientX already owned so Carry could fit inside it unchanged', s: 'Carry is a small piece of PatientX, which already owned sign-in, appointments and navigation. My first task was to find somewhere Carry could sit without changing any of it.',
+      v: { node: function (m) { return m.querySelector('figure.px'); }, move: 1, w: 1200 } },
+    { sec: 'Approach', h: 'I drew one journey, and left the appointment itself alone', s: 'Patients prepare questions before the visit and, afterward, upload a recording they made and read it back. During the appointment Carry does nothing: it doesn’t record, listen, prompt or advise.',
+      c: '<p>There was no interview study behind it. I worked from the team’s premises and the three weeks I had.</p>', v: { node: function (m) { return m.querySelectorAll('figure.ar-fig.ar-wide')[1]; }, move: 1, w: 1200 } },
+    { sec: 'Approach', h: 'I settled three rules before drawing a screen', s: 'Editing happens in the row and can be undone, because patients keep rewriting questions. Carry doesn’t generate answers. Carry doesn’t record: a scope conversation with product moved consent out of the product.',
+      c: '<p>I treated HIPAA and PHI review as a design gate before the first iteration. Try it: add a suggested question, then undo it.</p>', v: { node: dq(0), move: 1, w: 1200 } },
+    { sec: 'Decisions', h: 'I ruled out generated answers. A matched answer is a quotation.', s: 'A patient can’t check a summary against what was said in the room, and a wrong answer about a result can mean months of surveillance. Each answer is quoted from their recording, badged, with a route back to its moment.',
+      c: '<p>It cost the feature that demoed best. I took that to product and engineering while it was still a drawing. Where nothing is quotable, the question stays visibly unanswered.</p>', v: { node: dq(2), move: 1, w: 1200 } },
+    { sec: 'Decisions', h: 'Patients choose whether to upload, and declining is a real option', s: 'Carry never records the appointment. Patients can upload a recording they made themselves, and Carry asks for file access in its own words before the picker opens.', v: { node: dq(3), move: 1, w: 1200 } },
+    { sec: 'Decisions', h: 'I designed what happens when something goes wrong', s: 'When a recording won’t upload, can’t be turned into text, or doesn’t answer a question, the patient sees what happened, what was kept and what to do next.',
+      c: '<p>I walked every recovery path with engineering before drawing any of them.</p>', v: { node: dq(5), move: 1, w: 1200 } },
+    { sec: 'Decisions', h: 'A long question is never cut off', s: 'After V1, a patient’s own questions looked just like the app’s suggestions, so I made suggestions opt-in with an undo. The row grows with the question: 56pt minimum row and 44pt targets on every device.', v: { node: dq(1), move: 1, w: 1200 } },
+    { sec: 'Testing', h: 'Testing with patients moved the checklist below their questions', s: 'Teammates ran moderated sessions onsite with about 11 to 15 patients and a parallel Maze study. I synthesized what they found into the next iteration.',
+      c: '<p>In week two the order on the screen hadn’t changed: logistics were still first, and that turned out to be the wrong call.</p>', v: { node: dq(6), move: 1, w: 1200 } },
+    { sec: 'Testing', h: 'Patients prepared unassisted and understood where answers came from', s: 'In pilot testing, unassisted completion of the preparation tasks reached about 85–90%, and comprehension that an answer was quoted from their own recording about 80–90%.',
+      c: '<p>Ranges, because the exact Maze exports are no longer available. These describe the prototype evaluation, not a production rollout.</p>', v: { node: function (m) { return m.querySelector('.bim'); }, move: 1, w: 1200 } },
+    { sec: 'Delivery', h: 'I handed flows, states and components to a first build', s: 'Every failure state and the unanswered case went to a first build in Playground as designed states. It was running there when priorities changed above me, and it never shipped.',
+      c: '<p>I left three questions open in Jira rather than decide them quietly: transcription time, timestamps for excerpts, and the file-access wording.</p>', v: { node: function (m) { return m.querySelector('table.ar-table'); }, move: 1, w: 1200, fluid: 1 } },
+    { sec: 'Reflection', h: 'Next time I would test the assumptions first', s: 'I assumed patients want to prepare, will record their own visit and will come back to read it. With the time again, I’d test those before designing around them.', v: { node: dq(4), move: 1, w: 1200 } }
   ] };
 
   function stages(host) {
