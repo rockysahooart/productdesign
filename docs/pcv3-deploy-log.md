@@ -647,4 +647,4 @@ Commit `4bccb19`, rollback tag `rollback/pre-crypto-one`.
 - **Cryptography (03)**: one square slot, `[1300, 230, 600, 600]`, `k: 'dh'`, plays the Diffie-Hellman thumbnail loop its Orbit card played (the third home preview in `vf/site.html`, 800 × 800, unchanged). Owner: "the popup should only be one animation: the previous animated PCV".
 - It replaces the live film (`ecs`) and the Set 3 capture "Three people, one Wi-Fi". `assets/vf/ecs/film.html` stays in the repo, unused by the scene.
 - The two leaders are unchanged; they meet the square's near edge (x 1780 in wire space).
-- **Figma**: not mirrored yet.
+- **Figma** (file `bPL6MGssvoxu8FVo2wGaRU`, Set 3 frame 924:562): mirrored. New rect 1124:2 at 1300, 230, 600 × 600 (radius 10, the captures' shadow) filled with a still of the loop rendered from the site; the two captures 935:387 and 935:389 are hidden, not deleted.
