@@ -254,6 +254,148 @@
     addEventListener('scroll', sch, { passive: true }); addEventListener('resize', sch); nav.addEventListener('focusin', chk); chk();
   }
 
+  /* SCROLL-DRIVEN STAGES (owner's scroll-driven case study brief, Phase 3, 2026-12-09; OptiFlow first). Vertical
+     navigation only inside a case study: no click-through deck. A run of real items on the page (the roles deck's
+     cards, the three pushback tickets) becomes one stage. Where the stage fits the screen, it pins while the page
+     scrolls past and each stretch of scroll brings the next item; a numbered step row above it shows where you are and
+     jumps there, and a Skip button leaves the stage. Scrolling up reverses; nothing is queued, the step is a function
+     of the scroll position. Everywhere else - phones, reduced motion, a stage taller than the screen - the same items
+     simply stack at their natural height. Items stay in DOM order and stay readable by assistive tech when not
+     current; focus landing in one scrolls the page to it. The deck keeps its own behaviour: its cards are switched
+     through its own Previous / Next, which are no longer shown. No copy is added or changed. Spec: Figma 1114:2. */
+  function stages(host) {
+    if (R.k !== 'case' || String(route().s).toLowerCase() !== 'optiflow') return;
+    var main = host.querySelector('main.case'); if (!main) return;
+    if (!document.getElementById('vf-st-css')) {
+      var st = document.createElement('style'); st.id = 'vf-st-css';
+      var P = 'main.case:is(#audit,#optiflow)';
+      st.textContent = (
+        'P .vf-st__bar{display:none}' +
+        'P .vf-st--pin .vf-st__bar,P .vf-st--flat .vf-st__bar{display:flex;align-items:center;gap:8px;margin:0 0 18px;padding:0 0 12px;border-bottom:1px solid var(--border)}' +
+        'P .vf-st--flat .vf-st__bar{display:none}' +
+        'P .vf-st__steps{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;flex:1}' +
+        'P .vf-st__go{all:unset;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;padding:4px 0;font-family:var(--font-sans);font-size:13px;color:var(--ink-muted);border-bottom:1.5px solid transparent;transition:color .24s ease,border-color .24s ease}' +
+        'P .vf-st__go b{font-weight:500;font-size:11px;letter-spacing:.08em;font-variant-numeric:tabular-nums}' +
+        'P .vf-st__go:hover{color:var(--ink-secondary)}' +
+        'P .vf-st__go[aria-current=step]{color:var(--ink);border-bottom-color:var(--ink)}' +
+        'P .vf-st__go:focus-visible,P .vf-st__skip:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}' +
+        'P .vf-st__skip{all:unset;cursor:pointer;font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);white-space:nowrap}' +
+        'P .vf-st__skip:hover{color:var(--ink)}' +
+        'P .vf-st--pin{position:relative}' +
+        'P .vf-st--pin>.vf-st__s{position:sticky;top:var(--vf-st-top,40px)}' +
+        'P .vf-st--pin .vf-st__v{display:grid}' +
+        'P .vf-st--pin .vf-st__v>.vf-st__i{grid-area:1/1;align-self:start;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .24s ease-out,transform .24s ease-out}' +
+        'P .vf-st--pin .vf-st__v>.vf-st__i.is-on{opacity:1;transform:none;pointer-events:auto}' +
+        'P .vf-st--pin .vf-st__v>.vf-st__i:not(:first-child){margin-top:0}' +
+        'P .vf-st.vf-st--pin .ape__bar{display:none}' +
+        'P .vf-st.vf-st--flat .ape__bar{display:none}' +
+        'P .vf-st.vf-st--flat .ape__card{display:block}' +
+        'P .vf-st.vf-st--flat .ape__card+.ape__card{margin-top:var(--cs-group,28px);padding-top:var(--cs-group,28px);border-top:1px solid var(--border)}' +
+        'P .vf-st.vf-st--flat .ape__card .ape__n{opacity:1;transform:none}' +
+        'P .vf-st.vf-st--flat .ape__ex{opacity:1}' +
+        'P .vf-st.vf-st--flat .ape__flow{transform:none!important}' +
+        '@media (prefers-reduced-motion: reduce){P .vf-st--pin .vf-st__v>.vf-st__i,P .vf-st__go{transition:none;transform:none}}').replace(/P /g, P + ' ');
+      document.head.appendChild(st);
+    }
+    var rmq = null; try { rmq = matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) {}
+    var TOP = 40, list = [];
+
+    function make(anchor, items, labels, label, deck) {
+      var w = document.createElement('div'); w.className = 'vf-st vf-st--flat';
+      w.setAttribute('role', 'group'); w.setAttribute('aria-label', label);
+      var s = document.createElement('div'); s.className = 'vf-st__s';
+      var bar = document.createElement('div'); bar.className = 'vf-st__bar';
+      var ol = document.createElement('ol'); ol.className = 'vf-st__steps';
+      var gos = labels.map(function (t, i) {
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.className = 'vf-st__go';
+        b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = (i < 9 ? '0' : '') + (i + 1); b.lastChild.textContent = t;
+        li.appendChild(b); ol.appendChild(li); return b;
+      });
+      var skip = document.createElement('button'); skip.type = 'button'; skip.className = 'vf-st__skip';
+      skip.textContent = 'Skip to next section ↓';
+      bar.appendChild(ol); bar.appendChild(skip);
+      var v = document.createElement('div'); v.className = 'vf-st__v';
+      anchor.parentNode.insertBefore(w, anchor);
+      s.appendChild(bar); s.appendChild(v); w.appendChild(s);
+      if (deck) { deck.classList.add('vf-st__i', 'is-on'); v.appendChild(deck); }
+      else items.forEach(function (it) { it.classList.add('vf-st__i'); v.appendChild(it); });
+      var o = { w: w, s: s, v: v, items: items, gos: gos, deck: deck, at: -1, step: 0, n: items.length };
+      gos.forEach(function (b, i) { b.addEventListener('click', function () { jump(o, i); }); });
+      skip.addEventListener('click', function () {
+        var nx = w; while (nx && nx !== main && !nx.nextElementSibling) nx = nx.parentElement;
+        nx = nx && nx !== main ? nx.nextElementSibling : null; while (nx && !nx.offsetHeight) nx = nx.nextElementSibling;
+        var y = w.getBoundingClientRect().bottom + pageYOffset;
+        scrollTo({ top: y - TOP, behavior: still() ? 'auto' : 'smooth' });
+        var f = nx && (nx.matches('h2,h3,h4,p') ? nx : [].filter.call(nx.querySelectorAll('h2,h3,h4,p'), function (e) { return e.offsetHeight; })[0]) || nx;
+        if (f) { if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); try { f.focus({ preventScroll: true }); } catch (e) {} }
+      });
+      /* focus arriving inside an item that is not current brings its step */
+      v.addEventListener('focusin', function (e) {
+        if (!w.classList.contains('vf-st--pin')) return;
+        for (var i = 0; i < items.length; i++) if (items[i].contains(e.target) && i !== o.at) { jump(o, i, true); break; }
+      });
+      list.push(o); return o;
+    }
+    function still() { return !!(rmq && rmq.matches); }
+    function top0(o) { return o.w.getBoundingClientRect().top + pageYOffset - TOP; }
+    function jump(o, i, now) {
+      if (!o.w.classList.contains('vf-st--pin')) { var el = o.items[i]; scrollTo({ top: el.getBoundingClientRect().top + pageYOffset - TOP, behavior: still() ? 'auto' : 'smooth' }); return; }
+      scrollTo({ top: Math.round(top0(o) + i * o.step + 2), behavior: still() || now ? 'auto' : 'smooth' });
+    }
+    function set(o, i) {
+      if (i === o.at) return; var was = o.at; o.at = i;
+      o.gos.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      if (o.deck) {
+        /* through the deck's own controls, so its card runs exactly as before; focus goes back where it was */
+        var a = document.activeElement, nx = o.deck.querySelector('[data-ape-next]'), pv = o.deck.querySelector('[data-ape-prev]');
+        var d = i - (was < 0 ? 0 : was);
+        while (d > 0 && nx && !nx.disabled) { nx.click(); d--; }
+        while (d < 0 && pv && !pv.disabled) { pv.click(); d++; }
+        if (a && a !== document.body && a.focus) { try { a.focus({ preventScroll: true }); } catch (e) {} }
+        else if (document.activeElement && o.deck.contains(document.activeElement)) document.activeElement.blur();
+      } else o.items.forEach(function (it, k) { it.classList.toggle('is-on', k === i); });
+    }
+    function mode(o) {
+      o.w.classList.remove('vf-st--pin'); o.w.classList.add('vf-st--flat'); o.w.style.height = '';
+      o.items.forEach(function (it) { it.classList.remove('is-on'); });
+      if (o.deck) o.deck.classList.add('is-on');
+      if (innerWidth < 1024 || still()) return;
+      o.w.classList.remove('vf-st--flat'); o.w.classList.add('vf-st--pin');
+      if (!o.deck) o.items.forEach(function (it, k) { it.classList.toggle('is-on', k === Math.max(o.at, 0)); });
+      var h = o.s.offsetHeight;
+      if (h > innerHeight - TOP - 24) { o.w.classList.remove('vf-st--pin'); o.w.classList.add('vf-st--flat'); o.items.forEach(function (it) { it.classList.remove('is-on'); }); if (o.deck) o.deck.classList.add('is-on'); return; }
+      o.step = Math.max(320, Math.round(innerHeight * 0.6));
+      o.w.style.height = (h + (o.n - 1) * o.step + Math.round(o.step * 0.4)) + 'px';
+    }
+    function tick() {
+      q = 0;
+      if (!main.isConnected) { removeEventListener('scroll', sch); removeEventListener('resize', rs); return; }
+      list.forEach(function (o) {
+        if (!o.w.classList.contains('vf-st--pin')) { if (o.deck) set(o, o.at < 0 ? 0 : o.at); return; }
+        var p = pageYOffset - top0(o);
+        set(o, Math.max(0, Math.min(o.n - 1, Math.floor(p / o.step))));
+      });
+    }
+    var q = 0, rq = 0;
+    function sch() { if (!q) q = requestAnimationFrame(tick); }
+    function rs() { clearTimeout(rq); rq = setTimeout(function () { list.forEach(mode); tick(); }, 150); }
+
+    var deck = main.querySelector('.ape__deck');
+    if (deck) {
+      var cards = [].slice.call(deck.querySelectorAll('[data-ape-card]'));
+      if (cards.length > 1) make(deck, cards, cards.map(function (c) { var n = c.querySelector('.ape__name'); return n ? n.textContent.trim() : ''; }), 'Roles', deck);
+    }
+    var tks = [].slice.call(main.querySelectorAll('article.tk'));
+    if (tks.length > 1 && tks.every(function (t) { return t.parentNode === tks[0].parentNode; })) {
+      make(tks[0], tks, tks.map(function (t) { var h = t.querySelector('.tk__t'); return h ? h.textContent.trim() : ''; }), 'Pushback');
+    }
+    if (!list.length) return;
+    list.forEach(mode); tick();
+    addEventListener('scroll', sch, { passive: true }); addEventListener('resize', rs);
+    if (rmq && rmq.addEventListener) rmq.addEventListener('change', rs);
+  }
+
   /* PROJECT CARDS OPEN THEIR PROJECT (owner, 2026-11-21). In the browser, a neighbour's card still comes forward on
      the first click (the board's own tap); the ACTIVE card - click, Enter or Space - now opens the project. In the
      project list, a desktop / ultrawide index row opens its project; on phones the list is the board's accordion. Destinations are the verified ones the
@@ -2237,7 +2379,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); stages(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
