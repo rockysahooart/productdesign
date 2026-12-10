@@ -1103,8 +1103,10 @@
     tag: 'Public guide \u00b7 Texas legislation', tg: 'Public guide',
     /* first person, for the people hiring (owner, 2026-12-09: the Projects subtitles "longer, first person ... max 4
        sentences, aim for 3", drafted from the case study's own figures and approved); was 'TexCivic shows Texans the
-       state bills that could change their lives, in plain language, with the official record one click away.' */
-    line: 'I led the research, design and launch of TexCivic, a public guide that shows Texans the state bills that could change their lives, in plain language. I surveyed 15 people, compared six products and ran moderated sessions before and after launch. It went live with 1,870 bills and 583 summaries for $98 in API spend, and people completed 35 of 50 tasks without help, which tells me what to fix next.' };
+       state bills that could change their lives, in plain language, with the official record one click away.' Rewritten
+       the same day (owner: "too much to read" ... "what the purpose of the product is, what problem it solves, and how
+       i designed and built it"; no cost; relevance the main idea; option B chosen). */
+    line: 'TexCivic helps Texans find the state bills that affect them, in plain language, so they don’t miss laws that apply to them or rely on misinformation. Search only helps people who know what to ask, so I designed it around relevance: people choose their circumstances and see the bills those circumstances touch, each traced to the official record. I built it with Claude Code on GitHub Actions, Supabase and Vercel, and in testing people completed 35 of 50 tasks without help.' };
   function ninth(doc) {
     if (!doc || !doc.querySelector || doc.querySelector('[data-n="' + NINTH.n + '"]')) return;
     var X = NINTH, q = function (e, s) { return e.querySelector(s); }, put = function (e, s, v) { var t = e.matches && e.matches(s) ? e : q(e, s); if (t) t.textContent = v; };
