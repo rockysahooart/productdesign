@@ -624,3 +624,27 @@ Commit `b4ec580`, rollback tag `rollback/pre-tc-shelves`.
 - **Connector**: arcs over the desk lamp (`M1062 988 C1110 905 1230 900 1350 968`) instead of running through its shade.
 - **Case study** (`texcivic/index.html`): "when Texans miss a policy that applies to them", in the heading and the FAQ answer (owner).
 - **Figma** (file `bPL6MGssvoxu8FVo2wGaRU`): mirrored. Six `shelf surface` vectors and the case-top clone are in each archive group: desktop 1052:1363 (1122:2-8), phone v2 1054:1159 and v3 1089:8750 (1122:9-22). The connector has no Figma layer; it is drawn by app.js `WIRE['11']`.
+
+## Deploy 45 (2026-12-10): TexCivic, everything at once
+
+Commit `68cbc06`, rollback tag `rollback/pre-tc-static`.
+
+- **TexCivic (01)** shows its whole scene at once: no staged sequence, no loop (`STATIC = { '11': 1 }` in app.js; `seq()` returns after the enter animation). Owner: "i dont want the sequence for project 01, show everything at once."
+
+## Deploy 46 (2026-12-10): TexCivic devices recaptured
+
+Commit `9b42770`, rollback tag `rollback/pre-tc-recapture`.
+
+- **Snapshot** (`assets/vf/tc/`): the live texascivic.org front page and its build, captured Dec 10, 2026 (12:37 AM CST), replace the edition of Dec 9. New in the devices: collapsible topics, "Show more bills".
+- The offline patch is unchanged except the clock. Every `/_next/` reference and the turbopack runtime's base point at `/assets/vf/tc/_next/`.
+- The old build's chunks were removed with it; the case study's two fonts (`texcivic/index.html`) are still in the new build.
+- Checked: no external requests, no console errors, ticking a topic works on the laptop and the phone in the scene.
+
+## Deploy 47 (2026-12-10): Cryptography, one animation
+
+Commit `4bccb19`, rollback tag `rollback/pre-crypto-one`.
+
+- **Cryptography (03)**: one square slot, `[1300, 230, 600, 600]`, `k: 'dh'`, plays the Diffie-Hellman thumbnail loop its Orbit card played (the third home preview in `vf/site.html`, 800 × 800, unchanged). Owner: "the popup should only be one animation: the previous animated PCV".
+- It replaces the live film (`ecs`) and the Set 3 capture "Three people, one Wi-Fi". `assets/vf/ecs/film.html` stays in the repo, unused by the scene.
+- The two leaders are unchanged; they meet the square's near edge (x 1780 in wire space).
+- **Figma**: not mirrored yet.
