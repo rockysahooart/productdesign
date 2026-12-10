@@ -254,6 +254,119 @@
     addEventListener('scroll', sch, { passive: true }); addEventListener('resize', sch); nav.addEventListener('focusin', chk); chk();
   }
 
+  /* THE CASE STUDY AS A SEQUENCE OF SLIDES (owner's briefs "Scroll-Driven Case Study Presentation System" and
+     "Understand the Project Before Designing the Presentation", 2026-12-09; storyboard v2, Figma 1121:1713). Each
+     reworked study is re-sequenced from its own nodes into the order its story needs - for OptiFlow, the system before
+     the people, the working screen and its decisions together, the ownership boundary and the reflection where a reader
+     looks for them - and each slide carries a numbered label. Nothing is reworded, added or removed except those labels;
+     prototypes and diagrams move whole. A numbered rail (a column at the side where there is room for one, a menu button
+     at the foot of the screen where there is not) shows where you are and jumps to any slide without playing what lies
+     between; it adds no history entries, so Back leaves the study as before. It replaces the boards' five-phase control
+     on reworked studies. */
+  function byText(m, sel, start) { var a = m.querySelectorAll(sel); for (var i = 0; i < a.length; i++) if ((a[i].textContent || '').replace(/\s+/g, ' ').trim().indexOf(start) === 0) return a[i]; return null; }
+  var SLIDES = {
+    optiflow: function (m) {
+      var dec = byText(m, 'section.pt', 'Part 3'), mine = dec && byText(dec, 'h3', 'What is mine'), mineP = mine && mine.nextElementSibling;
+      var note = dec && dec.querySelector('.ar-note'), shows = dec && byText(dec, 'p', 'What this project shows');
+      return [
+        { k: 'Overview', at: m.querySelector('section.vf-jr') },
+        { k: 'Where it fits', take: [m.querySelector('#ph-optiflow-02'), byText(m, 'section.pt', 'Part 2')] },
+        { k: 'Who it served', take: [m.querySelector('#ph-optiflow-01')] },
+        { k: 'The screen', take: [dec && dec.querySelector(':scope > .pt__h'), m.querySelector('figure.ofw'), dec] },
+        { k: 'The constraint', take: [m.querySelector('section.prp')], lead: m.querySelector('section.prp > p.cs-beat') },
+        { k: 'Pushback', take: [m.querySelector('#ph-optiflow-03'), m.querySelector('#ph-optiflow-04'), byText(m, 'section.pt', 'Part 4')] },
+        { k: 'What changed', take: [byText(m, 'section.pt', 'Part 5'), m.querySelector('.vf-bim-how'), mine, mineP] },
+        { k: 'Reflection', take: [shows, note], lead: shows },
+        { k: 'Questions', at: m.querySelector('section.vf-faq') }
+      ];
+    }
+  };
+  function slides(host) {
+    var key = R.k === 'case' ? String(route().s).toLowerCase() : '', make = SLIDES[key];
+    var main = make && host.querySelector('main.case'), wrap = main && main.querySelector('.cs-wrap');
+    if (!wrap || main.classList.contains('vf-sl-on')) return;
+    var spec = make(main), ok = spec.every(function (sl) { return sl.at ? true : sl.take.every(function (n) { return n; }); });
+    if (!ok) return; /* the page is not the one this sequence was written for: leave it exactly as it is */
+    if (!document.getElementById('vf-sl-css')) {
+      var st = document.createElement('style'); st.id = 'vf-sl-css';
+      st.textContent = ('M>nav.pnav{display:none}' +
+        'M .vf-sl{margin-top:clamp(72px,9vw,128px)}' +
+        'M .vf-sl>.vf-sl-k{margin:0 0 18px;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}' +
+        'M .vf-sl>.vf-sl-k b{font-weight:500;color:var(--ink);margin-right:10px;font-variant-numeric:tabular-nums}' +
+        'M .vf-sl .pt__n{display:none}' +
+        'M .vf-sl>section.pt,M .vf-sl>section.prp{margin-top:0}' +
+        'M .vf-sl>.pt__h{margin-bottom:28px;padding-bottom:0}M .vf-sl>.pt__h+figure.ofw{margin-top:0}' +
+        '@media (min-width:768px){M .vf-sl>.vf-bim-how .bim__howbody{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px}M .vf-sl>.vf-bim-how .bim__howbody p{margin:0}}' +
+        'M .vf-sl>.vf-bim-how{margin:40px 0}' +
+        'M .vf-sl-lead{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.3!important;color:var(--ink)!important;max-width:30ch;margin:0 0 24px!important}' +
+        '.vf-rail{position:fixed;z-index:20;font-family:var(--font-sans)}' +
+        '.vf-rail ol{list-style:none;margin:0;padding:0}' +
+        '.vf-rail a{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:6px 0 6px 12px;border-left:1px solid var(--border);font-size:13px;color:var(--ink-muted);transition:color .2s,border-color .2s}' +
+        '.vf-rail a b{font-weight:500;font-size:11px;letter-spacing:.06em;font-variant-numeric:tabular-nums}' +
+        '.vf-rail a:hover{color:var(--ink-secondary)}' +
+        '.vf-rail a[aria-current=true]{color:var(--ink);border-left-color:var(--ink)}' +
+        '.vf-rail a:focus-visible,.vf-rail button:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}' +
+        '.vf-rail>button{display:none}' +
+        '@media (min-width:1360px){.vf-rail{left:max(20px,calc(50vw - 480px - 210px));top:50%;transform:translateY(-50%);width:180px}}' +
+        '@media (max-width:1359px){.vf-rail{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%)}' +
+        '.vf-rail>button{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface,#161617);color:var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
+        '.vf-rail>button span{color:var(--ink-muted);font-variant-numeric:tabular-nums}' +
+        '.vf-rail ol{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:240px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface,#161617);box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
+        '.vf-rail[data-open=true] ol{display:block}}' +
+        '@media (prefers-reduced-motion: reduce){.vf-rail a{transition:none}}').replace(/M /g, 'main.case.vf-sl-on ').replace(/M>/g, 'main.case.vf-sl-on>');
+      document.head.appendChild(st);
+    }
+    var rmq = null; try { rmq = matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) {}
+    var tail = main.querySelector('.cs-wrap > p.cs-source') || main.querySelector('.cs-wrap > section.gloss') || main.querySelector('.cs-wrap > section.vf-faq');
+    var nodes = [];
+    spec.forEach(function (sl, i) {
+      var n = (i < 9 ? '0' : '') + (i + 1), el;
+      if (sl.at) { el = sl.at; }
+      else {
+        el = document.createElement('div'); el.className = 'vf-sl';
+        var k = document.createElement('p'); k.className = 'vf-sl-k'; k.innerHTML = '<b></b><span></span>'; k.firstChild.textContent = n; k.lastChild.textContent = sl.k;
+        el.appendChild(k);
+        sl.take.forEach(function (t) { el.appendChild(t); });
+        if (sl.lead) { sl.lead.classList.add('vf-sl-lead'); sl.lead.setAttribute('role', 'heading'); sl.lead.setAttribute('aria-level', '2'); }
+        wrap.insertBefore(el, tail);
+      }
+      el.setAttribute('data-sl', n); nodes.push(el);
+    });
+    main.classList.add('vf-sl-on');
+    /* the rail */
+    var rail = document.createElement('nav'); rail.className = 'vf-rail'; rail.setAttribute('aria-label', 'Sections of this case study');
+    var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span></span><b></b>'; rail.appendChild(btn);
+    var ol = document.createElement('ol'); ol.id = 'vf-rail-l'; btn.setAttribute('aria-controls', 'vf-rail-l');
+    var links = spec.map(function (sl, i) {
+      var li = document.createElement('li'), a = document.createElement('a'); a.href = '#'; a.setAttribute('role', 'link');
+      a.innerHTML = '<b></b><span></span>'; a.firstChild.textContent = (i < 9 ? '0' : '') + (i + 1); a.lastChild.textContent = sl.k;
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); rail.setAttribute('data-open', 'false'); btn.setAttribute('aria-expanded', 'false');
+        var t = nodes[i]; scrollTo({ top: t.getBoundingClientRect().top + pageYOffset - 24, behavior: rmq && rmq.matches ? 'auto' : 'smooth' });
+        var f = t.querySelector('h2,[role=heading],h3') || t; if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1');
+        try { f.focus({ preventScroll: true }); } catch (x) {}
+      });
+      li.appendChild(a); ol.appendChild(li); return a;
+    });
+    rail.appendChild(ol); main.appendChild(rail);
+    btn.addEventListener('click', function () { var o = rail.getAttribute('data-open') !== 'true'; rail.setAttribute('data-open', String(o)); btn.setAttribute('aria-expanded', String(o)); });
+    rail.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rail.getAttribute('data-open') === 'true') { rail.setAttribute('data-open', 'false'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+    var cur = -1, q = 0;
+    function tick() {
+      q = 0; if (!main.isConnected) { removeEventListener('scroll', sch); removeEventListener('resize', sch); rail.remove(); return; }
+      var line = innerHeight * 0.35, at = 0;
+      for (var i = 0; i < nodes.length; i++) if (nodes[i].getBoundingClientRect().top <= line) at = i;
+      /* the header block above the overview is part of it */
+      if (at === cur) return; cur = at;
+      links.forEach(function (a, k) { a.setAttribute('aria-current', k === at ? 'true' : 'false'); });
+      btn.firstChild.textContent = links[at].firstChild.textContent + ' / ' + (links.length < 10 ? '0' : '') + links.length;
+      btn.lastChild.textContent = spec[at].k;
+    }
+    function sch() { if (!q) q = requestAnimationFrame(tick); }
+    addEventListener('scroll', sch, { passive: true }); addEventListener('resize', sch); tick();
+  }
+
   /* SCROLL-DRIVEN STAGES (owner's scroll-driven case study brief, Phase 3, 2026-12-09; OptiFlow first). Vertical
      navigation only inside a case study: no click-through deck. A run of real items on the page (the roles deck's
      cards, the three pushback tickets) becomes one stage. Where the stage fits the screen, it pins while the page
@@ -294,13 +407,18 @@
         'P .vf-st.vf-st--flat .ape__card .ape__n{opacity:1;transform:none}' +
         'P .vf-st.vf-st--flat .ape__ex{opacity:1}' +
         'P .vf-st.vf-st--flat .ape__flow{transform:none!important}' +
-        '@media (prefers-reduced-motion: reduce){P .vf-st--pin .vf-st__v>.vf-st__i,P .vf-st__go{transition:none;transform:none}}').replace(/P /g, P + ' ');
+        'P .vf-st--pin .vf-st__f{position:relative;overflow:hidden;margin:0 0 20px;border:1px solid var(--border);border-radius:10px}' +
+        'P .vf-st--pin .vf-st__f>figure{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}' +
+        'P .vf-st--pin .vf-st__f>figure>svg{display:block}' +
+        'P .vf-st__hl{display:none}' +
+        'P .vf-st--pin .vf-st__hl{display:block;position:absolute;pointer-events:none;border:2px solid var(--ink);border-radius:10px;box-shadow:0 0 0 4px rgba(10,10,11,.0);transition:left .5s cubic-bezier(.2,.7,.2,1),top .5s cubic-bezier(.2,.7,.2,1),width .5s cubic-bezier(.2,.7,.2,1),height .5s cubic-bezier(.2,.7,.2,1),opacity .3s}' +
+        '@media (prefers-reduced-motion: reduce){P .vf-st--pin .vf-st__v>.vf-st__i,P .vf-st__go,P .vf-st--pin .vf-st__f>figure,P .vf-st--pin .vf-st__hl{transition:none;transform:none}}').replace(/P /g, P + ' ');
       document.head.appendChild(st);
     }
     var rmq = null; try { rmq = matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) {}
     var TOP = 40, list = [];
 
-    function make(anchor, items, labels, label, deck) {
+    function make(anchor, items, labels, label, deck, vis, onset) {
       var w = document.createElement('div'); w.className = 'vf-st vf-st--flat';
       w.setAttribute('role', 'group'); w.setAttribute('aria-label', label);
       var s = document.createElement('div'); s.className = 'vf-st__s';
@@ -317,10 +435,12 @@
       bar.appendChild(ol); bar.appendChild(skip);
       var v = document.createElement('div'); v.className = 'vf-st__v';
       anchor.parentNode.insertBefore(w, anchor);
-      s.appendChild(bar); s.appendChild(v); w.appendChild(s);
+      s.appendChild(bar);
+      var fr = null; if (vis) { fr = document.createElement('div'); fr.className = 'vf-st__f'; s.appendChild(fr); fr.appendChild(vis); }
+      s.appendChild(v); w.appendChild(s);
       if (deck) { deck.classList.add('vf-st__i', 'is-on'); v.appendChild(deck); }
       else items.forEach(function (it) { it.classList.add('vf-st__i'); v.appendChild(it); });
-      var o = { w: w, s: s, v: v, items: items, gos: gos, deck: deck, at: -1, step: 0, n: items.length };
+      var o = { w: w, s: s, v: v, fr: fr, vis: vis, onset: onset, items: items, gos: gos, deck: deck, at: -1, step: 0, n: items.length };
       gos.forEach(function (b, i) { b.addEventListener('click', function () { jump(o, i); }); });
       skip.addEventListener('click', function () {
         var nx = w; while (nx && nx !== main && !nx.nextElementSibling) nx = nx.parentElement;
@@ -355,16 +475,20 @@
         if (a && a !== document.body && a.focus) { try { a.focus({ preventScroll: true }); } catch (e) {} }
         else if (document.activeElement && o.deck.contains(document.activeElement)) document.activeElement.blur();
       } else o.items.forEach(function (it, k) { it.classList.toggle('is-on', k === i); });
+      if (o.onset) o.onset(i, o);
     }
     function mode(o) {
       o.w.classList.remove('vf-st--pin'); o.w.classList.add('vf-st--flat'); o.w.style.height = '';
+      if (o.fr) { o.fr.style.height = ''; if (o.onset) o.onset(-1, o); }
       o.items.forEach(function (it) { it.classList.remove('is-on'); });
       if (o.deck) o.deck.classList.add('is-on');
       if (innerWidth < 1024 || still()) return;
       o.w.classList.remove('vf-st--flat'); o.w.classList.add('vf-st--pin');
       if (!o.deck) o.items.forEach(function (it, k) { it.classList.toggle('is-on', k === Math.max(o.at, 0)); });
-      var h = o.s.offsetHeight;
-      if (h > innerHeight - TOP - 24) { o.w.classList.remove('vf-st--pin'); o.w.classList.add('vf-st--flat'); o.items.forEach(function (it) { it.classList.remove('is-on'); }); if (o.deck) o.deck.classList.add('is-on'); return; }
+      if (o.fr) { var room = innerHeight - TOP - 24 - (o.s.offsetHeight - o.fr.offsetHeight) - 16; o.fr.style.height = Math.max(0, Math.min(room, 640)) + 'px'; if (room < 360) { o.fr.style.height = ''; o.s.style.height = '99999px'; } }
+      var h = o.s.offsetHeight; o.s.style.height = '';
+      if (h > innerHeight - TOP - 24) { o.w.classList.remove('vf-st--pin'); o.w.classList.add('vf-st--flat'); o.items.forEach(function (it) { it.classList.remove('is-on'); }); if (o.deck) o.deck.classList.add('is-on'); if (o.fr) { o.fr.style.height = ''; if (o.onset) o.onset(-1, o); } return; }
+      if (o.onset) { var a = o.at; o.at = -1; set(o, Math.max(a, 0)); }
       o.step = Math.max(320, Math.round(innerHeight * 0.6));
       o.w.style.height = (h + (o.n - 1) * o.step + Math.round(o.step * 0.4)) + 'px';
     }
@@ -381,6 +505,29 @@
     function sch() { if (!q) q = requestAnimationFrame(tick); }
     function rs() { clearTimeout(rq); rq = setTimeout(function () { list.forEach(mode); tick(); }, 150); }
 
+    /* THE PIPELINE HOLDS WHILE ITS THREE PARAGRAPHS ADVANCE (storyboard v2, Figma 1121:1713). The real diagram stays in
+       one frame; each paragraph frames the part of it the paragraph is about - the tagging column, the feedback channel
+       along the bottom, the validation row with its measured accuracy and the 75% goal - zoomed no further than the
+       diagram's own size and outlined, never dimmed. Regions are in the diagram's own units (viewBox 1280 x 1192),
+       read off its labels. Phones, reduced motion and short screens: the figure and its paragraphs as before. */
+    var ofd = main.querySelector('figure.ofd-w');
+    var paras = ofd ? [].filter.call(ofd.parentNode.children, function (e) { return e.matches('p.ar-p') || (e.tagName === 'P' && !e.className); }) : [];
+    if (ofd && paras.length === 3 && ofd.querySelector('svg[viewBox]')) {
+      var VB = ofd.querySelector('svg').viewBox.baseVal, REG = [[776, 222, 130, 704], [140, 995, 1100, 145], [300, 752, 760, 176]];
+      var hl = document.createElement('span'); hl.className = 'vf-st__hl'; hl.setAttribute('aria-hidden', 'true');
+      make(paras[0], paras, ['The tagging step', 'The feedback channel', 'Accuracy and the goal'], 'Pipeline', null, ofd, function (i, o) {
+        if (i < 0) { ofd.style.transform = ''; ofd.style.width = ''; return; }
+        if (hl.parentNode !== o.fr) o.fr.appendChild(hl);
+        var fw = o.fr.clientWidth, fh = o.fr.clientHeight, r = REG[i], all = i === 0;
+        var k = all ? Math.min(fw / VB.width, fh / VB.height) : Math.min(fw * 0.94 / r[2], fh * 0.8 / r[3], 1.05);
+        var cx = all ? VB.width / 2 : r[0] + r[2] / 2, cy = all ? VB.height / 2 : r[1] + r[3] / 2;
+        var tx = Math.round(fw / 2 - cx * k), ty = Math.round(fh / 2 - cy * k);
+        if (!all) { tx = Math.min(0, Math.max(fw - VB.width * k, tx)); ty = Math.min(0, Math.max(fh - VB.height * k, ty)); }
+        ofd.style.width = VB.width + 'px'; ofd.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
+        hl.style.left = (tx + (r[0] - 6) * k) + 'px'; hl.style.top = (ty + (r[1] - 6) * k) + 'px';
+        hl.style.width = ((r[2] + 12) * k) + 'px'; hl.style.height = ((r[3] + 12) * k) + 'px';
+      });
+    }
     var deck = main.querySelector('.ape__deck');
     if (deck) {
       var cards = [].slice.call(deck.querySelectorAll('[data-ape-card]'));
@@ -2395,7 +2542,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); stages(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); slides(cur.el); stages(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
