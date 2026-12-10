@@ -1916,7 +1916,7 @@
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
       '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'],
-      '11': ['M1062 990 L1350 968'] }; /* TexCivic: from the reader's laptop to the phone in front (was 1668 780, the popup) */
+      '11': ['M1062 988 C1110 905 1230 900 1350 968'] }; /* TexCivic: from the reader's laptop to the phone in front (was 1668 780, the popup); arched over the desk lamp, whose shade it ran through (owner, 2026-12-09), was the straight 'M1062 990 L1350 968' */
     function wire(n, bd) { var W = WIRE[n]; if (!W) return; var o = '', q = '', j = 0;
       W.forEach(function (d) { var k = d.charAt(1) === ':' ? d.charAt(0) : '', p = k ? d.slice(2) : d;
         if (!k) { var m = p.match(/^M(\d+) (\d+)/); o += '<path class="pscn-w" d="' + p + '"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="5"/>'; return; }
