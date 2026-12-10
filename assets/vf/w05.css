@@ -678,29 +678,16 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 /* TexCivic (owner, 2026-12-09): its own site, live and scrollable, laid out for a 1000 px window and scaled into the
    Set-3-style rect (660 x 740 composition px, so 800 x 897: at 1000 its text was too small to read at 1440); the room dims behind it once it is on view (app.js LOOP),
    the product itself never dimmed or filtered */
-/* ON A LAPTOP AND A PHONE (owner, 2026-12-09; app.js SC '11'): tc the laptop, tcm the phone. Was one 800 x 897 frame
-   in a plain white rect. Each
-   slot is the whole device, in its own layout px: the phone 414 x 868 (a 390 x 844 screen in a 12 px bezel, a 47 px
-   status strip with the island, the page below it); the laptop 820 x 492 composition px (a 732-wide lid with a 16 px
-   bezel round a 700 x 437.5 screen showing the 1280 x 800 layout, on a 16 px base). --s is the slot width / 1000. */
-.pscn-slot[data-k="tcm"] { background: #121214; box-shadow: inset 0 0 0 2px #3a3a3e, 0 calc(24px * var(--u)) calc(48px * var(--u)) rgba(0, 0, 0, .6); }
-.pscn-slot[data-k="tcm"]::before { content: ''; position: absolute; left: 2.9%; right: 2.9%; top: 1.382%; bottom: 1.382%; border-radius: 10.6% / 5.2%; background: #FAFAF8; }
-.pscn-slot[data-k="tcm"]::after { content: ''; position: absolute; left: 50%; top: 2.65%; width: 29%; height: 3.92%; translate: -50% 0; border-radius: 99px; background: #050506; z-index: 1; }
-.pscn-slot[data-k="tcm"] > iframe { left: 2.9%; top: 6.797%; width: 390px; height: 797px; transform-origin: 0 0; transform: scale(calc(var(--s) * 2.41546)); border-radius: 0 0 44px 44px; background: #FAFAF8; }
-.pscn-slot[data-k="tc"] { overflow: visible; background: transparent; box-shadow: none; }
-/* the laptop, as the reference (owner, 2026-12-09): a 900 x 789 slot, the lid 840 x 539 (a 16 px bezel round a 808 x 505
-   screen, the 1280 x 800 layout at 0.63) above a 250 px keyboard deck that widens toward the viewer (3.3% each side) */
-.pscn-slot[data-k="tc"]::before { content: ''; position: absolute; left: 3.333%; top: 0; width: 93.333%; height: 68.314%; border-radius: 2.2% 2.2% 0 0 / 3.4% 3.4% 0 0; background: #161618;
-  box-shadow: inset 0 0 0 2px #3a3a3e, 0 calc(24px * var(--u)) calc(56px * var(--u)) rgba(0, 0, 0, .55); }
-.pscn-slot[data-k="tc"]::after { content: ''; position: absolute; left: 0; top: 68.314%; width: 100%; height: 31.686%;
-  clip-path: polygon(3.333% 0, 96.667% 0, 100% 96%, 98.5% 100%, 1.5% 100%, 0 96%);
-  background:
-    linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)) 0 0 / 100% 5% no-repeat,
-    linear-gradient(#b3b3b8, #a6a6ab) 50% 88% / 30% 20% no-repeat,
-    repeating-linear-gradient(180deg, transparent 0 14.8%, #c8c8cd 14.8% 16.67%) 50% 18% / 80% 50% no-repeat,
-    repeating-linear-gradient(90deg, #3a3a3f 0 6.1%, #c8c8cd 6.1% 6.67%) 50% 18% / 80% 50% no-repeat,
-    linear-gradient(#d4d4d8, #bdbdc2 70%, #8e8e94); }
-.pscn-slot[data-k="tc"] > iframe { left: 5.111%; top: 2.281%; width: 1280px; height: 800px; transform-origin: 0 0; transform: scale(calc(var(--s) * 0.70139)); background: #FAFAF8; }
+/* ON A LAPTOP AND A PHONE (owner, 2026-12-09; app.js SC '11'): tc the laptop, tcm the phone, each slot exactly its
+   device's artwork (the owner's mockup, pcv3/tc-laptop.svg and tc-phone.svg, shadows included), the live page set into
+   its screen. Laptop: the lid's display inset 16 px (798.3,179, 801.4 x 500.8 in the mock: the 1280 x 800 layout).
+   Phone: the screen rect 622.9,493.5, 212.1 x 459 (390 x 844 at 0.5439); the page starts under the island's 47 px
+   status strip, its bottom corners the screen's. Was a CSS-drawn laptop and phone; before that one plain white rect. */
+.pscn-slot:is([data-k="tc"], [data-k="tcm"]) { overflow: visible; box-shadow: none; background: transparent no-repeat 0 0 / 100% 100%; }
+.pscn-slot[data-k="tc"] { background-image: url(pcv3/tc-laptop.svg); }
+.pscn-slot[data-k="tcm"] { background-image: url(pcv3/tc-phone.svg); }
+.pscn-slot[data-k="tc"] > iframe { left: 13.482%; top: 3.295%; width: 1280px; height: 800px; transform-origin: 0 0; transform: scale(calc(var(--s) * 0.56915)); background: #FAFAF8; }
+.pscn-slot[data-k="tcm"] > iframe { left: 18.513%; top: 14.842%; width: 390px; height: 797px; transform-origin: 0 0; transform: scale(calc(var(--s) * 1.59966)); border-radius: 0 0 48px 48px; background: #FAFAF8; }
 /* the room behind TexCivic's devices: held back, not blacked out (owner, 2026-12-09: "do not over-darken the scene"; was .46) */
 .pscn-dim { position: absolute; inset: 0; background: rgba(11, 9, 7, 0.34); pointer-events: none; }
 /* the corner shade over the room (app.js build(): THE ROOM FADES INTO THE DISTANCE), centred on the window's

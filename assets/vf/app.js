@@ -1298,8 +1298,12 @@
     /* ARRANGED AS THE OWNER'S REFERENCE (same day, "arrange it the way the image arranges it"): the laptop large and open,
        its keyboard deck showing (was the lid on a thin base at 1000,150, 820 x 492), the phone lower and further left,
        in front of the laptop's lower-left corner (was 960,400, 240 wide) */
-    '11': [{ r: [950, 150, 900, 789], rad: 0, k: 'tc', t: 'TexCivic on a laptop, live and interactive: what applies to you?' },
-           { r: [800, 476, 212, 444], rad: 28, k: 'tcm', t: 'TexCivic on a phone, live and interactive: what could change for you?' }]
+    /* THE OWNER'S DEVICES (same day, "here is the blank device mockup for project 01"; Downloads/blank device mock.svg,
+       1835 x 1145): split into pcv3/tc-laptop.svg (viewBox 650 150 1100 880) and pcv3/tc-phone.svg (560 430 340 600),
+       placed at 0.9 of their own size, the mock's x/y -> 0.9x + 296, 0.9y + 3.3 here, so the two keep the arrangement
+       the owner drew. Replaces the CSS-drawn laptop and phone of the same day. */
+    '11': [{ r: [881, 138.3, 990, 792], rad: 0, k: 'tc', t: 'TexCivic on a laptop, live and interactive: what applies to you?' },
+           { r: [800, 390.3, 306, 540], rad: 0, k: 'tcm', t: 'TexCivic on a phone, live and interactive: what could change for you?' }]
   };
   /* how much of each prototype's own frame is its screen: the instance is drawn larger and centred so the screen, and
      only the screen, fills the Set 3 rect (lfx: a 458x960 iPhone with a 430x932 screen; Scale: a 412x866 phone fitted at
@@ -1600,7 +1604,7 @@
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
       '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'],
-      '11': ['M1062 990 L1300 920'] }; /* TexCivic: from the reader's laptop to the phone in front (was 1668 780, the popup) */
+      '11': ['M1062 990 L1350 920'] }; /* TexCivic: from the reader's laptop to the phone in front (was 1668 780, the popup) */
     function wire(n, bd) { var W = WIRE[n]; if (!W) return; var o = '', q = '', j = 0;
       W.forEach(function (d) { var k = d.charAt(1) === ':' ? d.charAt(0) : '', p = k ? d.slice(2) : d;
         if (!k) { var m = p.match(/^M(\d+) (\d+)/); o += '<path class="pscn-w" d="' + p + '"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="5"/>'; return; }
