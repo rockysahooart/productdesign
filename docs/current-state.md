@@ -65,6 +65,7 @@ As of 2026-10-24 on `main`.
 
 ## Recently shipped
 
+- **2026-12-10: Plain-English copy pass** (deploy 56). Every fixed-stage state explains the situation before the decision and stands on its own; OptiFlow and TexCivic got copy-only fixes. Before and after: [case-study-copy-pass.md](case-study-copy-pass.md).
 - **2026-12-10: Owner-confirmed evidence** (deploy 55). Audit: I was the only designer, and engineering shipped the row pattern. Carry: teammates moderated and I observed. SBL: no primary research, internal platform, relationship bankers. Specimen's cost figures were narrowed to what the internal data covers. No exact values were recovered; see [case-study-evidence-record.md](case-study-evidence-record.md).
 - **2026-12-10: Storytelling pass on the five fixed stages** (deploys 53–54). Every stage uses the
   same seven sections in Double Diamond order (Overview, Discover, Define, Develop, Deliver, Outcome,

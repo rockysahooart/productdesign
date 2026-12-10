@@ -720,3 +720,8 @@ Measured on production, cold cache, before and after (phone: 390 px, 4× CPU slo
 
 - **`e2db185`** (tag `rollback/pre-evidence`): SBL, Craigslist, Carry, Specimen and Audit carry the owner's confirmed answers, in their stages, full write-ups and FAQs. OptiFlow and the Framer studies are untouched. Every claim and its source: [case-study-evidence-record.md](case-study-evidence-record.md).
 - Checks run: the routes harness passes; all five stages are free of errors and overflow at 1440 and 390; screenshots looked at for SBL Define (phone) and Audit Outcome (desktop). `vf/frame.html` is unchanged.
+
+### Deploy 56: plain-English copy pass (2026-12-10)
+
+- **`e6f851a`** (tag `rollback/pre-copy-pass`): the five fixed stages, plus OptiFlow and TexCivic copy only. Before and after: [case-study-copy-pass.md](case-study-copy-pass.md).
+- Checks run: the routes harness passes; no headline or subtitle clips at 1440×900, 1280×720, 390×844 or 360×640 (measured against each state's own text box); nothing scrolls sideways; there are no console errors; screenshots looked at (SBL on a phone at 360, Audit on a laptop at 1280). `vf/frame.html` is unchanged.
