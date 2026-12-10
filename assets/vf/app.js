@@ -1912,7 +1912,9 @@
            { r: [1536, 232, 312, 676], rad: 27, k: 'walk', at: 10500, t: 'Scale walkthrough, live: pick a weekly time' }],
     /* TexCivic: the product itself, live and interactive, opened where the reader in the scene is - What applies to you?,
        with I rent, or lack stable housing chosen (its first answer). It is the owner's site as it was published,
-       self-hosted as a snapshot (assets/vf/tc/: its own build, its own data for the edition of 2026-12-09), laid out
+       self-hosted as a snapshot (assets/vf/tc/: its own build, its own data; recaptured 2026-12-10 from the live
+       site at the owner's request, "update the design inside the mockup": the collapsible topics and "Show more bills"
+       of the current build; was the edition of 2026-12-09), laid out
        for an 800 px window and scaled into the rect. */
     /* ON A LAPTOP AND A PHONE (owner, 2026-12-09: the tall popup "does not clearly communicate what I designed"; "a
        realistic interactive product mockup ... desktop and mobile at the same time"). The same live snapshot twice: a
