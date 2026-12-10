@@ -2123,6 +2123,10 @@
     /* WITH THE ROOM (owner, 2026-12-09: "for 03, the mobile animated prototypes should appear at the same time as the
        illustration"): Craigslist's two phone prototypes come in with the room itself, not after its story and pause */
     var WITH_ROOM = { '01': 1 };
+    /* ALL AT ONCE (owner, 2026-12-10: "i dont want the sequence for project 01, show everything at once"): TexCivic comes in
+       finished, the room, its objects, labels, connector, dim and devices together in the scene's one entrance; no
+       staged reveal and no loop (LOOP['11'] now only keeps its dim layer). Its old story is ST['11'] above. */
+    var STATIC = { '11': 1 };
     var PH = { lfx: 1, carry: 1, walk: 1 }; /* phone screens: a device body round each (build(), place()) */
     function loop(sc, at) { var tk = sc.__lpT = ++lpT; clearTimeout(sc.__lp);
       var tick = function () { if (sc.__lpT !== tk || cur !== sc || !active()) return;
@@ -2136,6 +2140,7 @@
     function seq(sc, enter) { (sc.__seq || []).forEach(function (a) { a.cancel(); }); sc.__seq = []; sc.__lpT = 0; clearTimeout(sc.__lp);
       if (RM.matches || !sc.animate) return; var E = 'cubic-bezier(.2,.7,.2,1)', bd = sc.firstChild, w = sc.querySelector('.pscn-wire:not(.pscn-sig)'), W = (WIRE[sc.dataset.n] || []).filter(function (d) { return d.charAt(1) !== ':'; }), S1 = 460, T = S1, t3;
       if (enter) sc.__seq.push(bd.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: S1, easing: E }));
+      if (STATIC[sc.dataset.n]) return;
       [].forEach.call(sc.querySelectorAll('.pscn-ly'), function (el) { var m = MO[el.dataset.m], t = +el.dataset.t; if (!m) return; /* 'still' */
         sc.__seq.push(el.animate(m[0], { duration: m[1], delay: t, easing: m[2], fill: 'backwards' })); T = Math.max(T, t + m[1]); });
       [].forEach.call(sc.querySelectorAll('.pscn-wm'), function (el) { var t = +el.dataset.t; /* a signal travels its own path */
