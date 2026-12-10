@@ -1633,16 +1633,12 @@
       if (k === 'lfx') d.getAnimations().forEach(function (x) { if (on) { x.currentTime = at; x.play(); } else x.pause(); });
       else if (k === 'ecs') { if (on && !f.__init && w.__go) { f.__init = 1; w.__go(2, 2060, []); setTimeout(function () { try { w.__cin('pickA'); } catch (e) {} }, 1000); } }
       else if (k === 'tc') { if (on) {
-        /* TexCivic opens on what it is for: "I rent" chosen, "What applies to you?" under its sticky header. Set each
-           time the product comes on, and once more 700 ms later: leaving the project reloads the frame (measured), and
-           a choice made before the page has hydrated is undone by it (measured), so a one-time setup was lost on return. */
-        var pick = function () { try { var w2 = f.contentWindow, d2 = f.contentDocument, ed = d2.getElementById('your-edition');
-          var lb = [].filter.call(d2.querySelectorAll('label'), function (l) { return /^I rent, or lack stable housing/.test(l.textContent.trim()); })[0], cb = lb && lb.querySelector('input');
-          /* the scripted choice must not take the visitor's focus: clicking the label focuses its box inside the frame,
-             which also read to the loop as the visitor using the product, so the story never replayed (measured) */
-          var pa = document.activeElement; if (lb && !(cb && cb.checked)) lb.click();
-          if (document.activeElement === f) { try { d2.activeElement && d2.activeElement.blur && d2.activeElement.blur(); } catch (x) {} if (pa && pa !== f && pa !== document.body && pa.focus) pa.focus({ preventScroll: true }); else f.blur(); }
-          sp.__selfAt = Date.now(); w2.scrollTo(0, ed ? ed.getBoundingClientRect().top + w2.scrollY - (w2.innerWidth < 700 ? 118 : 72) : 0); /* under the phone layout's taller sticky header */ /* our own scroll is not the visitor's */
+        /* TexCivic opens at the top of its home page, as the phone beside it does (owner, 2026-12-09; replaced: "I rent"
+           ticked and the page scrolled to "What applies to you?"). Set each time the product comes on, and once more
+           700 ms later: leaving the project reloads the frame (measured), and a scroll made before the page has
+           hydrated can be undone by it. */
+        var pick = function () { try { var w2 = f.contentWindow;
+          sp.__selfAt = Date.now(); w2.scrollTo(0, 0); /* our own scroll is not the visitor's */
           /* the visitor's own use of it: the scene's loop waits while they read or act (see LOOP); once per document */
           if (!w2.__vfL) { w2.__vfL = 1; setTimeout(function () { ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (t) { w2.addEventListener(t, function (e) { if (e.type === 'scroll' && Date.now() - (sp.__selfAt || 0) < 400) return; sp.__act = Date.now(); }, { passive: true, capture: true }); }); }, 400); }
         } catch (x) {} };
