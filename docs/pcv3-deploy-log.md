@@ -695,5 +695,17 @@ Measured on production, cold cache, before and after (phone: 390 px, 4× CPU slo
 - Run-to-run noise is about ±15% on timings and request counts. Only the byte and request reductions on the phone are well outside it.
 - Checks run: the routes harness passes (local and production); there were 0 legacy-list frames and 0 near-black frames in the View Projects transitions (phone, desktop and reduced motion); the nine-scene history sweep and direct `/projects` loads passed; rotating and resizing left no blank images; the desktop Grid shows all its images.
 - Not changed, for the owner to decide:
-  - The phone portrait SVGs (`mfv-*.svg`, 0.2–0.9 MB each, up to 1,100 gradients and 860 masks) take 100–300 ms each for the browser to parse on a phone. This is the remaining cause of dropped frames when switching projects on the phone. Rounding their coordinates or rasterising them would change the assets.
   - Desktop keeps each visited scene's prototypes alive (about 100 frames after visiting all nine scenes). Releasing distant ones would cut memory, but revisiting would then rebuild them.
+
+### Deploy 52: phone portrait SVGs (2026-12-10)
+
+- **`35bde4a`** (tag `rollback/pre-svg-opt`), with the owner's go-ahead. Every `mfv-*.svg` was changed in three ways:
+  - Figma's inside-stroke masks became clip paths of the same shape (863 masks in `01`, none left in any file).
+  - Path and shape coordinates were rounded to 2 decimals.
+  - Unreferenced layer-name `id`s were dropped.
+- Gzipped size fell about 10%.
+- For `mfv-01`, measured on a phone at 4× CPU slowdown:
+  - main-thread time when the portrait arrives: 464 → 212 ms
+  - paint: 91 → 36 ms
+- Dropped frames (over 33 ms) across 8 project switches: 14 → 6.
+- Pixel comparison at 780 px and at the native 1800 px: at most 0.01% of pixels differ, all on antialiased stroke edges. At 3× zoom the most-changed area is indistinguishable.
