@@ -592,3 +592,23 @@ The owner's "Subtitle Reduction" brief: two sentences each, purpose first, then 
   - TexCivic's is in app.js. Its old wording is kept in the comment there.
 - Fit: checked at 390 and 1440. Every subtitle runs 4 or 5 lines.
 - Cryptography Explained's audience is developers. The owner confirmed this on 2026-12-09 ("Keep developers"), although the evaluation was with students. Don't change it.
+
+## Deploy 43 (2026-12-09): SBL live screens, slimmer phones, protected zones, Oncology connector
+
+Commit `1a4d0e8`, rollback tag `rollback/pre-sbl-live-guard`.
+
+- **Securities-Based Lending (02), live and inward.** The owner asked to move the picture inward so the device isn't cut, and to animate what is on the screens.
+  - The slot moved to `r: [840, 210, 960, 561]` and is now kind `sbl`.
+  - Both screens run the owner's demo, self-hosted in `assets/vf/sbl/` (the built GitHub Pages files with the base path rewritten; no external requests). They are inert iframes with the demo bar hidden.
+  - The monitor loop: Pending Review, a search for `SBL-24-1089`, cleared, sorted by requested amount, scrolled. The laptop loop opens Navarro Logistics' record, then an approved one.
+  - The laptop does not show the Daniel Okafor V6-11 screen from the still mockup; the demo has no direct route to it.
+  - With reduced motion, the screens hold on Pending Review.
+- **Phones.** Bezel 1.2% of the screen width (was 1.75%), corner margin 0.7% (was 2.1%), a 0.5px hairline edge, a lighter shadow (.38) and dimmer buttons. This applies to Craigslist, Carry and Scale alike.
+- **Protected zones (`guard()` in app.js).** The text column keeps a fixed type size while the scene scales, so at 16:10 and narrower, bubbles rose into the title, subtitle and CTA.
+  - The fix: after `head()`, each scene is shifted right and down (or left, up to 160, when a product would leave the window) by the least distance that keeps the `ANN` bubbles and labels, the device slots and the phones clear of the text block (+20), the header band and the rail (+14).
+  - It is computed from layout values rather than live rects, because the scene is still sliding in when it runs.
+  - A bubble's pointer stays on its person because the whole scene moves.
+  - Checked: Cryptography's left bubble is clear of View experience, and Carry's is clear of the subtitle, at 1280 × 800 and 1440 × 900, including the entrance frames.
+- **TexCivic's "The official record" label** (`st-11-e.svg`) moved 190 left, off the phone.
+- **Oncology connector**, an owner-requested exception: it now runs from the checked kit on the conveyor, curving over the terminal, to the kit's left edge (`M1223 982 C1300 880 1500 800 1739 788`).
+- **Harness.** routes passes. The keys, nav and uw sections throw on clean `main` too, and theme still expects the forced-light theme that was reversed on 11-21. Those failures predate this change; the harness needs updating.
