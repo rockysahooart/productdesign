@@ -1289,7 +1289,14 @@
        with I rent, or lack stable housing chosen (its first answer). It is the owner's site as it was published,
        self-hosted as a snapshot (assets/vf/tc/: its own build, its own data for the edition of 2026-12-09), laid out
        for an 800 px window and scaled into the rect. */
-    '11': [{ r: [1200, 180, 660, 740], rad: 10, k: 'tc', t: 'TexCivic, live and interactive: what applies to you?' }]
+    /* ON A LAPTOP AND A PHONE (owner, 2026-12-09: the tall popup "does not clearly communicate what I designed"; "a
+       realistic interactive product mockup ... desktop and mobile at the same time"). The same live snapshot twice: a
+       laptop (tc: the 1280 x 800 layout at "What applies to you?" with I rent chosen, its plain-language bills beside
+       it, as the popup opened) and, in front of it, a phone (tcm: the 390 px layout, left on its own "What could
+       change for you?"). The devices are drawn in CSS (w05.css); each rect is the whole device. Was one 660 x 740 rect
+       at 1200,180. */
+    '11': [{ r: [1000, 150, 820, 492], rad: 0, k: 'tc', t: 'TexCivic on a laptop, live and interactive: what applies to you?' },
+           { r: [960, 400, 240, 503], rad: 32, k: 'tcm', t: 'TexCivic on a phone, live and interactive: what could change for you?' }]
   };
   /* how much of each prototype's own frame is its screen: the instance is drawn larger and centred so the screen, and
      only the screen, fills the Set 3 rect (lfx: a 458x960 iPhone with a 430x932 screen; Scale: a 412x866 phone fitted at
@@ -1305,7 +1312,7 @@
   var ofwP = null;
   function ofwJs() { return ofwP || (ofwP = fetch('assets/app-2.js').then(function (r) { return r.text(); }).then(function (t) { var i = t.indexOf('/* ===== js/peek.js'); return i > 0 ? t.slice(0, i) : ''; })); }
   function protoDoc(k) {
-    if (k === 'tc') return Promise.resolve('');
+    if (k === 'tc' || k === 'tcm') return Promise.resolve('');
     var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">';
     if (k === 'ecs') return Promise.resolve('');
     if (k === 'walk') return fetch('assets/vf/scale3/walk.html' + (VER ? '?v=' + VER : '')).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t && t.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,'); });
@@ -1337,20 +1344,22 @@
              which also read to the loop as the visitor using the product, so the story never replayed (measured) */
           var pa = document.activeElement; if (lb && !(cb && cb.checked)) lb.click();
           if (document.activeElement === f) { try { d2.activeElement && d2.activeElement.blur && d2.activeElement.blur(); } catch (x) {} if (pa && pa !== f && pa !== document.body && pa.focus) pa.focus({ preventScroll: true }); else f.blur(); }
-          sp.__selfAt = Date.now(); w2.scrollTo(0, ed ? ed.getBoundingClientRect().top + w2.scrollY - 72 : 0); /* our own scroll is not the visitor's */
+          sp.__selfAt = Date.now(); w2.scrollTo(0, ed ? ed.getBoundingClientRect().top + w2.scrollY - (w2.innerWidth < 700 ? 118 : 72) : 0); /* under the phone layout's taller sticky header */ /* our own scroll is not the visitor's */
           /* the visitor's own use of it: the scene's loop waits while they read or act (see LOOP); once per document */
           if (!w2.__vfL) { w2.__vfL = 1; setTimeout(function () { ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (t) { w2.addEventListener(t, function (e) { if (e.type === 'scroll' && Date.now() - (sp.__selfAt || 0) < 400) return; sp.__act = Date.now(); }, { passive: true, capture: true }); }); }, 400); }
         } catch (x) {} };
         pick(); clearTimeout(sp.__tcT); sp.__tcT = setTimeout(function () { if (sp.__on) pick(); }, 700); } }
+      else if (k === 'tcm') { if (on && !w.__vfL) { w.__vfL = 1; /* the phone: left where it opens; the visitor's use of it holds the loop */
+        ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (t) { w.addEventListener(t, function () { sp.__act = Date.now(); }, { passive: true, capture: true }); }); } }
       else if (k === 'walk') { if (on && w.__walk && w.__walk.seek) w.__walk.seek(at); w.postMessage({ scale: on ? 'play' : 'pause' }, '*'); }
     } catch (e) {}
   }
   function slotBuild(sp) { if (sp.__b) return; sp.__b = 1; var k = sp.getAttribute('data-k');
-    Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs' && k !== 'tc') return;
+    Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs' && k !== 'tc' && k !== 'tcm') return;
       var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
-      if (k !== 'ecs' && k !== 'tc') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
+      if (k !== 'ecs' && k !== 'tc' && k !== 'tcm') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
       f.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { f.__ok = 1; slotOn(sp, !!sp.__on); }); }); });
-      if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else if (k === 'tc') { f.removeAttribute('scrolling'); f.src = 'assets/vf/tc/index.html' + (VER ? '?v=' + VER : ''); } else f.srcdoc = html; sp.appendChild(f); }); }
+      if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else if (k === 'tc' || k === 'tcm') { f.removeAttribute('scrolling'); f.src = 'assets/vf/tc/index.html' + (VER ? '?v=' + VER : ''); } else f.srcdoc = html; sp.appendChild(f); }); }
   function scenes(host) {
     if (scenes.on || !window.W05 || !host.querySelector('.lc .idx > li')) return; scenes.on = 1;
     var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1588,7 +1597,7 @@
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
       '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'],
-      '11': ['M1062 990 L1668 780'] };
+      '11': ['M1062 990 L1460 870'] }; /* TexCivic: from the reader's laptop to the phone in front (was 1668 780, the popup) */
     function wire(n, bd) { var W = WIRE[n]; if (!W) return; var o = '', q = '', j = 0;
       W.forEach(function (d) { var k = d.charAt(1) === ':' ? d.charAt(0) : '', p = k ? d.slice(2) : d;
         if (!k) { var m = p.match(/^M(\d+) (\d+)/); o += '<path class="pscn-w" d="' + p + '"/><circle cx="' + m[1] + '" cy="' + m[2] + '" r="5"/>'; return; }
