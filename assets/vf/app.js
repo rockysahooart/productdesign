@@ -1284,8 +1284,13 @@
     /* Securities-Based Lending: the owner's device mockup (2026-12-09, "add this as the device visual for project 02
        PDS"; Downloads/Mockup 07 · Pending Review.png, 3928 x 2296, cut out on transparency, kept at 2000 wide as
        pcv3/sbl-devices.png): the Pending Review queue on a monitor, V6-11 underwriting findings on a laptop in front.
-       Shown whole, as drawn (k 'pic': no frame, no crop, no dim); the room alone before this. */
-    '08': [{ r: [900, 190, 1030, 602], rad: 0, k: 'pic', src: 'assets/vf/pcv3/sbl-devices.png', t: 'Securities Lending Console on a monitor and a laptop: the Pending Review queue, and underwriting findings and response' }],
+       Shown whole, as drawn (k 'pic': no frame, no crop, no dim); the room alone before this. LIVE ON BOTH SCREENS (owner,
+       same day: "move the visual inward so that the device doesnt get cut ... make whatevers inside the devices animated
+       and autoplaying"): k 'sbl' sets the owner's own prototype (github.com/rockysahooart/sbl-lending-console-demo, its
+       built GitHub Pages files copied into assets/vf/sbl, paths rewritten, nothing fetched elsewhere) into the two
+       screens over the artwork's own, the queue on the monitor and a record on the laptop, each played by SBL_PLAY
+       while the scene is on. 60 further left and 7% smaller (was 900, 190, 1030 x 602) so the laptop clears the edge. */
+    '08': [{ r: [840, 210, 960, 561], rad: 0, k: 'sbl', src: 'assets/vf/pcv3/sbl-devices.png', t: 'Securities Lending Console on a monitor and a laptop: the Pending Review queue, and underwriting findings and response' }],
     '05': [], '06': [],
     /* Scale: Direction 3.0 (2026-12-09, "SCALE | Update the animated device mockup"). The two phones play the MVP's own
        screens, captured while its real flow ran (assets/vf/scale3/walk.html: Discover, Guitar, Leo Park, the course,
@@ -1332,7 +1337,7 @@
   var ofwP = null;
   function ofwJs() { return ofwP || (ofwP = fetch('assets/app-2.js').then(function (r) { return r.text(); }).then(function (t) { var i = t.indexOf('/* ===== js/peek.js'); return i > 0 ? t.slice(0, i) : ''; })); }
   function protoDoc(k) {
-    if (k === 'tc' || k === 'tcm' || k === 'pic') return Promise.resolve('');
+    if (k === 'tc' || k === 'tcm' || k === 'pic' || k === 'sbl') return Promise.resolve('');
     var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">';
     if (k === 'ecs') return Promise.resolve('');
     if (k === 'walk') return fetch('assets/vf/scale3/walk.html' + (VER ? '?v=' + VER : '')).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t && t.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,'); });
@@ -1350,7 +1355,30 @@
       return null;
     });
   }
-  function slotOn(sp, on) { var f = sp.querySelector('iframe'); if (!f || !f.__ok) return; var k = sp.getAttribute('data-k'), at = +sp.getAttribute('data-at') || 0, w = f.contentWindow, d = f.contentDocument;
+  /* SBL_PLAY: the owner's prototype playing itself, through its own controls (the real search, sort, records and back
+     link; nothing faked), on a loop while the scene is on. Monitor: types an application ID, clears it, sorts by amount,
+     scrolls the queue. Laptop: opens Navarro Logistics (Action Required, one open condition from underwriting), reads it,
+     goes back, opens the approved Okonjo-Reyes trust, reads it, goes back. */
+  function sblType(d, v) { var i = d.querySelector('input.cds--search-input'); if (!i) return; var set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, v); i.dispatchEvent(new Event('input', { bubbles: true })); }
+  function sblClick(d, sel) { var e = d.querySelector(sel); if (e) e.click(); }
+  function sblRec(d, dy) { var m = d.querySelector('main'), b = [].filter.call(d.querySelectorAll('button'), function (x) { return /Back to Pending Review/.test(x.textContent); })[0], c = b;
+    while (c && c.parentElement && c.getBoundingClientRect().height < 300) c = c.parentElement; /* the record opens under the queue: bring its card up */
+    if (m && c) m.scrollTo({ top: c.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 12 + (dy || 0), behavior: RM ? 'auto' : 'smooth' }); }
+  function sblScroll(d, y) { var m = d.querySelector('main'); if (m) m.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SBL_PLAY = { mon: (function () { var q = [[function (d, w) { w.location.hash = '#/after/console'; }, 300], [function (d, w) { w.location.hash = '#/after/review'; }, 2600]];
+      'SBL-24-1089'.split('').forEach(function (c, i, a) { q.push([function (d) { sblType(d, a.slice(0, i + 1).join('')); }, 140]); });
+      q.push([function () {}, 2600], [function (d) { sblType(d, ''); }, 1800], [function (d) { sblClick(d, '[aria-label^="Requested Amount: sort"]'); }, 2400],
+        [function (d) { sblClick(d, '[aria-label^="Requested Amount: sort"]'); }, 2400], [function (d) { sblScroll(d, 260); }, 2600], [function (d) { sblScroll(d, 0); }, 1800]); return q; })(),
+    lap: [[function (d, w) { w.location.hash = '#/after/console'; }, 300], [function (d, w) { w.location.hash = '#/after/review'; }, 3000],
+      [function (d) { sblClick(d, '[aria-label="Respond SBL-24-10884"]'); }, 700], [function (d) { sblRec(d); }, 3200], [function (d) { sblRec(d, 260); }, 3000],
+      [function (d) { var b = [].filter.call(d.querySelectorAll('button'), function (x) { return /Back to Pending Review/.test(x.textContent); })[0]; if (b) b.click(); sblScroll(d, 0); }, 2200],
+      [function (d) { sblClick(d, '[aria-label="View SBL-24-10890"]'); }, 700], [function (d) { sblRec(d); }, 3200], [function (d) { sblRec(d, 260); }, 3000],
+      [function (d) { var b = [].filter.call(d.querySelectorAll('button'), function (x) { return /Back to Pending Review/.test(x.textContent); })[0]; if (b) b.click(); sblScroll(d, 0); }, 2200]] };
+  function sblPlay(f, id, on) { clearTimeout(f.__t); f.__t = 0; if (!on || !f.__ok) return; var q = SBL_PLAY[id], i = 0;
+    (function go() { var st = q[i++ % q.length]; try { st[0](f.contentDocument, f.contentWindow); } catch (e) {} f.__t = setTimeout(go, st[1]); })(); }
+  function slotOn(sp, on) { if (sp.getAttribute('data-k') === 'sbl') { [].forEach.call(sp.querySelectorAll('iframe'), function (f) { sblPlay(f, f.className.slice(4), on); }); return; }
+    var f = sp.querySelector('iframe'); if (!f || !f.__ok) return; var k = sp.getAttribute('data-k'), at = +sp.getAttribute('data-at') || 0, w = f.contentWindow, d = f.contentDocument;
     try {
       if (k === 'lfx') d.getAnimations().forEach(function (x) { if (on) { x.currentTime = at; x.play(); } else x.pause(); });
       else if (k === 'ecs') { if (on && !f.__init && w.__go) { f.__init = 1; w.__go(2, 2060, []); setTimeout(function () { try { w.__cin('pickA'); } catch (e) {} }, 1000); } }
@@ -1375,6 +1403,10 @@
     } catch (e) {}
   }
   function slotBuild(sp) { if (sp.__b) return; sp.__b = 1; var k = sp.getAttribute('data-k');
+    if (k === 'sbl') { ['mon', 'lap'].forEach(function (id) { var f = document.createElement('iframe'); f.className = 'sbl-' + id; f.title = ''; f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1'); f.inert = true; f.setAttribute('scrolling', 'no');
+        f.addEventListener('load', function () { try { var d = f.contentDocument, st = d.createElement('style'); st.textContent = '.demo-bar{display:none!important}html,body,*{scrollbar-width:none}::-webkit-scrollbar{display:none}'; d.head.appendChild(st);
+          setTimeout(function () { try { f.contentWindow.location.hash = '#/after/review'; } catch (e) {} setTimeout(function () { f.__ok = 1; if (sp.__on) sblPlay(f, id, true); }, 900); }, 400); } catch (e) {} });
+        f.src = 'assets/vf/sbl/index.html' + (VER ? '?v=' + VER : ''); sp.appendChild(f); }); return; }
     Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs' && k !== 'tc' && k !== 'tcm') return;
       var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
       if (k !== 'ecs' && k !== 'tc' && k !== 'tcm') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
@@ -1612,7 +1644,7 @@
        near edge. Securities-Based Lending's leader went with its card the same day. */
     var WIRE = {
       '02': ['M978 844 L1745 737'],
-      '05': ['M1068 1014 L1745 772'],
+      '05': ['M1223 982 C1300 880 1500 800 1739 788'], /* Oncology (owner, 2026-12-09: "connect directly to the specimen shipping boxes moving along the conveyor belt"): from the checked kit on the belt, curving over the terminal rather than through it, to the kit's left edge; was from the packing bench (1068 1014) */
       '10': ['M778 870 L1675 841'],
       '01': ['M993 1008 L1720 700'],
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
@@ -1642,12 +1674,12 @@
       var u = Math.min(aw / bw, ah / bh, Math.max(W / 1920, Hh / 1080));
       return { u: u, ox: 32 + (aw - bw * u) / 2 - b[0] * u, oy: top + 8 + (ah - bh * u) / 2 - b[1] * u }; }
     function gs(n) { return fit(SB[n] || [0, 0, 1920, 1080], G.W, G.H, G.top); }
-    function place(sc) { var g = gs(sc.dataset.n), u = g.u, bd = sc.firstChild, m = [], x0 = g.ox - BX * u, y0 = g.oy - BY * u, w = 2880 * u, h = 1620 * u;
+    function place(sc) { var g = gs(sc.dataset.n), u = g.u, bd = sc.firstChild, m = [], x0 = g.ox - BX * u + (sc.__dx || 0), y0 = g.oy - BY * u + (sc.__dy || 0), w = 2880 * u, h = 1620 * u;
       bd.style.cssText = 'left:' + x0 + 'px;top:' + y0 + 'px;width:' + w + 'px;height:' + h + 'px;background-image:url(assets/vf/pcv3/sbl-' + sc.dataset.n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       if (x0 > 0.5) m.push('linear-gradient(to right,transparent,#000 6%)'); if (x0 + w < G.W - 0.5) m.push('linear-gradient(to left,transparent,#000 6%)');
       if (y0 > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (y0 + h < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
       bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
-      [].forEach.call(bd.querySelectorAll('.pscn-phone'), function (ph) { var s = SC[sc.dataset.n][+ph.getAttribute('data-i')], q = s.r, b = 0.0175 * q[2] * u, m = 0.021 * q[2] * u, e = b + m; /* iPhone 16 Pro: 1.15 mm black border, 1.4 mm titanium band on a ~66 mm display */
+      [].forEach.call(bd.querySelectorAll('.pscn-phone'), function (ph) { var s = SC[sc.dataset.n][+ph.getAttribute('data-i')], q = s.r, b = 0.012 * q[2] * u, m = 0.007 * q[2] * u, e = b + m; /* lighter (owner, same day: "too thick, too heavy"): a thin black border and a hairline titanium edge; was 1.75% and 2.1% */
         ph.style.left = (q[0] + BX) * u - e + 'px'; ph.style.top = (q[1] + BY) * u - e + 'px'; ph.style.width = q[2] * u + 2 * e + 'px'; ph.style.height = q[3] * u + 2 * e + 'px';
         ph.style.borderWidth = m + 'px'; ph.style.borderRadius = s.rad * u + e + 'px'; });
       var fd = bd.querySelector('.pscn-fade'); /* the corner shade on the window's bottom-right corner, sized to the window */
@@ -1657,6 +1689,33 @@
         sp.style.left = (q[0] + BX) * u + 'px'; sp.style.top = (q[1] + BY) * u + 'px'; sp.style.width = q[2] * u + 'px'; sp.style.height = q[3] * u + 'px';
         sp.style.setProperty('--s', String(q[2] * u / 1000)); sp.style.borderRadius = SC[sc.dataset.n][+sp.getAttribute('data-i')].rad * u + 'px';
         if (sp.getAttribute('data-k') === 'img') { sp.style.backgroundSize = 1920 * u + 'px ' + 1080 * u + 'px'; sp.style.backgroundPosition = (-q[0] * u) + 'px ' + (-q[1] * u) + 'px'; } }); }
+    /* PROTECTED ZONES (owner, 2026-12-09: "Eliminate Visual Clashing and Overlaps ... Establish protected layout zones for
+       typography, navigation, and primary actions ... responsive positioning constraints ... rather than relying
+       entirely on fixed pixel coordinates"). The words keep one type size while the room scales with the window, so at
+       some proportions a bubble or label rose into the subtitle or under the button (Cryptography, Carry). guard()
+       measures the eyebrow, title, subtitle and button as drawn, the header and the project bar, each with a margin,
+       and the room's speech bubbles and labels (ANN: their drawn bounds in the 2880 x 1620 artwork, measured off
+       st-NN-x.svg at their largest, so every frame of a pop is inside them), the product and the phone bodies; then
+       moves the whole room, its people, bubbles, connectors and product together (place(): sc.__dx, sc.__dy), right and
+       down by the least that clears every zone, inside the artwork's own bleed. A bubble never leaves the person it
+       belongs to, because nothing moves apart. */
+    var ANN = { '02': [[900, 600, 176, 124], [1228, 696, 112, 148]], '03': [[556, 688, 216, 80], [1300, 668, 180, 88], [1064, 840, 160, 104]],
+      '04': [[820, 736, 200, 36], [1184, 784, 188, 36], [852, 1092, 292, 40], [1240, 1184, 260, 36]], '11': [[684, 904, 196, 32], [1082, 772, 156, 32], [844, 1072, 176, 36]] };
+    function guard(sc) { if (!G || !sc) return; sc.__dx = sc.__dy = 0; place(sc);
+      var n = sc.dataset.n, g = gs(n), u = g.u, R = stage.getBoundingClientRect(), x0 = g.ox - BX * u, y0 = g.oy - BY * u, B = { left: R.left + x0, top: R.top + y0 }, P = [], O = [], S = []; /* from the layout, not the drawn box: a scene is still sliding in when this runs */
+      var pad = function (r, k) { return { l: r.left - k, t: r.top - k, r: r.right + k, b: r.bottom + k }; };
+      [].forEach.call(hd.children, function (e) { var r = e.getBoundingClientRect(); if (r.width && r.height) P.push(pad(r, 20)); });
+      P.push({ l: -1e4, t: -1e4, r: 1e4, b: G.top + 8 });
+      if (nav) { var nr = nav.getBoundingClientRect(); if (nr.width) P.push(pad(nr, 14)); }
+      (ANN[n] || []).forEach(function (a) { O.push({ l: B.left + a[0] * u, t: B.top + a[1] * u, r: B.left + (a[0] + a[2]) * u, b: B.top + (a[1] + a[3]) * u }); });
+      (SC[n] || []).forEach(function (q) { var e = (PH[q.k] || q.ph) ? 0.019 * q.r[2] * u : 0, l = B.left + (q.r[0] + BX) * u - e, t = B.top + (q.r[1] + BY) * u - e; S.push({ l: l, t: t, r: l + q.r[2] * u + 2 * e, b: t + q.r[3] * u + 2 * e }); });
+      var ov = function (a, b, dx, dy) { var w = Math.min(a.r + dx, b.r) - Math.max(a.l + dx, b.l), h = Math.min(a.b + dy, b.b) - Math.max(a.t + dy, b.t); return w > 0 && h > 0 ? w * h : 0; };
+      var out = function (a, dx, dy) { return Math.max(0, a.r + dx - (G.W - 12)) * (a.b - a.t) + Math.max(0, a.b + dy - G.H) * (a.r - a.l); };
+      var cost = function (dx, dy) { var c = 0; O.concat(S).forEach(function (o) { P.forEach(function (p) { c += ov(o, p, dx, dy); }); }); S.forEach(function (o) { c += out(o, dx, dy); }); return c; };
+      var base = cost(0, 0); if (!base) return; var best = [base, 0, 0], mx = Math.max(0, Math.min(260, -x0)), my = Math.max(0, Math.min(200, -y0));
+      var lx = -Math.min(160, Math.max(0, x0 + 2880 * u - G.W)); /* left too, inside the right-hand bleed, when a product would leave the window */
+      for (var dy = 0; dy <= my; dy += 8) for (var dx = Math.round(lx / 8) * 8; dx <= mx; dx += 8) { var c = cost(dx, dy); if (c < best[0] - 1 || (Math.abs(c - best[0]) <= 1 && Math.abs(dx) + dy * 1.2 < Math.abs(best[1]) + best[2] * 1.2)) best = [c, dx, dy]; }
+      sc.__dx = best[1]; sc.__dy = best[2]; place(sc); }
     /* the words sit where the project's own scene keeps them calm (its relit band, Set 3's 96,118), at one type size for
        every project (the full-frame fit), so the title does not change size from project to project */
     function head(n) { var g = gs(n), t = G.t, h = hd.style, x = Math.max(40, g.ox + 96 * g.u);
@@ -1684,7 +1743,7 @@
          Control on the right. The screens already draw their status bar, Dynamic
          Island and home indicator, so only the body is added; the UI inside is untouched. Placed in place(). */
       SC[n].forEach(function (s, i) { if (PH[s.k] || s.ph) mk('i', 'pscn-phone', bd).setAttribute('data-i', String(i)); var sp = mk('span', 'pscn-slot' + (PH[s.k] || s.ph ? ' pscn-ph' : ''), bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
-        if (s.k === 'pic') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(' + s.src + (VER ? '?v=' + VER : '') + ')'; }
+        if (s.k === 'pic' || s.k === 'sbl') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(' + s.src + (VER ? '?v=' + VER : '') + ')'; }
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
       wire(n, bd); if (G) place(sc); return (built[n] = sc); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
@@ -1701,7 +1760,7 @@
         b.addEventListener('click', function () { var x = l.querySelector('.ix'); if (x) x.click(); }); });
       var i = L2.map(function (l) { return l.dataset.n; }).indexOf(n); pv.disabled = i <= 0; nx.disabled = i < 0 || i >= L2.length - 1; }
     function show(n) { if (!n || !SC[n] || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur, L2 = lis().map(function (l) { return l.dataset.n; });
-      var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G) head(n);
+      var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G) { head(n); guard(sc); }
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
       sc.classList.add('is-on'); liveOn(sc); stage.appendChild(old || sc); if (old) stage.insertBefore(sc, old);
       if (old) (old.__seq || []).forEach(function (a) { a.pause(); }); seq(sc, !old); /* held, not cancelled: a layer still waiting stays hidden while its scene leaves (cancelling showed it at full strength) */
@@ -1734,14 +1793,14 @@
       if (travelling()) { var fwd = /^\/projects/.test(location.pathname), t = ++trip;
         if (fwd) { var n0 = curN() || (lis()[0] && lis()[0].dataset.n); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
           if (!was) setTimeout(function () { if (t !== trip || !travelling()) return; H.classList.add('pscn-on'); G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); });
-            var k0 = cur; show(curN() || (lis()[0] && lis()[0].dataset.n)); if (cur) { head(cur.dataset.n); if (cur === k0) seq(cur, 1); }
+            var k0 = cur; show(curN() || (lis()[0] && lis()[0].dataset.n)); if (cur) { head(cur.dataset.n); guard(cur); if (cur === k0) seq(cur, 1); }
             if (!RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, RM.matches ? 0 : 500); }
         else if (was) { if (!RM.matches && L.animate) L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function (e) { if (t === trip) H.classList.remove('pscn-on'); e.target.cancel(); }; else H.classList.remove('pscn-on'); }
         return; }
       trip++; H.classList.toggle('pscn-on', on); if (!on && cur) (cur.__seq || []).forEach(function (a) { a.cancel(); }); /* leaving: stop it; the return runs it again */
       /* the view switch names what it shows now: Scenes, not the Orbit it replaced (desktop only; the switch exists there) */
       if (W05.range() === 'd') [].forEach.call(document.querySelectorAll('.w05-seg button[data-v="orbit"]'), function (b) { if (/orbit/i.test(b.textContent)) b.textContent = 'Scenes'; });
-      if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); if (cur) head(cur.dataset.n);
+      if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); if (cur) { head(cur.dataset.n); guard(cur); }
         var k1 = cur; show(curN() || (lis()[0] && lis()[0].dataset.n)); if (!was && cur && cur === k1) seq(cur, 1);
         if (!was && !RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } }
     pv.addEventListener('click', function () { step(-1); }); nx.addEventListener('click', function () { step(1); });

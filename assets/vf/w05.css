@@ -690,7 +690,13 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
    status strip, its bottom corners the screen's. Was a CSS-drawn laptop and phone; before that one plain white rect. */
 /* a device picture the owner supplied (app.js k 'pic', Securities-Based Lending): drawn whole on transparency, so the
    slot is bare, no frame, background or shadow of its own; the artwork carries its own */
-.pscn-slot[data-k="pic"] { overflow: visible; box-shadow: none; background: transparent no-repeat center / contain; }
+.pscn-slot:is([data-k="pic"], [data-k="sbl"]) { overflow: visible; box-shadow: none; background: transparent no-repeat center / contain; }
+/* the owner's prototype on the two screens (app.js k 'sbl'), measured off the artwork (2000 x 1169): the monitor's
+   screen 98,98 1270 x 714 holds the 1440 x 810 layout, the laptop's 1143,575 748 x 467 the 1280 x 800 one; the
+   monitor's frame is cut away where the laptop stands in front of it (1131,557 on), so the laptop's own frame shows */
+.pscn-slot[data-k="sbl"] > iframe { left: 0; top: 0; border: 0; transform-origin: 0 0; background: #F4F4F4; pointer-events: none; }
+.pscn-slot[data-k="sbl"] > .sbl-mon { left: 4.9%; top: 8.383%; width: 1440px; height: 810px; transform: scale(calc(var(--s) * 0.440972)); clip-path: polygon(0 0, 100% 0, 100% 520px, 1171px 520px, 1171px 100%, 0 100%); }
+.pscn-slot[data-k="sbl"] > .sbl-lap { left: 57.15%; top: 49.187%; width: 1280px; height: 800px; transform: scale(calc(var(--s) * 0.292188)); }
 .pscn-slot:is([data-k="tc"], [data-k="tcm"]) { overflow: visible; box-shadow: none; background: transparent no-repeat 0 0 / 100% 100%; }
 .pscn-slot[data-k="tc"] { background-image: url(pcv3/tc-laptop.svg); }
 .pscn-slot[data-k="tcm"] { background-image: url(pcv3/tc-phone.svg); }
@@ -700,9 +706,14 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
    black border, a natural titanium band (#BDB9B1, a light edge outside, a darker line inside), on the left the Action
    button (22-28% of the height) and the volume keys (31-38%, 40.5-47.5%), on the right the side button (28-40%) and
    the flush sapphire Camera Control (57-65%); the screen sits on it. Was the owner's tc-phone.svg proportions. */
-.pscn-phone { position: absolute; box-sizing: border-box; background: #050506; border: 0 solid #BDB9B1; pointer-events: none;
-  box-shadow: 0 0 0 1px rgba(236, 233, 226, .9), inset 0 0 0 1px rgba(60, 58, 54, .7), 0 calc(20px * var(--u)) calc(44px * var(--u)) rgba(0, 0, 0, .6); }
-.pscn-phone::before, .pscn-phone::after { content: ''; position: absolute; width: 1.3%; border-radius: 2px; }
+/* lighter (owner, 2026-12-09: "too thick, too heavy, and visually distracting ... the hardware acting as quiet support"):
+   the band a hairline in a muted titanium, the outline and inner line faint, a softer shadow, the buttons slimmer and
+   closer to the body's tone; was a 2.1% band, a .9 light outline and a .6 shadow */
+.pscn-phone { position: absolute; box-sizing: border-box; background: #0B0B0C; border: 0 solid #6F6C67; pointer-events: none;
+  box-shadow: 0 0 0 .5px rgba(236, 233, 226, .28), 0 calc(14px * var(--u)) calc(36px * var(--u)) rgba(0, 0, 0, .38); }
+.pscn-phone::before, .pscn-phone::after { content: ''; position: absolute; width: .8%; border-radius: 2px; opacity: .75; }
+.pscn-phone::before { right: 100%; top: 22%; height: 25.5%; background: linear-gradient(#6F6C67 0 23.5%, transparent 23.5% 35.3%, #6F6C67 35.3% 62.7%, transparent 62.7% 72.5%, #6F6C67 72.5% 100%); }
+.pscn-phone::after { left: 100%; top: 28%; height: 37%; background: linear-gradient(#6F6C67 0 32.4%, transparent 32.4% 78.4%, #4A4845 78.4% 100%); }
 .pscn-phone::before { right: 100%; top: 22%; height: 25.5%; background: linear-gradient(#A9A59D 0 23.5%, transparent 23.5% 35.3%, #A9A59D 35.3% 62.7%, transparent 62.7% 72.5%, #A9A59D 72.5% 100%); }
 .pscn-phone::after { left: 100%; top: 28%; height: 37%; background: linear-gradient(#A9A59D 0 32.4%, transparent 32.4% 78.4%, #5E5C58 78.4% 100%); }
 .pscn-slot.pscn-ph { box-shadow: none; }
