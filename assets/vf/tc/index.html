@@ -17,7 +17,13 @@
   var B = '/assets/vf/tc/', f = window.fetch;
   window.fetch = function (i, o) {
     var u = typeof i === 'string' ? i : String((i && (i.href || i.url)) || i || '');
-    if (/\/api\/edition(\?|$)/.test(u)) return f.call(window, B + 'api/edition.json', o);
+    /* one download for every frame on the page (performance pass, 2026-12-10): the laptop and the phone each fetched
+       the 427 KB edition at the same moment, so the cache never caught the second; the first frame's text is kept on
+       the parent and each frame gets its own Response of it */
+    if (/\/api\/edition(\?|$)/.test(u)) { var P = null; try { P = window.parent !== window && window.parent.location.host === location.host ? window.parent : null; } catch (e) {}
+      if (!P) return f.call(window, B + 'api/edition.json', o);
+      P.__tcEd = P.__tcEd || f.call(window, B + 'api/edition.json').then(function (r) { if (!r.ok) { P.__tcEd = null; throw new Error(r.status); } return r.text(); });
+      return P.__tcEd.then(function (t) { return new Response(t, { status: 200, headers: { 'content-type': 'application/json' } }); }); }
     if (/[?&]_rsc=/.test(u) || (i && i.headers && i.headers.get && i.headers.get('RSC'))) return new Promise(function () {});
     return f.apply(window, arguments);
   };
