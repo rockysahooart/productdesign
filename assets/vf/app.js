@@ -608,6 +608,10 @@
         '.vf-dk__sub{margin:0;font:16px/1.5 var(--dk-sans);color:var(--dk-ink);opacity:.86}',
         '.vf-dk__c{margin:0;font:13px/1.5 var(--dk-sans);color:var(--dk-muted);min-height:0;overflow:hidden}.vf-dk__c p{margin:0 0 6px}.vf-dk__c a{color:inherit;text-decoration:underline;text-underline-offset:2px}',
         '.vf-dk__c dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.vf-dk__c dt{color:var(--dk-ink)}.vf-dk__c dd{margin:0}',
+        /* one stage, five pages (polish pass, 2026-12-10): each page's own li, p and colour rules reached into the stage,
+           so the progress column, the lists, the display line and the context paragraphs were spaced and set differently
+           per study (Audit's lists fell back to the page's own face). Doubled class to outrank the pages' .cs5 .ar li. These hold the stage's spec on every page. */
+        '.vf-dk.vf-dk .vf-dk__secs li{margin:0;padding:0}.vf-dk.vf-dk .vf-dk__list li{margin:0;font:inherit;color:inherit}.vf-dk.vf-dk .vf-dk__big{margin:0}.vf-dk.vf-dk .vf-dk__c p{margin:0 0 6px}.vf-dk.vf-dk .vf-dk__c p:last-child{margin-bottom:0}',
         '.vf-dk__more{all:unset;cursor:pointer;align-self:start;font:12px/1.3 var(--dk-sans)!important;color:var(--dk-ink);border-bottom:1px solid var(--dk-rule);display:none}.vf-dk__s.is-over .vf-dk__more{display:inline-block}',
         '.vf-dk__v{grid-area:v;position:relative;overflow:hidden;min-height:0}',
         '.vf-dk__f{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .6s ' + EASE + '}',
@@ -652,8 +656,11 @@
     for (var pe = main; pe && pe !== document.documentElement; pe = pe.parentElement) { var b0 = getComputedStyle(pe).backgroundColor; if (b0 && b0 !== 'rgba(0, 0, 0, 0)' && b0 !== 'transparent') { bg = b0; break; } }
     if (bg === 'rgb(10,10,11)') { var bb = getComputedStyle(document.body).backgroundColor; if (bb && bb !== 'rgba(0, 0, 0, 0)') bg = bb; }
     function E(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    /* muted (polish pass, 2026-12-10): was the lede's colour, which on every page equals the headline's (and on Craigslist
+       was brighter), so eyebrows, context and the idle progress links read as loud as the headline. Now the ink mixed 64%
+       into the page's background: 6.8:1 on dark, above AA on light. */
     var dk = E('section', 'vf-dk'); dk.setAttribute('aria-label', 'Case study, presented in ' + n + ' slides');
-    dk.style.cssText = '--dk-display:' + c1.fontFamily + ';--dk-sans:' + c2.fontFamily + ';--dk-ink:' + c1.color + ';--dk-muted:' + c2.color + ';--dk-bg:' + bg +
+    dk.style.cssText = '--dk-display:' + c1.fontFamily + ';--dk-sans:' + c2.fontFamily + ';--dk-ink:' + c1.color + ';--dk-muted:color-mix(in srgb,' + c1.color + ' 64%,' + bg + ');--dk-bg:' + bg +
       ';--dk-rule:color-mix(in srgb,' + c1.color + ' 22%,transparent)';
     var track = E('div', 'vf-dk__track'), stage = E('div', 'vf-dk__stage'), body = E('div', 'vf-dk__body');
     var flatbar = E('div', 'vf-dk__flatbar');
