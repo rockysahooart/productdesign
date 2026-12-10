@@ -65,6 +65,19 @@ As of 2026-10-24 on `main`.
 
 ## Recently shipped
 
+- **2026-12-09: Questions a hiring manager might ask.** Every on-site case study (SBL,
+  Craigslist, Carry, OptiFlow, Specimen, Audit, TexCivic) ends with the same twelve
+  questions in three groups, each answered in two or three first-person sentences drawn
+  from that case study, with one visual read off the same page (a clone, inert, scaled to
+  420 px tall at most, with View larger in a dialog). It is the only accordion: `expand()`
+  in app.js opens every other `details` and `.acc` for good, and `fold()` (More detail) is
+  retired but kept. Answers and visual selectors live in `assets/vf/faq.js`
+  (`window.VF_FAQ`); TexCivic carries its own copy in its page, in its own type and cobalt.
+  Several open at once, none closes another; without script TexCivic's stay open.
+  No authentic visual distinct from the others exists for SBL Q9, Craigslist Q4, Q9, Q12
+  and OptiFlow Q1, Q6: those answers stand alone. Cryptography Explained and Scale have no
+  case study on the site, so no FAQ. Figma: page 1110:2. Rollback: `rollback/pre-faq-01`.
+
 - **2026-12-09: TexCivic, the ninth project.** Projects shows TexCivic as 09 at every
   width: a records-room illustration (Figma bPL6MGssvoxu8FVo2wGaRU, page 912:2), its
   story, then TexCivic itself, live and opened on "I rent", with the room dimmed behind
