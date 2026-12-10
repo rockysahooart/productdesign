@@ -612,3 +612,15 @@ Commit `1a4d0e8`, rollback tag `rollback/pre-sbl-live-guard`.
 - **TexCivic's "The official record" label** (`st-11-e.svg`) moved 190 left, off the phone.
 - **Oncology connector**, an owner-requested exception: it now runs from the checked kit on the conveyor, curving over the terminal, to the kit's left edge (`M1223 982 C1300 880 1500 800 1739 788`).
 - **Harness.** routes passes. The keys, nav and uw sections throw on clean `main` too, and theme still expects the forced-light theme that was reversed on 11-21. Those failures predate this change; the harness needs updating.
+
+## Deploy 44 (2026-12-09): TexCivic shelves, lamp, "policy"
+
+Commit `b4ec580`, rollback tag `rollback/pre-tc-shelves`.
+
+- **Archive shelving** (`sbl-11`, `mill-11`, `mfv-11`): each shelf was only a 3.6-unit front strip, so the tops of the boxes beneath showed through the board above, and the top row stood above the case.
+  - Each board now has a top surface (`#241E19`, 57.68 × 33.3 deep, the case's own depth), drawn just before the board, over the row beneath.
+  - The case top is drawn again after the boxes.
+  - Box positions are unchanged.
+- **Connector**: arcs over the desk lamp (`M1062 988 C1110 905 1230 900 1350 968`) instead of running through its shade.
+- **Case study** (`texcivic/index.html`): "when Texans miss a policy that applies to them", in the heading and the FAQ answer (owner).
+- **Figma**: not yet mirrored.
