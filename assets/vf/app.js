@@ -612,7 +612,7 @@
         '.vf-dk__k,.vf-dk__h,.vf-dk__t{opacity:0;transition:opacity .4s ' + EASE + '}',
         '.vf-dk__s.is-on .vf-dk__k,.vf-dk__s.is-on .vf-dk__h,.vf-dk__s.is-on .vf-dk__t{opacity:1;pointer-events:auto}',
         '.vf-dk__v{opacity:0;transition:opacity .45s ' + EASE + '}.vf-dk__s.is-vis .vf-dk__v{opacity:1;pointer-events:auto}',
-        '.vf-dk__row{display:flex;gap:28px;align-items:flex-start}.vf-dk__row--col{flex-direction:column}.vf-dk__row img{display:block;flex:none}' +
+        '.vf-dk__f .vf-sl-k,.vf-dk__f .wfx__head{display:none!important}' + '.vf-dk__row{display:flex;gap:28px;align-items:flex-start}.vf-dk__row--col{flex-direction:column}.vf-dk__row img{display:block;flex:none}' +
         '.vf-dk__list{list-style:none;margin:0;padding:8px 0;display:grid;gap:20px;color:var(--dk-ink);font:21px/1.45 var(--dk-sans)}.vf-dk__list li{display:grid;grid-template-columns:44px 1fr;padding-top:18px;border-top:1px solid var(--dk-rule)}.vf-dk__list b{font-weight:500;color:var(--dk-muted);font-variant-numeric:tabular-nums}' +
         '.vf-dk__big{font-family:var(--dk-display);font-size:64px;line-height:1.08;color:var(--dk-ink);max-width:16ch}' +
         '.vf-dk__stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding:8px 0;color:var(--dk-ink)}.vf-dk__stat b{display:block;font-family:var(--dk-display);font-weight:400;font-size:112px;line-height:1}.vf-dk__stat span{display:block;margin-top:14px;font:17px/1.4 var(--dk-sans);color:var(--dk-muted)}',
@@ -944,6 +944,39 @@
     { sec: 'Outcome', h: 'Handling got about 20% faster on the tasks my instructions changed', s: 'Before-and-after timing, internally reported. The wider packaging initiative measured about 0.5 points fewer specimens rejected on arrival, which is not mine alone.',
       c: '<p>A financial model projects $75K to $90K in labor savings per 10,000 kits, counting only the tasks my instructions improved. It is modelled, not realized.</p>', v: { node: function (m) { return m.querySelector('.bim'); }, move: 1, w: 1200 } },
     { sec: 'Reflection', h: 'Neither change added information. Both were about where it sits.', s: 'I moved a block specification across three rows, raised the criteria above the fold, and cut a cavity to the shape of the container so there is one place to put it.', v: { img: 'assets/vf/cs/specimen/d0da7cacd4a6.webp', w: 1700, h: 1554, alt: 'The redesigned sheet' } }
+  ] };
+
+
+  /* Design system audit, as I understand it from the page and its FAQ: the library passed its own check, so I audited
+     the four provider workflows it is used in, found the same four problems in each, and answered them with one row
+     pattern, status copy that names an owner, error rules and measured contrast, handed over as a build spec. It was
+     delivered as documentation; the rework figure is a target, never measured, and the deck says so. */
+  function an(sel, i) { return function (m) { return m.querySelectorAll(sel)[i || 0]; }; }
+  DECKS.audit = { states: [
+    { sec: 'Overview', h: 'I audited a clinical portal by the decisions providers make in it', s: 'Oncology providers use this portal between patients to order tests, track specimens, read results and clear follow-up work. I reviewed four of its workflows and rewrote what was slowing them down.',
+      c: '<dl><dt>Role</dt><dd>Product designer: audit, component and copy standards, handoff</dd><dt>Partners</dt><dd>Product, engineering and the design system team</dd><dt>Delivered</dt><dd>Documentation and system rules, not a release</dd></dl>', v: { node: an('section.wr'), move: 1, w: 1200 } },
+    { sec: 'The problem', h: 'The library passed its own check, yet its screens slowed providers down', s: 'In the work queue, the same required action was a button in one row, a link in another and a menu item in a third. Statuses named what the system was doing, not who had to act.',
+      c: '<p>The question I asked of every screen: can a provider quickly tell what is happening, what needs attention and what to do next?</p>', v: { node: an('figure.au-fig'), move: 1, w: 1200 } },
+    { sec: 'Who uses it', h: 'Three kinds of provider pass through the portal, mostly between other work', s: 'For the oncologist and the nurse the portal is a checkpoint between other work. For the testing coordinator it is the queue he works from. None of them is there for long.',
+      c: '<p>These are composites of the roles the workflows serve, not people I interviewed. No quotes or figures are claimed for them. The oncologist\u2019s day is shown here; the nurse and the coordinator are in the full write-up.</p>', v: { node: function (m) { var c = m.querySelectorAll('.ape__card')[0]; if (c) c.setAttribute('data-ape-on', '1'); return c; }, move: 1, w: 1200 } },
+    { sec: 'Findings', h: 'Each workflow broke differently, for the same reasons', s: 'I ran every workflow twice on the same record: once in the system as audited, once with the changes applied. Choose a workflow to see what was breaking and what I changed.', v: { node: function (m) { var w = m.querySelector('section.wfx'); return w && w.parentNode; }, move: 1, w: 1200, fluid: 1 } },
+    { sec: 'Findings', h: 'I ranked the rows: one required action, always in the same column', s: 'The same four problems repeated in every workflow, so I made the fix one shared pattern rather than four redesigns. Everything else in a row is demoted behind its next step.', v: { node: an('div.au-ba', 1), move: 1, w: 1200 } },
+    { sec: 'Findings', h: 'I rewrote every status to name who owns the next step', s: 'The colour coding was already working. The words were not: “Pending” and “Review” named a system state. Each status now says whose move it is and whether the provider has to act.', v: { node: an('ol.au-seq'), move: 1, w: 1200 } },
+    { sec: 'Findings', h: 'A failed submission now names the missing field', s: 'A failed submission stops a clinical test, so I treated it as the costliest error in the set. Every error carries its type, the specific cause, how to recover and a next step.',
+      c: '<p>The button says what pressing it does, and the status no longer sounds final.</p>', v: { node: an('figure.au-fig--row'), move: 1, w: 1200 } },
+    { sec: 'Constraint', h: 'Deciding what a row shows is a privacy decision', s: 'The patient and workflow context a row carries at a glance is protected health information, so I reviewed the status copy, the row context and the error text before the pattern moved into iteration, and kept checking it as the states were specified.',
+      v: { html: '<ol class="vf-dk__list"><li><b>01</b><span>Status copy</span></li><li><b>02</b><span>The patient and workflow context a row shows at a glance</span></li><li><b>03</b><span>Error text</span></li></ol>', w: 760, fluid: 1 } },
+    { sec: 'Decisions', h: 'I replaced four different rows with one: the Provider Action Queue', s: 'All four workflows asked the same question in different words. One row now carries all of them: priority, patient and workflow, status, required action, owner, due and next step.', v: { node: an('figure.au-fig', 2), move: 1, w: 1200 } },
+    { sec: 'Decisions', h: 'No status may arrive as colour alone', s: 'I measured every status pairing against WCAG AA before handover and marked the border token as decoration only. Status is always paired with visible text, and with an icon on warnings and errors.',
+      c: '<p>Submission error measured 3.95:1, AA for large text only. I reported it as it came out rather than correcting it.</p>', v: { node: an('table.au-tbl--tok'), move: 1, w: 1200 } },
+    { sec: 'Decisions', h: 'One submission issue, worked through the old portal and then the new one', s: 'Same record, same obstruction, same eighteen seconds, so what differs between the two halves is the system and not the story.', v: { node: an('section.ap'), move: 1, w: 1200 } },
+    { sec: 'Handoff', h: 'Some of the inconsistency started at handoff', s: 'Tracing it back, the visual spec showed screens, components and labels, and left behaviour, approved copy, states, accessibility and acceptance criteria for engineering to guess.', v: { node: an('figure.au-fig', 3), move: 1, w: 1200 } },
+    { sec: 'Handoff', h: 'I handed the row over as a build spec engineers could test against', s: 'Product took the behaviour and acceptance criteria; engineering took the nine states and the approved labels. This is the row exactly as I handed it over.', v: { node: an('div.au-spec'), move: 1, w: 1200 } },
+    { sec: 'Handoff', h: 'The spec was detailed enough for an AI-assisted tool to build from', s: 'A one-line request leaves fields, states, labels, accessibility and behaviour to whoever builds it. The version written from the spec names the fields, the approved labels, all nine states and the rule on colour.', v: { node: an('figure.au-fig', 4), move: 1, w: 1200 } },
+    { sec: 'Outcome', h: 'I delivered documentation, not a release', s: 'One row pattern, approved status labels, measured contrast pairings, error-state rules and acceptance criteria, handed to product and engineering.',
+      c: '<p>Whether engineering adopted the pattern is not something I can show. The 15% less rework is the target the spec was written toward, never measured.</p>', v: { node: an('.bim'), move: 1, w: 1200 } },
+    { sec: 'Reflection', h: 'Next time I would build the check, not just write the rules', s: 'Every rule here is testable, and none was wired to catch a regression before a screen ships. I also changed the words before watching anybody read them.',
+      v: { html: '<p class="vf-dk__big">A component set can be consistent and still leave a provider unsure whose move it is.</p>', w: 900, fluid: 1 } }
   ] };
 
   function stages(host) {
