@@ -979,6 +979,45 @@
       v: { html: '<p class="vf-dk__big">A component set can be consistent and still leave a provider unsure whose move it is.</p>', w: 900, fluid: 1 } }
   ] };
 
+
+  /* Phones (2026-12-10, owner's mobile brief: "The case-study layout adapts to mobile. The original design artifacts do
+     not."): a wide artifact used to sit in a sideways-scrolling box (SBL's state table, Craigslist's hero comparison,
+     the Carry and Audit tables, OptiFlow's pipeline). Below 768px the one artifact in such a box is now laid out at its
+     own width and scaled whole to the column: no panning, no crop, same proportions. Wider screens are untouched. It
+     re-runs when the page width changes or the case study switches between the stage and the full write-up. */
+  function fitwide(host) {
+    var main = host.querySelector('main.case, main.cl'); if (!main || R.k !== 'case') return;
+    var SEL = '.tw, .vf-ba-scroll, .ar-table__wrap, figure.ofd-w';
+    function run() {
+      var nar = innerWidth < 768;
+      [].forEach.call(main.querySelectorAll(SEL), function (w) {
+        var c = w.firstElementChild;
+        if (!c || w.children.length !== 1 || w.closest('.vf-dk')) return;
+        if (w.__fw) { c.style.removeProperty('transform'); c.style.removeProperty('transform-origin'); c.style.removeProperty('width'); c.style.removeProperty('min-width'); c.style.removeProperty('height'); w.style.height = ''; w.style.overflowX = ''; w.__fw = 0; }
+        if (!nar) return;
+        var ws = getComputedStyle(w), bw = w.clientWidth - parseFloat(ws.paddingLeft) - parseFloat(ws.paddingRight), nat = Math.max(c.scrollWidth, c.offsetWidth || 0, c.getBoundingClientRect().width);
+        if (!bw || nat <= bw + 1) return;
+        /* a diagram with a viewBox scales itself: full column width, height from its own ratio */
+        if (c.tagName.toLowerCase() === 'svg' && c.getAttribute('viewBox')) {
+          c.style.setProperty('width', '100%', 'important'); c.style.setProperty('min-width', '0', 'important'); c.style.setProperty('height', 'auto', 'important'); w.__fw = 1; return;
+        }
+        c.style.width = nat + 'px'; nat = Math.max(nat, c.offsetWidth, c.scrollWidth);
+        var k = bw / nat;
+        /* important: the boards pin .ar-table to transform:none!important */
+        c.style.width = nat + 'px'; c.style.setProperty('transform-origin', '0 0', 'important'); c.style.setProperty('transform', 'scale(' + k + ')', 'important');
+        w.style.overflowX = 'hidden'; w.style.height = Math.ceil(c.offsetHeight * k) + 'px'; w.__fw = 1;
+      });
+    }
+    var q = 0; function soon() { if (q) return; q = requestAnimationFrame(function () { q = 0; run(); }); }
+    run();
+    try { new MutationObserver(soon).observe(main, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    /* web fonts and late layout change an artifact's own width after the first fit */
+    try { document.fonts.ready.then(soon); } catch (e) {}
+    try { var ro = new ResizeObserver(soon); [].forEach.call(main.querySelectorAll(SEL), function (w) { if (w.firstElementChild) ro.observe(w.firstElementChild); }); } catch (e) {}
+    if (fitwide.off) removeEventListener('resize', fitwide.off);
+    fitwide.off = soon; addEventListener('resize', soon);
+  }
+
   function stages(host) {
     /* Audit's roles deck too (2026-12-09): its Previous / Next was the last click-through deck in a case study */
     if (R.k !== 'case' || !/^(optiflow|audit)$/.test(String(route().s).toLowerCase())) return;
@@ -3205,7 +3244,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
