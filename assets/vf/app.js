@@ -1031,6 +1031,26 @@
       sec.replaceChild(h, b); sec.classList.add('acc--static'); sec.setAttribute('data-open', '1');
       if (body) { body.hidden = false; body.removeAttribute('inert'); }
     });
+    /* THE HEADLINE FIGURES STAND STILL, SIDE BY SIDE (scroll-driven case study brief, 2026-12-09). The boards turn their
+       three figures in one grid cell (bim-turn). Once the first figure's "How this was measured" note was opened above,
+       that hidden note set the cell's height for all three: about 500px of empty hero under every figure. The three now
+       stand together, unanimated (nothing moves on its own in a case study), and the note follows them at full width,
+       open. No figure, label or word changes. */
+    if (!document.getElementById('vf-bim-css')) {
+      var st = document.createElement('style'); st.id = 'vf-bim-css';
+      st.textContent = '.root .cs5 .ar .bim.vf-bim{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:24px 40px;align-items:start}' +
+        '.root .cs5 .ar .bim.vf-bim>.bim__item{grid-area:auto;opacity:1;visibility:visible;animation:none}' +
+        '.root .cs5 .ar .bim.vf-bim>.vf-bim-how{grid-column:1/-1;margin:4px 0 0}' +
+        '@media (min-width:768px){.root .cs5 .ar .bim.vf-bim .vf-bim-how .bim__howbody{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px}.root .cs5 .ar .bim.vf-bim .vf-bim-how .bim__howbody p{margin:0}}' +
+        '@media (max-width:767px){.root .cs5 .ar .bim.vf-bim{grid-template-columns:minmax(0,1fr)}}';
+      document.head.appendChild(st);
+    }
+    [].forEach.call(host.querySelectorAll('.bim'), function (bim) {
+      if (bim.classList.contains('vf-bim')) return;
+      var items = bim.querySelectorAll(':scope > .bim__item'); bim.style.setProperty('--n', items.length);
+      [].forEach.call(items, function (it) { [].forEach.call(it.querySelectorAll('.bim__how'), function (h) { h.classList.add('vf-bim-how'); bim.appendChild(h); }); });
+      bim.classList.add('vf-bim');
+    });
   }
 
   /* QUESTIONS A HIRING MANAGER MIGHT ASK (owner's Case Study Redesign Addendum, 2026-12-09; Figma bPL6MGssvoxu8FVo2wGaRU,
