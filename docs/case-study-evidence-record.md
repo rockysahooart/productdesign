@@ -56,8 +56,8 @@ the role now lists session observation. Nothing says I interviewed or moderated.
 
 | Claim | Source | Values | My part | Kind | Uncertainty | Public? |
 |---|---|---|---|---|---|---|
-| ≈$3.5K: from internal cost data associated with a rejected specimen or a repeat collection | Owner brief | $3,500. **Unit (per specimen, case or event) unavailable** | None (context) | O | Unit; cost categories; historical vs estimated; **whether approved for public use** | **Owner to confirm approval** |
-| ≈$1K–$30K: costs across different failure and processing scenarios | Owner brief | $1,000–$30,000. **Which scenario sits where is unavailable** | None (context) | O | As above | **Owner to confirm approval** |
+| ≈$3.5K: from internal cost data associated with a rejected specimen or a repeat collection | Owner brief | $3,500. **Unit (per specimen, case or event) unavailable** | None (context) | O | Unit; cost categories; historical vs estimated | Yes (owner approved, 2026-12-10) |
+| ≈$1K–$30K: costs across different failure and processing scenarios | Owner brief | $1,000–$30,000. **Which scenario sits where is unavailable** | None (context) | O | As above | Yes (owner approved, 2026-12-10) |
 | ≈20% faster handling on the tasks my instructions changed | Specimen board | ≈20% | Mine (instructions and graphics) | IR (before and after timing) | Baseline values | Yes |
 | ≈0.5 points fewer specimens rejected on arrival | Specimen board | ≈0.5 pt | The wider packaging program, not mine alone | IR | Baseline | Yes |
 | $75K–$90K per 10,000 kits | Specimen board | modelled | Instruction-affected tasks only | P (labour savings, not realized) | Model inputs | Yes |
@@ -102,8 +102,8 @@ Untouched, as the owner decided. The Framer SBL page's 47 → 27 min (−43%), "
 1. SBL: the pilot's baseline and follow-up values, sample, tasks and dates; any documented banker or
    downstream user counts.
 2. Craigslist: the timed-test averages per task, units, tasks, participant count per task and conditions.
-3. Specimen: the unit of $3.5K, which scenarios the $1K–$30K range covers, whether they're historical or
-   estimated, and **whether they're approved for public use**. They are live now.
+3. Specimen: the unit of $3.5K, which scenarios the $1K–$30K range covers, and whether they're historical or
+   estimated. (Public use approved by the owner, 2026-12-10.)
 4. Audit: any production screenshot of the shipped row, to replace the reconstruction.
 5. OptiFlow: the evaluation's measures, and the baseline and follow-up counts behind 70% and 5×.
 
