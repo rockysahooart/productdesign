@@ -264,6 +264,76 @@
      between; it adds no history entries, so Back leaves the study as before. It replaces the boards' five-phase control
      on reworked studies. */
   function byText(m, sel, start) { var a = m.querySelectorAll(sel); for (var i = 0; i < a.length; i++) if ((a[i].textContent || '').replace(/\s+/g, ' ').trim().indexOf(start) === 0) return a[i]; return null; }
+  /* the stories block is the only thing in its section: the section goes with it, heading and all */
+  function usSec(m) { var u = m.querySelector('div.us'); return u && u.parentNode.children.length === 1 && u.closest('section') || null; }
+  function cutPair(dl, t) { var d = dl && byText(dl, 'dt', t); return !d ? [null] : d.parentNode !== dl ? [d.parentNode] : [d, d.nextElementSibling]; }
+  /* "REDUCE THE AMOUNT OF TEXT BY 30% ON ALL CASE STUDIES" (owner, 2026-12-09). Per study, the passages that repeat
+     something the page already says elsewhere - an overview list the phase control duplicates, a bridge line under a
+     heading that says the same, a paragraph restating a decision shown in its own section, a glossary entry for a term
+     the text defines - leave the page whole. Nothing that remains is reworded, and no artifact is touched. Each list is
+     checked against the page first: if any passage is not where it was, the study is left exactly as it is. Visible
+     prose outside the artifacts, before and after, is noted on each list. */
+  var CUTS = {
+    /* Audit: about 2,800 words before, about 1,960 after */
+    audit: function (m) {
+      var prp = m.querySelector('section.prp'), gl = m.querySelector('section.gloss'), cov = byText(m, 'h3', 'What the audit covered');
+      return [m.querySelector('section.vf-jr'), byText(m, '.bim__howbody p', 'Inputs from this project'), cov, cov && cov.nextElementSibling,
+        byText(m, 'p.wr__turn', 'Working through'), byText(m, 'p.cs-beat', 'I worked through all four'), byText(m, 'p', 'I then worked'),
+        m.querySelector('ul.au-scope'), byText(prp, 'p', 'Providers move through'), byText(prp, 'p', 'Recovery is part'),
+        byText(prp, 'p', 'Accessibility was treated'), byText(m, '.au-rule p', 'One treatment per meaning'), byText(m, '.au-rule p', 'Colour tokens carry'),
+        usSec(m), byText(m, 'p', 'What was implemented'), byText(m, 'p.acc__lede', 'Rewriting labels'), byText(m, '.vf-faq p', 'Twelve answers')]
+        .concat(cutPair(gl, 'Status token'), cutPair(gl, 'Provider Action Queue'), cutPair(gl, 'Build spec'), cutPair(gl, 'Acceptance criteria'));
+    },
+    /* Specimen: about 2,050 words before, about 1,450 after */
+    specimen: function (m) {
+      var prp = m.querySelector('section.prp'), gl = m.querySelector('section.gloss'), did = byText(m, 'h3', 'What I did in the two weeks');
+      return [m.querySelector('section.vf-jr'), did, did && did.nextElementSibling, byText(m, 'p', 'I made two changes'),
+        byText(m, 'p', 'The subteam was three'), byText(m, 'p', 'Nobody was re-tooling'),
+        byText(m, 'p.cs-beat', 'I found the slide count'), byText(m, 'p.cs-beat', 'I found the tissue block'), byText(m, 'p.cs-beat', 'I kept what I observed'),
+        byText(m, 'p.cs-beat', 'I learned neither'), byText(m, 'p.cs-beat', 'I fitted both'), byText(m, 'p.cs-beat', 'I wrote the subteam'),
+        byText(prp, 'p', 'The rejection criteria had been'), byText(prp, 'p', 'The empty base was'), byText(m, '.vf-faq p', 'Twelve answers')]
+        .concat(cutPair(gl, 'Specimen kit'), cutPair(gl, 'Instruction lid'), cutPair(gl, 'Tissue block'), cutPair(gl, 'Slide holder'),
+          cutPair(gl, 'Pack-out'), cutPair(gl, 'Rejection criteria'), cutPair(gl, 'Die-cut foam insert'), cutPair(gl, 'Panel A and Panel B'));
+    },
+    /* Carry: about 3,800 words before, about 2,800 after (the reconstructed stories restate the decisions; the hero's
+       measure definitions repeat the testing figures, which carry their own) */
+    carry: function (m) {
+      var prp = m.querySelector('section.prp'), gl = m.querySelector('section.gloss'), li = function (t) { var e = byText(m, 'li > p', t); return e && e.parentNode; };
+      return [m.querySelector('section.vf-jr'), usSec(m), m.querySelector('ul.rcv'), byText(m, 'p', 'MVP development began'),
+        byText(m, 'p', 'My brief was'), byText(m, 'p.cs-beat', 'I mapped what PatientX'), byText(prp, 'p', 'I ruled out generated clinical'),
+        byText(prp, 'p', 'Recording stayed outside'), byText(m, 'p.cs-beat', 'I logged the questions'), byText(m, 'p.cs-beat', 'When a recording'),
+        byText(m, 'p.cs-beat', 'The team tested V3'), byText(m, 'p.cs-beat', 'I kept matched answers'), byText(m, 'p.acc__lede', 'I documented one interactive'),
+        byText(m, 'p.cs-beat', 'I handed the flows'), byText(m, 'p.ts-note', 'Measured in onsite'), byText(m, '.bim__howbody p', 'Task completion'),
+        byText(m, '.bim__howbody p', 'Comprehension'), byText(m, '.bim__howbody p', 'Question-building'), li('Made it something'), li('Wrote down what I'),
+        byText(m, 'p', 'I measured the question row'), byText(m, '.vf-faq p', 'Twelve answers')]
+        .concat(cutPair(gl, 'Carry'), cutPair(gl, 'Preparation checklist'), cutPair(gl, 'Suggested questions'), cutPair(gl, 'Transcription'),
+          cutPair(gl, 'Matching'), cutPair(gl, 'Matched answer'));
+    },
+    /* SBL: about 810 words before, about 670 after - already the shortest study; only what repeats goes */
+    sbl: function (m) {
+      return [m.querySelector('section.vf-jr'), byText(m, 'p', 'The loans serve'), byText(m, 'p', 'Compounded by legacy'),
+        byText(m, 'p', 'The business asked for modernization'), byText(m, '.vf-faq p', 'Twelve answers')];
+    },
+    /* Craigslist: about 2,350 words before, about 1,670 after. The prototype's behaviour notes go - the prototype itself
+       shows them - while every disclosure stays: sample data, the map, what is not in Figma or not built, and that the
+       returning-search concept is exploratory and sends nothing. */
+    craigslist: function (m) {
+      var more = function (e) { var s = e && e.closest('section'); return s && s.querySelector(':scope > .vf-more'); };
+      var disc = byText(m, 'h3', 'Discovery journey'), filt = byText(m, 'p', 'Filtering:'), ret = byText(m, 'p', 'Returning to a car search');
+      return [m.querySelector('section.vf-jr'), more(disc), filt, more(filt), more(ret), byText(m, 'p', 'Five key screens in one journey'),
+        byText(m, 'p', 'Friction like this'), byText(m, '.vf-faq p', 'Twelve answers')];
+    }
+  };
+  function trim(host) {
+    var key = R.k === 'case' ? String(route().s).toLowerCase() : '', make = CUTS[key];
+    var main = make && host.querySelector('main.case, main.cl'); if (!main || main.classList.contains('vf-cut-on')) return;
+    var list = make(main); if (!list.every(function (n) { return n; })) return;
+    if (!document.getElementById('vf-cut-css')) { var st = document.createElement('style'); st.id = 'vf-cut-css'; st.textContent = ':is(main.case,main.cl) .vf-cut{display:none!important}main.case .vf-cut-at{display:block;height:0;margin:0!important;padding:0!important;border:0!important;overflow:hidden}'; document.head.appendChild(st); }
+    /* a passage the phase control jumps to stays as an empty, zero-height anchor so the jump still lands there */
+    var aim = {}; [].forEach.call(main.querySelectorAll('.pnav__a[data-target]'), function (a) { aim[a.getAttribute('data-target')] = 1; });
+    list.forEach(function (n) { if (n.id && aim[n.id]) { n.classList.add('vf-cut-at'); n.setAttribute('aria-hidden', 'true'); } else { n.hidden = true; n.classList.add('vf-cut'); } });
+    main.classList.add('vf-cut-on');
+  }
   var SLIDES = {
     optiflow: function (m) {
       var dec = byText(m, 'section.pt', 'Part 3'), mine = dec && byText(dec, 'h3', 'What is mine'), mineP = mine && mine.nextElementSibling;
@@ -395,7 +465,8 @@
      current; focus landing in one scrolls the page to it. The deck keeps its own behaviour: its cards are switched
      through its own Previous / Next, which are no longer shown. No copy is added or changed. Spec: Figma 1114:2. */
   function stages(host) {
-    if (R.k !== 'case' || String(route().s).toLowerCase() !== 'optiflow') return;
+    /* Audit's roles deck too (2026-12-09): its Previous / Next was the last click-through deck in a case study */
+    if (R.k !== 'case' || !/^(optiflow|audit)$/.test(String(route().s).toLowerCase())) return;
     var main = host.querySelector('main.case'); if (!main) return;
     if (!document.getElementById('vf-st-css')) {
       var st = document.createElement('style'); st.id = 'vf-st-css';
@@ -2576,7 +2647,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); slides(cur.el); stages(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
