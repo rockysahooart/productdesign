@@ -65,6 +65,13 @@ As of 2026-10-24 on `main`.
 
 ## Recently shipped
 
+- **2026-12-10: Storytelling pass on the five fixed stages** (deploys 53–54). Every stage uses the
+  same seven sections in Double Diamond order (Overview, Discover, Define, Develop, Deliver, Outcome,
+  Reflection); problems come before their fixes and deliverables before their results; headlines say
+  what their subtitles show. The stage's muted tone and its spacing no longer vary with each page's
+  CSS. Audit, owner questions and what was left alone:
+  [case-study-storytelling-audit.md](case-study-storytelling-audit.md). Rollback:
+  `rollback/pre-story-dd`, `rollback/pre-story-polish`.
 - **2026-12-10: Five case studies as fixed stages.** SBL, Craigslist, Carry, Specimen and
   Audit are each one persistent viewport stage (`deck()` and `DECKS` in assets/vf/app.js).
   Each state has an eyebrow, a headline that states a finding or decision, a subtitle, an

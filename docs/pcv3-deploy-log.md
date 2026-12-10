@@ -709,3 +709,9 @@ Measured on production, cold cache, before and after (phone: 390 px, 4× CPU slo
   - paint: 91 → 36 ms
 - Dropped frames (over 33 ms) across 8 project switches: 14 → 6.
 - Pixel comparison at 780 px and at the native 1800 px: at most 0.01% of pixels differ, all on antialiased stroke edges. At 3× zoom the most-changed area is indistinguishable.
+
+### Deploys 53–54: case-study storytelling and polish (2026-12-10)
+
+- **53, `e05a5f8`** (tag `rollback/pre-story-dd`): the five fixed stages follow the Double Diamond; states reordered and headlines corrected, no new claims.
+- **54, `e642a8f`** (tag `rollback/pre-story-polish`): one stage spec on every page; muted tone 64% ink.
+- Checks run: the routes harness passes; each stage shows the same seven sections at 1440 and 390, with no console errors and no horizontal overflow; computed styles are identical across the five; screenshots looked at for Specimen, Craigslist, Audit and Carry. `vf/frame.html` is unchanged against `7e06a1f`. Production serves `?v=ec63e47278`.
