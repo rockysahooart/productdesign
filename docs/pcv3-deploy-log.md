@@ -591,4 +591,4 @@ The owner's "Subtitle Reduction" brief: two sentences each, purpose first, then 
   - Eight are in the six VF2-2-Landing boards.
   - TexCivic's is in app.js. Its old wording is kept in the comment there.
 - Fit: checked at 390 and 1440. Every subtitle runs 4 or 5 lines.
-- Open: Cryptography Explained still says "developers", but its evaluation was with students. The owner needs to confirm the audience.
+- Cryptography Explained's audience is developers. The owner confirmed this on 2026-12-09 ("Keep developers"), although the evaluation was with students. Don't change it.
