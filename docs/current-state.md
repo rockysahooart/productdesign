@@ -65,6 +65,31 @@ As of 2026-10-24 on `main`.
 
 ## Recently shipped
 
+- **2026-12-10: Five case studies as fixed stages.** SBL, Craigslist, Carry, Specimen and
+  Audit are each one persistent viewport stage (`deck()` and `DECKS` in assets/vf/app.js).
+  Each state has an eyebrow, a headline that states a finding or decision, a subtitle, an
+  optional context line and one visual. A vertical progress column jumps straight to any
+  section. Scrolling crossfades the states in place and reverses on the way back up, with
+  no carousels, parallax or large movement; reduced motion has no transitions.
+  - **Copy.** It is first person and written from each page, its FAQ and its own artifacts,
+    with no em dashes. Each story has its own length: 11, 13, 13, 14 and 16 states.
+  - **Live demos and tables** are moved into the stage rather than copied, so they still
+    work, and *Full write-up* puts them back in the original page.
+  - **Alternatives.** *Read as a page* gives a non-animated reading of the same states, and
+    *Skip to questions* goes straight to the twelve-question FAQ, which follows the stage.
+    Both are kept in sessionStorage `vf-dk-mode` and survive Back/Forward.
+  - **Phones** keep the stage. Artifacts are scaled whole, never cropped, with a *Full
+    size* inspection, and *Details* shows the whole text.
+  - **Rollback.** Each study has a rollback tag, `rollback/pre-deck-<study>`.
+  - **Storyboards.** Figma page 1126:2 holds one section per study; the library row is
+    1131:121.
+  - **OptiFlow** keeps its own slides.
+  - **Scope.** Cryptography and Scale were skipped: the brief said nine projects, the owner
+    said seven.
+- **2026-12-10: Phones fit wide artifacts instead of panning** (`fitwide()`, dcb42a6).
+  Below 768px, the one artifact in a sideways-scrolling box is scaled whole to the
+  column. This covers SBL's state table, Craigslist's hero comparison, the Carry and Audit
+  tables and OptiFlow's pipeline. Wider screens are untouched.
 - **2026-12-09: Questions a hiring manager might ask.** Every on-site case study (SBL,
   Craigslist, Carry, OptiFlow, Specimen, Audit, TexCivic) ends with the same twelve
   questions in three groups, each answered in two or three first-person sentences drawn
