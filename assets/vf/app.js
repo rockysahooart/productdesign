@@ -1280,7 +1280,12 @@
            { r: [1300, 580, 500, 313], rad: 10, k: 'img', t: 'Cryptography Explained: three people, one Wi-Fi' }],
     '04': [{ r: [1300, 200, 560, 378], rad: 10, k: 'ofw', t: 'OptiFlow walkthrough, live: tagging review, step five' },
            { r: [1300, 640, 400, 279], rad: 10, k: 'img', t: 'OptiFlow: a reason, picked from a fixed list' }],
-    '05': [], '06': [], '08': [],
+    /* Securities-Based Lending: the owner's device mockup (2026-12-09, "add this as the device visual for project 02
+       PDS"; Downloads/Mockup 07 · Pending Review.png, 3928 x 2296, cut out on transparency, kept at 2000 wide as
+       pcv3/sbl-devices.png): the Pending Review queue on a monitor, V6-11 underwriting findings on a laptop in front.
+       Shown whole, as drawn (k 'pic': no frame, no crop, no dim); the room alone before this. */
+    '08': [{ r: [900, 190, 1030, 602], rad: 0, k: 'pic', src: 'assets/vf/pcv3/sbl-devices.png', t: 'Securities Lending Console on a monitor and a laptop: the Pending Review queue, and underwriting findings and response' }],
+    '05': [], '06': [],
     /* Scale: Direction 3.0 (2026-12-09, "SCALE | Update the animated device mockup"). The two phones play the MVP's own
        screens, captured while its real flow ran (assets/vf/scale3/walk.html: Discover, Guitar, Leo Park, the course,
        Thursdays at 5:00 PM, review, the Apple Pay sheet, booked; ~20 s). It replaced the board's pre-3.0 walkthrough
@@ -1326,7 +1331,7 @@
   var ofwP = null;
   function ofwJs() { return ofwP || (ofwP = fetch('assets/app-2.js').then(function (r) { return r.text(); }).then(function (t) { var i = t.indexOf('/* ===== js/peek.js'); return i > 0 ? t.slice(0, i) : ''; })); }
   function protoDoc(k) {
-    if (k === 'tc' || k === 'tcm') return Promise.resolve('');
+    if (k === 'tc' || k === 'tcm' || k === 'pic') return Promise.resolve('');
     var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">';
     if (k === 'ecs') return Promise.resolve('');
     if (k === 'walk') return fetch('assets/vf/scale3/walk.html' + (VER ? '?v=' + VER : '')).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t && t.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,'); });
@@ -1678,6 +1683,7 @@
          Control on the right. The screens already draw their status bar, Dynamic
          Island and home indicator, so only the body is added; the UI inside is untouched. Placed in place(). */
       SC[n].forEach(function (s, i) { if (PH[s.k] || s.ph) mk('i', 'pscn-phone', bd).setAttribute('data-i', String(i)); var sp = mk('span', 'pscn-slot' + (PH[s.k] || s.ph ? ' pscn-ph' : ''), bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
+        if (s.k === 'pic') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(' + s.src + (VER ? '?v=' + VER : '') + ')'; }
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
       wire(n, bd); if (G) place(sc); return (built[n] = sc); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;

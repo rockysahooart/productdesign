@@ -688,6 +688,9 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
    its screen. Laptop: the lid's display inset 16 px (798.3,179, 801.4 x 500.8 in the mock: the 1280 x 800 layout).
    Phone: the screen rect 622.9,493.5, 212.1 x 459 (390 x 844 at 0.5439); the page starts under the island's 47 px
    status strip, its bottom corners the screen's. Was a CSS-drawn laptop and phone; before that one plain white rect. */
+/* a device picture the owner supplied (app.js k 'pic', Securities-Based Lending): drawn whole on transparency, so the
+   slot is bare, no frame, background or shadow of its own; the artwork carries its own */
+.pscn-slot[data-k="pic"] { overflow: visible; box-shadow: none; background: transparent no-repeat center / contain; }
 .pscn-slot:is([data-k="tc"], [data-k="tcm"]) { overflow: visible; box-shadow: none; background: transparent no-repeat 0 0 / 100% 100%; }
 .pscn-slot[data-k="tc"] { background-image: url(pcv3/tc-laptop.svg); }
 .pscn-slot[data-k="tcm"] { background-image: url(pcv3/tc-phone.svg); }
