@@ -648,3 +648,31 @@ Commit `4bccb19`, rollback tag `rollback/pre-crypto-one`.
 - It replaces the live film (`ecs`) and the Set 3 capture "Three people, one Wi-Fi". `assets/vf/ecs/film.html` stays in the repo, unused by the scene.
 - The two leaders are unchanged; they meet the square's near edge (x 1780 in wire space).
 - **Figma** (file `bPL6MGssvoxu8FVo2wGaRU`, Set 3 frame 924:562): mirrored. New rect 1124:2 at 1300, 230, 600 × 600 (radius 10, the captures' shadow) filled with a still of the loop rendered from the site; the two captures 935:387 and 935:389 are hidden, not deleted.
+
+## Deploy 48 (2026-12-10): View Projects lands on the scene; Back and Forward
+
+Commit `c2e71f3`, rollback tag `rollback/pre-direct-scene`. Owner: "CRITICAL MOBILE BUG | Remove Legacy Projects List From Transition".
+
+- **Cause (phones and tablets).** The phone journey (`w05.js` mBuild) faded the old list's title and rows in at 400-650 ms. The scene (`app.js` mscenes) switched on only once the state reached `projects`, after the journey, and then faded in from transparent over 280 ms, over a Landing already faded out. Recorded at the device's frame rate: the list showed in 43 animation frames and two frames were near black.
+- **Fix.**
+  - The scene is laid out as soon as the journey heads to Projects, on the project the visitor will land on, and crosses in over the Landing's fade (150-650 ms). On the way back it fades out first, as on desktop.
+  - The journey no longer animates the old rows.
+  - Once the scene is mounted, the rows are its words and links only, never rendered (`html.mscn-ready`, `display: none`).
+  - The first project's portrait is decoded while the Landing idles.
+  - The Landing's Illustration / Music links (`.mnav`) fade with the copy. With the list no longer laid out, they had risen into the scene.
+- **Back and Forward (all widths).** The SBL frames' navigation was the tab's: our hash steps and the prototype's `pushState`. Measured: 2 entries on opening Projects, 6 on reaching SBL, and about 4 more every 20 s of its loop, so Back stayed on Projects. Desktop's View Projects added 3 entries, and Back did nothing.
+  - The steps now use `location.replace` with the frame's own address (`sblHash`). A relative URL resolves against the portfolio and loaded it into the frame.
+  - The frames' `pushState` is a `replaceState`. The prototype never calls `history.back()`.
+  - The laptop loop still passes through the same four states.
+- **Verified** (local and production), checking every animation frame for any visible part of the old list and every screencast frame for luminance:
+
+  | Run | Old-list frames | Near-black frames |
+  |---|---|---|
+  | Phone 390 and tablet 768: in, Back, Forward, second entry | 0 | 0 |
+  | Phone under reduced motion | 0 | 0 |
+  | Desktop 1440, with and without reduced motion | 0 | 0 |
+  | Direct `/projects` loads | 0 | 0 |
+
+  - All nine projects are reachable on the phone.
+  - All nine desktop scenes add 0 history entries, and Back from Projects returns to the Landing.
+- Not covered: real iOS Safari (only Chrome's device emulation was available here).
