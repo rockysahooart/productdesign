@@ -782,7 +782,8 @@
     h.addEventListener('pointerleave', function () { on = false; blT = 0; t0 = 0; kick(); });
   }
 
-  /* SKIM FIRST, DEPTH ON REQUEST (owner, 2026-11-24, pass 7). Each case study reads in a minute: the short version (above),
+  /* RETIRED 2026-12-09 (see ONE ACCORDION PER CASE STUDY, below): fold() is kept for rollback but no longer called.
+     SKIM FIRST, DEPTH ON REQUEST (owner, 2026-11-24, pass 7). Each case study reads in a minute: the short version (above),
      then every section's heading and lede, the evidence (figures, working prototypes, decks, crops), what I did, the
      decisions (moves, rules, notes) and the closing line stay in view. The supporting prose between them - further
      paragraphs, ticket logs, story write-ups, tables, test notes, the glossary - folds into a native disclosure in place,
@@ -863,6 +864,113 @@
       var rest = [].slice.call(g.children).filter(function (e) { return e !== h; });
       s.appendChild(h); d.appendChild(s); rest.forEach(function (e) { d.appendChild(e); }); g.appendChild(d);
     });
+  }
+
+  /* ONE ACCORDION PER CASE STUDY (owner's Case Study Redesign Addendum, 2026-12-09; replaces SKIM FIRST, DEPTH ON
+     REQUEST above: fold() is no longer called and stays for rollback). The story reads fully expanded by scrolling. The
+     boards' own disclosures - each figure's "How this was measured" note (details.bim__how), Craigslist's notes
+     (details.vf-more) and the collapsible section headers (button.acc__h) - are opened and made static, the summary kept
+     as the note's label, so the hiring-manager FAQ at the foot of the page (faq, below) is the one accordion. Working
+     prototypes keep their own controls. */
+  function expand(host) {
+    var LIVE = '.ar-demo, .cu, .ofw, .ap, .wfx, .cu-embed, iframe';
+    [].forEach.call(host.querySelectorAll('details'), function (d) {
+      if (d.closest(LIVE)) return;
+      var div = document.createElement('div'), s = d.querySelector(':scope > summary');
+      div.className = (d.className + ' vf-static').trim();
+      if (s) { var l = document.createElement('div'); l.className = 'vf-static-l'; while (s.firstChild) l.appendChild(s.firstChild); div.appendChild(l); d.removeChild(s); }
+      while (d.firstChild) div.appendChild(d.firstChild);
+      d.parentNode.replaceChild(div, d);
+    });
+    [].forEach.call(host.querySelectorAll('section.acc > button.acc__h'), function (b) {
+      var h = document.createElement('div'), sec = b.parentNode, body = sec.querySelector(':scope > .acc__b');
+      h.className = b.className; while (b.firstChild) h.appendChild(b.firstChild);
+      [].forEach.call(h.querySelectorAll('.acc__ico'), function (i) { i.parentNode.removeChild(i); });
+      sec.replaceChild(h, b); sec.classList.add('acc--static'); sec.setAttribute('data-open', '1');
+      if (body) { body.hidden = false; body.removeAttribute('inert'); }
+    });
+  }
+
+  /* QUESTIONS A HIRING MANAGER MIGHT ASK (owner's Case Study Redesign Addendum, 2026-12-09; Figma bPL6MGssvoxu8FVo2wGaRU,
+     page 1110:2). The last section of every case study and its only accordion: twelve questions in three groups, each a
+     disclosure button in a heading, any number open at once. An answer is two or three first-person sentences from
+     assets/vf/faq.js, then one visual read off this page: the element is located before the FAQ exists, copied when
+     the answer first opens, made inert and shown whole, scaled down to a compact height (never cropped), with View
+     larger opening the copy at full size in a modal dialog. Panels open over 220ms (height and opacity); reduced motion
+     opens them at once. Collapsed panels are visibility:hidden, so nothing inside them is reachable by Tab or read. */
+  function faq(host) {
+    var F = window.VF_FAQ, key = route().s.toLowerCase(), A = F && F[key], wrap = host.querySelector('.cs-wrap');
+    if (!A || !wrap || wrap.querySelector('.vf-faq')) return;
+    var src = A.map(function (a) { var v = a[1], m = v && host.querySelectorAll(v.s)[v.i || 0]; return m ? { el: m, c: v.c } : null; });
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function copy(i) {
+      var c = src[i].el.cloneNode(true);
+      [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function (n) {
+        ['id', 'aria-controls', 'aria-labelledby', 'aria-describedby', 'for', 'name', 'tabindex'].forEach(function (a) { n.removeAttribute(a); });
+      });
+      [].forEach.call(c.querySelectorAll('script, iframe'), function (n) { n.parentNode.removeChild(n); });
+      /* a lazy image the reader has not scrolled to yet is still empty: the copy loads at once */
+      [c].concat([].slice.call(c.querySelectorAll('img'))).forEach(function (m) { if (m.tagName === 'IMG') { m.loading = 'eager'; if (m.currentSrc) m.src = m.currentSrc; } });
+      c.style.margin = '0'; return c;
+    }
+    /* a copy is laid out at its original's width (so it wraps exactly as on the page), then scaled to fit */
+    function fit(box, stage, c, w, maxH) {
+      c.style.width = w + 'px'; stage.style.width = w + 'px'; stage.style.transform = '';
+      var h = c.offsetHeight || 1, k = Math.min(1, (box.clientWidth || w) / w, maxH ? maxH / h : 1);
+      stage.style.transform = k < 1 ? 'scale(' + k.toFixed(4) + ')' : ''; box.style.height = Math.ceil(h * k) + 'px';
+    }
+    function widthOf(i, box) { return src[i].el.getBoundingClientRect().width || box.clientWidth || 800; }
+    var sec = el('section', 'vf-faq'); sec.setAttribute('aria-labelledby', 'vf-faq-h');
+    var hd = el('header', 'vf-faq-hd'), h2 = el('h2', 'vf-faq-h', 'Questions a hiring manager might ask'); h2.id = 'vf-faq-h';
+    hd.appendChild(h2); hd.appendChild(el('p', 'vf-faq-sub', 'Twelve answers covering the problem, my decisions, the work I delivered, and what changed.'));
+    sec.appendChild(hd);
+    var dlg = el('dialog', 'vf-faq-dlg'); dlg.setAttribute('aria-label', 'Supporting visual, full size');
+    var dlgBar = el('div', 'vf-faq-dlg-bar'), dlgCap = el('p', 'vf-faq-dlg-cap'), dlgX = el('button', 'vf-faq-dlg-x', 'Close'), dlgBody = el('div', 'vf-faq-dlg-b');
+    dlgX.type = 'button'; dlgBar.appendChild(dlgCap); dlgBar.appendChild(dlgX); dlg.appendChild(dlgBar); dlg.appendChild(dlgBody);
+    dlgX.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { dlgBody.textContent = ''; });
+    function large(i) {
+      var box = el('div', 'vf-faq-v'), stage = el('div', 'vf-faq-vs'), c = copy(i);
+      box.setAttribute('inert', ''); box.setAttribute('aria-hidden', 'true'); stage.appendChild(c); box.appendChild(stage);
+      dlgCap.textContent = src[i].c; dlgBody.textContent = ''; dlgBody.appendChild(box); dlg.showModal();
+      fit(box, stage, c, widthOf(i, box), 0);
+    }
+    var built = [], items = [];
+    function build(i, pi) {
+      if (built[i]) return; built[i] = true;
+      if (!src[i]) return;
+      var fig = el('figure', 'vf-faq-f'), box = el('div', 'vf-faq-v'), stage = el('div', 'vf-faq-vs'), c = copy(i);
+      box.setAttribute('inert', ''); box.setAttribute('aria-hidden', 'true'); stage.appendChild(c); box.appendChild(stage); fig.appendChild(box);
+      var cap = el('figcaption', 'vf-faq-c'), ct = el('span', 'vf-faq-ct', src[i].c); cap.appendChild(ct);
+      var alt = src[i].el.tagName === 'IMG' ? src[i].el.alt : ''; if (alt) cap.appendChild(el('span', 'vf-sr', ' ' + alt));
+      var big = el('button', 'vf-faq-big'); big.type = 'button'; big.innerHTML = '<span>View larger</span><span aria-hidden="true">↗</span>';
+      big.setAttribute('aria-label', 'View larger: ' + src[i].c); big.addEventListener('click', function () { large(i); });
+      cap.appendChild(big); fig.appendChild(cap); pi.appendChild(fig);
+      var f = function () { fit(box, stage, c, widthOf(i, box), innerWidth < 600 ? 300 : 420); };
+      items[i] = f; f(); [].forEach.call(c.querySelectorAll('img'), function (m) { if (!m.complete) m.addEventListener('load', f); });
+    }
+    F.groups.forEach(function (g) {
+      var gw = el('div', 'vf-faq-g'), gl = el('h3', 'vf-faq-gl', g[0]), ol = el('ol', 'vf-faq-l');
+      gw.appendChild(gl); gw.appendChild(ol); sec.appendChild(gw);
+      for (var i = g[1]; i < g[2]; i++) (function (i) {
+        var li = el('li', 'vf-faq-i'), q = el('h4', 'vf-faq-q'), b = el('button', 'vf-faq-b'), id = 'vf-faq-' + (i + 1);
+        b.type = 'button'; b.id = id + '-b'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id + '-p');
+        var n = el('span', 'vf-faq-n', (i < 9 ? '0' : '') + (i + 1)); n.setAttribute('aria-hidden', 'true');
+        b.appendChild(n); b.appendChild(el('span', 'vf-faq-qt', F.questions[i])); var ic = el('span', 'vf-faq-ic'); ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic);
+        q.appendChild(b); li.appendChild(q);
+        var p = el('div', 'vf-faq-p'), pi = el('div', 'vf-faq-pi'); p.id = id + '-p'; p.setAttribute('role', 'region'); p.setAttribute('aria-labelledby', id + '-b');
+        pi.appendChild(el('p', 'vf-faq-a', A[i][0])); p.appendChild(pi); li.appendChild(p); ol.appendChild(li);
+        b.addEventListener('click', function () {
+          var open = b.getAttribute('aria-expanded') !== 'true';
+          if (open) build(i, pi);
+          b.setAttribute('aria-expanded', String(open)); li.classList.toggle('is-open', open);
+        });
+      })(i);
+    });
+    sec.appendChild(dlg);
+    wrap.appendChild(sec);
+    var q = 0; addEventListener('resize', function () { if (q) return; q = requestAnimationFrame(function () { q = 0; items.forEach(function (f) { if (f) f(); }); }); });
   }
 
   /* MOBILE LIST ACCORDION, CARD CENTRING (owner, 2026-11-21). The board sizes each expanded card and pins it to the
@@ -2129,7 +2237,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); fold(cur.el); a11yCase(cur.el); chips(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */

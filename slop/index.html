@@ -120,8 +120,8 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   })();
 </script>
-<link rel="stylesheet" href="/assets/vf/fonts/fonts.css?v=c7aaa932a4">
-<link rel="stylesheet" href="/assets/vf/w05.css?v=c7aaa932a4">
+<link rel="stylesheet" href="/assets/vf/fonts/fonts.css?v=cb391adde6">
+<link rel="stylesheet" href="/assets/vf/w05.css?v=cb391adde6">
 <style>
 /* VFINAL page ground: the board tokens' --bg, so nothing flashes before the board mounts. */
 html{background:#0A0A0B}html[data-vf-theme="light"]{background:#EEECE7}
@@ -413,6 +413,55 @@ html[data-vf-theme="light"] #vf .cs5 .pnav__n{color:#625F59!important;opacity:1!
   font:400 15px/1.45 'Geist','Inter',sans-serif;color:var(--acc);text-align:left}
 #vf .vf-jr-go:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
 #vf .vf-jr-go:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* the boards' disclosures, opened and made static (app.js expand): the former summary is the note's quiet label */
+#vf .vf-static>.vf-static-l{margin:0 0 6px;font:500 15px/1.45 'Geist','Inter',sans-serif;color:var(--ink);letter-spacing:.01em}
+#vf .bim__how.vf-static>.vf-static-l{font-size:inherit;color:var(--ink-secondary,var(--ink2))}
+#vf .vf-more.vf-static{margin-top:18px}
+/* QUESTIONS A HIRING MANAGER MIGHT ASK (app.js faq, assets/vf/faq.js; Figma bPL6MGssvoxu8FVo2wGaRU page 1110:2): an
+   editorial reference, not a support centre - board tokens and type roles only, hairline rules, no cards. Question in
+   the display face at title size, answer in the body face, group labels with the journey's accent tick. */
+#vf .vf-faq{margin:clamp(72px,8vw,128px) 0 clamp(24px,3vw,48px);max-width:1040px;color:var(--ink)}
+#vf .vf-faq-hd{margin:0 0 clamp(8px,1vw,16px)}
+#vf .vf-faq-h{margin:0;font:400 var(--vf-fs-h2,38px)/1.1 'VF2 Display','Geist','Inter',sans-serif;color:var(--ink);letter-spacing:0;text-wrap:balance}
+#vf .vf-faq-sub{margin:14px 0 0;max-width:36em;font:300 var(--vf-fs-body,17px)/1.6 'Geist','Inter',sans-serif;color:var(--ink2)}
+#vf .vf-faq-g{margin-top:clamp(32px,3.4vw,48px)}
+#vf .vf-faq-gl{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:400 15px/1.4 'Geist','Inter',sans-serif;color:var(--ink2);letter-spacing:.01em}
+#vf .vf-faq-gl::before{content:"";flex:none;width:24px;height:1px;background:var(--acc)}
+#vf .vf-faq-l{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+#vf .vf-faq-i{margin:0;padding:0;border-top:1px solid var(--rule)}
+#vf .vf-faq-q{margin:0;font:inherit}
+#vf .vf-faq-b{appearance:none;background:none;border:0;margin:0;width:100%;min-height:56px;padding:clamp(16px,1.6vw,22px) 0;display:grid;grid-template-columns:clamp(28px,3vw,40px) 1fr 24px;column-gap:clamp(10px,1.4vw,16px);align-items:baseline;
+  text-align:left;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#vf .vf-faq-n{font:400 14px/1.5 'Geist','Inter',sans-serif;color:var(--ink2);font-variant-numeric:tabular-nums}
+#vf .vf-faq-qt{font:400 clamp(18px,1.55vw,22px)/1.3 'VF2 Display','Geist','Inter',sans-serif;color:var(--ink);text-wrap:pretty}
+#vf .vf-faq-b:hover .vf-faq-qt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#vf .vf-faq-b:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+#vf .vf-faq-ic{position:relative;align-self:center;width:14px;height:14px;justify-self:end}
+#vf .vf-faq-ic::before,#vf .vf-faq-ic::after{content:"";position:absolute;left:0;top:6.25px;width:14px;height:1.5px;background:var(--acc);transition:rotate .22s ease}
+#vf .vf-faq-ic::after{rotate:90deg}
+#vf .vf-faq-i.is-open .vf-faq-ic::after{rotate:0deg}
+/* the panel: a 0fr -> 1fr grid row, so it opens to its own height; hidden panels are visibility:hidden (no Tab, not read) */
+#vf .vf-faq-p{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .22s ease,opacity .22s ease,visibility 0s linear .22s}
+#vf .vf-faq-i.is-open .vf-faq-p{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .22s ease,opacity .22s ease,visibility 0s}
+#vf .vf-faq-pi{min-height:0;overflow:hidden;padding-left:calc(clamp(28px,3vw,40px) + clamp(10px,1.4vw,16px))}
+#vf .vf-faq-i.is-open .vf-faq-pi{padding-bottom:clamp(24px,2.6vw,36px)}
+#vf .vf-faq-a{margin:0;max-width:40em;font:300 var(--vf-fs-body,17px)/1.6 'Geist','Inter',sans-serif;color:var(--ink2)}
+#vf .vf-faq-f{margin:20px 0 0;padding:0}
+#vf .vf-faq-v{position:relative;overflow:hidden;max-width:100%}
+#vf .vf-faq-vs{transform-origin:0 0}
+#vf .vf-faq-c{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-top:12px;font:400 14px/1.5 'Geist','Inter',sans-serif;color:var(--ink2)}
+#vf .vf-faq-ct{flex:1 1 20em;max-width:44em}
+#vf .vf-faq-big{appearance:none;background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:400 14px/1.5 'Geist','Inter',sans-serif;color:var(--acc)}
+#vf .vf-faq-big:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+#vf .vf-faq-big:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+#vf .vf-faq-dlg{width:min(1240px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid var(--rule);background:var(--bg,Canvas);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#vf .vf-faq-dlg::backdrop{background:rgba(0,0,0,.72)}
+#vf .vf-faq-dlg-bar{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:inherit;border-bottom:1px solid var(--rule)}
+#vf .vf-faq-dlg-cap{margin:0;font:400 14px/1.5 'Geist','Inter',sans-serif;color:var(--ink2)}
+#vf .vf-faq-dlg-x{appearance:none;background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;font:400 15px/1.4 'Geist','Inter',sans-serif;color:var(--acc)}
+#vf .vf-faq-dlg-x:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#vf .vf-faq-dlg-b{padding:16px}
+@media (prefers-reduced-motion:reduce){#vf .vf-faq-p,#vf .vf-faq-i.is-open .vf-faq-p,#vf .vf-faq-ic::before,#vf .vf-faq-ic::after{transition:none}}
 /* Craigslist before/after opening (tools/craigslist_story.py): the slide at its own proportions; pans on phones */
 #vf .vf-ba-scroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 #vf .vf-ba-scroll img{display:block;width:100%;min-width:720px;height:auto}
@@ -481,11 +530,12 @@ html[data-vf-theme="light"] #vf .cs5 .pnav__n{color:#625F59!important;opacity:1!
 #vf-loading.out{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion: reduce){#vf-loading{transition:none}}
 </style>
-<script src="/assets/vf/dc.js?v=c7aaa932a4"></script>
-<script src="/assets/vf/journeys.js?v=c7aaa932a4" defer></script>
-<script src="/assets/vf/w05/meta.js?v=c7aaa932a4" defer></script>
-<script src="/assets/vf/w05.js?v=c7aaa932a4" defer></script>
-<script src="/assets/vf/app.js?v=c7aaa932a4" defer></script>
+<script src="/assets/vf/dc.js?v=cb391adde6"></script>
+<script src="/assets/vf/journeys.js?v=cb391adde6" defer></script>
+<script src="/assets/vf/faq.js?v=cb391adde6" defer></script>
+<script src="/assets/vf/w05/meta.js?v=cb391adde6" defer></script>
+<script src="/assets/vf/w05.js?v=cb391adde6" defer></script>
+<script src="/assets/vf/app.js?v=cb391adde6" defer></script>
 </head>
 <body>
 <div id="vf"></div>
