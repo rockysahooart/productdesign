@@ -830,7 +830,7 @@ def convert(s, name=''):
 
 
 CASE_ORDER = ['SBL', 'Craigslist', 'Carry', 'Specimen', 'Audit', 'OptiFlow']  # the shared order, case studies only
-CASE_TITLE = {'SBL': 'How I Modernized Securities-Based Lending Without Disrupting Familiar Workflows',
+CASE_TITLE = {'SBL': 'How I Centralized a Securities-Based Lending Platform',
               'Craigslist': 'How I Redesigned Used-Car Discovery on Craigslist', 'Carry': 'Carry',
               'Specimen': 'How I Redesigned Oncology Specimen Kits for Safer Handling',
               'Audit': 'How I Audited a Healthcare Design System for Consistency and Accessibility', 'OptiFlow': 'OptiFlow'}
