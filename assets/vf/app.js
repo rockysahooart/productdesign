@@ -1270,7 +1270,7 @@
     '01': [{ r: [1250, 250, 260, 564], rad: 30, k: 'lfx', at: 0, t: 'Craigslist prototype, live: Home, search near you' },
            { r: [1560, 250, 260, 564], rad: 30, k: 'lfx', at: 1250, t: 'Craigslist prototype, live: Cars and trucks within 25 miles' }],
     '02': [{ r: [1270, 230, 300, 649], rad: 40, k: 'carry', t: 'Carry prototype, live: your recording, upload it after the visit' },
-           { r: [1620, 330, 230, 500], rad: 28, k: 'img', t: 'Carry: after, each question matched to the moment' }],
+           { r: [1620, 330, 230, 500], rad: 28, k: 'img', ph: 1, t: 'Carry: after, each question matched to the moment' }],
     '03': [{ r: [1300, 200, 500, 313], rad: 10, k: 'ecs', t: 'Cryptography Explained, live and interactive: send Bob something private, choose your private colour' },
            { r: [1300, 580, 500, 313], rad: 10, k: 'img', t: 'Cryptography Explained: three people, one Wi-Fi' }],
     '04': [{ r: [1300, 200, 560, 378], rad: 10, k: 'ofw', t: 'OptiFlow walkthrough, live: tagging review, step five' },
@@ -1282,9 +1282,10 @@
        (white cards, Playfair) here only; the boards keep theirs. The second phone opens on Pick your weekly time. */
     /* LARGER, NEARER THE ROOM (owner, 2026-12-09: "the animated prototype can be enlarged by 25% and pushed to the left a
        bit"): 250 x 541 -> 312 x 676, centred on the same height (was 300-841), the pair 70 px further left (was 1240) and
-       30 px apart (was 40); the scene box widened to hold them (SB) and the leader still ends inside the first phone. */
+       54 px apart (was 40; 30, until each got its phone body, whose rims then touched); the scene box widened to hold
+       them (SB) and the leader still ends inside the first phone. */
     '10': [{ r: [1170, 232, 312, 676], rad: 27, k: 'walk', at: 0, t: 'Scale walkthrough, live: discover a teacher' },
-           { r: [1512, 232, 312, 676], rad: 27, k: 'walk', at: 10500, t: 'Scale walkthrough, live: pick a weekly time' }],
+           { r: [1536, 232, 312, 676], rad: 27, k: 'walk', at: 10500, t: 'Scale walkthrough, live: pick a weekly time' }],
     /* TexCivic: the product itself, live and interactive, opened where the reader in the scene is - What applies to you?,
        with I rent, or lack stable housing chosen (its first answer). It is the owner's site as it was published,
        self-hosted as a snapshot (assets/vf/tc/: its own build, its own data for the edition of 2026-12-09), laid out
@@ -1403,7 +1404,7 @@
          and the project bar (never cover), and centred on it; the environment fills whatever is left. A box is never
          cut by the window, and the artifacts keep their Set 3 positions relative to the illustration. */
     var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
-      '05': [16, 95, 1830, 1062], '10': [16, 90, 1844, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970],
+      '05': [16, 95, 1830, 1062], '10': [16, 90, 1870, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970],
       '11': [100, 150, 1880, 1116] };
     var BX = 480, BY = 270;
     /* VECTOR AND THE REVEAL (owner, 2026-12-09, "Projects | Vector Fidelity, Character Redesign & Sequenced Reveals").
@@ -1560,12 +1561,13 @@
     /* WITH THE ROOM (owner, 2026-12-09: "for 03, the mobile animated prototypes should appear at the same time as the
        illustration"): Craigslist's two phone prototypes come in with the room itself, not after its story and pause */
     var WITH_ROOM = { '01': 1 };
+    var PH = { lfx: 1, carry: 1, walk: 1 }; /* phone screens: a device body round each (build(), place()) */
     function loop(sc, at) { var tk = sc.__lpT = ++lpT; clearTimeout(sc.__lp);
       var tick = function () { if (sc.__lpT !== tk || cur !== sc || !active()) return;
         var busy = [].some.call(sc.querySelectorAll('.pscn-slot'), function (sp) { var f = sp.querySelector('iframe');
           return (sp.__act && Date.now() - sp.__act < 8000) || (f && document.activeElement === f); });
         if (busy) { sc.__lp = setTimeout(tick, 3000); return; }
-        var out = sc.querySelectorAll('.pscn-ly, .pscn-wire, .pscn-dim, .pscn-slot, .pscn-ov'), k = out.length;
+        var out = sc.querySelectorAll('.pscn-ly, .pscn-wire, .pscn-dim, .pscn-slot, .pscn-ov, .pscn-phone'), k = out.length;
         if (!k) return; [].forEach.call(out, function (el) { var a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease-in', fill: 'forwards' });
           sc.__seq.push(a); a.onfinish = function () { if (--k === 0 && sc.__lpT === tk && cur === sc) seq(sc, false); }; }); };
       sc.__lp = setTimeout(tick, at); }
@@ -1582,7 +1584,7 @@
         var x0 = Math.min.apply(0, xs) / 28.8, x1 = Math.max.apply(0, xs) / 28.8;
         sc.__seq.push(w.animate([{ opacity: 0, clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { opacity: 1, offset: 0.12 }, { opacity: 1, clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 400, delay: T, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
         t3 = T + 240; }
-      [].forEach.call(sc.querySelectorAll('.pscn-ov,.pscn-slot'), function (el) {
+      [].forEach.call(sc.querySelectorAll('.pscn-ov,.pscn-slot,.pscn-phone'), function (el) {
         sc.__seq.push(el.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: WITH_ROOM[sc.dataset.n] ? 0 : t3, easing: E, fill: 'backwards' })); });
       [].forEach.call(sc.querySelectorAll('.pscn-dim'), function (el) { sc.__seq.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: t3 + 240, easing: 'ease-out', fill: 'backwards' })); });
       if (LOOP[sc.dataset.n]) loop(sc, t3 + 480 + LOOP[sc.dataset.n]); }
@@ -1633,6 +1635,9 @@
       if (x0 > 0.5) m.push('linear-gradient(to right,transparent,#000 6%)'); if (x0 + w < G.W - 0.5) m.push('linear-gradient(to left,transparent,#000 6%)');
       if (y0 > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (y0 + h < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
       bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
+      [].forEach.call(bd.querySelectorAll('.pscn-phone'), function (ph) { var s = SC[sc.dataset.n][+ph.getAttribute('data-i')], q = s.r, b = 0.032 * q[2] * u, m = 0.0145 * q[2] * u, e = b + m;
+        ph.style.left = (q[0] + BX) * u - e + 'px'; ph.style.top = (q[1] + BY) * u - e + 'px'; ph.style.width = q[2] * u + 2 * e + 'px'; ph.style.height = q[3] * u + 2 * e + 'px';
+        ph.style.borderWidth = m + 'px'; ph.style.borderRadius = s.rad * u + e + 'px'; });
       var fd = bd.querySelector('.pscn-fade'); /* the corner shade on the window's bottom-right corner, sized to the window */
       if (fd) { fd.style.setProperty('--fx', (G.W - x0) + 'px'); fd.style.setProperty('--fy', (G.H - y0) + 'px');
         fd.style.setProperty('--rx', (0.62 * G.W) + 'px'); fd.style.setProperty('--ry', (0.95 * G.H) + 'px'); }
@@ -1659,7 +1664,12 @@
       mk('div', 'pscn-fade', bd).setAttribute('aria-hidden', 'true');
       if (LOOP[n]) mk('div', 'pscn-dim', bd).setAttribute('aria-hidden', 'true'); /* under the product, over the room */
       if (OVL[n]) mk('div', 'pscn-ov', bd).style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
-      SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
+      /* A REAL PHONE ROUND EVERY PHONE (owner, 2026-12-09: "present that mockup inside a realistic iPhone device treatment
+         rather than as a flat floating screen"): each phone screen (Craigslist, Carry, Scale) gets a device body under it,
+         its bezel, metal rim and side buttons in the proportions of the owner's own phone (tc-phone.svg: bezel 3.2% of
+         the screen's width, rim 1.45%, buttons at its heights). The screens already draw their status bar, Dynamic
+         Island and home indicator, so only the body is added; the UI inside is untouched. Placed in place(). */
+      SC[n].forEach(function (s, i) { if (PH[s.k] || s.ph) mk('i', 'pscn-phone', bd).setAttribute('data-i', String(i)); var sp = mk('span', 'pscn-slot' + (PH[s.k] || s.ph ? ' pscn-ph' : ''), bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
       wire(n, bd); if (G) place(sc); return (built[n] = sc); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
