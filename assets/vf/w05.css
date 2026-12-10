@@ -681,6 +681,11 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-slot[data-k="tc"] { background: #FAFAF8; }
 .pscn-slot[data-k="tc"] > iframe { width: 800px; height: 897px; transform: translate(-50%, -50%) scale(calc(var(--s) * 1.25)); }
 .pscn-dim { position: absolute; inset: 0; background: rgba(11, 9, 7, 0.46); pointer-events: none; }
+/* the corner shade over the room (app.js build(): THE ROOM FADES INTO THE DISTANCE), centred on the window's
+   bottom-right corner and sized to the window (place() sets --fx/--fy/--rx/--ry); the stops are the SVG shade's,
+   a little deeper at the corner (.88 -> .94) */
+.pscn-fade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(var(--rx, 52%) var(--ry, 63%) at var(--fx, 100%) var(--fy, 94%),
+  rgba(21,18,15,.94) 0%, rgba(21,18,15,.8) 30%, rgba(21,18,15,.54) 55%, rgba(21,18,15,.27) 75%, rgba(21,18,15,.09) 90%, rgba(21,18,15,0) 100%); }
 /* PROJECTS ON A PHONE: portrait scenes, left to right (owner, 2026-12-09, steer addendum; see mscenes() in app.js).
    On the frame's own colour (#15120F, Figma 949:345); the header and its menu stay above. */
 #mscn { display: none; position: fixed; inset: 0; z-index: 2; background: #15120F; color: #F2F0EC; overflow: hidden; touch-action: pan-y; overscroll-behavior: contain; font-family: Geist, system-ui, sans-serif; }

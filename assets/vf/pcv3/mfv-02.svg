@@ -1916,8 +1916,17 @@
 <rect id="Light &#194;&#183; broad falloff toward the upper left (phone v3, soft)" width="1800" height="3800" fill="url(#paint442_radial_949_345)"/>
 <rect id="Light &#194;&#183; soft floor falloff under the navigation (phone v3)" y="2900" width="1800" height="900" fill="url(#paint443_linear_949_345)"/>
 </g>
+<rect id="distance shade (phone)" width="1800" height="3800" fill="url(#m02_distance)"/>
 </g>
 <defs>
+<radialGradient id="m02_distance" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1520 2760) scale(700 760)">
+<stop offset="0" stop-color="#15120F" stop-opacity="0.86"/>
+<stop offset="0.3" stop-color="#15120F" stop-opacity="0.72"/>
+<stop offset="0.55" stop-color="#15120F" stop-opacity="0.48"/>
+<stop offset="0.75" stop-color="#15120F" stop-opacity="0.24"/>
+<stop offset="0.9" stop-color="#15120F" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#15120F" stop-opacity="0"/>
+</radialGradient>
 <filter id="filter0_d_949_345" x="570.101" y="1752.85" width="197.695" height="115.323" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>

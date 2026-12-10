@@ -130,7 +130,7 @@
 <rect width="2880" height="1620" fill="url(#paint19_linear_912_2)"/>
 <rect width="2880" height="532" fill="url(#paint19_linear_912_2_band)"/>
 </g>
-<rect id="distance shade (scene only)" width="2880" height="1620" fill="url(#onc_distance)"/>
+
 </g>
 <defs>
 <linearGradient id="paint0_linear_912_2" x1="1080.62" y1="974" x2="1080.62" y2="1167.2" gradientUnits="userSpaceOnUse">

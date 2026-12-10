@@ -1280,8 +1280,11 @@
        screens, captured while its real flow ran (assets/vf/scale3/walk.html: Discover, Guitar, Leo Park, the course,
        Thursdays at 5:00 PM, review, the Apple Pay sheet, booked; ~20 s). It replaced the board's pre-3.0 walkthrough
        (white cards, Playfair) here only; the boards keep theirs. The second phone opens on Pick your weekly time. */
-    '10': [{ r: [1240, 300, 250, 541], rad: 22, k: 'walk', at: 0, t: 'Scale walkthrough, live: discover a teacher' },
-           { r: [1530, 300, 250, 541], rad: 22, k: 'walk', at: 10500, t: 'Scale walkthrough, live: pick a weekly time' }],
+    /* LARGER, NEARER THE ROOM (owner, 2026-12-09: "the animated prototype can be enlarged by 25% and pushed to the left a
+       bit"): 250 x 541 -> 312 x 676, centred on the same height (was 300-841), the pair 70 px further left (was 1240) and
+       30 px apart (was 40); the scene box widened to hold them (SB) and the leader still ends inside the first phone. */
+    '10': [{ r: [1170, 232, 312, 676], rad: 27, k: 'walk', at: 0, t: 'Scale walkthrough, live: discover a teacher' },
+           { r: [1512, 232, 312, 676], rad: 27, k: 'walk', at: 10500, t: 'Scale walkthrough, live: pick a weekly time' }],
     /* TexCivic: the product itself, live and interactive, opened where the reader in the scene is - What applies to you?,
        with I rent, or lack stable housing chosen (its first answer). It is the owner's site as it was published,
        self-hosted as a snapshot (assets/vf/tc/: its own build, its own data for the edition of 2026-12-09), laid out
@@ -1384,7 +1387,7 @@
          and the project bar (never cover), and centred on it; the environment fills whatever is left. A box is never
          cut by the window, and the artifacts keep their Set 3 positions relative to the illustration. */
     var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
-      '05': [16, 95, 1830, 1062], '10': [16, 90, 1790, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970],
+      '05': [16, 95, 1830, 1062], '10': [16, 90, 1844, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970],
       '11': [100, 150, 1880, 1116] };
     var BX = 480, BY = 270;
     /* VECTOR AND THE REVEAL (owner, 2026-12-09, "Projects | Vector Fidelity, Character Redesign & Sequenced Reveals").
@@ -1538,6 +1541,9 @@
        a newer run cancels it (a run token, so a timer from an earlier run does nothing); reduced motion shows the
        finished scene, dimmed, and never loops. */
     var LOOP = { '11': 9000 }, lpT = 0;
+    /* WITH THE ROOM (owner, 2026-12-09: "for 03, the mobile animated prototypes should appear at the same time as the
+       illustration"): Craigslist's two phone prototypes come in with the room itself, not after its story and pause */
+    var WITH_ROOM = { '01': 1 };
     function loop(sc, at) { var tk = sc.__lpT = ++lpT; clearTimeout(sc.__lp);
       var tick = function () { if (sc.__lpT !== tk || cur !== sc || !active()) return;
         var busy = [].some.call(sc.querySelectorAll('.pscn-slot'), function (sp) { var f = sp.querySelector('iframe');
@@ -1561,7 +1567,7 @@
         sc.__seq.push(w.animate([{ opacity: 0, clipPath: 'inset(-1% ' + (100 - x0) + '% -1% 0)' }, { opacity: 1, offset: 0.12 }, { opacity: 1, clipPath: 'inset(-1% ' + Math.max(0, 99 - x1) + '% -1% 0)' }], { duration: 400, delay: T, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }));
         t3 = T + 240; }
       [].forEach.call(sc.querySelectorAll('.pscn-ov,.pscn-slot'), function (el) {
-        sc.__seq.push(el.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: t3, easing: E, fill: 'backwards' })); });
+        sc.__seq.push(el.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 480, delay: WITH_ROOM[sc.dataset.n] ? 0 : t3, easing: E, fill: 'backwards' })); });
       [].forEach.call(sc.querySelectorAll('.pscn-dim'), function (el) { sc.__seq.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: t3 + 240, easing: 'ease-out', fill: 'backwards' })); });
       if (LOOP[sc.dataset.n]) loop(sc, t3 + 480 + LOOP[sc.dataset.n]); }
     /* THE LEADERS MOVE (owner, 2026-12-09: "Animate the dashed lines and make them way more subtle"). The dashed leaders
@@ -1577,7 +1583,7 @@
     var WIRE = {
       '02': ['M978 844 L1745 737'],
       '05': ['M1068 1014 L1745 772'],
-      '10': ['M778 870 L1745 841'],
+      '10': ['M778 870 L1675 841'],
       '01': ['M993 1008 L1720 700'],
       '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
@@ -1611,6 +1617,9 @@
       if (x0 > 0.5) m.push('linear-gradient(to right,transparent,#000 6%)'); if (x0 + w < G.W - 0.5) m.push('linear-gradient(to left,transparent,#000 6%)');
       if (y0 > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (y0 + h < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
       bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
+      var fd = bd.querySelector('.pscn-fade'); /* the corner shade on the window's bottom-right corner, sized to the window */
+      if (fd) { fd.style.setProperty('--fx', (G.W - x0) + 'px'); fd.style.setProperty('--fy', (G.H - y0) + 'px');
+        fd.style.setProperty('--rx', (0.62 * G.W) + 'px'); fd.style.setProperty('--ry', (0.95 * G.H) + 'px'); }
       [].forEach.call(bd.querySelectorAll('.pscn-slot'), function (sp) { var q = SC[sc.dataset.n][+sp.getAttribute('data-i')].r;
         sp.style.left = (q[0] + BX) * u + 'px'; sp.style.top = (q[1] + BY) * u + 'px'; sp.style.width = q[2] * u + 'px'; sp.style.height = q[3] * u + 'px';
         sp.style.setProperty('--s', String(q[2] * u / 1000)); sp.style.borderRadius = SC[sc.dataset.n][+sp.getAttribute('data-i')].rad * u + 'px';
@@ -1625,6 +1634,13 @@
       (ST[n] || []).forEach(function (l) { if (l[0].charAt(0) === '~') return; var d = mk('div', 'pscn-ly', bd); d.dataset.m = l[1]; d.dataset.t = String(l[2] || 0);
         d.style.backgroundImage = 'url(assets/vf/pcv3/st-' + n + '-' + l[0] + '.svg' + (VER ? '?v=' + VER : '') + ')';
         if (l[3]) d.style.transformOrigin = (l[3][0] / 28.8) + '% ' + (l[3][1] / 16.2) + '%'; });
+      /* THE ROOM FADES INTO THE DISTANCE (owner, 2026-12-09: "i also want the bottom right corners to fade out ... of all
+         illustrations"; then of TexCivic, "the bottom right edge should be faded out"). The shade first drawn into
+         TexCivic's and Oncology's own SVGs (Figma 1098:4, 1099:2) sat on the scene's corner (2880,1520), which at most
+         window proportions is off screen, so the corner you see stayed lit. One shade for every scene now, laid over the
+         room and its story layers - under the product, its connector and its labels, never over them - and anchored to
+         the window's own bottom-right corner (place()); the two SVG shades are removed. */
+      mk('div', 'pscn-fade', bd).setAttribute('aria-hidden', 'true');
       if (LOOP[n]) mk('div', 'pscn-dim', bd).setAttribute('aria-hidden', 'true'); /* under the product, over the room */
       if (OVL[n]) mk('div', 'pscn-ov', bd).style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       SC[n].forEach(function (s, i) { var sp = mk('span', 'pscn-slot', bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
