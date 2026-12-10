@@ -1063,7 +1063,7 @@
     }
     function widthOf(i, box) { return src[i].el.getBoundingClientRect().width || box.clientWidth || 800; }
     var sec = el('section', 'vf-faq'); sec.setAttribute('aria-labelledby', 'vf-faq-h');
-    var hd = el('header', 'vf-faq-hd'), h2 = el('h2', 'vf-faq-h', 'Questions a hiring manager might ask'); h2.id = 'vf-faq-h';
+    var hd = el('header', 'vf-faq-hd'), h2 = el('h2', 'vf-faq-h', 'Questions about this project'); h2.id = 'vf-faq-h'; /* the heading never names hiring managers (owner, 2026-12-09) */
     hd.appendChild(h2); hd.appendChild(el('p', 'vf-faq-sub', 'Twelve answers covering the problem, my decisions, the work I delivered, and what changed.'));
     sec.appendChild(hd);
     var dlg = el('dialog', 'vf-faq-dlg'); dlg.setAttribute('aria-label', 'Supporting visual, full size');
