@@ -623,4 +623,4 @@ Commit `b4ec580`, rollback tag `rollback/pre-tc-shelves`.
   - Box positions are unchanged.
 - **Connector**: arcs over the desk lamp (`M1062 988 C1110 905 1230 900 1350 968`) instead of running through its shade.
 - **Case study** (`texcivic/index.html`): "when Texans miss a policy that applies to them", in the heading and the FAQ answer (owner).
-- **Figma**: not yet mirrored.
+- **Figma** (file `bPL6MGssvoxu8FVo2wGaRU`): mirrored. Six `shelf surface` vectors and the case-top clone are in each archive group: desktop 1052:1363 (1122:2-8), phone v2 1054:1159 and v3 1089:8750 (1122:9-22). The connector has no Figma layer; it is drawn by app.js `WIRE['11']`.
