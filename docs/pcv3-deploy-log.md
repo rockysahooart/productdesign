@@ -566,3 +566,12 @@ Terms (owner, 2026-12-09): a **Project Display Scene (PDS)** is the whole compos
   - Carry, the Design System Audit and OptiFlow run 5 to 9 lines at 1440 and on a 390 phone. They fit, but they are the longest.
 - **TexCivic.** Both devices are lowered by 50 (laptop y 188.3, phone 440.3). The connector now ends at 1350,968.
 - **TexCivic connector.** It is brighter (opacity .95, 2 px) and pulses: a 1.6 s opacity swell with a soft gold glow over the usual drift. The change is scoped to `[data-n="11"]`, and reduced motion stops both.
+
+## Deploys 40-41 (2026-12-09): TexCivic subtitle B, Securities-Based Lending devices
+
+- **e3b63d1 · TexCivic subtitle.** The owner rewrote it as option B, three sentences: the purpose, the problem (search only helps people who know what to ask; missed laws and misinformation), and how it was designed (around relevance) and built (Claude Code on GitHub Actions, Supabase and Vercel). It closes on 35 of 50 tasks without help. It does not mention cost.
+- **Securities-Based Lending (project 02).** The owner supplied the device visual: `Downloads/Mockup 07 · Pending Review.png`, 3928 × 2296 on a transparent background.
+  - It shows the Pending Review queue on a monitor and the V6-11 underwriting findings on a laptop.
+  - It is kept as `pcv3/sbl-devices.png` (2000 wide) and placed with a new slot kind `pic` in app.js SC '08', `r: [900, 190, 1030, 602]`.
+  - The image is drawn whole: no frame, crop, dim or filter.
+  - The phone Projects view is unchanged.
