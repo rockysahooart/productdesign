@@ -575,3 +575,20 @@ Terms (owner, 2026-12-09): a **Project Display Scene (PDS)** is the whole compos
   - It is kept as `pcv3/sbl-devices.png` (2000 wide) and placed with a new slot kind `pic` in app.js SC '08', `r: [900, 190, 1030, 602]`.
   - The image is drawn whole: no frame, crop, dim or filter.
   - The phone Projects view is unchanged.
+
+## Deploy 42 (2026-12-09): subtitles halved
+
+The owner's "Subtitle Reduction" brief: two sentences each, purpose first, then process and impact.
+
+- All nine went from 46–82 words to 36–44, drawn from the 28 confirmed answers (`design-handoff/case-study-decks/EVIDENCE-BASELINE.md`).
+- Every distinction is kept:
+  - SBL: a controlled pilot, credited to the workstream.
+  - OptiFlow: reported by the team, credited to the whole system.
+  - Audit: a target, never measured.
+  - Specimen: internal timing.
+  - Carry: prototype tests.
+- Placement:
+  - Eight are in the six VF2-2-Landing boards.
+  - TexCivic's is in app.js. Its old wording is kept in the comment there.
+- Fit: checked at 390 and 1440. Every subtitle runs 4 or 5 lines.
+- Open: Cryptography Explained still says "developers", but its evaluation was with students. The owner needs to confirm the audience.
