@@ -268,13 +268,28 @@
     optiflow: function (m) {
       var dec = byText(m, 'section.pt', 'Part 3'), mine = dec && byText(dec, 'h3', 'What is mine'), mineP = mine && mine.nextElementSibling;
       var note = dec && dec.querySelector('.ar-note'), shows = dec && byText(dec, 'p', 'What this project shows');
+      var sum = m.querySelector('dl.of-sum'), gl = m.querySelector('section.gloss');
+      function pair(dl, t) { var d = dl && byText(dl, 'dt', t); return !d ? [null] : d.parentNode !== dl ? [d.parentNode] : [d, d.nextElementSibling]; }
+      function p(root, sel, t) { return root && byText(root, sel, t); }
+      var prp = m.querySelector('section.prp');
+      /* "reduce the amount of text by 30%" (owner, 2026-12-09): whole passages that repeat something said elsewhere on the
+         page leave the page; nothing that remains is reworded. Measured on the visible prose outside the artifacts:
+         about 1,900 words before, about 1,330 after. */
+      var cut = [m.querySelector('section.vf-jr'), m.querySelector('p.of-bridge'), m.querySelector('#ph-optiflow-02'),
+        m.querySelector('#ph-optiflow-03'), m.querySelector('#ph-optiflow-04'),
+        p(m, 'p', 'One of the three roles worked inside'), p(m, 'p', 'I designed the human-review experience around'),
+        p(prp, 'p', 'A change opens a reason step'), p(prp, 'p', 'The effect is that a correction'),
+        p(m, 'p', 'The process was not research'), p(m, '.vf-bim-how p', 'Attribution'),
+        p(m, '.vf-faq p', 'Twelve answers')]
+        .concat(pair(sum, 'How I did it'), pair(sum, 'Who I worked with'), pair(sum, 'Who I solved it for'),
+          pair(gl, 'Billing correspondence'), pair(gl, 'Tagging'), pair(gl, 'Structured feedback'), pair(gl, 'Validate'), pair(gl, 'Confidence'));
       return [
-        { k: 'Overview', at: m.querySelector('section.vf-jr') },
+        { k: 'Overview', take: [sum], cut: cut },
         { k: 'Where it fits', take: [m.querySelector('#ph-optiflow-02'), byText(m, 'section.pt', 'Part 2')] },
         { k: 'Who it served', take: [m.querySelector('#ph-optiflow-01')] },
         { k: 'The screen', take: [dec && dec.querySelector(':scope > .pt__h'), m.querySelector('figure.ofw'), dec] },
         { k: 'The constraint', take: [m.querySelector('section.prp')], lead: m.querySelector('section.prp > p.cs-beat') },
-        { k: 'Pushback', take: [m.querySelector('#ph-optiflow-03'), m.querySelector('#ph-optiflow-04'), byText(m, 'section.pt', 'Part 4')] },
+        { k: 'Pushback', take: [byText(m, 'section.pt', 'Part 4')] },
         { k: 'What changed', take: [byText(m, 'section.pt', 'Part 5'), m.querySelector('.vf-bim-how'), mine, mineP] },
         { k: 'Reflection', take: [shows, note], lead: shows },
         { k: 'Questions', at: m.querySelector('section.vf-faq') }
@@ -285,11 +300,11 @@
     var key = R.k === 'case' ? String(route().s).toLowerCase() : '', make = SLIDES[key];
     var main = make && host.querySelector('main.case'), wrap = main && main.querySelector('.cs-wrap');
     if (!wrap || main.classList.contains('vf-sl-on')) return;
-    var spec = make(main), ok = spec.every(function (sl) { return sl.at ? true : sl.take.every(function (n) { return n; }); });
+    var spec = make(main), ok = spec.every(function (sl) { return (sl.at ? true : sl.take.every(function (n) { return n; })) && (!sl.cut || sl.cut.every(function (n) { return n; })); });
     if (!ok) return; /* the page is not the one this sequence was written for: leave it exactly as it is */
     if (!document.getElementById('vf-sl-css')) {
       var st = document.createElement('style'); st.id = 'vf-sl-css';
-      st.textContent = ('M>nav.pnav{display:none}' +
+      st.textContent = ('M>nav.pnav{display:none}M .vf-cut{display:none!important}' +
         'M .vf-sl{margin-top:clamp(72px,9vw,128px)}' +
         'M .vf-sl>.vf-sl-k{margin:0 0 18px;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}' +
         'M .vf-sl>.vf-sl-k b{font-weight:500;color:var(--ink);margin-right:10px;font-variant-numeric:tabular-nums}' +
@@ -307,8 +322,10 @@
         '.vf-rail a[aria-current=true]{color:var(--ink);border-left-color:var(--ink)}' +
         '.vf-rail a:focus-visible,.vf-rail button:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}' +
         '.vf-rail>button{display:none}' +
-        '@media (min-width:1360px){.vf-rail{left:max(20px,calc(50vw - 480px - 210px));top:50%;transform:translateY(-50%);width:180px}}' +
-        '@media (max-width:1359px){.vf-rail{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%)}' +
+        '@media (min-width:1640px){.vf-rail{left:max(20px,calc(50vw - 600px - 210px));top:50%;transform:translateY(-50%);width:180px}}' +
+        /* between 1200 and 1640 the gutter holds the numbers only; each keeps its name for assistive tech and on hover */
+        '@media (min-width:1200px) and (max-width:1639px){.vf-rail{left:16px;top:50%;transform:translateY(-50%)}.vf-rail a{padding-left:10px}.vf-rail a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}' +
+        '@media (max-width:1199px){.vf-rail{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%)}' +
         '.vf-rail>button{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface,#161617);color:var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
         '.vf-rail>button span{color:var(--ink-muted);font-variant-numeric:tabular-nums}' +
         '.vf-rail ol{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:240px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface,#161617);box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
@@ -332,6 +349,7 @@
       }
       el.setAttribute('data-sl', n); nodes.push(el);
     });
+    spec.forEach(function (sl) { (sl.cut || []).forEach(function (n) { n.hidden = true; n.classList.add('vf-cut'); }); });
     main.classList.add('vf-sl-on');
     /* the rail */
     var rail = document.createElement('nav'); rail.className = 'vf-rail'; rail.setAttribute('aria-label', 'Sections of this case study');
@@ -340,7 +358,7 @@
     var ol = document.createElement('ol'); ol.id = 'vf-rail-l'; btn.setAttribute('aria-controls', 'vf-rail-l');
     var links = spec.map(function (sl, i) {
       var li = document.createElement('li'), a = document.createElement('a'); a.href = '#'; a.setAttribute('role', 'link');
-      a.innerHTML = '<b></b><span></span>'; a.firstChild.textContent = (i < 9 ? '0' : '') + (i + 1); a.lastChild.textContent = sl.k;
+      a.innerHTML = '<b></b><span></span>'; a.firstChild.textContent = (i < 9 ? '0' : '') + (i + 1); a.lastChild.textContent = sl.k; a.title = sl.k;
       a.addEventListener('click', function (e) {
         e.preventDefault(); rail.setAttribute('data-open', 'false'); btn.setAttribute('aria-expanded', 'false');
         var t = nodes[i]; scrollTo({ top: t.getBoundingClientRect().top + pageYOffset - 24, behavior: rmq && rmq.matches ? 'auto' : 'smooth' });
@@ -1183,6 +1201,22 @@
        that hidden note set the cell's height for all three: about 500px of empty hero under every figure. The three now
        stand together, unanimated (nothing moves on its own in a case study), and the note follows them at full width,
        open. No figure, label or word changes. */
+    /* WIDER CASE STUDIES (owner, 2026-12-09: "make the case study wider by 25%"). The boards' three tracks - reading
+       measure 40rem, wide 60rem, full 78rem - each grow by a quarter, so every artifact, figure and section on the wide
+       track runs 1200px instead of 960px; paragraphs keep their own character limit, so line length does not grow with
+       them. Below 1700px the outermost track is given up first, so a laptop screen gets the full 1200px wide track
+       rather than a share of both. The boards' five-phase control, which sat 668px left of centre, moves out with the
+       column: its full list from 1640px, its numbers only (each name kept for assistive tech) from 1200px, and below
+       that its own button at the foot of the screen, as before. */
+    if (!document.getElementById('vf-wide-css')) {
+      var sw = document.createElement('style'); sw.id = 'vf-wide-css';
+      sw.textContent = '.root .cs5 .ar{--ar-measure:50rem;--ar-wide:75rem;--ar-full:97.5rem}@media (max-width:1700px){.root .cs5 .ar{--ar-full:75rem}}' +
+        /* where the numbers-only control sits in the gutter, the column stops 90px short of each edge so the two never meet */
+        '@media (min-width:1200px) and (max-width:1639px){.root .cs5 .ar{--ar-wide:min(75rem,calc(100vw - 180px));--ar-full:var(--ar-wide)}}' +
+        '@media (min-width:1640px){.root .cs5 :is(#carry,#optiflow,#audit,#specimen) .pnav{left:max(20px,calc(50vw - 600px - 210px))}}' +
+        '@media (min-width:1200px) and (max-width:1639px){.root .cs5 :is(#carry,#optiflow,#audit,#specimen) .pnav{left:16px}.root .cs5 :is(#carry,#optiflow,#audit,#specimen) .pnav__l{width:auto}.root .cs5 :is(#carry,#optiflow,#audit,#specimen) .pnav__t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}';
+      document.head.appendChild(sw);
+    }
     if (!document.getElementById('vf-bim-css')) {
       var st = document.createElement('style'); st.id = 'vf-bim-css';
       st.textContent = '.root .cs5 .ar .bim.vf-bim{grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:24px 40px;align-items:start}' +
