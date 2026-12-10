@@ -715,3 +715,8 @@ Measured on production, cold cache, before and after (phone: 390 px, 4× CPU slo
 - **53, `e05a5f8`** (tag `rollback/pre-story-dd`): the five fixed stages follow the Double Diamond; states reordered and headlines corrected, no new claims.
 - **54, `e642a8f`** (tag `rollback/pre-story-polish`): one stage spec on every page; muted tone 64% ink.
 - Checks run: the routes harness passes; each stage shows the same seven sections at 1440 and 390, with no console errors and no horizontal overflow; computed styles are identical across the five; screenshots looked at for Specimen, Craigslist, Audit and Carry. `vf/frame.html` is unchanged against `7e06a1f`. Production serves `?v=ec63e47278`.
+
+### Deploy 55: owner-confirmed case-study evidence (2026-12-10)
+
+- **`e2db185`** (tag `rollback/pre-evidence`): SBL, Craigslist, Carry, Specimen and Audit carry the owner's confirmed answers, in their stages, full write-ups and FAQs. OptiFlow and the Framer studies are untouched. Every claim and its source: [case-study-evidence-record.md](case-study-evidence-record.md).
+- Checks run: the routes harness passes; all five stages are free of errors and overflow at 1440 and 390; screenshots looked at for SBL Define (phone) and Audit Outcome (desktop). `vf/frame.html` is unchanged.
