@@ -364,16 +364,103 @@
         { k: 'Reflection', take: [shows, note], lead: shows },
         { k: 'Questions', at: m.querySelector('section.vf-faq') }
       ];
+    },
+    /* the other studies keep their own order (owner, 2026-12-09: "roll out"); each run of sections becomes a numbered
+       slide named for what it shows, in words the slide itself uses */
+    audit: function (m) {
+      return [
+        { k: 'Scope', from: m.querySelector('#ph-audit-01') },
+        { k: 'Four workflows', from: m.querySelector('.cs-wrap > section.wr') },
+        { k: 'Who uses it', from: m.querySelector('#ph-audit-02') },
+        { k: 'Before and after', from: m.querySelector('.cs-wrap > section.wfx') },
+        { k: 'One action per row', from: secBy(m, 'What repeated across them') },
+        { k: 'The constraint', from: m.querySelector('.cs-wrap > section.prp') },
+        { k: 'The row pattern', from: m.querySelector('#ph-audit-03') },
+        { k: 'Build spec', from: m.querySelector('#ph-audit-04') },
+        { k: 'Reflection', from: m.querySelector('#ph-audit-05') },
+        { k: 'Questions', at: m.querySelector('section.vf-faq') }
+      ];
+    },
+    carry: function (m) {
+      return [
+        { k: 'What I contributed', from: m.querySelector('#ph-carry-01') },
+        { k: 'Who it is for', from: m.querySelector('#ph-carry-02') },
+        { k: 'The journey', from: m.querySelector('#ph-carry-03') },
+        { k: 'The constraint', from: m.querySelector('.cs-wrap > section.prp') },
+        { k: 'The patient’s own screen', from: m.querySelector('#ph-carry-04') },
+        { k: 'Quoted, not written', from: byText(m, '.cs-wrap > p.cs-group', 'Answering without') },
+        { k: 'After testing', from: byText(m, '.cs-wrap > p.cs-beat', 'I moved the preparation checklist') },
+        { k: 'Specified for build', from: byText(m, '.cs-wrap > p.cs-group', 'Specifying it for build') },
+        { k: 'Reflection', from: m.querySelector('#ph-carry-05') },
+        { k: 'Questions', at: m.querySelector('section.vf-faq') }
+      ];
+    },
+    specimen: function (m) {
+      return [
+        { k: 'The engagement', from: m.querySelector('#ph-specimen-01') },
+        { k: 'The lid', from: m.querySelector('#ph-specimen-02') },
+        { k: 'Reordering the sheet', from: secBy(m, 'Design decision 01') },
+        { k: 'The constraint', from: m.querySelector('.cs-wrap > section.prp') },
+        { k: 'The foam insert', from: m.querySelector('#ph-specimen-03') },
+        { k: 'The kits it holds', from: m.querySelector('#ph-specimen-04') },
+        { k: 'Reflection', from: m.querySelector('#ph-specimen-05') },
+        { k: 'Questions', at: m.querySelector('section.vf-faq') }
+      ];
+    },
+    sbl: function (m) {
+      return [
+        { k: 'The problem', from: secBy(m, 'Bankers needed to handle') },
+        { k: 'My approach', from: secBy(m, 'I modernized the console') },
+        { k: 'What changed', from: secBy(m, 'Bankers now see every open item') },
+        { k: 'Before and after', from: secBy(m, 'Side by side') },
+        { k: 'Questions', at: m.querySelector('section.vf-faq') }
+      ];
+    },
+    craigslist: function (m) {
+      return [
+        { k: 'The brief', from: secBy(m, 'LiveFront asked me') },
+        { k: 'One journey', from: secBy(m, 'I narrowed it to one journey') },
+        { k: 'Research', from: secBy(m, 'Watching people shop') },
+        { k: 'Three rules', from: secBy(m, 'Before designing') },
+        { k: 'The redesign', from: secBy(m, 'I kept the journey people knew') },
+        { k: 'Five screens', from: secBy(m, 'Five screens take a buyer') },
+        { k: 'The prototype', from: secBy(m, 'I built a working prototype') },
+        { k: 'Results', from: secBy(m, 'In timed tests') },
+        { k: 'Questions', at: m.querySelector('section.vf-faq') }
+      ];
     }
   };
+  /* a top-level section of the study, found by the heading it opens with */
+  function secBy(m, t) {
+    var a = m.querySelectorAll('.cs-wrap > section');
+    for (var i = 0; i < a.length; i++) { var h = a[i].querySelector('h2, h3, .acc__h'); if (h && h.textContent.replace(/\s+/g, ' ').trim().indexOf(t) === 0) return a[i]; }
+    return null;
+  }
   function slides(host) {
     var key = R.k === 'case' ? String(route().s).toLowerCase() : '', make = SLIDES[key];
-    var main = make && host.querySelector('main.case'), wrap = main && main.querySelector('.cs-wrap');
+    var main = make && host.querySelector('main.case, main.cl'), wrap = main && main.querySelector('.cs-wrap');
     if (!wrap || main.classList.contains('vf-sl-on')) return;
-    var spec = make(main), ok = spec.every(function (sl) { return (sl.at ? true : sl.take.every(function (n) { return n; })) && (!sl.cut || sl.cut.every(function (n) { return n; })); });
+    var spec = make(main);
+    /* a slide given as { from } takes the study's own run of sections from that node up to the next slide or the tail
+       (source note, glossary, questions): the order is the page's own, only grouped and numbered */
+    if (spec.some(function (sl) { return 'from' in sl; })) {
+      var kids = [].slice.call(wrap.children), stop = function (e) { return e.matches('p.cs-source, section.gloss, section.vf-faq'); }, last = -1;
+      spec.forEach(function (sl, i) {
+        if (!('from' in sl)) return;
+        var a = sl.from ? kids.indexOf(sl.from) : -1; if (a <= last) { sl.take = [null]; return; } last = a;
+        var b = a + 1; while (b < kids.length && !stop(kids[b]) && !spec.some(function (o) { return o.from === kids[b]; })) b++;
+        sl.take = kids.slice(a, b);
+      });
+    }
+    var ok = spec.every(function (sl) { return (sl.at ? true : sl.take.every(function (n) { return n; })) && (!sl.cut || sl.cut.every(function (n) { return n; })); });
     if (!ok) return; /* the page is not the one this sequence was written for: leave it exactly as it is */
     if (!document.getElementById('vf-sl-css')) {
       var st = document.createElement('style'); st.id = 'vf-sl-css';
+      var PILL = 'R{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%)}' +
+        'R>button{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface,#161617);color:var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
+        'R>button span{color:var(--ink-muted);font-variant-numeric:tabular-nums}' +
+        'R ol{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:240px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface,#161617);box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
+        'R[data-open=true] ol{display:block}';
       st.textContent = ('M>nav.pnav{display:none}M .vf-cut{display:none!important}' +
         'M .vf-sl{margin-top:clamp(72px,9vw,128px)}' +
         'M .vf-sl>.vf-sl-k{margin:0 0 18px;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}' +
@@ -392,15 +479,12 @@
         '.vf-rail a[aria-current=true]{color:var(--ink);border-left-color:var(--ink)}' +
         '.vf-rail a:focus-visible,.vf-rail button:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}' +
         '.vf-rail>button{display:none}' +
-        '@media (min-width:1640px){.vf-rail{left:max(20px,calc(50vw - 600px - 210px));top:50%;transform:translateY(-50%);width:180px}}' +
+        '@media (min-width:1640px){.vf-rail:not(.vf-rail--pill){left:max(20px,calc(50vw - 600px - 210px));top:50%;transform:translateY(-50%);width:180px}}' +
         /* between 1200 and 1640 the gutter holds the numbers only; each keeps its name for assistive tech and on hover */
-        '@media (min-width:1200px) and (max-width:1639px){.vf-rail{left:16px;top:50%;transform:translateY(-50%)}.vf-rail a{padding-left:10px}.vf-rail a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}' +
-        '@media (max-width:1199px){.vf-rail{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%)}' +
-        '.vf-rail>button{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface,#161617);color:var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
-        '.vf-rail>button span{color:var(--ink-muted);font-variant-numeric:tabular-nums}' +
-        '.vf-rail ol{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:240px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface,#161617);box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
-        '.vf-rail[data-open=true] ol{display:block}}' +
-        '@media (prefers-reduced-motion: reduce){.vf-rail a{transition:none}}').replace(/M /g, 'main.case.vf-sl-on ').replace(/M>/g, 'main.case.vf-sl-on>');
+        '@media (min-width:1200px) and (max-width:1639px){.vf-rail:not(.vf-rail--pill){left:16px;top:50%;transform:translateY(-50%)}.vf-rail:not(.vf-rail--pill) a{padding-left:10px}.vf-rail:not(.vf-rail--pill) a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}' +
+        /* studies laid out edge to edge (SBL, Craigslist) have no gutter: there the rail is always the button */
+        ('@media (max-width:1199px){' + PILL.replace(/R/g, '.vf-rail') + '}' + PILL.replace(/R/g, '.vf-rail.vf-rail--pill')) +
+        '@media (prefers-reduced-motion: reduce){.vf-rail a{transition:none}}').replace(/M /g, ':is(main.case,main.cl).vf-sl-on ').replace(/M>/g, ':is(main.case,main.cl).vf-sl-on>');
       document.head.appendChild(st);
     }
     var rmq = null; try { rmq = matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) {}
@@ -414,6 +498,8 @@
         var k = document.createElement('p'); k.className = 'vf-sl-k'; k.innerHTML = '<b></b><span></span>'; k.firstChild.textContent = n; k.lastChild.textContent = sl.k;
         el.appendChild(k);
         sl.take.forEach(function (t) { el.appendChild(t); });
+        /* the label stands where the first section's own top margin was (the boards set it with an id, so inline) */
+        for (var f = 0; f < sl.take.length; f++) { var tk = sl.take[f]; if (!tk || tk.hidden) continue; tk.style.setProperty('margin-top', '0px', 'important'); if (!tk.classList.contains('vf-cut-at')) break; }
         if (sl.lead) { sl.lead.classList.add('vf-sl-lead'); sl.lead.setAttribute('role', 'heading'); sl.lead.setAttribute('aria-level', '2'); }
         wrap.insertBefore(el, tail);
       }
@@ -422,7 +508,7 @@
     spec.forEach(function (sl) { (sl.cut || []).forEach(function (n) { n.hidden = true; n.classList.add('vf-cut'); }); });
     main.classList.add('vf-sl-on');
     /* the rail */
-    var rail = document.createElement('nav'); rail.className = 'vf-rail'; rail.setAttribute('aria-label', 'Sections of this case study');
+    var rail = document.createElement('nav'); rail.className = 'vf-rail' + (main.classList.contains('cl') ? ' vf-rail--pill' : ''); rail.setAttribute('aria-label', 'Sections of this case study');
     var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
     btn.innerHTML = '<span></span><b></b>'; rail.appendChild(btn);
     var ol = document.createElement('ol'); ol.id = 'vf-rail-l'; btn.setAttribute('aria-controls', 'vf-rail-l');
