@@ -676,3 +676,24 @@ Commit `c2e71f3`, rollback tag `rollback/pre-direct-scene`. Owner: "CRITICAL MOB
   - All nine projects are reachable on the phone.
   - All nine desktop scenes add 0 history entries, and Back from Projects returns to the Landing.
 - Not covered: real iOS Safari (only Chrome's device emulation was available here).
+
+### Deploys 49–51: performance pass (2026-12-10)
+
+- **49, `8d67248`** (tag `rollback/pre-lazy-art`): project artwork images load lazily. The phone board no longer requests the hidden artworks and wheel at all; their addresses are kept in `data-vf-src`.
+- **50, `2e0c24b`** (tag `rollback/pre-tc-share`): the TexCivic laptop and phone frames share one download of `edition.json` (427 KB) instead of two.
+- **51, `551e809`** (tag `rollback/pre-woff2`): Newsreader, Geist, Instrument Serif and Noto Sans Oriya are served as lossless WOFF2, with the TTF kept as fallback. Text renders pixel-identical (0 differing pixels at 2×).
+
+Measured on production, cold cache, before and after (phone: 390 px, 4× CPU slowdown; desktop: 1440 px):
+
+| Page | Requests | Transferred | FCP | LCP | TBT |
+|---|---|---|---|---|---|
+| Phone `/` | 49 → 33 | 3525 → 1671 kB | 1240 → 824 ms | 1280 → 844 ms | 781 → 624 ms |
+| Phone `/projects` | 48 → 33 | 3574 → 1737 kB | 1360 → 996 ms | — | 836 → 718 ms |
+| Desktop `/` | 60 → 58 | 6406 → 5912 kB | 300 → 332 ms | 532 → 348 ms | 197 → 175 ms |
+| Desktop `/projects` | 125 → 133 | 8424 → 7855 kB | 580 → 572 ms | 816 → 800 ms | 271 → 207 ms |
+
+- Run-to-run noise is about ±15% on timings and request counts. Only the byte and request reductions on the phone are well outside it.
+- Checks run: the routes harness passes (local and production); there were 0 legacy-list frames and 0 near-black frames in the View Projects transitions (phone, desktop and reduced motion); the nine-scene history sweep and direct `/projects` loads passed; rotating and resizing left no blank images; the desktop Grid shows all its images.
+- Not changed, for the owner to decide:
+  - The phone portrait SVGs (`mfv-*.svg`, 0.2–0.9 MB each, up to 1,100 gradients and 860 masks) take 100–300 ms each for the browser to parse on a phone. This is the remaining cause of dropped frames when switching projects on the phone. Rounding their coordinates or rasterising them would change the assets.
+  - Desktop keeps each visited scene's prototypes alive (about 100 frames after visiting all nine scenes). Releasing distant ones would cut memory, but revisiting would then rebuild them.
