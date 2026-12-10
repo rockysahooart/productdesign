@@ -550,6 +550,285 @@
      simply stack at their natural height. Items stay in DOM order and stay readable by assistive tech when not
      current; focus landing in one scrolls the page to it. The deck keeps its own behaviour: its cards are switched
      through its own Previous / Next, which are no longer shown. No copy is added or changed. Spec: Figma 1114:2. */
+  /* FIXED-STAGE CASE STUDIES (owner's "Fixed-Layout Scroll-Driven Case Studies" correction and "Understand the Case
+     Study Before Designing It", 2026-12-10; OptiFlow excluded). The whole primary narrative is one stage pinned to the
+     screen: a progress column, and in the body an eyebrow, a headline, a subtitle, supporting context and one visual,
+     each in a region that never moves. Scrolling only decides which state fills those regions; the content crossfades
+     in place, the area of a screenshot a state is about is outlined (never dimmed, never cropped), and scrolling up
+     plays it back. Each state was written from the project's own evidence (page, FAQ, prototypes, demo) per project in
+     DECKS below; nothing in it is invented, and every visual is the project's own artifact. Native scrolling throughout:
+     no wheel or touch handling, no snapping. Every state is a real slide in reading order, so assistive tech reads all
+     of them; focus landing in one scrolls to it. "Read as a page" lays the same states out still, one after another,
+     and the full write-up the page used to be stays one control away. After the last state the stage lets go and the
+     twelve questions follow in normal flow. Storyboards: Figma, page "Fixed-stage case studies". */
+  var DECKS = {};
+  function deck(host) {
+    var key = R.k === 'case' ? String(route().s).toLowerCase() : '', spec = DECKS[key];
+    var main = spec && host.querySelector('main.case, main.cl'); if (!main || main.querySelector('.vf-dk')) return;
+    var wrap = main.querySelector('.cs-wrap'), faq = main.querySelector('section.vf-faq'); if (!wrap || !faq) return;
+    var S = spec.states, n = S.length, rmq = null; try { rmq = matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) {}
+    var EASE = 'cubic-bezier(.2,.7,.2,1)';
+    if (!document.getElementById('vf-dk-css')) {
+      var st = document.createElement('style'); st.id = 'vf-dk-css';
+      st.textContent = [
+        /* phones get the same stage (owner's mobile brief, 2026-12-10, which replaced the same day's "leave mobile as it
+           was"): the layout adapts, the artifacts never do. Each sits whole in a fixed window at its own aspect ratio,
+           scaled down, never cropped, reflowed or panned sideways. */
+        'main.vf-dk-on>:not(.vf-dk):not(.cs-wrap){display:none!important}',
+        'main.vf-dk-on>.cs-wrap>:not(section.vf-faq){display:none!important}',
+        'main.vf-dk-on>.cs-wrap{padding-top:clamp(48px,8vh,96px)}',
+        'main.vf-dk-off>.vf-dk{display:none}',
+        '.vf-dk{grid-column:1/-1;position:relative;width:100%;min-width:0;font-family:var(--dk-sans);color:var(--dk-ink)}',
+        '.vf-dk__back{display:none}main.vf-dk-off .vf-dk-return{display:inline-flex}',
+        '.vf-dk-return{display:none;all:unset;cursor:pointer;margin:0 0 32px;padding:10px 16px;border:1px solid var(--dk-rule);border-radius:999px;font:14px var(--dk-sans);color:var(--dk-ink)}',
+        '.vf-dk__track{position:relative}',
+        '.vf-dk__stage{position:sticky;top:0;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:clamp(24px,3vw,48px);padding:max(28px,env(safe-area-inset-top)) clamp(16px,2.6vw,44px) max(24px,env(safe-area-inset-bottom))}',
+        /* progress */
+        '.vf-dk__prog{grid-column:1;align-self:center;display:flex;flex-direction:column;gap:18px;min-width:0}',
+        '.vf-dk__n{margin:0;font:500 12px/1 var(--dk-sans);letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--dk-muted)}.vf-dk__n b{color:var(--dk-ink);font-weight:500}',
+        '.vf-dk__rail{position:relative;padding-left:14px}',
+        '.vf-dk__bar{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--dk-rule);border-radius:2px}.vf-dk__bar i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--dk-ink);border-radius:2px;transition:height .25s}',
+        '.vf-dk__secs{list-style:none;margin:0;padding:0;display:grid;gap:10px}',
+        '.vf-dk__secs a{all:unset;cursor:pointer;display:block;font:13px/1.3 var(--dk-sans);color:var(--dk-muted);transition:color .2s}.vf-dk__secs a:hover{color:var(--dk-ink)}.vf-dk__secs a[aria-current=true]{color:var(--dk-ink)}',
+        '.vf-dk__ticks{display:flex;gap:3px;margin-top:5px}.vf-dk__ticks i{width:6px;height:2px;background:var(--dk-rule)}.vf-dk__ticks i.on{background:var(--dk-ink)}',
+        '.vf-dk__tools{display:grid;gap:8px;justify-items:start}',
+        '.vf-dk__tools>*{all:unset;cursor:pointer;font:12px/1.3 var(--dk-sans);color:var(--dk-muted);border-bottom:1px solid var(--dk-rule);padding-bottom:1px}.vf-dk__tools>*:hover{color:var(--dk-ink)}',
+        '.vf-dk a:focus-visible,.vf-dk button:focus-visible,.vf-dk-return:focus-visible{outline:2px solid var(--dk-ink);outline-offset:3px;border-radius:2px}',
+        /* the slides: every one the same grid in the same place */
+        '.vf-dk__body{grid-column:2;position:relative;min-width:0}',
+        '.vf-dk__s{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto var(--dk-hh) minmax(0,1fr);grid-template-areas:"k k" "h t" "v v";column-gap:clamp(24px,3vw,56px);row-gap:14px;pointer-events:none}',
+        '.vf-dk__k{grid-area:k;margin:0;font:500 12px/1 var(--dk-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dk-muted)}.vf-dk__k b{font-weight:500;color:var(--dk-ink);margin-right:10px;font-variant-numeric:tabular-nums}',
+        '.vf-dk__h{grid-area:h;margin:0;height:var(--dk-hh);overflow:hidden;font-family:var(--dk-display);font-weight:400;font-size:clamp(26px,2.5vw,44px);line-height:1.12;letter-spacing:-.005em;color:var(--dk-ink);text-wrap:balance}',
+        '.vf-dk__t{grid-area:t;height:var(--dk-hh);display:flex;flex-direction:column;gap:12px;min-width:0;overflow:hidden}',
+        '.vf-dk__sub{margin:0;font:16px/1.5 var(--dk-sans);color:var(--dk-ink);opacity:.86}',
+        '.vf-dk__c{margin:0;font:13px/1.5 var(--dk-sans);color:var(--dk-muted);min-height:0;overflow:hidden}.vf-dk__c p{margin:0 0 6px}.vf-dk__c a{color:inherit;text-decoration:underline;text-underline-offset:2px}',
+        '.vf-dk__c dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.vf-dk__c dt{color:var(--dk-ink)}.vf-dk__c dd{margin:0}',
+        '.vf-dk__more{all:unset;cursor:pointer;align-self:start;font:12px/1.3 var(--dk-sans);color:var(--dk-ink);border-bottom:1px solid var(--dk-rule);display:none}.vf-dk__s.is-over .vf-dk__more{display:inline-block}',
+        '.vf-dk__v{grid-area:v;position:relative;overflow:hidden;min-height:0}',
+        '.vf-dk__f{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .6s ' + EASE + '}',
+        '.vf-dk__f>img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--dk-rule)}',
+        '.vf-dk__hl{position:absolute;border:3px solid var(--dk-ink);border-radius:10px;opacity:0;transition:opacity .35s;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.35)}.vf-dk__hl.on{opacity:1}',
+        '.vf-dk__k,.vf-dk__h,.vf-dk__t{opacity:0;transition:opacity .4s ' + EASE + '}',
+        '.vf-dk__s.is-on .vf-dk__k,.vf-dk__s.is-on .vf-dk__h,.vf-dk__s.is-on .vf-dk__t{opacity:1;pointer-events:auto}',
+        '.vf-dk__v{opacity:0;transition:opacity .45s ' + EASE + '}.vf-dk__s.is-vis .vf-dk__v{opacity:1;pointer-events:auto}',
+        '.vf-dk__stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding:8px 0;color:var(--dk-ink)}.vf-dk__stat b{display:block;font-family:var(--dk-display);font-weight:400;font-size:112px;line-height:1}.vf-dk__stat span{display:block;margin-top:14px;font:17px/1.4 var(--dk-sans);color:var(--dk-muted)}',
+        '.vf-dk__dlg{max-width:min(560px,90vw);border:1px solid var(--dk-rule);border-radius:12px;padding:24px;background:var(--dk-bg);color:var(--dk-ink);font:15px/1.55 var(--dk-sans)}.vf-dk__dlg::backdrop{background:rgba(0,0,0,.55)}.vf-dk__dlg h3{margin:0 0 12px;font-family:var(--dk-display);font-weight:400;font-size:24px}.vf-dk__dlg p{margin:0 0 10px}.vf-dk__dlg a{color:inherit}.vf-dk__dlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.vf-dk__dlg dd{margin:0}',
+        '.vf-dk__dlg--img{max-width:none;width:calc(100vw - 16px);padding:12px}.vf-dk__dlg--img img{display:block;width:100%;height:auto;border-radius:4px}.vf-dk__dlg--img p{font-size:13px;margin:10px 0 0;opacity:.8}' +
+        '.vf-dk__dlg button{all:unset;cursor:pointer;margin-top:12px;padding:8px 14px;border:1px solid var(--dk-rule);border-radius:999px;font-size:13px}',
+        /* tablet and phone: one column, the same regions stacked; progress becomes a bar down the right edge */
+        '@media (max-width:1023px){.vf-dk__stage{grid-template-columns:minmax(0,1fr) 10px;column-gap:12px}.vf-dk__body{grid-column:1;grid-row:1}',
+        '.vf-dk__prog{grid-column:2;grid-row:1;align-self:stretch;gap:0;padding-top:76px}.vf-dk__k,.vf-dk__h{padding-right:52px}.vf-dk__n,.vf-dk__secs,.vf-dk__tools{display:none}.vf-dk__rail{flex:1;padding:0}.vf-dk__bar{width:3px}',
+        '.vf-dk__s{grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--dk-hh) var(--dk-th) minmax(0,1fr) auto;grid-template-areas:"k" "h" "t" "v" "m";row-gap:10px}',
+        '.vf-dk__t{height:var(--dk-th)}.vf-dk__c{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.vf-dk__s .vf-dk__more{display:none}',
+        '.vf-dk__mob{grid-area:m;display:flex;gap:14px;align-items:center;justify-content:space-between;opacity:0;pointer-events:none}.vf-dk__s.is-on .vf-dk__mob{opacity:1;pointer-events:auto}',
+        '.vf-dk__mob>*{all:unset;cursor:pointer;font:13px/1.3 var(--dk-sans);color:var(--dk-ink);border-bottom:1px solid var(--dk-rule)}',
+        ':is(.vf-dk__f,.vf-dk__dlg) table.st,:is(.vf-dk__f,.vf-dk__dlg) table.st :is(thead,tbody,tr,th,td){display:block;width:auto;min-width:0}:is(.vf-dk__f,.vf-dk__dlg) table.st tr{padding:10px 0;border-bottom:1px solid var(--dk-rule)}:is(.vf-dk__f,.vf-dk__dlg) table.st :is(th,td){padding:2px 0;border:0;white-space:normal;min-width:0;max-width:none;font-size:13px;line-height:1.4}:is(.vf-dk__f,.vf-dk__dlg) table.st td:first-child{color:var(--dk-muted)}:is(.vf-dk__f,.vf-dk__dlg) table.st thead{display:none}:is(.vf-dk__f,.vf-dk__dlg) table.st td:first-child::before{content:"Before: "}:is(.vf-dk__f,.vf-dk__dlg) table.st td+td::before{content:"After: "}' +
+        '.vf-dk__h{font-size:clamp(22px,5.4vw,34px)}.vf-dk__sub{font-size:15px}.vf-dk__stat b{font-size:64px}}',
+        '@media (min-width:1024px){.vf-dk__mob{display:none}}',
+        /* read as a page: the same states, still */
+        '.vf-dk--flat .vf-dk__track{height:auto!important}.vf-dk--flat .vf-dk__stage{position:static;height:auto;overflow:visible;display:block;padding-top:24px}',
+        '.vf-dk--flat .vf-dk__prog{display:none}.vf-dk--flat .vf-dk__body{position:static}.vf-dk--flat .vf-dk__flatbar{display:flex}',
+        '.vf-dk__flatbar{display:none;gap:20px;margin:0 0 24px}.vf-dk__flatbar>*{all:unset;cursor:pointer;font:13px var(--dk-sans);color:var(--dk-ink);border-bottom:1px solid var(--dk-rule)}',
+        '.vf-dk--flat .vf-dk__s{position:static;display:block;margin:0 0 clamp(56px,8vw,96px);pointer-events:auto}',
+        '.vf-dk--flat .vf-dk__s>*{opacity:1!important}.vf-dk--flat .vf-dk__s>:not(.vf-dk__v){height:auto!important;max-width:60rem}.vf-dk--flat .vf-dk__h{margin:10px 0 12px}.vf-dk--flat .vf-dk__t{margin-bottom:20px}.vf-dk--flat .vf-dk__c{position:static;width:auto;height:auto;clip:auto}',
+        '.vf-dk--flat .vf-dk__v{position:relative;opacity:1}.vf-dk--flat .vf-dk__more,.vf-dk--flat .vf-dk__mob{display:none}.vf-dk--flat .vf-dk__hl.mine{opacity:1}',
+        '@media (prefers-reduced-motion: reduce){.vf-dk *{transition:none!important}}'
+      ].join('');
+      document.head.appendChild(st);
+    }
+    /* colours and type are the study's own, read off its title and standfirst */
+    var h1 = main.querySelector('h1'), lede = main.querySelector('.ar-standfirst, p.lede') || main.querySelector('p');
+    var c1 = getComputedStyle(h1), c2 = getComputedStyle(lede), bg = 'rgb(10,10,11)';
+    for (var pe = main; pe && pe !== document.documentElement; pe = pe.parentElement) { var b0 = getComputedStyle(pe).backgroundColor; if (b0 && b0 !== 'rgba(0, 0, 0, 0)' && b0 !== 'transparent') { bg = b0; break; } }
+    if (bg === 'rgb(10,10,11)') { var bb = getComputedStyle(document.body).backgroundColor; if (bb && bb !== 'rgba(0, 0, 0, 0)') bg = bb; }
+    function E(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    var dk = E('section', 'vf-dk'); dk.setAttribute('aria-label', 'Case study, presented in ' + n + ' slides');
+    dk.style.cssText = '--dk-display:' + c1.fontFamily + ';--dk-sans:' + c2.fontFamily + ';--dk-ink:' + c1.color + ';--dk-muted:' + c2.color + ';--dk-bg:' + bg +
+      ';--dk-rule:color-mix(in srgb,' + c1.color + ' 22%,transparent)';
+    var track = E('div', 'vf-dk__track'), stage = E('div', 'vf-dk__stage'), body = E('div', 'vf-dk__body');
+    var flatbar = E('div', 'vf-dk__flatbar');
+    /* progress: where you are, how far through, and the project's major sections, each a direct jump */
+    var prog = E('nav', 'vf-dk__prog'); prog.setAttribute('aria-label', 'Case study progress');
+    var cnt = E('p', 'vf-dk__n'); cnt.setAttribute('aria-live', 'polite');
+    var rail = E('div', 'vf-dk__rail'), bar = E('div', 'vf-dk__bar'), fill = E('i'); bar.appendChild(fill); rail.appendChild(bar);
+    var secs = E('ol', 'vf-dk__secs'), secNames = [], secFirst = {}, secLinks = {};
+    S.forEach(function (s, i) { if (!(s.sec in secFirst)) { secFirst[s.sec] = i; secNames.push(s.sec); } });
+    secNames.forEach(function (nm) {
+      var li = E('li'), a = E('a', null, nm); a.href = '#'; a.setAttribute('role', 'link');
+      var tk = E('span', 'vf-dk__ticks'); S.forEach(function (s, i) { if (s.sec === nm) { var t = E('i'); t.setAttribute('data-i', i); tk.appendChild(t); } });
+      a.appendChild(tk); a.addEventListener('click', function (e) { e.preventDefault(); jump(secFirst[nm], true); });
+      li.appendChild(a); secs.appendChild(li); secLinks[nm] = a;
+    });
+    rail.appendChild(secs);
+    var tools = E('div', 'vf-dk__tools'), bFlat = E('button', null, 'Read as a page'), bSkip = E('a', null, 'Skip to questions'), bFull = E('button', null, 'Full write-up');
+    bFlat.type = bFull.type = 'button'; bSkip.href = '#';
+    tools.appendChild(bFlat); tools.appendChild(bSkip); tools.appendChild(bFull);
+    prog.appendChild(cnt); prog.appendChild(rail); prog.appendChild(tools);
+    /* the slides */
+    var vo = [], arts = [], fits = [];
+    var dlg = E('dialog', 'vf-dk__dlg');
+    S.forEach(function (s, i) {
+      vo[i] = s.same && i ? vo[i - 1] : i;
+      var a = E('article', 'vf-dk__s'); a.setAttribute('role', 'group'); a.setAttribute('aria-roledescription', 'slide');
+      a.setAttribute('aria-label', (i + 1) + ' of ' + n + ': ' + s.sec);
+      var k = E('p', 'vf-dk__k'); k.appendChild(E('b', null, (i < 9 ? '0' : '') + (i + 1))); k.appendChild(document.createTextNode(s.sec));
+      var h = E(i ? 'h3' : 'h2', 'vf-dk__h', s.h), t = E('div', 'vf-dk__t'), sub = E('p', 'vf-dk__sub', s.s); t.appendChild(sub);
+      var c = null; if (s.c) { c = E('div', 'vf-dk__c'); c.innerHTML = s.c; t.appendChild(c); }
+      var more = E('button', 'vf-dk__more', 'More about this'); more.type = 'button'; t.appendChild(more);
+      a.appendChild(k); a.appendChild(h); a.appendChild(t);
+      var f = null;
+      if (!s.same) {
+        var v = E('div', 'vf-dk__v'); f = E('div', 'vf-dk__f');
+        if (s.v.img) { var im = E('img'); im.src = s.v.img; im.alt = s.v.alt || ''; im.width = s.v.w; im.height = s.v.h; im.decoding = 'async'; f.appendChild(im); }
+        else if (s.v.node) { var nd = s.v.node(main); if (nd) { nd = nd.cloneNode(true); [].forEach.call([nd].concat([].slice.call(nd.querySelectorAll('[id]'))), function (x) { x.removeAttribute && x.removeAttribute('id'); }); f.appendChild(nd); } }
+        else if (s.v.html) f.innerHTML = s.v.html;
+        v.appendChild(f); a.appendChild(v);
+      }
+      fits[i] = f;
+      var mob = E('div', 'vf-dk__mob'); a.appendChild(mob);
+      if (c || (s.v && s.v.node)) { var md = E('button', null, s.v && s.v.node ? 'Open the table' : 'Details'); md.type = 'button'; md.addEventListener('click', function () { open(i); }); mob.appendChild(md); }
+      if (s.v && s.v.img) { var mi = E('button', null, 'Full size'); mi.type = 'button'; mi.addEventListener('click', function () { inspect(s.v); }); mob.appendChild(mi); }
+      var mf = E('button', null, 'Read as a page'); mf.type = 'button'; mf.addEventListener('click', function () { mode('flat'); }); mob.appendChild(mf);
+      more.addEventListener('click', function () { open(i); });
+      a.addEventListener('focusin', function () { if (!dk.classList.contains('vf-dk--flat') && cur !== i) jump(i, false); });
+      body.appendChild(a); arts.push(a);
+    });
+    /* outlines live on the visual they mark, in its own pixels, so they scale with it */
+    var hls = [];
+    S.forEach(function (s, i) {
+      (s.hl || []).forEach(function (r) {
+        var f = fits[vo[i]]; if (!f) return;
+        var o = E('span', 'vf-dk__hl'); o.setAttribute('data-for', i); o.style.left = (r[0] - 6) + 'px'; o.style.top = (r[1] - 6) + 'px'; o.style.width = (r[2] + 12) + 'px'; o.style.height = (r[3] + 12) + 'px';
+        if (vo[i] === i) o.classList.add('mine'); f.appendChild(o); hls.push(o);
+      });
+    });
+    /* optional inspection: the same artifact, unchanged, as large as the screen allows; pinch to look closer */
+    function inspect(v) {
+      dlg.innerHTML = ''; dlg.classList.add('vf-dk__dlg--img'); var im = E('img'); im.src = v.img; im.alt = v.alt || ''; im.width = v.w; im.height = v.h; dlg.appendChild(im);
+      dlg.appendChild(E('p', null, v.alt || ''));
+      var x = E('button', null, 'Close'); x.type = 'button'; x.addEventListener('click', function () { dlg.close(); }); dlg.appendChild(x);
+      try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+    }
+    dlg.addEventListener('close', function () { dlg.classList.remove('vf-dk__dlg--img'); });
+    function open(i) {
+      var s = S[i]; dlg.innerHTML = ''; dlg.appendChild(E('h3', null, s.h)); dlg.appendChild(E('p', null, s.s));
+      if (s.c) { var d = E('div'); d.innerHTML = s.c; dlg.appendChild(d); }
+      if (s.v && s.v.node && fits[i]) dlg.appendChild(fits[i].firstChild.cloneNode(true));
+      var x = E('button', null, 'Close'); x.type = 'button'; x.addEventListener('click', function () { dlg.close(); }); dlg.appendChild(x);
+      try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+    }
+    var fb1 = E('button', null, 'Back to the presentation'), fb2 = E('a', null, 'Skip to questions'); fb1.type = 'button'; fb2.href = '#';
+    flatbar.appendChild(fb1); flatbar.appendChild(fb2);
+    stage.appendChild(prog); stage.appendChild(body); track.appendChild(stage); dk.appendChild(flatbar); dk.appendChild(track); dk.appendChild(dlg);
+    main.insertBefore(dk, main.firstChild);
+    var ret = E('button', 'vf-dk-return', 'Back to the presentation'); ret.type = 'button'; wrap.insertBefore(ret, wrap.firstChild);
+    /* geometry */
+    var step = 400, cur = -1, wide = true;
+    function natural(f, s, boxW) {
+      if (s.v.img) return [s.v.w, s.v.h];
+      f.style.transform = 'none'; f.style.width = Math.round(Math.min(boxW, s.v.w || boxW)) + 'px';
+      return [Math.max(f.offsetWidth, f.scrollWidth), Math.max(f.offsetHeight, f.scrollHeight)];
+    }
+    function frame(i, at) {
+      var f = fits[i]; if (!f) return; var s = S[i], box = f.parentNode, bw = box.clientWidth, flat = dk.classList.contains('vf-dk--flat');
+      var nz = natural(f, s, bw), W = nz[0], H = nz[1]; f.style.width = W + 'px';
+      var z = null;
+      if (flat) { var kf = Math.min(1, bw / W); box.style.height = Math.round(H * kf) + 'px'; f.style.transform = 'scale(' + kf + ')'; return; }
+      box.style.height = ''; var bh = box.clientHeight; if (!bw || !bh) return;
+      var r = z || [0, 0, W, H], k = Math.min(bw / r[2], bh / r[3], 1);
+      var tx = bw / 2 - (r[0] + r[2] / 2) * k, ty = wide ? bh / 2 - (r[1] + r[3] / 2) * k : 0;
+      if (z) { tx = Math.min(0, Math.max(bw - W * k, tx)); ty = Math.min(0, Math.max(bh - H * k, ty)); if (W * k < bw) tx = (bw - W * k) / 2; if (H * k < bh) ty = (bh - H * k) / 2; }
+      f.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px) scale(' + k + ')';
+      [].forEach.call(f.querySelectorAll('.vf-dk__hl'), function (o) { o.style.borderWidth = Math.max(2, Math.round(3 / k)) + 'px'; o.style.borderRadius = Math.round(10 / k) + 'px'; });
+    }
+    function fitText(a) {
+      [].forEach.call(a.querySelectorAll('.vf-dk__h,.vf-dk__sub'), function (e) { e.style.fontSize = ''; });
+      if (dk.classList.contains('vf-dk--flat')) return;
+      var h = a.querySelector('.vf-dk__h'), t = a.querySelector('.vf-dk__t'), sub = a.querySelector('.vf-dk__sub'), c = a.querySelector('.vf-dk__c');
+      var fs = parseFloat(getComputedStyle(h).fontSize); while (h.scrollHeight > h.clientHeight + 1 && fs > 18) { fs -= 1; h.style.fontSize = fs + 'px'; }
+      var ss = parseFloat(getComputedStyle(sub).fontSize); while (sub.offsetHeight > t.clientHeight && ss > 13) { ss -= 0.5; sub.style.fontSize = ss + 'px'; }
+      a.classList.toggle('is-over', !!c && wide && c.scrollHeight > c.clientHeight + 1);
+    }
+    function layout() {
+      wide = innerWidth >= 1024; var vh = document.documentElement.clientHeight || innerHeight;
+      dk.style.setProperty('--dk-hh', wide ? Math.round(Math.max(120, Math.min(210, vh * 0.2))) + 'px' : Math.round(Math.max(72, Math.min(130, vh * 0.12))) + 'px');
+      dk.style.setProperty('--dk-th', Math.round(Math.max(80, Math.min(160, vh * 0.14))) + 'px');
+      step = Math.max(320, Math.round(vh * 0.62));
+      track.style.height = dk.classList.contains('vf-dk--flat') ? '' : (vh + (n - 0.5) * step) + 'px';
+      arts.forEach(fitText); fits.forEach(function (f, i) { if (f) frame(i, cur >= 0 && vo[cur] === i ? cur : i); });
+      cur = -1; tick();
+    }
+    function set(i) {
+      if (i === cur) return; var pv = cur; cur = i;
+      arts.forEach(function (a, j) { a.classList.toggle('is-on', j === i); a.classList.toggle('is-vis', j === vo[i]); a.toggleAttribute ? a.toggleAttribute('data-current', j === i) : 0; });
+      hls.forEach(function (o) { o.classList.toggle('on', +o.getAttribute('data-for') === i); });
+      if (pv < 0 || vo[pv] !== vo[i]) frame(vo[i], i);
+      cnt.innerHTML = ''; cnt.appendChild(E('b', null, (i < 9 ? '0' : '') + (i + 1))); cnt.appendChild(document.createTextNode(' / ' + (n < 10 ? '0' : '') + n));
+      secNames.forEach(function (nm) { secLinks[nm].setAttribute('aria-current', S[i].sec === nm ? 'true' : 'false'); });
+      [].forEach.call(secs.querySelectorAll('.vf-dk__ticks i'), function (t) { t.classList.toggle('on', +t.getAttribute('data-i') <= i); });
+    }
+    function top0() { return track.getBoundingClientRect().top + pageYOffset; }
+    function tick() {
+      q = 0; if (!main.isConnected) { removeEventListener('scroll', sch); removeEventListener('resize', rs); return; }
+      if (dk.classList.contains('vf-dk--flat') || main.classList.contains('vf-dk-off') ) return;
+      var p = (pageYOffset - top0()) / step; set(Math.max(0, Math.min(n - 1, Math.round(p))));
+      fill.style.height = (Math.max(0, Math.min(1, p / (n - 1))) * 100) + '%';
+    }
+    function jump(i, smooth) {
+      var y = top0() + i * step + 1, far = Math.abs(i - cur) > 2;
+      scrollTo({ top: y, behavior: smooth && !far && !(rmq && rmq.matches) ? 'smooth' : 'auto' });
+    }
+    function skip(e) { e.preventDefault(); scrollTo({ top: faq.getBoundingClientRect().top + pageYOffset - 24, behavior: 'auto' }); var hq = faq.querySelector('h2'); if (hq) { hq.setAttribute('tabindex', '-1'); try { hq.focus({ preventScroll: true }); } catch (x) {} } }
+    bSkip.addEventListener('click', skip); fb2.addEventListener('click', skip);
+    function mode(m) {
+      try { sessionStorage.setItem('vf-dk-mode', m); } catch (e) {}
+      dk.classList.toggle('vf-dk--flat', m === 'flat'); main.classList.toggle('vf-dk-on', m !== 'full'); main.classList.toggle('vf-dk-off', m === 'full');
+      layout(); dispatchEvent(new Event('resize'));
+      var to = m === 'full' ? ret : m === 'flat' ? fb1 : bFlat; scrollTo({ top: (m === 'full' ? main : dk).getBoundingClientRect().top + pageYOffset - 16, behavior: 'auto' });
+      try { to.focus({ preventScroll: true }); } catch (x) {}
+    }
+    bFlat.addEventListener('click', function () { mode('flat'); }); fb1.addEventListener('click', function () { mode('deck'); });
+    bFull.addEventListener('click', function () { mode('full'); }); ret.addEventListener('click', function () { mode('deck'); });
+    var q = 0, rq = 0, lw = innerWidth, lh = innerHeight;
+    function sch() { if (!q) q = requestAnimationFrame(tick); }
+    /* a phone's address bar changes the height as you scroll: only a real resize re-lays the stage */
+    function rs() { if (innerWidth === lw && Math.abs(innerHeight - lh) < 120) return; lw = innerWidth; lh = innerHeight; clearTimeout(rq); rq = setTimeout(layout, 120); }
+    var m0 = 'deck'; try { m0 = sessionStorage.getItem('vf-dk-mode') || 'deck'; } catch (e) {}
+    dk.classList.toggle('vf-dk--flat', m0 === 'flat'); main.classList.add(m0 === 'full' ? 'vf-dk-off' : 'vf-dk-on');
+    layout();
+    [].forEach.call(dk.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { layout(); }, { once: true }); });
+    addEventListener('scroll', sch, { passive: true }); addEventListener('resize', rs);
+  }
+
+  /* SBL, as I understand it from the page, its FAQ and the linked demo (my reconstruction, fictional data): a PNC
+     console where bankers originate loans against a client's investments. The backend move was already decided and
+     engineering's; the open question was how bankers would work on it, and the brief was to modernize, not reinvent.
+     So the story turns on restraint: keep every screen bankers know, then add the two things they lacked (one place
+     listing every open item, and a reason beside every blocked control), and close the loop when underwriting answers.
+     No research study or alternative directions are documented, and the slides say so rather than imply them. */
+  DECKS.sbl = { states: [
+    { sec: 'Overview', h: 'I redesigned a lending console without changing how bankers work', s: 'During my PNC engagement I redesigned the console bankers use to originate securities-based loans: borrowing against a client’s investments, for requests over $100k.',
+      c: '<dl><dt>Role</dt><dd>Sole UX designer, about three months</dd><dt>With</dt><dd>Engineering and business stakeholders</dd><dt>See it</dt><dd><a href="assets/vf/sbl/" target="_blank" rel="noopener">Demo experience</a> (my reconstruction, fictional data)</dd></dl>',
+      v: { img: 'assets/vf/cs/sbl/sbl-05-after-console.webp', w: 1440, h: 900, alt: 'After: console tabs, Pending Evaluations, Evaluations, Submitted Applications' } },
+    { sec: 'The problem', h: 'Bankers faced more applications on the same scattered screens', s: 'Borrower, collateral, evaluation and underwriting details sat on disconnected, dense screens, and missing information and late exceptions caused errors, rework and delays. That was the problem I was brought in to solve.',
+      c: '<p>Compounded by legacy patterns, inconsistent components, accessibility gaps and compliance complexity.</p>', v: { img: 'assets/vf/cs/sbl/sbl-02-before-console.webp', w: 1440, h: 900, alt: 'Before: the original console tabs' } },
+    { sec: 'The problem', h: 'Engineering owned the backend. I owned how bankers would work on it.', s: 'An expiring vendor arrangement meant moving to a centralized backend that engineering had already approved. I turned the proposed workflow into interaction designs, prototypes and the visualizations stakeholders used to make decisions.',
+      c: '<p>I was the workstream’s only UX designer for about three months, working with engineering and business stakeholders.</p>', v: { img: 'assets/vf/cs/sbl/sbl-08-before-loan-request.webp', w: 1440, h: 900, alt: 'Before, in the demo: the original loan request, step 1 Customer Information' } },
+    { sec: 'Approach', h: 'I modernized the console instead of reinventing it', s: 'The business asked for modernization, not a new way of working, inside a regulated workflow. So I kept the console’s structure and changed how it presents and behaves.',
+      c: '<p>No research study of my own is documented for this work. I worked from the brief and from the existing console itself.</p>', v: { img: 'assets/vf/cs/sbl/sbl-03-before-evaluation.webp', w: 1440, h: 900, alt: 'Before: Evaluation, Customer Details, Auto, Manual and Total Evaluation' } },
+    { sec: 'Approach', h: 'I kept the same screens, order and labels', s: 'Sections, labels and actions stay where bankers expect them, so nobody relearns the console. Compare this Evaluation screen with the one before: same sections, clearer presentation.', v: { img: 'assets/vf/cs/sbl/sbl-04-after-evaluation.webp', w: 1440, h: 900, alt: 'After: the same Evaluation sections, redesigned' } },
+    { sec: 'Decisions', h: 'I put every open item in one panel', s: 'I designed an application status panel that weighs Requested Loan Amount against Total Maximum Borrowing Power and lists every open item by step, each linked to the field that completes it.', v: { img: 'assets/vf/cs/sbl/sbl-07-after-loan-request.webp', w: 1440, h: 900, alt: 'After, in the demo: loan request with the Application status panel and Submission readiness' }, hl: [[1068, 220, 340, 600]] },
+    { sec: 'Decisions', h: 'I made every blocked step say why', s: 'I set the rules: Next, Submit and Start Request stay disabled until their items are done, with the reason and links beside the control. Later steps read “Complete <step> first”.',
+      c: '<p>Back and draft saving are never blocked.</p>', same: 1, hl: [[1030, 832, 392, 56], [32, 218, 222, 236]] },
+    { sec: 'Decisions', h: 'Underwriting answers come back as conditions a banker can act on', s: 'In the review queue I designed, a request that needs more shows Action Required, the open condition and Respond to condition. It can also be returned, declined or approved, and keeps its history.', v: { img: 'assets/vf/cs/sbl/sbl-09-after-condition.webp', w: 1440, h: 900, alt: 'After, in the demo: a request with one open condition from Credit Underwriting' }, hl: [[57, 290, 1326, 84]] },
+    { sec: 'Outcome', h: 'Our pilot recorded more applications submitted, in less time', s: 'The workstream ran an internal controlled pilot of the existing and redesigned workflows, with the same representative tasks and comparable participants.',
+      c: '<p>Pilot results under tested conditions, not company-wide improvements. They belong to the workstream, not to my designs alone; the records are confidential.</p>',
+      v: { html: '<div class="vf-dk__stat"><div><b>+55%</b><span>successfully submitted applications</span></div><div><b>−30%</b><span>time to complete an application</span></div></div>', w: 760 } },
+    { sec: 'Outcome', h: 'Side by side, every screen bankers knew is still there', s: 'Header, menu, console tabs, evaluation and review queue all survive in my redesign. Servicing (Active Credit) is the one addition.', v: { node: function (m) { return m.querySelector('table.st'); }, w: 1200 } },
+    { sec: 'Reflection', h: 'What I learned: keep what experts rely on, and explain every block', s: 'Inside an established, regulated workflow, the most useful thing I added was not a new flow but a reason, shown where the banker is stuck.',
+      c: '<p>I delivered interaction designs, prototypes and visualizations. Screens are original project artifacts sanitized for publication; every name, account and amount is fictional. The demo is my own reconstruction, not PNC’s production application.</p>', v: { img: 'assets/vf/cs/sbl/sbl-06-after-pending-review.webp', w: 1440, h: 900, alt: 'After: Pending Review, the post-underwriting review queue' } }
+  ] };
+
   function stages(host) {
     /* Audit's roles deck too (2026-12-09): its Previous / Next was the last click-through deck in a case study */
     if (R.k !== 'case' || !/^(optiflow|audit)$/.test(String(route().s).toLowerCase())) return;
@@ -2747,7 +3026,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
