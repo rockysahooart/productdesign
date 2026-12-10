@@ -2259,6 +2259,18 @@
         a.appendChild(sl);
       });
     });
+    /* LOAD ONLY WHAT SHOWS (performance pass, 2026-12-10): every project artwork's images (the Set 3 sheets, the
+       captures, the old cards) were fetched with the page, about 2.5 MB on a phone that never shows them (its Projects
+       are the portrait scenes) and on a desktop Landing; lazy, each loads as its artwork comes on screen (the Grid, a
+       wheel card), and an artwork that never shows costs nothing */
+    /* On the phone board nothing here ever shows: its Projects are the portrait scenes (mscenes, which reads only the
+       old rows' words and links) and the wheel is desktop's; the artworks and orbs sit at zero size under visibility:
+       hidden, which lazy loading counts as on screen, so they loaded anyway (measured: about 1 MB). There the requests
+       are not made at all (the address is kept in data-vf-src); elsewhere they are lazy. */
+    if (RG === 'm' && w05on()) {
+      [].forEach.call(doc.querySelectorAll('.art img, .orbs img'), function (i) { var u = i.getAttribute('src'); if (u) i.setAttribute('data-vf-src', u); i.removeAttribute('src'); i.removeAttribute('srcset'); });
+      [].forEach.call(doc.querySelectorAll('.art [style*="background-image"]'), function (e) { e.style.backgroundImage = 'none'; });
+    } else [].forEach.call(doc.querySelectorAll('.art img'), function (i) { i.setAttribute('loading', 'lazy'); });
   }
   /* THE SET 3 SCENES, LIVE (owner, 2026-12-09: "Animate the Original Product Artifacts Inside the New PCVs", and its
      correction: "Preserve Both Set 3 Screens and Integrate Live Prototypes"). The scene composition is the visual source
