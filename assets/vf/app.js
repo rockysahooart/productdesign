@@ -1885,8 +1885,12 @@
            { r: [1560, 250, 260, 564], rad: 30, k: 'lfx', at: 1250, t: 'Craigslist prototype, live: Cars and trucks within 25 miles' }],
     '02': [{ r: [1270, 230, 300, 649], rad: 40, k: 'carry', t: 'Carry prototype, live: your recording, upload it after the visit' },
            { r: [1620, 330, 230, 500], rad: 28, k: 'img', ph: 1, t: 'Carry: after, each question matched to the moment' }],
-    '03': [{ r: [1300, 200, 500, 313], rad: 10, k: 'ecs', t: 'Cryptography Explained, live and interactive: send Bob something private, choose your private colour' },
-           { r: [1300, 580, 500, 313], rad: 10, k: 'img', t: 'Cryptography Explained: three people, one Wi-Fi' }],
+    /* ONE ANIMATION (owner, 2026-12-10: "for the encryption project, the popup should only be one animation: the previous
+       animated PCV from before all the project visuals steered into this direction"): the Diffie-Hellman thumbnail loop
+       the Orbit's card played (the third home preview in vf/site.html, 800 x 800, unchanged), square, where the two
+       screens stood. Were the live film at [1300, 200, 500, 313] ('ecs') and the Set 3 capture of 'Three people, one
+       Wi-Fi' at [1300, 580, 500, 313]. */
+    '03': [{ r: [1300, 230, 600, 600], rad: 10, k: 'dh', t: 'Cryptography Explained: Diffie-Hellman key exchange, three people on one Wi-Fi, one of them listening' }],
     '04': [{ r: [1300, 200, 560, 378], rad: 10, k: 'ofw', t: 'OptiFlow walkthrough, live: tagging review, step five' },
            { r: [1300, 640, 400, 279], rad: 10, k: 'img', t: 'OptiFlow: a reason, picked from a fixed list' }],
     /* Securities-Based Lending: the owner's device mockup (2026-12-09, "add this as the device visual for project 02
@@ -1950,6 +1954,7 @@
     if (k === 'tc' || k === 'tcm' || k === 'pic' || k === 'sbl') return Promise.resolve('');
     var head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + location.origin + '/">';
     if (k === 'ecs') return Promise.resolve('');
+    if (k === 'dh') return siteSrc().then(function (S) { var d = [].filter.call(S.doc.querySelectorAll('iframe.pv__frame'), function (f) { return /Diffie/.test(f.getAttribute('srcdoc') || ''); })[0]; return d ? d.getAttribute('srcdoc') : null; });
     if (k === 'walk') return fetch('assets/vf/scale3/walk.html' + (VER ? '?v=' + VER : '')).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) { return t && t.replace('window.__walk={play:play,', 'window.__walk={seek:function(t){pause();reset();for(var x=16;x<t;x+=16){T=x;run();}T=t;run();},play:play,'); });
     return siteSrc().then(function (S) {
       if (k === 'lfx') { var e = S.doc.querySelector('.pv__embed--livefront'); if (!e) return null;
@@ -2015,7 +2020,8 @@
         f.src = 'assets/vf/sbl/index.html' + (VER ? '?v=' + VER : ''); sp.appendChild(f); }); return; }
     Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs' && k !== 'tc' && k !== 'tcm') return;
       var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
-      if (k !== 'ecs' && k !== 'tc' && k !== 'tcm') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
+      if (k === 'dh') f.setAttribute('tabindex', '-1');
+      if (k !== 'ecs' && k !== 'tc' && k !== 'tcm' && k !== 'dh') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
       f.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { f.__ok = 1; slotOn(sp, !!sp.__on); }); }); });
       if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else if (k === 'tc' || k === 'tcm') { f.removeAttribute('scrolling'); f.src = 'assets/vf/tc/index.html' + (VER ? '?v=' + VER : ''); } else f.srcdoc = html; sp.appendChild(f); }); }
   function scenes(host) {
@@ -2258,7 +2264,8 @@
       '05': ['M1223 982 C1300 880 1500 800 1739 788'], /* Oncology (owner, 2026-12-09: "connect directly to the specimen shipping boxes moving along the conveyor belt"): from the checked kit on the belt, curving over the terminal rather than through it, to the kit's left edge; was from the packing bench (1068 1014) */
       '10': ['M778 870 L1675 841'],
       '01': ['M993 1008 L1720 700'],
-      '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007',
+      '03': ['M850 845 L1770 627', 'M1175 1005 L1770 1007', /* both meet the one square's near edge as they met the two screens (owner, 2026-12-10, one animation) */
+            
              's:M860 805 C1020 627 1180 551 1340 578', 's:M1340 577 C1321 550 1301 649 1282 874', 'e:M1340 576 C1271 549 1201 692 1132 1004'],
       '04': ['M1207 850 L1770 650', 'M1036 1017 L1770 1050'],
       '11': ['M1062 988 C1110 905 1230 900 1350 968'] }; /* TexCivic: from the reader's laptop to the phone in front (was 1668 780, the popup); arched over the desk lamp, whose shade it ran through (owner, 2026-12-09), was the straight 'M1062 990 L1350 968' */

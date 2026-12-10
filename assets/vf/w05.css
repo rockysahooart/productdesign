@@ -680,6 +680,8 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-hd .pscn-cta { margin: clamp(18px, calc(26px * var(--u, 1)), 30px) 0 0; height: clamp(46px, calc(52px * var(--u, 1)), 55px); font-size: clamp(16px, calc(17.5px * var(--u, 1)), 18.75px); }
 .pscn-cta[hidden] { display: none; }
 .pscn-slot[data-k="ecs"] > iframe { width: 1000px; height: 626px; transform: translate(-50%, -50%) scale(var(--s)); }
+/* Cryptography (owner, 2026-12-10): the Diffie-Hellman loop, laid out at its own 800 x 800 and scaled to the square rect */
+.pscn-slot[data-k="dh"] > iframe { width: 800px; height: 800px; transform: translate(-50%, -50%) scale(calc(var(--s) * 1.25)); }
 /* TexCivic (owner, 2026-12-09): its own site, live and scrollable, laid out for a 1000 px window and scaled into the
    Set-3-style rect (660 x 740 composition px, so 800 x 897: at 1000 its text was too small to read at 1440); the room dims behind it once it is on view (app.js LOOP),
    the product itself never dimmed or filtered */
