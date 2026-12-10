@@ -525,3 +525,17 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
   - Figma 1100:2–7 in the Mobile v3 section (1089:2).
 - Connectors and popups stay desktop only; phones show the illustration alone.
 - Verified locally at 320x640, 390x844 and 430x932, and on production at 375x812. No console errors. Rollback: `rollback/pre-phone-fixes`.
+
+## Deploy 32 — fbfd734 (2026-12-09): the Landing sculpture dimmed
+
+- Owner: "reduce the brightness coming out of the abstract animation on the landing page ... way more dim", so the headline leads.
+- `w05.css`: on the Landing and through the journey, the VFINAL sculpture and its base get `filter: brightness(.48)`. The warm glow round the base drops from .25 to .09, and the up-light from .315 to .11.
+- The sculpture's geometry, timing and motion are unchanged, and so is the Projects view. Rollback: `rollback/pre-dim-sculpture`.
+
+## Deploy 33 — d077fb8 (2026-12-09): corner fade, Cryptography floor, Scale phones, Craigslist timing
+
+- **Corner fade on every scene** (owner: "the bottom right corners to fade out ... of all illustrations", then TexCivic again). The SVG shades sat on the scene's own corner (2880,1520), which is off screen at most window proportions. They are replaced by one `.pscn-fade` layer per scene (app.js `build()`/`place()`, w05.css). It is centred on the window's bottom-right corner, sized 62% x 95% of the window, and runs from #15120F at .94 down to 0. It sits over the room and its story layers and under the product, connector and labels. The shades are removed from `sbl-11` and `st-05-z4`, and hidden in Figma (1098:4, 1099:2). The phone scenes `mfv-01/02/03/04/06/08/10` get the phone shade that `mfv-11/05` already had (radial at 1520,2760, 700x760).
+- **Cryptography**: a flat gradient floor (the room's base and the floor plate's radial, without the 65 checker tiles in the room or the 204 beyond it), and no empty stools (the high tables stay). Figma desktop 984:2815, phone 1089:3220. Three desk tops removed by mistake on the phone frame were restored (1103:2-4).
+- **Scale**: the two walkthrough phones are 25% larger (250x541 to 312x676), 70 px further left, 30 px apart. The scene box was widened to 1844, and the leader ends inside the first phone.
+- **Craigslist**: the two phone prototypes enter with the room (`WITH_ROOM`), not after the story and its pause.
+- Verified locally at 1920, 1512 and 2560, and live at 1920 and 390 with no console errors. Rollback: `rollback/pre-corner-fade`.
