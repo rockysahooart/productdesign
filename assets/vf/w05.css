@@ -732,9 +732,16 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 html.mscn-on #mscn { display: block; }
 html.mscn-on, html.mscn-on body { overflow: hidden !important; }
 html.mscn-on #vf-gallery, html.mscn-on #vf .root.vf-gallery :is(.w05-gtitle, .w05-ptitle) { visibility: hidden !important; }
+/* once the phone scene is mounted the old list is its words and links only and never renders, in any state or journey
+   (owner, 2026-12-10: "the legacy list should never appear during the transition"); before, it was only hidden while
+   the scene was on, and the journey faded it in before that */
+html.mscn-ready #vf-gallery, html.mscn-ready #vf .root.vf-gallery .w05-gtitle { display: none !important; }
 /* the page's closing block stacks above the scenes (z-index 3) wherever the window is taller than the page above it
    (a tablet in portrait): it is under the scenes, like the gallery, while they are up (2026-12-09) */
 html.mscn-on .closing { visibility: hidden !important; }
+/* .mnav, the Landing's Illustration / Music links (2026-12-10): with the old list no longer laid out they rose from below
+   the fold into the scene; the journey fades them with the copy (w05.js mBuild) and once it has landed they are hidden */
+html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
 .mscn-st, .mscn-sc { position: absolute; inset: 0; }
 .mscn-sc { display: none; }
 .mscn-sc.is-on { display: block; }

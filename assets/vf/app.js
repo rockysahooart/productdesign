@@ -2371,17 +2371,20 @@
      scrolls the queue. Laptop: opens Navarro Logistics (Action Required, one open condition from underwriting), reads it,
      goes back, opens the approved Okonjo-Reyes trust, reads it, goes back. */
   function sblType(d, v) { var i = d.querySelector('input.cds--search-input'); if (!i) return; var set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, v); i.dispatchEvent(new Event('input', { bubbles: true })); }
+  /* a step inside the frame that adds no entry to the tab's history (2026-12-10); the address is built from the frame's own,
+     since a relative one would resolve against this page and load the portfolio into the frame */
+  function sblHash(w, h) { w.location.replace(w.location.href.split('#')[0] + h); }
   function sblClick(d, sel) { var e = d.querySelector(sel); if (e) e.click(); }
   function sblRec(d, dy) { var m = d.querySelector('main'), b = [].filter.call(d.querySelectorAll('button'), function (x) { return /Back to Pending Review/.test(x.textContent); })[0], c = b;
     while (c && c.parentElement && c.getBoundingClientRect().height < 300) c = c.parentElement; /* the record opens under the queue: bring its card up */
     if (m && c) m.scrollTo({ top: c.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 12 + (dy || 0), behavior: RM ? 'auto' : 'smooth' }); }
   function sblScroll(d, y) { var m = d.querySelector('main'); if (m) m.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SBL_PLAY = { mon: (function () { var q = [[function (d, w) { w.location.hash = '#/after/console'; }, 300], [function (d, w) { w.location.hash = '#/after/review'; }, 2600]];
+  var SBL_PLAY = { mon: (function () { var q = [[function (d, w) { sblHash(w, '#/after/console'); }, 300], [function (d, w) { sblHash(w, '#/after/review'); }, 2600]];
       'SBL-24-1089'.split('').forEach(function (c, i, a) { q.push([function (d) { sblType(d, a.slice(0, i + 1).join('')); }, 140]); });
       q.push([function () {}, 2600], [function (d) { sblType(d, ''); }, 1800], [function (d) { sblClick(d, '[aria-label^="Requested Amount: sort"]'); }, 2400],
         [function (d) { sblClick(d, '[aria-label^="Requested Amount: sort"]'); }, 2400], [function (d) { sblScroll(d, 260); }, 2600], [function (d) { sblScroll(d, 0); }, 1800]); return q; })(),
-    lap: [[function (d, w) { w.location.hash = '#/after/console'; }, 300], [function (d, w) { w.location.hash = '#/after/review'; }, 3000],
+    lap: [[function (d, w) { sblHash(w, '#/after/console'); }, 300], [function (d, w) { sblHash(w, '#/after/review'); }, 3000],
       [function (d) { sblClick(d, '[aria-label="Respond SBL-24-10884"]'); }, 700], [function (d) { sblRec(d); }, 3200], [function (d) { sblRec(d, 260); }, 3000],
       [function (d) { var b = [].filter.call(d.querySelectorAll('button'), function (x) { return /Back to Pending Review/.test(x.textContent); })[0]; if (b) b.click(); sblScroll(d, 0); }, 2200],
       [function (d) { sblClick(d, '[aria-label="View SBL-24-10890"]'); }, 700], [function (d) { sblRec(d); }, 3200], [function (d) { sblRec(d, 260); }, 3000],
@@ -2411,8 +2414,14 @@
   }
   function slotBuild(sp) { if (sp.__b) return; sp.__b = 1; var k = sp.getAttribute('data-k');
     if (k === 'sbl') { ['mon', 'lap'].forEach(function (id) { var f = document.createElement('iframe'); f.className = 'sbl-' + id; f.title = ''; f.setAttribute('aria-hidden', 'true'); f.setAttribute('tabindex', '-1'); f.inert = true; f.setAttribute('scrolling', 'no');
+        /* THE FRAMES KEEP THEIR OWN HISTORY (2026-12-10, measured while fixing the Projects transition): a frame's navigation
+           is the tab's, so its hash steps (location.hash =) and the prototype's own pushState on every record it opened
+           added entries to the visitor's Back: 2 on opening Projects, 6 on reaching SBL, about 4 more every 20 s of the
+           loop, so Back stayed on the scene. Its steps now replace, and its router's pushes are replaces; it never calls
+           history.back(), so what it shows is unchanged. */
+        f.addEventListener('load', function () { try { var hs = f.contentWindow.history; hs.pushState = function (s, t, u) { return hs.replaceState(s, t, u); }; } catch (e) {} });
         f.addEventListener('load', function () { try { var d = f.contentDocument, st = d.createElement('style'); st.textContent = '.demo-bar{display:none!important}html,body,*{scrollbar-width:none}::-webkit-scrollbar{display:none}'; d.head.appendChild(st);
-          setTimeout(function () { try { f.contentWindow.location.hash = '#/after/review'; } catch (e) {} setTimeout(function () { f.__ok = 1; if (sp.__on) sblPlay(f, id, true); }, 900); }, 400); } catch (e) {} });
+          setTimeout(function () { try { sblHash(f.contentWindow, '#/after/review'); } catch (e) {} setTimeout(function () { f.__ok = 1; if (sp.__on) sblPlay(f, id, true); }, 900); }, 400); } catch (e) {} });
         f.src = 'assets/vf/sbl/index.html' + (VER ? '?v=' + VER : ''); sp.appendChild(f); }); return; }
     Promise.resolve(protoDoc(k)).then(function (html) { if (!html && k !== 'ecs' && k !== 'tc' && k !== 'tcm') return;
       var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t'); f.setAttribute('scrolling', 'no');
@@ -2949,7 +2958,23 @@
       old.__out = a; a.onfinish = function () { a.cancel(); if (old.__out === a) old.__out = null; done(); }; }
     function step(d) { var i = order.indexOf(cur && cur.dataset.n), j = i + d; if (i < 0 || j < 0 || j >= order.length) return; show(order[j], d); }
     function active() { return H.getAttribute('data-w05') === 'projects' && W05.range() === 'm'; }
-    function sync() { var on = active(), was = H.classList.contains('mscn-on'); H.classList.toggle('mscn-on', on); if (!on) return;
+    /* THE JOURNEY LANDS ON THE SCENE (owner, 2026-12-10, "CRITICAL MOBILE BUG | Remove Legacy Projects List From
+       Transition"). Recorded at the device's frame rate: View Projects faded the old list of rows in (the journey's
+       400-650 ms, about 40 frames), the scene switched on only when the journey ended, then faded in over 280 ms from
+       transparent over a landing already faded out: a black frame. Now, as on desktop (pscenes), the scene is laid out
+       the moment the journey starts toward Projects, holding the project the visitor will land on, and crosses in over
+       the Landing's fade (150-650 ms), so it is whole when the journey ends; the way back fades it out first. The old
+       rows are the scene's words and links only and never render once it is here (html.mscn-ready, w05.css). */
+    var trip = 0;
+    function travelling() { return H.getAttribute('data-w05') === 'travel' && W05.range() === 'm'; }
+    function sync() { var was = H.classList.contains('mscn-on');
+      if (travelling()) { var t = ++trip;
+        if (/^\/projects/.test(location.pathname)) { if (was) return; H.classList.add('mscn-on'); G = geo(); Object.keys(built).forEach(function (n) { lay(built[n]); });
+          if (!cur) { var s1 = null; try { s1 = sessionStorage.getItem('mscn'); } catch (e) {} show(order.indexOf(s1) >= 0 ? s1 : order[0]); }
+          if (!RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 150, duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); }
+        else if (was) { if (!RM.matches && L.animate) { var a = L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }); a.onfinish = function () { if (t === trip) H.classList.remove('mscn-on'); a.cancel(); }; } else H.classList.remove('mscn-on'); }
+        return; }
+      trip++; var on = active(); H.classList.toggle('mscn-on', on); if (!on) return;
       G = geo(); Object.keys(built).forEach(function (n) { lay(built[n]); });
       if (!cur) { var s0 = null; try { s0 = sessionStorage.getItem('mscn'); } catch (e) {} show(order.indexOf(s0) >= 0 ? s0 : order[0]); }
       if (!was && !RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' }); }
@@ -2969,6 +2994,10 @@
     L.addEventListener('touchcancel', function () { tx = null; });
     new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ['data-w05'] });
     addEventListener('resize', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 80); });
+    H.classList.add('mscn-ready');
+    /* the destination is ready before the visitor asks: the project they will land on is decoded while the Landing idles */
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(function () { var s2 = null; try { s2 = sessionStorage.getItem('mscn'); } catch (e) {}
+      var im = new Image(); im.src = 'assets/vf/pcv3/mfv-' + (order.indexOf(s2) >= 0 ? s2 : order[0]) + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); });
     sync();
   }
   function pcv(host) {

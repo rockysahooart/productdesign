@@ -836,8 +836,11 @@
     parts.forEach(function (x, i) { if (Math.abs(lv[i] - pv[i]) > 0.01 && x !== glow && x !== up) o(x, [{ opacity: lv[i] }, { opacity: pv[i] }], 100, 500); });
     if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 200, 'ease-in');
     heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 200, 'ease-in'); });
+    o(root.querySelector('.mnav'), [{ opacity: 1 }, { opacity: 0 }], 0, 200, 'ease-in'); /* the Landing's Illustration / Music links go with the copy (2026-12-10): the scene above no longer pushes them off screen */
     if (vfEmb) o(vfEmb.el, [{ opacity: 1 }, { opacity: 0 }], 200, 200, 'ease-in');
-    [gt].concat(inView).forEach(function (x) { o(x, [{ opacity: 0 }, { opacity: 1 }], 400, 250); });
+    /* the old rows and their title came in here; where the phone scene is mounted (app.js mscenes) they are its data only,
+       never shown, and the scene crosses in over this same clock instead (owner, 2026-12-10) */
+    if (!document.getElementById('mscn')) [gt].concat(inView).forEach(function (x) { o(x, [{ opacity: 0 }, { opacity: 1 }], 400, 250); });
     o(plinth, [{ opacity: +getComputedStyle(plinth).opacity || 0.8 }, { opacity: 0 }], 450, 250, 'linear');
     return list;
   }
