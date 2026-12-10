@@ -57,6 +57,14 @@ html[data-w05="projects"] .w05-cam .w05-traffic { display: none; }
 html[data-w05="travel"] :is(.w05-wash, .w05-glow, .w05-up, .w05-shade, .w05-floor, .w05-haze, .w05-night-grade, .w05-dgrade) { will-change: opacity, transform; }
 .w05-glow { opacity: .25; background: radial-gradient(closest-side, rgba(239,106,36,.42), rgba(239,106,36,.19) 55%, rgba(239,106,36,0)); }
 .w05-up { opacity: .315; background: radial-gradient(closest-side, rgba(224,112,46,.34), rgba(224,112,46,0)); }
+/* THE TEXT LEADS, THE SCULPTURE RECEDES (owner, 2026-12-09: "reduce the brightness coming out of the abstract animation
+   on the landing page ... The abstract animation should be way more dim"). The sculpture and its base are dimmed with a
+   brightness filter on their 2D wrappers (the emblem's own 3D context is inside .w05-vf, so it still renders in depth;
+   the journey's opacity animations on them are untouched), on the Landing and through the journey only - Projects is
+   unchanged, and both are gone or invisible there. The warm light round the base falls with them: glow .25 -> .09,
+   up .315 -> .11 (was the halo behind the box). Geometry, timing and motion are VFINAL's own, unchanged. */
+html:is([data-w05="landing"], [data-w05="travel"]) .w05-cam :is(.w05-vf, .w05-plinth) { filter: brightness(.48); }
+.w05-glow { opacity: .09; } .w05-up { opacity: .11; }
 .w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 66%;
   background: linear-gradient(90deg, rgba(10,10,11,.96), rgba(10,10,11,0)); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
