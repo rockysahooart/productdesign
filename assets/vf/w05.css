@@ -688,14 +688,15 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-slot[data-k="tcm"] { background-image: url(pcv3/tc-phone.svg); }
 .pscn-slot[data-k="tc"] > iframe { left: 13.482%; top: 3.295%; width: 1280px; height: 800px; transform-origin: 0 0; transform: scale(calc(var(--s) * 0.56915)); background: #FAFAF8; }
 .pscn-slot[data-k="tcm"] > iframe { left: 18.513%; top: 14.842%; width: 390px; height: 797px; transform-origin: 0 0; transform: scale(calc(var(--s) * 1.59966)); border-radius: 0 0 48px 48px; background: #FAFAF8; }
-/* the phone body round a phone screen (app.js build(): A REAL PHONE ROUND EVERY PHONE): black glass bezel, a brushed
-   rim with a light edge, the volume and action buttons on the left and the side button on the right, as the owner's
-   tc-phone.svg (buttons at 16.9-38.9% and 24.9-35.4% of its height, 1.86% of its width); the screen sits on it */
-.pscn-phone { position: absolute; box-sizing: border-box; background: #0A0A0B; border: 0 solid #B8BCC2; pointer-events: none;
-  box-shadow: 0 0 0 1px rgba(228, 230, 233, .85), 0 calc(20px * var(--u)) calc(44px * var(--u)) rgba(0, 0, 0, .6); }
-.pscn-phone::before, .pscn-phone::after { content: ''; position: absolute; width: 1.86%; border-radius: 2px; }
-.pscn-phone::before { right: 100%; top: 16.9%; height: 22%; background: linear-gradient(#8D9197 0 18.2%, transparent 18.2% 29.5%, #8D9197 29.5% 61.4%, transparent 61.4% 68.2%, #8D9197 68.2% 100%); }
-.pscn-phone::after { left: 100%; top: 24.9%; height: 10.5%; background: #8D9197; }
+/* the phone body round a phone screen (app.js build(): A REAL PHONE ROUND EVERY PHONE), an iPhone 16 Pro: its thin
+   black border, a natural titanium band (#BDB9B1, a light edge outside, a darker line inside), on the left the Action
+   button (22-28% of the height) and the volume keys (31-38%, 40.5-47.5%), on the right the side button (28-40%) and
+   the flush sapphire Camera Control (57-65%); the screen sits on it. Was the owner's tc-phone.svg proportions. */
+.pscn-phone { position: absolute; box-sizing: border-box; background: #050506; border: 0 solid #BDB9B1; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(236, 233, 226, .9), inset 0 0 0 1px rgba(60, 58, 54, .7), 0 calc(20px * var(--u)) calc(44px * var(--u)) rgba(0, 0, 0, .6); }
+.pscn-phone::before, .pscn-phone::after { content: ''; position: absolute; width: 1.3%; border-radius: 2px; }
+.pscn-phone::before { right: 100%; top: 22%; height: 25.5%; background: linear-gradient(#A9A59D 0 23.5%, transparent 23.5% 35.3%, #A9A59D 35.3% 62.7%, transparent 62.7% 72.5%, #A9A59D 72.5% 100%); }
+.pscn-phone::after { left: 100%; top: 28%; height: 37%; background: linear-gradient(#A9A59D 0 32.4%, transparent 32.4% 78.4%, #5E5C58 78.4% 100%); }
 .pscn-slot.pscn-ph { box-shadow: none; }
 /* the room behind TexCivic's devices: held back, not blacked out (owner, 2026-12-09: "do not over-darken the scene"; was .46) */
 .pscn-dim { position: absolute; inset: 0; background: rgba(11, 9, 7, 0.34); pointer-events: none; }

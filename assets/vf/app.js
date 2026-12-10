@@ -1635,7 +1635,7 @@
       if (x0 > 0.5) m.push('linear-gradient(to right,transparent,#000 6%)'); if (x0 + w < G.W - 0.5) m.push('linear-gradient(to left,transparent,#000 6%)');
       if (y0 > 0.5) m.push('linear-gradient(to bottom,transparent,#000 6%)'); if (y0 + h < G.H - 0.5) m.push('linear-gradient(to top,transparent,#000 6%)');
       bd.style.webkitMaskImage = bd.style.maskImage = m.length ? m.join(',') : 'none'; bd.style.webkitMaskComposite = 'source-in'; bd.style.maskComposite = 'intersect';
-      [].forEach.call(bd.querySelectorAll('.pscn-phone'), function (ph) { var s = SC[sc.dataset.n][+ph.getAttribute('data-i')], q = s.r, b = 0.032 * q[2] * u, m = 0.0145 * q[2] * u, e = b + m;
+      [].forEach.call(bd.querySelectorAll('.pscn-phone'), function (ph) { var s = SC[sc.dataset.n][+ph.getAttribute('data-i')], q = s.r, b = 0.0175 * q[2] * u, m = 0.021 * q[2] * u, e = b + m; /* iPhone 16 Pro: 1.15 mm black border, 1.4 mm titanium band on a ~66 mm display */
         ph.style.left = (q[0] + BX) * u - e + 'px'; ph.style.top = (q[1] + BY) * u - e + 'px'; ph.style.width = q[2] * u + 2 * e + 'px'; ph.style.height = q[3] * u + 2 * e + 'px';
         ph.style.borderWidth = m + 'px'; ph.style.borderRadius = s.rad * u + e + 'px'; });
       var fd = bd.querySelector('.pscn-fade'); /* the corner shade on the window's bottom-right corner, sized to the window */
@@ -1666,8 +1666,10 @@
       if (OVL[n]) mk('div', 'pscn-ov', bd).style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
       /* A REAL PHONE ROUND EVERY PHONE (owner, 2026-12-09: "present that mockup inside a realistic iPhone device treatment
          rather than as a flat floating screen"): each phone screen (Craigslist, Carry, Scale) gets a device body under it,
-         its bezel, metal rim and side buttons in the proportions of the owner's own phone (tc-phone.svg: bezel 3.2% of
-         the screen's width, rim 1.45%, buttons at its heights). The screens already draw their status bar, Dynamic
+         its bezel, metal rim and side buttons, modelled on the iPhone 16 Pro (owner, same day: "use iphone 16 pro as
+         reference"; was the proportions of the owner's tc-phone.svg): black border 1.75% of the screen's width, natural
+         titanium band 2.1%, the Action button and volume keys on the left, the side button and the flush Camera
+         Control on the right. The screens already draw their status bar, Dynamic
          Island and home indicator, so only the body is added; the UI inside is untouched. Placed in place(). */
       SC[n].forEach(function (s, i) { if (PH[s.k] || s.ph) mk('i', 'pscn-phone', bd).setAttribute('data-i', String(i)); var sp = mk('span', 'pscn-slot' + (PH[s.k] || s.ph ? ' pscn-ph' : ''), bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
