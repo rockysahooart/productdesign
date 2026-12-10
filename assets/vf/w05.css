@@ -642,7 +642,12 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-wire path.pscn-wm { stroke: #fff; stroke-opacity: 1; stroke-width: 40; stroke-dasharray: 1 1; stroke-dashoffset: 0; vector-effect: none; animation: none; } /* the mask that draws a signal along its path (app.js ST '~i') */
 .pscn-sc:not(.is-on) .pscn-wire path { animation-play-state: paused; }
 @keyframes pscn-drift { to { stroke-dashoffset: -17; } }
-@media (prefers-reduced-motion: reduce) { .pscn-wire path { animation: none; } }
+/* TexCivic's connector, brighter and pulsing (owner, 2026-12-09: "make the connector brighter and pulsing"): the
+   dots at full strength and a steady 1.6 s swell in opacity on top of the usual drift; was the shared .34 */
+.pscn-sc[data-n="11"] .pscn-wire path:not(.pscn-wm) { stroke-opacity: .95; stroke-width: 2; animation: pscn-drift 1.8s linear infinite, pscn-pulse 1.6s ease-in-out infinite; }
+.pscn-sc[data-n="11"] .pscn-wire circle { fill-opacity: 1; animation: pscn-pulse 1.6s ease-in-out infinite; }
+@keyframes pscn-pulse { 0%, 100% { opacity: .45; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(243, 193, 90, .9)); } }
+@media (prefers-reduced-motion: reduce) { .pscn-wire path, .pscn-wire circle { animation: none; } }
 .pscn-slot { position: absolute; overflow: hidden; background: #000 no-repeat; box-shadow: 0 calc(20px * var(--u)) calc(40px * var(--u)) rgba(0, 0, 0, 0.6); isolation: isolate; }
 .pscn-slot > iframe { position: absolute; left: 50%; top: 50%; border: 0; display: block; background: transparent; transform: translate(-50%, -50%); }
 .pscn-hd { position: absolute; z-index: 2; font-family: Geist, system-ui, sans-serif; }
