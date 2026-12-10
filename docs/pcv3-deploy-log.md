@@ -539,3 +539,21 @@ Owner's notes, with screenshots. Rollback tag: `rollback/pre-scene-polish` (2612
 - **Scale**: the two walkthrough phones are 25% larger (250x541 to 312x676), 70 px further left, 30 px apart. The scene box was widened to 1844, and the leader ends inside the first phone.
 - **Craigslist**: the two phone prototypes enter with the room (`WITH_ROOM`), not after the story and its pause.
 - Verified locally at 1920, 1512 and 2560, and live at 1920 and 390 with no console errors. Rollback: `rollback/pre-corner-fade`.
+
+## Deploys 34-38 (2026-12-09): TexCivic on a laptop and a phone, real phones in every Project Display Scene
+
+Terms (owner, 2026-12-09): a **Project Display Scene (PDS)** is the whole composition. It holds the **illustrated environment** (the artwork), the **product display** (the interface, in a popup or a device), annotations, connectors and their sequence. The terms apply to all nine projects.
+
+- **857c55f, 924a788, 944e5b0 · TexCivic.** The tall popup "does not clearly communicate what I designed". The product now shows on a laptop and a phone at once, both live snapshots of the site:
+  - **Laptop** (`tc`): the 1280 px layout at "What applies to you?", with I rent chosen and its plain-language bills.
+  - **Phone** (`tcm`), in front of the laptop's lower-left corner: the 390 px home page, "Explore legislation relevant to your life".
+  - **History:** first drawn in CSS, then arranged as the owner's reference, and finally the owner's own artwork (`Downloads/blank device mock.svg`), split into `pcv3/tc-laptop.svg` (viewBox 650 150 1100 880) and `pcv3/tc-phone.svg` (560 430 340 600). It is placed at 0.9 (mock x,y to 0.9x + 296, 0.9y + 3.3). The keyboard angle is the artwork's own.
+  - **Dim:** the room's dim is .34 (was .46), so the scene is not over-darkened.
+  - **Connector:** now ends at the phone (`M1062 990 L1350 920`).
+- **6476192, then this deploy · a phone body round every phone screen** (owner: "a realistic iPhone device treatment ... consistent device realism across all relevant projects", then "use iphone 16 pro as reference").
+  - **Which phones:** Craigslist ×2 (`lfx`), Carry ×2 (`carry` and its "after" capture, `ph: 1`), Scale ×2 (`walk`).
+  - **How:** each gets an `.pscn-phone` under its screen (app.js `build()` and `place()`, w05.css), entering and looping with its screen.
+  - **iPhone 16 Pro:** a black border 1.75% of the screen's width and a natural titanium band 2.1%. Left side: the Action button and volume keys. Right side: the side button and the flush Camera Control.
+  - The screens already draw their status bar, Dynamic Island and home indicator, so the UI is untouched.
+  - Scale's pair is 54 px apart (scene box to 1870), so the rims do not touch.
+- **Not on phones yet:** the phone Projects view (`mscenes`) shows its own portrait scenes and was not changed.
