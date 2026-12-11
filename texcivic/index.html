@@ -173,6 +173,14 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 @media (max-width: 767px) { .faq-pi { padding-left: 0; } .faq-f img { max-height: 280px; } }
 @media (min-width: 2200px) { .faq-l { max-width: 1300px; } }
 @media (prefers-reduced-motion: reduce) { .faq--on .faq-p, .faq--on .faq-p.is-open, .faq-ic::before, .faq-ic::after { transition: none; } }
+/* NO AI SLOP AT THE TYPE LEVEL (owner, 2026-12-11: "no AI pills, tiny text above titles"). The labels were set in the
+   mono at 11-16px (back link, meta terms, Contents, captions, question groups); they now read in the page's own sans,
+   at their own sizes. The "Case study · 2026" line over the title is not drawn (the year is in Timeline), nor are the
+   numbered section labels over each heading ("01 · Introduction and demo"), which repeated the Contents list word for
+   word, nor the questions' running numbers. The Contents list keeps its numbers: it is the one ordered list. */
+:root { --mono: var(--sans); }
+.head > .eyebrow, .sec > .lab, .faq-n { display: none; }
+.faq-b { grid-template-columns: 1fr 24px; } /* the question takes the number's column */
 </style>
 </head>
 <body>

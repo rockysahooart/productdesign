@@ -128,10 +128,10 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-hero h1.w05-h1 .ln > * { display: inline !important; }
 .w05-hero h1.w05-h1 .ln > img.w05-face { display: inline-block !important; }
 .w05-h1 .cn { color: #BFA08E; }
-/* hero typography gradients: unchanged from the approved handoff - each word carries its own stops
-   (#DA622A 0, #EE9350 55%, #F7C9A0 100%); the existing drift (vf-gt 18s, vf-rk 24s) still moves them */
-.w05-h1 .w { background-image: linear-gradient(90deg, #DA622A 0%, #EE9350 55%, #F7C9A0 100%) !important; background-size: 100% 100% !important;
-  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+/* hero words: one flat orange, the handoff gradient's own middle stop (owner, 2026-12-11, no gradient text; was
+   #DA622A 0, #EE9350 55%, #F7C9A0 100% clipped to each word's letters). The rest of the line stays #BFA08E, so the
+   hierarchy is still colour, italic and the portrait. */
+.w05-h1 .w { background: none !important; color: #EE9350 !important; -webkit-text-fill-color: currentColor !important; }
 .w05-h1 em.w { font-style: italic; }
 /* THE PORTRAIT, FRAMED AS FIGMA (owner, 2026-12-01: the chin was cut off). Figma's "Portrait · window in the title" is
    a 3:2 pill - 132x88 at the 92px headline (0.957em), 42x28 at the phone's 37px (0.757em) - showing the original photo
@@ -651,7 +651,7 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-slot { position: absolute; overflow: hidden; background: #000 no-repeat; box-shadow: 0 calc(20px * var(--u)) calc(40px * var(--u)) rgba(0, 0, 0, 0.6); isolation: isolate; }
 .pscn-slot > iframe { position: absolute; left: 50%; top: 50%; border: 0; display: block; background: transparent; transform: translate(-50%, -50%); }
 .pscn-hd { position: absolute; z-index: 2; font-family: Geist, system-ui, sans-serif; }
-.pscn-eye { margin: 0 0 10px; font-size: 12px; line-height: 1.3; letter-spacing: 0.02em; color: #A3A099; }
+.pscn-eye { margin: 10px 0 0; font-size: clamp(13px, calc(15px * var(--u)), 16px); line-height: 1.4; letter-spacing: 0; color: #A3A099; } /* the project's kind, under the summary as plain text (2026-12-11; was a 12px tracked line with its number above the title) */
 .pscn-t { margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(26px, calc(44px * var(--u)), 52px); line-height: 1.1; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
 .pscn-s { margin: 10px 0 0; max-width: 40em; font-size: clamp(13px, calc(17px * var(--u)), 18px); line-height: 1.5; color: rgba(230, 228, 223, 0.85); }
 .pscn-cta { display: inline-flex; align-items: center; gap: 12.5px; margin-left: 15px; height: 55px; white-space: nowrap; padding: 0 27.5px 0 32.5px; border-radius: 999px; background: #F1EEE9; color: #171412; font-size: 18.75px; font-weight: 500; text-decoration: none; }
@@ -747,7 +747,7 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
 .mscn-sc.is-on { display: block; }
 .mscn-bd { position: absolute; background: no-repeat 0 0 / 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
 .mscn-hd { position: absolute; z-index: 2; }
-.mscn-eye { margin: 0 0 6px; font-size: 12px; line-height: 1.3; letter-spacing: 0.02em; color: #A3A099; }
+.mscn-eye { margin: 6px 0 0; font-size: 13px; line-height: 1.35; letter-spacing: 0; color: #A3A099; } /* under the line, no number (2026-12-11; was above the title) */
 .mscn-t { margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(23px, 6.6vw, 30px); line-height: 1.12; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
 .mscn-s { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(230, 228, 223, 0.85); text-wrap: pretty; }
 .mscn-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); }
@@ -770,7 +770,7 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
 .mscn-bd { pointer-events: none; }
 .mscn-hd :is(.mscn-eye, .mscn-t, .mscn-s) { text-shadow: 0 1px 2px rgba(16, 13, 11, 0.6), 0 0 18px rgba(16, 13, 11, 0.55); }
 @media (max-height: 740px) { /* short phones (iPhone SE, 667): the words tighten so the screen keeps its size */
-  .mscn-t { font-size: 21px; } .mscn-s { margin-top: 4px; font-size: 12.5px; line-height: 1.4; } .mscn-eye { margin-bottom: 4px; font-size: 11.5px; }
+  .mscn-t { font-size: 21px; } .mscn-s { margin-top: 4px; font-size: 12.5px; line-height: 1.4; } .mscn-eye { margin-top: 4px; font-size: 12.5px; }
   .mscn-marks { margin-bottom: 6px; } .mscn-bar { padding-top: 4px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); } }
 /* THE BAR, LARGER (owner, 2026-12-09, "MOBILE PROJECTS | Navigation Size & Spacing Refinement": about 25% larger,
    the progress marks further from the controls). Measured: the controls are 25% larger at 390 and up (44 -> 55 px

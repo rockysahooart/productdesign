@@ -463,8 +463,11 @@
         'R[data-open=true] ol{display:block}';
       st.textContent = ('M>nav.pnav{display:none}M .vf-cut{display:none!important}' +
         'M .vf-sl{margin-top:clamp(72px,9vw,128px)}' +
-        'M .vf-sl>.vf-sl-k{margin:0 0 18px;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted)}' +
-        'M .vf-sl>.vf-sl-k b{font-weight:500;color:var(--ink);margin-right:10px;font-variant-numeric:tabular-nums}' +
+        /* NO EYEBROWS (owner, 2026-12-11, "no tiny text above titles"): each slide's name was a 12px tracked uppercase
+           kicker with its number ("01  OVERVIEW"). It is the slide's own title, so it is set as one: sentence case, the
+           sans at 20px in ink, untracked. The number is hidden; the rail beside it carries the numbers. */
+        'M .vf-sl>.vf-sl-k{margin:0 0 18px;font-family:var(--font-sans);font-size:20px;line-height:1.3;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}' +
+        'M .vf-sl>.vf-sl-k b{display:none}' +
         'M .vf-sl .pt__n{display:none}' +
         'M .vf-sl>section.pt,M .vf-sl>section.prp{margin-top:0}' +
         'M .vf-sl>.pt__h{margin-bottom:28px;padding-bottom:0}M .vf-sl>.pt__h+figure.ofw{margin-top:0}' +
@@ -590,7 +593,7 @@
         '.vf-dk__stage{position:sticky;top:0;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:clamp(24px,3vw,48px);padding:max(28px,env(safe-area-inset-top)) clamp(16px,2.6vw,44px) max(24px,env(safe-area-inset-bottom))}',
         /* progress */
         '.vf-dk__prog{grid-column:1;align-self:center;display:flex;flex-direction:column;gap:18px;min-width:0}',
-        '.vf-dk__n{margin:0;font:500 12px/1 var(--dk-sans);letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--dk-muted)}.vf-dk__n b{color:var(--dk-ink);font-weight:500}',
+        '.vf-dk__n{margin:0;font:500 12px/1 var(--dk-sans);letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--dk-muted)}.vf-dk__n b{color:var(--dk-ink);font-weight:500}',
         '.vf-dk__rail{position:relative;padding-left:14px}',
         '.vf-dk__bar{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--dk-rule);border-radius:2px}.vf-dk__bar i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--dk-ink);border-radius:2px;transition:height .25s}',
         '.vf-dk__secs{list-style:none;margin:0;padding:0;display:grid;gap:10px}',
@@ -602,7 +605,11 @@
         /* the slides: every one the same grid in the same place */
         '.vf-dk__body{grid-column:2;position:relative;min-width:0}',
         '.vf-dk__s{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto var(--dk-hh) minmax(0,1fr);grid-template-areas:"k k" "h t" "v v";column-gap:clamp(24px,3vw,56px);row-gap:14px;pointer-events:none}',
-        '.vf-dk__k{grid-area:k;margin:0;font:500 12px/1 var(--dk-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dk-muted)}.vf-dk__k b{font-weight:500;color:var(--dk-ink);margin-right:10px;font-variant-numeric:tabular-nums}',
+        /* NO EYEBROWS (owner, 2026-12-11, "no tiny text above titles"): every state opened with a 12px tracked uppercase
+           kicker, its number and section ("01  OVERVIEW"). The progress column already names the section and marks the
+           place (numbers, the current one in ink), and a phone's bar shows the place; the kicker only repeated them, so it
+           is kept for screen readers and no longer drawn. Its grid row collapses to nothing. The counter is untracked. */
+        '.vf-dk__k{grid-area:k;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}',
         '.vf-dk__h{grid-area:h;margin:0;height:var(--dk-hh);overflow:hidden;font-family:var(--dk-display);font-weight:400;font-size:clamp(26px,2.5vw,44px);line-height:1.12;letter-spacing:-.005em;color:var(--dk-ink);text-wrap:balance}',
         '.vf-dk__t{grid-area:t;height:var(--dk-hh);display:flex;flex-direction:column;gap:12px;min-width:0;overflow:hidden}',
         '.vf-dk__sub{margin:0;font:16px/1.5 var(--dk-sans);color:var(--dk-ink);opacity:.86}',
@@ -1750,7 +1757,7 @@
       [].forEach.call(bim.querySelectorAll('.bim__item'), function (it, i) {
         if (!E[i] || it.querySelector('.vf-ev')) return;
         var s = document.createElement('span'); s.className = 'vf-ev vf-ev--' + E[i].toLowerCase().replace(/\s+/g, '-'); s.textContent = E[i];
-        it.insertBefore(s, it.firstChild);
+        it.appendChild(s); /* after the figure and its caption, as plain text (2026-12-11; was a pill above the figure) */
       });
     });
   }
@@ -2538,7 +2545,9 @@
        the board's hidden title, so it fell to the body); read, not shown, and where the journey hands focus (w05.js) */
     var h1 = mk('h1', 'w05-gsr', L); h1.textContent = 'Projects'; h1.setAttribute('tabindex', '-1');
     var stage = mk('div', 'pscn-st', L), hd = mk('div', 'pscn-hd', L);
-    var eye = mk('p', 'pscn-eye', hd), ttl = mk('h2', 'pscn-t', hd), sub = mk('p', 'pscn-s', hd);
+    /* NO EYEBROWS (owner, 2026-12-11): the line above the title ("01 · Public guide · Texas legislation") moved under the
+       summary as plain text, the project's kind only; its number is the rail's below */
+    var ttl = mk('h2', 'pscn-t', hd), sub = mk('p', 'pscn-s', hd), eye = mk('p', 'pscn-eye', hd);
     var nav = mk('nav', 'pscn-nav', L); nav.setAttribute('aria-label', 'Projects');
     var all = mk('button', 'pscn-all', nav), pv = mk('button', 'pscn-pv', nav), rail = mk('ol', 'pscn-rail', nav), nx = mk('button', 'pscn-nx', nav), cta = mk('a', 'pscn-cta', hd);
     /* VIEW CASE STUDY UNDER THE WORDS (owner, 2026-12-09, "PROJECTS | Navigation, Project Order, Lighting & Design
@@ -2871,7 +2880,7 @@
       slotOn(sp, sp.__on); }); });
     function liveOn(sc) { [].forEach.call(sc.querySelectorAll('.pscn-slot:not([data-k="img"])'), function (sp) { if (!sp.__io) { sp.__io = 1; io.observe(sp); } }); }
     function text(n) { var p = host.querySelector('.pns .pn[data-n="' + n + '"]'); if (!p) return; var g = function (s) { return p.querySelector(s); };
-      var a = g('.pnn'), b = g('.ptag'); eye.textContent = [a && a.textContent.trim(), b && b.textContent.trim()].filter(Boolean).join(' · ');
+      var b = g('.ptag'); eye.textContent = b ? b.textContent.trim() : '';
       ttl.innerHTML = g('.pt') ? g('.pt').innerHTML : ''; sub.textContent = g('.pf') ? g('.pf').textContent.trim() : '';
       var c = g('a.pc'); cta.hidden = !c; if (c) { cta.href = c.getAttribute('href'); cta.innerHTML = c.innerHTML; ['target', 'rel', 'download'].forEach(function (k) { if (c.hasAttribute(k)) cta.setAttribute(k, c.getAttribute(k)); else cta.removeAttribute(k); }); cta.__o = c; } }
     function railSync(n) { var L2 = lis(); rail.innerHTML = '';
@@ -3027,8 +3036,8 @@
       var sc = mk('div', 'mscn-sc', stage); sc.dataset.n = n; sc.setAttribute('role', 'group'); sc.setAttribute('aria-roledescription', 'slide');
       sc.setAttribute('aria-label', w.num + ' of ' + ('0' + order.length).slice(-2) + ': ' + w.name);
       var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mfv-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
-      var hd = mk('div', 'mscn-hd', sc), e = mk('p', 'mscn-eye', hd), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd);
-      e.textContent = [w.num, w.cat].filter(Boolean).join(' · '); t.textContent = w.title; l.textContent = w.line;
+      var hd = mk('div', 'mscn-hd', sc), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd), e = mk('p', 'mscn-eye', hd); /* kind under the line, no number: the counter has it (2026-12-11) */
+      e.textContent = w.cat || ''; t.textContent = w.title; l.textContent = w.line;
       built[n] = sc; lay(sc); return sc; }
     function chrome(n) { var i = order.indexOf(n), w = words(n); cnt.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + order.length).slice(-2);
       cnt.setAttribute('aria-label', 'Project ' + (i + 1) + ' of ' + order.length + ': ' + w.name);

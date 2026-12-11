@@ -120,8 +120,8 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   })();
 </script>
-<link rel="stylesheet" href="/assets/vf/fonts/fonts.css?v=9e8669b1ca">
-<link rel="stylesheet" href="/assets/vf/w05.css?v=9e8669b1ca">
+<link rel="stylesheet" href="/assets/vf/fonts/fonts.css?v=02b801cfa3">
+<link rel="stylesheet" href="/assets/vf/w05.css?v=02b801cfa3">
 <style>
 /* VFINAL page ground: the board tokens' --bg, so nothing flashes before the board mounts. */
 html{background:#0A0A0B}html[data-vf-theme="light"]{background:#EEECE7}
@@ -168,31 +168,23 @@ x-dc a,x-dc button,x-dc [role=button]{-webkit-tap-highlight-color:transparent}
 #vf .root .lc h1.h1,#vf .root .top h1.h1,#vf .root .pns h3.pt,#vf .vf-ch h3.pt,#vf .root .cs5 h1.ar-title,#vf .root h1.t{
   font-family:'Newsreader',Georgia,serif!important;font-weight:330!important;font-optical-sizing:auto;letter-spacing:-.01em!important}
 /* HERO PHOTO AND ROLES (owner, 2026-11-23). The profile photo (About's own portrait) sits just above the introduction,
-   left-aligned, ~54px on screen at any fit (board px / --vfz), with a small corner radius. The two roles carry a slow
-   gradient clipped to their letters only: cobalt, periwinkle and violet (owner, 2026-11-24; was pearl silver, ice blue,
-   lavender, steel blue), deeper tones of the same three on the light theme for contrast. No glow, no layout change (background-clip only); still under reduced motion. */
+   left-aligned, ~54px on screen at any fit (board px / --vfz), with a small corner radius. The two roles are set in one
+   flat periwinkle (owner, 2026-12-11, no gradient text; was a slow cobalt / periwinkle / violet gradient clipped to the
+   letters, 2026-11-24), a deeper tone of it on the light theme for contrast. No glow, no movement. */
 #vf .vf-me{display:block;width:calc(54px / var(--vfz, 1));height:calc(54px / var(--vfz, 1));object-fit:cover;
   border-radius:calc(10px / var(--vfz, 1));margin:0 0 calc(20px / var(--vfz, 1))}
 #vf .top .vf-me{width:52px;height:52px;border-radius:10px;margin:8px 0 0}
 #vf .root h1.h1 .vf-gt{display:inline!important} /* the phone board blocks its h1 spans (its old hand-broken lines) */
-#vf .vf-gt{background-image:linear-gradient(100deg,#6E93FF 0%,#A4B0FF 24%,#B08CFF 48%,#6E93FF 70%,#A4B0FF 86%,#B08CFF 100%);
-  background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;animation:vf-gt 18s ease-in-out infinite alternate}
-html[data-vf-theme="light"] #vf .vf-gt{background-image:linear-gradient(100deg,#2448C8 0%,#4C58C4 24%,#6A3CC4 48%,#2448C8 70%,#4C58C4 86%,#6A3CC4 100%)}
-@keyframes vf-gt{to{background-position:100% 50%}}
-@media (prefers-reduced-motion: reduce){#vf .vf-gt{animation:none}}
+#vf .vf-gt{color:#A4B0FF;-webkit-text-fill-color:currentColor}
+html[data-vf-theme="light"] #vf .vf-gt{color:#4C58C4}
 /* "ROCKY" (owner, 2026-11-24). The name alone in Newsreader Italic (the family's own italic master, same weight and optical
-   size as the headline), with a slow cobalt / periwinkle / violet gradient (was pearl / lavender / ice) clipped strictly to its letters:
-   no glow, shadow or spill. A hair of inline padding (given back by the margin) keeps the italic's overhang inside the
-   painted box, so size, spacing and wrapping are the headline's own. Deeper tones of the same three on the light theme
-   for contrast; still under reduced motion. */
+   size as the headline), in one flat periwinkle (owner, 2026-12-11, no gradient text; was a slow cobalt / periwinkle /
+   violet gradient clipped to its letters). A hair of inline padding (given back by the margin) keeps the italic's
+   overhang inside its box, so size, spacing and wrapping are the headline's own. A deeper tone on the light theme for
+   contrast. */
 #vf .vf-rk{font-style:italic;font-weight:inherit;font-synthesis:none;padding:0 .08em 0 .02em;margin:0 -.08em 0 -.02em;
-  background-image:linear-gradient(105deg,#7C9BFF 0%,#A9B2FF 30%,#B693FF 55%,#7C9BFF 78%,#A9B2FF 100%);
-  background-size:260% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;animation:vf-rk 24s ease-in-out infinite alternate}
-html[data-vf-theme="light"] #vf .vf-rk{background-image:linear-gradient(105deg,#2A4CCB 0%,#4D57C2 30%,#6B3DC6 55%,#2A4CCB 78%,#4D57C2 100%)}
-@keyframes vf-rk{to{background-position:100% 50%}}
-@media (prefers-reduced-motion: reduce){#vf .vf-rk{animation:none}}
+  color:#A9B2FF;-webkit-text-fill-color:currentColor}
+html[data-vf-theme="light"] #vf .vf-rk{color:#4D57C2}
 /* TRUSTED BY MARQUEE (owner, 2026-11-24; replaces the four-mark row; tools/vfinal_build.py LOGOS). Eight monochrome masks
    in one track, the list then an identical decorative copy (aria-hidden), moving left to right by exactly one set's width
    (translateX -50% -> 0) so the loop never shows a seam or a reset. Transform only, CSS only. The ends fade through a
@@ -316,12 +308,29 @@ html.vf-mh #mnb::after{content:'';position:absolute;inset:-3px;border-radius:50%
   html.vf-mh #vf header.vf-mh .or.sig{font-size:min(18.2px,2.22vw)}
   html.vf-mh #mnb{top:64px!important;right:48px!important;width:min(56px,6.83vw)!important;height:min(56px,6.83vw)!important}
 }
-/* evidence labels on headline figures (assets/vf/app.js evidence): what kind of number each is, in sentence case on a
-   hairline pill above it; the figures themselves a step smaller so projections never read as results */
-#vf .vf-ev{display:inline-block;margin:0 0 10px;padding:2px 9px;font:500 12px/1.5 'Geist','Inter',sans-serif;letter-spacing:.01em;
-  border:1px solid color-mix(in srgb,currentColor 32%,transparent);border-radius:999px;opacity:.88}
-#vf .vf-ev--from-testing,#vf .vf-ev--by-design,#vf .vf-ev--internally-reported,#vf .vf-ev--initiative-result,#vf .vf-ev--scope{border-style:solid;opacity:1}
-#vf .vf-ev--projected,#vf .vf-ev--modelled,#vf .vf-ev--estimate,#vf .vf-ev--design-target{border-style:dashed}
+/* evidence labels on headline figures (assets/vf/app.js evidence): what kind of number each is, in sentence case, as
+   plain text on its own line under the figure's caption, set like the caption (owner, 2026-12-11, "no AI pills"; was a
+   hairline pill above the figure, solid or dashed by kind); the figures themselves a step smaller so projections never
+   read as results */
+#vf .vf-ev{display:block;margin:6px 0 0;padding:0;border:0;font:inherit;font-size:14px;line-height:1.45;letter-spacing:0;color:inherit;opacity:.72}
+/* NO AI SLOP AT THE TYPE LEVEL (owner, 2026-12-11: "no AI pills, tiny text above titles"). One rule per pattern, every
+   case study and the About board:
+   - the "Case study" kicker over each case-study title is not drawn: the page says what it is;
+   - the boards' small labels (meta terms, group and part names, story tags, the previous/next direction words) were
+     tracked uppercase; they keep their size and colour and read in sentence case, untracked. Labels inside a
+     prototype or demo (cu-, ofw-, au-, pp__, tp__) are the products' own UI and are not touched;
+   - the "Reconstructed" mark on a ticket was a hairline pill; it is plain text beside the ticket's team;
+   - About's call to action: the small line over it is set at the statement's size, the link is no longer tracked capitals;
+   - About's "Off the clock" heading (which replaced "Three things I keep coming back to" and the small label over it) is
+     sentence case. */
+#vf .cs5 .ar-kicker{display:none!important}
+#vf .cs5 :is(.ar-meta dt,.cs-group,.acc__n,.csnav__dir,.cs-move__l,.us__tag,.us__item dt,.us__f dt,.prp__k,.wr__k,.wfx__k,.wfx__dl dt,.of-sum dt,.bim summary,.bim__how b,.tk__m,.cs-bar__back,.ts-cap,.ts-tasks__l,.pt__n){text-transform:none!important;letter-spacing:0!important}
+#vf .cs5 .case .tk__m{font-size:13px}
+#vf .cs5 .case .tk__m b{padding:0;border:0;border-radius:0}
+#vf section.inf>p.c.g:first-child{font-size:19px!important}
+#vf section.inf>p.c.g:first-child::first-letter{text-transform:uppercase}
+#vf section.inf a.c{text-transform:none!important;letter-spacing:0!important;font-size:15px!important}
+#vf .root h2.h2c{text-transform:none!important;letter-spacing:0!important;font-size:20px!important} /* About's section heading ("Off the clock") was 16px tracked capitals */
 #vf .bim .bim__val{font-size:clamp(24px,2.2vw,30px)!important;line-height:1.15!important}
 /* targets (accessibility pass, 2026-11-24): the header name link reached 21px tall and the SBL masthead's resource links
    24px; both now meet a comfortable target without moving their text */
@@ -530,12 +539,12 @@ html[data-vf-theme="light"] #vf .cs5 .pnav__n{color:#625F59!important;opacity:1!
 #vf-loading.out{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion: reduce){#vf-loading{transition:none}}
 </style>
-<script src="/assets/vf/dc.js?v=9e8669b1ca"></script>
-<script src="/assets/vf/journeys.js?v=9e8669b1ca" defer></script>
-<script src="/assets/vf/faq.js?v=9e8669b1ca" defer></script>
-<script src="/assets/vf/w05/meta.js?v=9e8669b1ca" defer></script>
-<script src="/assets/vf/w05.js?v=9e8669b1ca" defer></script>
-<script src="/assets/vf/app.js?v=9e8669b1ca" defer></script>
+<script src="/assets/vf/dc.js?v=02b801cfa3"></script>
+<script src="/assets/vf/journeys.js?v=02b801cfa3" defer></script>
+<script src="/assets/vf/faq.js?v=02b801cfa3" defer></script>
+<script src="/assets/vf/w05/meta.js?v=02b801cfa3" defer></script>
+<script src="/assets/vf/w05.js?v=02b801cfa3" defer></script>
+<script src="/assets/vf/app.js?v=02b801cfa3" defer></script>
 </head>
 <body>
 <div id="vf"></div>
