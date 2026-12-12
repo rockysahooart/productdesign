@@ -62,7 +62,10 @@ h1, h2, h3, p, figure, ul { margin: 0; }
 :root { --vh: 100vh; --u: calc(var(--vh) / 100);
   --pad: clamp(48px, calc(8 * var(--u)), 80px); --gap-hf: clamp(20px, calc(3.5 * var(--u)), 32px); --band: 56px; }
 @supports (height: 100dvh) { :root { --vh: 100dvh; } }
-.cover, .contents, .pg, .faq, .end { min-height: var(--vh); scroll-snap-align: start; }
+.cover, .contents, .pg, .faq, .end { min-height: var(--vh); }
+/* No scroll snapping (owner, 2026-12-11: "scroll is too sensitive"). The pages shipped with scroll-snap-type: y
+   proximity from 1024; with every page exactly one viewport tall, every resting point was near a snap point, so a small
+   trackpad flick was carried a whole page. Scrolling is the browser's own again; the pages still meet the screen's edges. */
 
 /* the cover: white, the title set large and anchored low, the introduction and the facts beneath it */
 .cover { margin: 0 calc(-1 * var(--g)); padding: 0 var(--g) var(--pad); background: #fff;
@@ -147,7 +150,6 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
     --t-hd: clamp(34px, min(3.3vw, calc(6.2 * var(--u))), 108px)/1.16; --t-sub: clamp(30px, min(2.9vw, calc(5.4 * var(--u))), 92px)/1.2;
     --t-cap: clamp(13px, min(.95vw, calc(1.75 * var(--u))), 24px)/1.5; --t-end: clamp(32px, min(3.6vw, calc(6.6 * var(--u))), 120px)/1.16;
     --t-link: clamp(20px, min(1.6vw, calc(3 * var(--u))), 48px)/1.3; }
-  html { scroll-snap-type: y proximity; }
   .wrap { max-width: none; }
   .back { font-size: clamp(14px, min(1vw, calc(1.8 * var(--u))), 34px); line-height: 1.4; }
   .cover { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: clamp(24px, 2.5vw, 72px); }
