@@ -677,14 +677,18 @@ def convert(s, name=''):
         # (assets/vf/logos: ink to opacity by its own luminance, so shapes and inner details survive and any background
         # drops out; trimmed to the ink), filled with one soft ink per theme; heights are set by measured ink coverage so
         # every mark reads at the same visual weight. Behaviour and styling in index.html (#vf .vf-mq).
-        LOGOS = [('unt', 'UNT', 674, 289, 27.0),
-                 ('applab', 'Applab Systems', 430, 298, 36.0),
-                 ('cvs', 'CVS Health', 316, 160, 26.5),
-                 ('cgi', 'CG Infinity', 309, 63, 20.1),
-                 ('fub', 'First United Bank', 1014, 234, 19.3),
-                 ('cognizant', 'Cognizant', 1600, 288, 19.0),
-                 ('pnc', 'PNC', 578, 160, 23.2),
-                 ('natera', 'Natera', 785, 160, 18.6)]
+        # OPTICAL SIZE (owner, 2026-12-11: normalise size and weight). Equal ink area alone shrank the dense, wide wordmarks
+        # and left the tall marks looming; each height is now 38 x aspect^-0.45 x (ink coverage / 0.30)^-0.25 (aspect and
+        # coverage measured from each mask), so wide marks keep some length and dense ones a little less height. Was 27.0,
+        # 36.0, 26.5, 20.1, 19.3, 19.0, 23.2, 18.6.
+        LOGOS = [('unt', 'UNT', 674, 289, 25.3),
+                 ('applab', 'Applab Systems', 430, 298, 35.3),
+                 ('cvs', 'CVS Health', 316, 160, 26.0),
+                 ('cgi', 'CG Infinity', 309, 63, 18.9),
+                 ('fub', 'First United Bank', 1014, 234, 18.9),
+                 ('cognizant', 'Cognizant', 1600, 288, 17.9),
+                 ('pnc', 'PNC', 578, 160, 21.5),
+                 ('natera', 'Natera', 785, 160, 18.1)]
         def _lset(hidden):
             return ('<ul class="vf-mq-s"%s>' % (' aria-hidden="true"' if hidden else ' role="list"')) + ''.join(
                 '<li style="--h:%.1f;--ar:%d/%d;--m:url(assets/vf/logos/%s.png)"><span%s></span></li>'

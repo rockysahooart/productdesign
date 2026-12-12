@@ -162,7 +162,10 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-sub { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: rgba(242,237,231,.82); max-width: 430px; }
 .w05-id { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(185,177,168,.9); }
 .w05-id .or { display: block; font-family: 'Noto Sans Oriya', sans-serif; font-size: 17px; color: #F2EDE7; margin-top: 4px; }
-.w05-logos { position: absolute; opacity: .62; }
+/* the logo group (owner, 2026-12-11, label and tighten): a quiet label in the identity line's face and tone, on the copy
+   column's left edge; the marks a step brighter (.74, was .62), still one monochrome ink */
+.w05-lglab { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 12px; line-height: 1.4; letter-spacing: .02em; color: rgba(185,177,168,.72); white-space: nowrap; }
+.w05-logos { position: absolute; opacity: .74; }
 .w05-logos.vf-logos { margin: 0 !important; }
 
 /* primary CTA: solid warm off-white by default; restrained Liquid Glass and a localized warm glow on hover only
