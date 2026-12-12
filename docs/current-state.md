@@ -65,6 +65,7 @@ As of 2026-10-24 on `main`.
 
 ## Recently shipped
 
+- **2026-12-11: TexCivic editorial rhythm** (`1c8c5c3`, rollback `rollback/pre-tc-rhythm`). `/texcivic/` drops the rule above each section; spacing alone separates the story (`--gap-out` between sections, `--gap-in` between ideas, both in `dvh`). Three moments sit on full-width TexCivic cobalt (#254FA0, Figma `ec/cobalt`) with white words: the problem (04), the finding that set the direction (08) and the closing reflection. No visual sits on cobalt. texascivic.org is a text link with a drawn diagonal arrow, cobalt on paper and white underlined on cobalt. Figma: V4wcL2bzXqhitRq1bHBD1g, frame 452:2736 (revised 1440, beside the original 414:2333, with a note comparing them); the phone frame 416:3925 was not revised.
 - **2026-12-10: Plain-English copy pass** (deploy 56). Every fixed-stage state explains the situation before the decision and stands on its own; OptiFlow and TexCivic got copy-only fixes. Before and after: [case-study-copy-pass.md](case-study-copy-pass.md).
 - **2026-12-10: Owner-confirmed evidence** (deploy 55). Audit: I was the only designer, and engineering shipped the row pattern. Carry: teammates moderated and I observed. SBL: no primary research, internal platform, relationship bankers. Specimen's cost figures were narrowed to what the internal data covers. No exact values were recovered; see [case-study-evidence-record.md](case-study-evidence-record.md).
 - **2026-12-10: Storytelling pass on the five fixed stages** (deploys 53–54). Every stage uses the
