@@ -2,8 +2,8 @@
    Dark theme only: html[data-w05] is set by assets/vf/w05.js on the Landing and /projects. Everything here is scoped to
    it, so the light theme, About, the Projects grid and every case study keep their VFINAL2 styles unchanged.
 
-   LAYERS (back to front): .w05-world (fixed: the persistent city under one camera, the Landing plinth and the VFINAL2
-   sheets, the light overlays) - #vf (the mounted board: header, and in Projects mode the Orbit or the phone gallery) -
+   LAYERS (back to front): .w05-world (fixed: the persistent city under one camera, with the airport
+   where the Landing plinth and the VFINAL2 sheets stood until 2026-12-11, the light overlays) - #vf (the mounted board: header, and in Projects mode the Orbit or the phone gallery) -
    .w05-hero (the Landing composition) - .w05-veil (input lock during the camera travel). */
 
 html[data-w05] body { background: #0A0A0B; }
@@ -13,10 +13,10 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
 .w05-world { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #0b0807; contain: strict; }
 .w05-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .w05-cam img { position: absolute; display: block; max-width: none; user-select: none; }
-/* each city image and the sculpture is its own compositor layer: the sheets animate inside the camera during travel,
+/* each city image is its own compositor layer (the sculpture had one too until the airport replaced it, 2026-12-11): the sheets animate inside the camera during travel,
    and in one shared layer every sheet frame repainted the 4 MB vector city too (~200 ms frames at 1440, 2x).
    Separated, the city rasterises once and the camera move and dusk -> night crossfade are compositor-only. */
-.w05-cam .w05-dusk, .w05-cam .w05-night, .w05-cam .w05-plinth, .w05-cam .w05-sculpt { will-change: transform, opacity; }
+.w05-cam .w05-dusk, .w05-cam .w05-night { will-change: transform, opacity; }
 .w05-cam .w05-night { opacity: 0; }
 /* the city recedes (owner, 2026-12-01 addendum: authorised to dim the background city for hierarchy; foreground colours
    unchanged). First set at 90% to meet the Figma frame's mean luminance (30.4 -> 27.4; Figma 27.0); the owner then
@@ -24,10 +24,11 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
    and the Projects district at 62% (was 80%, the Figma value): visibly behind the type, the sunset light still on it.
    TYPOGRAPHY LEADS (owner, 2026-12-01 final direction; Figma 873:207617 §05 F): one city layer (the night city retired),
    0.42 on the Landing and 0.30 on Projects, so type is the brightest layer, then the artifact and VFINAL, then the base
-   and UI, then the city. Opacity alone; w05.js reads the same values (DUSK, DUSK_P). */
-.w05-cam .w05-dusk { opacity: .42; }
-.w05-cam .w05-plinth { opacity: .8; } /* the one base, restrained: its highlight below the artifact (Iris) */
-.w05-cam .w05-pcore { opacity: 0; } /* the base without its ring and markers: shown only at the end of the journey (w05.js) */
+   and UI, then the city. Opacity alone; w05.js reads the same values (DUSK, DUSK_P).
+   THE PAGE OPENS FROM DARKNESS (owner, 2026-12-11 lighting correction: "dim the city further overall ... the city
+   should emerge more gradually ... the viewer's eye clearly landing on the text first"): the Landing city 0.42 -> 0.34
+   (0.30, Projects' level, hid the airport), with the wider copy shade and no stage glow; the cars dim with it. */
+.w05-cam .w05-dusk { opacity: .34; }
 /* once decoded, the night city sits at an invisible .001 so its layer is rasterised while the Landing idles, not on
    the first frame of a journey (the first-journey spike: 66-133ms) */
 .w05-cam .w05-night.w05-ready { opacity: .001; }
@@ -36,10 +37,8 @@ html[data-w05="projects"] .w05-cam .w05-dusk { opacity: .30; }
    journey's fade, 1 -> 0); the cars are moved by one script loop on the Landing only (the CSS-animated cars it replaced,
    154 of them, are retired) */
 .w05-cam .w05-traffic { position: absolute; pointer-events: none; }
-.w05-cam .w05-traffic svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .68; }
+.w05-cam .w05-traffic svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .55; } /* .68 at the city's .42; held in proportion at .34 */
 html[data-w05="projects"] .w05-cam .w05-traffic { display: none; }
-.w05-cam .w05-sculpt { position: absolute; overflow: visible; }
-.w05-cam .w05-sculpt .sheet { transform-box: fill-box; transform-origin: 50% 50%; }
 /* FIGMA LIGHT (owner, 2026-12-01 urgent addendum; replaces LIGHT FROM DARKNESS, the recovery pass's brightness /
    saturate / contrast filters on the city, the .w05-dim darkness mask and the washes cut to a trace). The approved
    static frames are the reference and their saturation and contrast are final: the city is drawn exactly as exported
@@ -48,25 +47,19 @@ html[data-w05="projects"] .w05-cam .w05-traffic { display: none; }
    Measured on the frames (tools: side-by-side diff): the filters had taken the Landing's mean luminance from 27.0 to
    19.1 and the upper right from 26.6 to 7.8. Without them the city also costs nothing per frame to filter or mask
    (WebKit repainted the masked darkness layer on every camera frame). */
-.w05-wash { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .28;
+/* the sunset wash keeps the warm palette, at a lower intensity (owner, 2026-12-11 lighting correction: .28 -> .18). The
+   sunset glow pooled round the stage (.25, then .09) and the uplight under the sculpture are retired: "avoid any
+   concentrated glow or hotspot that pulls attention away from the typography". */
+.w05-wash { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .18;
   background: linear-gradient(270deg, rgba(200,80,30,.30) 0%, rgba(200,80,30,.12) 45%, rgba(200,80,30,0) 100%); }
-.w05-glow, .w05-up { position: absolute; left: 0; top: 0; mix-blend-mode: screen; border-radius: 50%; transform-origin: 0 0; } /* placed and sized by transform (w05.js at) */
-.w05-glow { width: 1180px; height: 732px; } .w05-up { width: 360px; height: 120px; }
 /* during a journey only, the light layers that change every frame are their own compositor layers (opacity and
    transform then cost no repaint); at rest they are not, so a phone does not hold their memory */
-html[data-w05="travel"] :is(.w05-wash, .w05-glow, .w05-up, .w05-shade, .w05-floor, .w05-haze, .w05-night-grade, .w05-dgrade) { will-change: opacity, transform; }
-.w05-glow { opacity: .25; background: radial-gradient(closest-side, rgba(239,106,36,.42), rgba(239,106,36,.19) 55%, rgba(239,106,36,0)); }
-.w05-up { opacity: .315; background: radial-gradient(closest-side, rgba(224,112,46,.34), rgba(224,112,46,0)); }
-/* THE TEXT LEADS, THE SCULPTURE RECEDES (owner, 2026-12-09: "reduce the brightness coming out of the abstract animation
-   on the landing page ... The abstract animation should be way more dim"). The sculpture and its base are dimmed with a
-   brightness filter on their 2D wrappers (the emblem's own 3D context is inside .w05-vf, so it still renders in depth;
-   the journey's opacity animations on them are untouched), on the Landing and through the journey only - Projects is
-   unchanged, and both are gone or invisible there. The warm light round the base falls with them: glow .25 -> .09,
-   up .315 -> .11 (was the halo behind the box). Geometry, timing and motion are VFINAL's own, unchanged. */
-html:is([data-w05="landing"], [data-w05="travel"]) .w05-cam :is(.w05-vf, .w05-plinth) { filter: brightness(.48); }
-.w05-glow { opacity: .09; } .w05-up { opacity: .11; }
-.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 66%;
-  background: linear-gradient(90deg, rgba(10,10,11,.96), rgba(10,10,11,0)); }
+html[data-w05="travel"] :is(.w05-wash, .w05-shade, .w05-floor, .w05-haze, .w05-night-grade, .w05-dgrade) { will-change: opacity, transform; }
+/* the copy's shade (owner, 2026-12-11 lighting correction; was 66% wide, one linear ramp from .96): wider and held
+   longer, so the darkness stays dense behind the headline and the supporting copy and the city opens slowly to the
+   right - near-black to half the screen (the copy column), then eased out by 80%, where the airport stands */
+.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 80%;
+  background: linear-gradient(90deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.95) 62%, rgba(10,10,11,.72) 76%, rgba(10,10,11,.40) 87%, rgba(10,10,11,.12) 95%, rgba(10,10,11,0) 100%); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
   background: linear-gradient(180deg, rgba(10,10,11,0), rgba(10,10,11,.90)); }
 .w05-haze { position: absolute; left: 0; right: 0; top: 0; height: 64%; display: none;
@@ -86,7 +79,7 @@ html[data-w05="projects"] .w05-dgrade { opacity: 1; }
 /* phone and tablet: no side shades (there is no side copy to protect; they only darkened the ring's outer sheets) */
 .w05-narrow .w05-dgrade { background: radial-gradient(closest-side, rgba(0,0,0,0) 55%, rgba(0,0,0,.68) 100%); }
 html[data-w05="projects"] .w05-night-grade { opacity: 1; }
-html[data-w05="projects"] .w05-wash, html[data-w05="projects"] .w05-shade, html[data-w05="projects"] .w05-haze { opacity: 0; } /* the warm light round the base (glow, up) stays with it */
+html[data-w05="projects"] .w05-wash, html[data-w05="projects"] .w05-shade, html[data-w05="projects"] .w05-haze { opacity: 0; }
 /* MEMORY FOLLOWS THE SCREEN (stability pass 2026-12-01; measured in WebKit, phone Landing at 2x: 365 MB in the web
    content process, of it ~250 MB layer and image memory - the iPhone blank page). A layer that shows nothing still holds
    its backing store, so what is invisible in a state is taken out of rendering in that state, never changed in
@@ -96,8 +89,6 @@ html[data-w05="projects"] .w05-wash, html[data-w05="projects"] .w05-shade, html[
    starts) and the dusk city on Projects. */
 html[data-w05="landing"] :is(.w05-night-grade, .w05-dgrade) { visibility: hidden; }
 html[data-w05="projects"] :is(.w05-wash, .w05-shade, .w05-haze) { visibility: hidden; }
-/* phones and tablets: the gallery is the Projects composition (no wheel there), so the base and VFINAL leave rendering */
-html[data-w05="projects"] .w05-world.w05-narrow :is(.w05-plinth, .w05-vf) { display: none; }
 .w05-narrow .w05-shade { display: none; }
 .w05-narrow .w05-haze { display: block; }
 .w05-narrow .w05-floor { height: 22%; }
@@ -126,7 +117,7 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-hero h1.w05-h1 { width: max-content !important; }
 .w05-hero h1.w05-h1 .ln { display: block !important; white-space: nowrap !important; width: max-content; }
 .w05-hero h1.w05-h1 .ln > * { display: inline !important; }
-.w05-hero h1.w05-h1 .ln > img.w05-face { display: inline-block !important; }
+.w05-hero h1.w05-h1 .ln > .w05-glass { display: inline-block !important; }
 .w05-h1 .cn { color: #BFA08E; }
 /* hero words: one flat orange, the handoff gradient's own middle stop (owner, 2026-12-11, no gradient text; was
    #DA622A 0, #EE9350 55%, #F7C9A0 100% clipped to each word's letters). The rest of the line stays #BFA08E, so the
@@ -139,10 +130,35 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
    0.7em pill cropped from the top (cover, 50% 28%), which lost the chin. The exact Figma window is object-view-box
    where the browser has it; elsewhere (Safari) a cover crop centred on the same window (21-87% down, chin inside). Its
    bottom stays on the line where it was (desktop 288 of 900, as Figma), so line breaks and the baseline do not move. */
-.w05-h1 .w05-face { display: inline-block; height: .957em; width: calc(.957em * 1.5); border-radius: 999px; object-fit: cover; object-position: 52% 62%;
-  object-view-box: inset(24% 3% 16% 7%);
-  vertical-align: -.02em; margin: 0 .18em 0 .2em; box-shadow: 0 0 0 1px rgba(242,237,231,.08); }
-@media (max-width: 599px) { .w05-h1 .w05-face { height: .757em; width: calc(.757em * 1.5); vertical-align: -.18em; } }
+.w05-h1 .w05-glass { position: relative; display: inline-block; height: .957em; width: calc(.957em * 1.5); border-radius: 999px;
+  vertical-align: -.02em; margin: 0 .18em 0 .2em; }
+.w05-h1 .w05-face { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: 52% 62%;
+  object-view-box: inset(24% 3% 16% 7%); box-shadow: 0 0 0 1px rgba(242,237,231,.08); }
+/* THE PHONE PORTRAIT SITS ON THE LINE (owner, 2026-12-11: "match the rendered height of Rocky, accounting for the
+   actual glyph bounds"). Measured at 375 in Newsreader Light Italic 35.6px: the k's ascender stands .72em above the
+   baseline (25.6px; the R's cap .684em). The pill was .757em, lowered .18em, so it ran from 5px below the ascender to
+   6px under the baseline and read as sinking. Now it is exactly the word's letter height, .72em, standing on the
+   baseline (vertical-align 0) like a letter, the y's tail alone below it; em-relative, so a fallback face or a zoom
+   keeps the same relation. Same 3:2 pill, same photo and crop, no glass. */
+@media (max-width: 599px) { .w05-h1 .w05-glass { height: .72em; width: calc(.72em * 1.5); vertical-align: 0; } }
+/* LIQUID GLASS, ABOVE THE PHONE (owner, 2026-12-11: "a polished photographic portrait embedded in a liquid-glass
+   object"). Light on the photo, never over the face: one layer above the image (the img cannot hold one), screen-blended
+   so it only adds light - a sheen across the top fifth, thin specular rims on the upper and side edges, a hairline
+   boundary, a warm lower-edge refraction picking up the page's amber, and a short soft shadow for depth, not a card.
+   Same size and place in the line; no blur, no backdrop filter, no animation. The only response is the sheen easing up
+   a little under the pointer, and not that under reduced motion. */
+@media (min-width: 600px) {
+  .w05-h1 .w05-glass { box-shadow: 0 .06em .16em -.06em rgba(0,0,0,.55), 0 0 0 .5px rgba(255,240,225,.10); }
+  .w05-h1 .w05-face { box-shadow: none; }
+  .w05-h1 .w05-glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: screen; opacity: .9;
+    background: radial-gradient(85% 42% at 50% 0%, rgba(255,248,238,.30), rgba(255,248,238,.06) 62%, rgba(255,248,238,0) 100%),
+      linear-gradient(90deg, rgba(255,240,225,.13), rgba(255,240,225,0) 11%, rgba(255,240,225,0) 89%, rgba(255,240,225,.10));
+    box-shadow: inset 0 1.5px 0 rgba(255,250,242,.42), inset 1px 0 0 rgba(255,246,236,.16), inset -1px 0 0 rgba(255,246,236,.12),
+      inset 0 0 0 1px rgba(255,240,225,.14), inset 0 -.12em .2em -.1em rgba(238,147,80,.30);
+    transition: opacity .4s ease; }
+  .w05-h1 .w05-glass:hover::after { opacity: 1; }
+}
+@media (min-width: 600px) and (prefers-reduced-motion: reduce) { .w05-h1 .w05-glass::after { transition: none; } }
 .w05-sub { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: rgba(242,237,231,.82); max-width: 430px; }
 .w05-id { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(185,177,168,.9); }
 .w05-id .or { display: block; font-family: 'Noto Sans Oriya', sans-serif; font-size: 17px; color: #F2EDE7; margin-top: 4px; }
@@ -304,23 +320,6 @@ html[data-w05] #vf .root .w05-book:focus { outline: none; }
 html[data-w05] #vf .root .w05-book:focus-visible { outline: calc(2px / var(--vfz, 1)) solid #F7C9A0; outline-offset: calc(3px / var(--vfz, 1)); }
 html[data-w05="projects"] #vf .root .lc .idx li.n9c:not([hidden]) { display: list-item !important; }
 html[data-w05="projects"] #vf .root .lc .n9more { display: none !important; }
-
-/* ---------------------------------------------------------------- the Landing stage: VFINAL's sculpture
-   assets/vf/w05/vfinal.css is VFINAL's emblem, generated verbatim from its Landing board (tools/w05_vfinal.py): the
-   geometry, the twelve 29.4s sheet tracks, their eases, the glaze and the 30s turn are VFINAL's own. 05W changes the
-   material only (M-18): every sheet's border is the thin warm contour #FFD3A6 (its on-screen weight is set through --bw
-   by w05.js), with a glow that follows the sheet; the faces are dark warm glass; the glaze breathes in amber; the
-   ring and its marker go warm. The emblem's own colour steps (neutral, steel, sand, rose) are overridden, because
-   05W's sheets are one material. */
-.w05-cam .w05-vf { position: absolute; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
-.w05-vf .emb { position: absolute; left: 0; top: -104px; width: 0; height: 280px; --neu: #FFD3A6; --hl: 255,211,166; --ink: #F7C9A0; --hue: #FFD3A6; }
-.w05-vf .emb .slab { border-color: #FFD3A6 !important; color: #F28A4C !important; background-color: rgba(45,34,29,.86) !important;
-  box-shadow: 0 0 calc(var(--bw) * 6 / .9) rgba(242,138,76,.26); }
-.w05-vf .emb .slab::after { background: color-mix(in srgb, #F28A4C 22%, transparent) !important; }
-.w05-vf .emb .orb { border-color: rgba(255,211,166,.22) !important; }
-/* on desktop Projects the emblem IS the wheel (its own slabs, w05.js THE JOURNEY); its cycle stays paused there */
-@media (prefers-reduced-motion: reduce) { .w05-vf .emb .turn, .w05-vf .emb .slab, .w05-vf .emb .slab::after { animation: none !important; } }
-html.vf-still .w05-vf .emb .turn, html.vf-still .w05-vf .emb .slab, html.vf-still .w05-vf .emb .slab::after { animation-play-state: paused !important; }
 
 /* the header name as a home link where a board set it as text: it looks exactly as before */
 a.w05-home { color: inherit; text-decoration: none; font: inherit; display: inherit; gap: inherit; align-items: inherit; flex-wrap: inherit; }

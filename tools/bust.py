@@ -4,7 +4,7 @@ committing a deploy (python3 tools/bust.py); it rewrites only those query string
 import glob, hashlib, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 files = ['assets/vf/dc.js', 'assets/vf/journeys.js', 'assets/vf/faq.js', 'assets/vf/app.js', 'assets/vf/fonts/fonts.css', 'vf/frame.html',
-         'assets/vf/w05.js', 'assets/vf/w05.css', 'assets/vf/w05/meta.js', 'assets/vf/w05/vfinal.css', 'assets/vf/w05/vfinal.html'] + sorted(
+         'assets/vf/w05.js', 'assets/vf/w05.css', 'assets/vf/w05/meta.js'] + sorted(
     os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'vf/boards/*.html')))
 h = hashlib.md5()
 for f in files:

@@ -7,6 +7,8 @@
    it on one axis only: desktop on x, so the base reaches the horizontal centre while VFINAL's own slabs become the
    Orbit's wheel (THE JOURNEY); phones and tablets on y, so the base reaches the first project, centred in the usable
    viewport (MOBILE). The city dims; the cars drive on (LOGICAL TRAFFIC). Reduced motion gets a 200 ms crossfade.
+   THE AIRPORT (owner, 2026-12-11) replaced the base and VFINAL on square A: what follows about Plinth A, the sculpture
+   and the wheel is the record of what the camera was solved for; the camera, the CTA and the journey's clock are unchanged.
 
    THE BOARD STAYS THE BOARD. The VFINAL2 Landing board is mounted as before (its Orbit runtime, live slots, prototypes,
    phone gallery, header and menu are untouched). The Landing mode hides it and shows the 05W composition, built from the
@@ -23,7 +25,7 @@
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
   var M = null, host = null, root = null, isD = false, narrow = false, phone = false, mode = 'landing';
-  var NVS = 0.40, PSN = 0.72, DUSK = 0.42, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, pcore = null, goVia = false, world, cam, dusk, plinth, hero, wash, glow, up, shade, floorG, haze, grade, veil = null;
+  var NVS = 0.40, PSN = 0.72, DUSK = 0.34, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, hero, wash, shade, floorG, haze, grade, veil = null;
   var cur = null, ver = '', travelling = null;
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function still() { return RM || document.documentElement.classList.contains('vf-still'); }
@@ -52,10 +54,13 @@
      its whole 29.4s cycle (measured: 186 world px above the plinth's top face at the desktop scale, here scaled with it)
      stays 60px below the byline (48 on short screens) and the plinth's body clears the CTA by 18px; if the zone is too
      short the camera pulls back further, if it is taller the stage sits in its middle. The isometric camera is the same
-     one; only its scale and focal point change. */
+     one; only its scale and focal point change.
+     THE AIRPORT (owner, 2026-12-11) stands where the sculpture and its base stood: the zone keeps the span they were solved
+     for (M.stage.top, the base's top face, and 186 px above it at the desktop scale), so the camera, and with it the
+     airport's framing on phones and tablets, is the one the owner approved for the sculpture. */
   function fitNarrow(s, fx) {
-    var P = heroParts, H = window.innerHeight, k = s / M.s0, Ay = isoW(A[0], A[1])[1], pt = M.plinth.top[1];
-    var Ts = pt - 186 * (vfEmb ? vfEmb.f : NVS) / 0.48, Pb = pt + PSN * 132.3, span = Pb - Ts;
+    var P = heroParts, H = window.innerHeight, k = s / M.s0, Ay = isoW(A[0], A[1])[1], pt = M.stage.top[1];
+    var Ts = pt - 186 * NVS / 0.48, Pb = pt + PSN * 132.3, span = Pb - Ts;
     var yT = P.id ? P.id.offsetTop + P.id.offsetHeight : H * 0.46, yC = P.cta ? P.cta.offsetTop : H - 86;
     if (yC < H * 0.7) { yT = yC + 52; yC = H - 16; } /* tablet: the CTA is in the copy column; the stage is below it */
     var G = H < 720 ? 48 : 60, room = yC - 18 - (yT + G);
@@ -66,12 +71,10 @@
     return { C: A, s: k * M.s0, f: [fx, top - (Ts - Ay) * k] };
   }
   function camX(c) {
-    var k = c.s / M.s0, p = isoW(c.C[0], c.C[1]), tx = c.f[0] - p[0] * k, ty = c.f[1] - p[1] * k, pt = M.plinth.top, sx = tx + pt[0] * k, sy = ty + pt[1] * k, g = k / 0.8984;
-    return { k: k, tx: tx, ty: ty, bx: sx, by: sy, cam: 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')',
-      glow: 'translate(' + sx.toFixed(1) + 'px,' + (sy + 10 * g).toFixed(1) + 'px) scale(' + g.toFixed(4) + ') translate(-50%,-50%)',
-      up: 'translate(' + sx.toFixed(1) + 'px,' + (sy - 20 * g).toFixed(1) + 'px) scale(' + g.toFixed(4) + ') translate(-50%,-50%)' };
+    var k = c.s / M.s0, p = isoW(c.C[0], c.C[1]), tx = c.f[0] - p[0] * k, ty = c.f[1] - p[1] * k, pt = M.stage.top, sx = tx + pt[0] * k, sy = ty + pt[1] * k;
+    return { k: k, tx: tx, ty: ty, bx: sx, by: sy, cam: 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')' };
   }
-  function at(c) { var X = camX(c); cam.style.transform = X.cam; glow.style.transform = X.glow; up.style.transform = X.up; cur = c; return X; }
+  function at(c) { var X = camX(c); cam.style.transform = X.cam; cur = c; return X; }
 
   /* ---------------------------------------------------------------- the world */
   function img(src, cls, box, parent) {
@@ -103,28 +106,13 @@
         .then(function (v) { traffic.innerHTML = v[0]; trafficStart(v[1]); }).catch(function () {}); };
       (window.requestIdleCallback || function (f) { return setTimeout(f, 1200); })(tq);
     }
-    plinth = img(BASE + 'plinth.svg' + q, 'w05-plinth', M.plinth.box, cam);
-    /* RESTRAINED BASES (owner, 2026-12-01 addendum: the square bases overpowered the sculpture and the work). Plinth A
-       at 80%, uniformly - width, depth and extrusion together, so the iso geometry holds - about the centre of its top
-       face, where the VFINAL sculpture stands: the contact point does not move. Its ring and markers come with it. */
-    plinth.style.transformOrigin = (M.plinth.top[0] - M.plinth.box[0]).toFixed(1) + 'px ' + (M.plinth.top[1] - M.plinth.box[1]).toFixed(1) + 'px';
-    plinth.style.transform = 'scale(' + (narrow ? PSN : 0.8) + ')'; /* phone and tablet: 72% (addendum: the base restrained further there) */
-    /* THE FINISHED PROJECTS STATE (owner, 2026-12-02: the ring and its marker posts are construction UI). Plinth A's twin
-       without them (plinth-core.svg, the same box to the pixel; tools/w05_build.py --plinth-core) stands invisible on it
-       and takes over at the end of the desktop journey (THE JOURNEY), so the resting Projects view keeps the base alone. */
-    if (!narrow) { pcore = img(BASE + 'plinth-core.svg' + q, 'w05-plinth w05-pcore', M.plinth.box, cam); pcore.style.transformOrigin = plinth.style.transformOrigin; pcore.style.transform = plinth.style.transform; }
-    /* THE LANDING STAGE: VFINAL's own sculpture (recovered from the VFINAL Landing board by tools/w05_vfinal.py: its twelve
-       sheet tracks, glaze, turn and ring, untouched) stands on Plinth A in the camera, so it belongs to the city; its own
-       slabs become the Projects wheel (THE JOURNEY). Scale: the emblem's stack (a 180px sheet at the board's 0.4, ~102px across its diagonal) is
-       sized to 48% of the 05W sculpture's width (owner, 2026-12-01 urgent addendum: smaller, for more air between the
-       headline, the supporting type and the sculpture; was 62%). Presentation scale only - its geometry, forms, timing
-       and easing are VFINAL's own. Its lowest sheet rests on the plinth's top face. */
-    var vf0 = narrow ? NVS : 0.48, vb = el('div', 'w05-vf', cam), VS = vf0 * M.sculpture.box[2] / 102; /* phone and tablet 40% (addendum) */
-    vb.style.left = M.plinth.top[0] + 'px'; vb.style.top = (M.plinth.top[1] - 60 * VS - 6) + 'px'; vb.style.transform = 'scale(' + VS.toFixed(4) + ')';
-    vfEmb = { el: vb, s: VS, f: vf0 };
-    if (!document.getElementById('w05-vfcss')) { var lk = document.createElement('link'); lk.id = 'w05-vfcss'; lk.rel = 'stylesheet'; lk.href = BASE + 'vfinal.css' + q; document.head.appendChild(lk); }
-    fetch(BASE + 'vfinal.html' + q).then(function (r) { return r.text(); }).then(function (t) { vb.innerHTML = t; vfEdge(); vfHold(); }).catch(function () {});
-    wash = el('div', 'w05-wash', world); glow = el('div', 'w05-glow', world); up = el('div', 'w05-up', world);
+    /* THE AIRPORT (owner, 2026-12-11: "Replace abstract animation with an isometric airport"; Figma 787:2, section
+       1135:207617). The VFINAL sculpture, Plinth A with its surface grid, ring and marker posts, its ring-free twin and the
+       uplight under it are retired with their assets (vfinal.css / .html, plinth.svg, plinth-core.svg, sculpture.svg):
+       square A is now an airport district of the same city, drawn into world-dusk.svg by the city generator
+       (tools/w05/airport.py). Nothing in it moves (owner, 2026-12-11: "No airplane movements or moving airplanes"): a
+       taxiing aircraft was built and removed; the parked ones are part of the still city and the cars stay its only motion. */
+    wash = el('div', 'w05-wash', world);
     shade = el('div', 'w05-shade', world); floorG = el('div', 'w05-floor', world); haze = el('div', 'w05-haze', world);
     dGrade = el('div', 'w05-dgrade', world); grade = el('div', 'w05-grade', world);
     document.body.insertBefore(world, document.body.firstChild);
@@ -245,7 +233,7 @@
     /* one h1 per page: the board's own headline stays in place (hidden, it still sets the .lc geometry the board
        anchors to) but becomes a <p> with the same class and content, so the composed headline is the page's only h1 */
     if (src) { var p = document.createElement('p'); p.className = src.className; p.innerHTML = src.innerHTML; p.setAttribute('aria-hidden', 'true'); src.parentNode.replaceChild(p, src); }
-    var fimg = face ? '<img class="w05-face" src="' + face.getAttribute('src') + '" alt="" width="54" height="54" decoding="async">' : '';
+    var fimg = face ? '<span class="w05-glass"><img class="w05-face" src="' + face.getAttribute('src') + '" alt="" width="54" height="54" decoding="async"></span>' : ''; /* the span carries the size and, above the phone, the glass (w05.css THE PORTRAIT) */
     if (/^I.m Rocky, a product designer and creative technologist\.$/.test(said)) {
       /* the approved composition: one size for every word, three phrase-locked lines; colour, the italic and the
          portrait carry the hierarchy; each role word keeps its own gradient */
@@ -551,27 +539,10 @@
     document.title = m === 'projects' ? 'Projects · Sarthak Sahoo, Product Designer' : 'Sarthak Sahoo, Product Designer';
   }
   function rest() {
-    if (isD && mode === 'projects') { at(camLanding()); vfEdge(); jRest(); return; } /* Projects at rest: the journey held at its end */
-    if (!isD && mode === 'projects') { mMeasure(false); at(camPm()); vfEdge(); return; } /* phones and tablets: the Landing camera moved on y (MOBILE) */
-    at(camLanding()); vfEdge();
+    if (isD && mode === 'projects') { at(camLanding()); jRest(); return; } /* Projects at rest: the journey held at its end */
+    if (!isD && mode === 'projects') { mMeasure(false); at(camPm()); return; } /* phones and tablets: the Landing camera moved on y (MOBILE) */
+    at(camLanding());
   }
-  /* M-18 on the VFINAL sheets: the authored tracks draw each border as var(--bw) divided by the sheet's own scale, so
-     --bw sets one on-screen weight for every state; it is chosen so that weight is 0.9px (0.7px on phones) through the
-     board's 0.4, the stage scale and the camera */
-  var vfEmb = null;
-  /* one heavy animation at a time: while the Loading frame covers the page (a fresh visit), the emblem waits, paused; as
-     the Loading hands off (its frame removed by app.js) the cycle starts from its first state, so every visitor sees
-     VFINAL's sequence from the stack. The Loading itself is not touched. */
-  function vfHold() {
-    var ld = document.getElementById('vf-loading'); if (!ld || !vfEmb) return;
-    var anims = function () { return vfEmb.el.getAnimations ? vfEmb.el.getAnimations({ subtree: true }) : []; };
-    anims().forEach(function (a) { a.pause(); });
-    var mo = new MutationObserver(function () { if (document.getElementById('vf-loading')) return; mo.disconnect();
-      anims().forEach(function (a) { a.currentTime = 0; a.play(); }); });
-    mo.observe(document.body, { childList: true });
-  }
-  function vfEdge() { if (!vfEmb || !cur) return; var e = vfEmb.el.querySelector('.emb'); if (!e) return;
-    var k = cur.s / M.s0, w = phone ? 0.7 : 0.9; e.style.setProperty('--bw', (w / (0.4 * vfEmb.s * k)).toFixed(3) + 'px'); }
   /* the project navigation under the page title: "Filter" at 206 of the frame (Figma 03; board px = 2560 / 1440 per px,
      measured from the board's top; it was 88 below the column top) */
   function lcLift() {
@@ -619,17 +590,11 @@
        0-250     the Landing copy out          100-1000  camera x, light (city 0.42 -> 0.30), copy shade -> side shades
        150-1000  VFINAL's slabs -> the wheel   300-1000  the base 0.8 -> 1.0
        850-1100  the artifact in               900-1150  the header (one element, up into its Projects place) and the UI in
-     Phones and tablets (and reduced motion, the site's pause): the 200 ms crossfade, no camera, no wheel. */
+     Phones and tablets (and reduced motion, the site's pause): the 200 ms crossfade, no camera, no wheel.
+     Since THE AIRPORT (2026-12-11) there is no base, slab or wheel to animate: the camera, light, copy, artifact, header
+     and UI keep these times; the airport is part of the city and travels with it. */
   var DUR = 1150, J = null, arrived = 0, DUSK_P = 0.30;
-  function vfPause(on) { if (!vfEmb || document.getElementById('vf-loading')) return;
-    (vfEmb.el.getAnimations ? vfEmb.el.getAnimations({ subtree: true }) : []).forEach(function (a) { if (a.__w05) return; if (on) a.pause(); else a.play(); }); }
   function camP() { var c = camLanding(); if (narrow) return c; var X = camX(c); return { C: c.C, s: c.s, f: [c.f[0] - (X.bx - innerWidth / 2), c.f[1]] }; }
-  function turnDeg(turn) { var m = new DOMMatrix(getComputedStyle(turn).transform); return Math.round(Math.atan2(-m.m13, m.m11) * 1800 / Math.PI) / 10; }
-  /* the wheel's radius, world px: 353 (317 px at 1440), capped so its outermost slab stays 24 px clear of the index and
-     of the information column */
-  function wheelR(k) { var R = 353, lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns');
-    if (lc && pn && rect(pn).width) { var room = Math.min(rect(pn).left - innerWidth / 2, innerWidth / 2 - rect(lc).right) - 54; if (room > 40) R = Math.min(R, room / k); }
-    return R; }
   /* the featured artifact stands at the wheel's front (THE WHEEL; it stood on the base until 2026-12-08): the board's own
      .art (its live frames are never moved out of the board), placed by four CSS variables - box 360 x 420 px at 1440
      (x k / 0.8983), contain, bottom-centre on the wheel's front foot (wheelFit),
@@ -705,7 +670,7 @@
      pager (the step, then the radius, give way). Sheets shrink below q = 0.44 only if the highest one (one slot from
      the back; the back one is edge-on) would reach the header's ceiling. */
   function wheelFit(st, X, mw) {
-    var lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns'), pg = st.querySelector('.pg'), cx = X.bx, gy = X.by + (M.A[1] - M.plinth.top[1]) * X.k, q = 0.44;
+    var lc = root.querySelector('.lc .idx'), pn = root.querySelector('.pns'), pg = st.querySelector('.pg'), cx = X.bx, gy = X.by + (M.A[1] - M.stage.top[1]) * X.k, q = 0.44;
     var room = Math.min(pn && rect(pn).width ? rect(pn).left - cx : 1e4, lc && rect(lc).width ? cx - rect(lc).right : 1e4) - 24;
     var R = Math.max(0.55 * mw, Math.min(1.15 * mw, room - q * mw / 2)), P = 0.14 * R, fy = gy + (R + P) * SE, lim = pg && rect(pg).height ? rect(pg).top - 28 : 1e4;
     if (fy > lim) { fy = lim; P = Math.max(0, (fy - gy) / SE - R); if (!P) R = Math.max(0, (fy - gy) / SE); }
@@ -757,39 +722,17 @@
   function heroList() { return [heroParts.h, heroParts.sub, heroParts.id, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean); }
   function uiList() { return [].slice.call(root.querySelectorAll('.pns, .lc, .w05-ptitle, header.hd nav > a, header.hd .w05-book')).concat([].slice.call(document.querySelectorAll('.w05-intro'))); }
   function jBuild() {
-    var e = vfEmb && vfEmb.el, jg = e && e.querySelector('.jg'), turn = e && e.querySelector('.turn'), ldc = e && e.querySelector('.ldc'), orb = e && e.querySelector('.orb'), omy = e && e.querySelector('.omy');
-    var slabs = e ? [].slice.call(e.querySelectorAll('.turn > .slab')) : [], n = slabs.length;
     /* measured in the Landing layout, then the destination's (the header is one element in two places) */
     var mode0 = H5().getAttribute('data-w05'); H5().setAttribute('data-w05', 'landing');
     var hd = root.querySelector('header.hd'), wm = hd && hd.querySelector('a.idn'), gy = function () { if (!wm) return 0; var r = document.createRange(); r.selectNodeContents(wm); return r.getBoundingClientRect().top; };
-    var h0 = gy(), m0 = slabs.map(function (s) { var t = getComputedStyle(s).transform; return t === 'none' ? s.style.transform : t; }), th0 = turn ? turnDeg(turn) : 0;
+    var h0 = gy();
     H5().setAttribute('data-w05', 'travel'); placeArt();
     var hdy = hd ? (h0 - gy()) / (rect(root).width / root.offsetWidth || 1) : 0; H5().setAttribute('data-w05', mode0); /* the wordmark's own glyphs, Landing -> Projects, in board px: the header is one element, moved by translate */
-    var L = camX(camLanding()), P = camX(camP()), k = L.k, VS = vfEmb ? vfEmb.s : 1, R = wheelR(k) / (0.4 * VS), th1 = 45 + 90 * Math.round((th0 - 45) / 90), E = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.2,.7,.2,1)';
+    var L = camX(camLanding()), P = camX(camP()), E = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.2,.7,.2,1)';
     var list = [], o = function (el, kf, delay, dur, ease) { if (!el) return; var a = el.animate(kf, { delay: delay, duration: dur, endDelay: DUR - delay - dur, easing: ease || E, fill: 'both' }); a.__w05 = 1; a.pause(); list.push(a); return a; };
     o(cam, [{ transform: L.cam }, { transform: P.cam }], 100, 900); /* first: the timeline's clock */
-    o(glow, [{ transform: L.glow }, { transform: P.glow }], 100, 900); o(up, [{ transform: L.up }, { transform: P.up }], 100, 900);
     o(dusk, [{ opacity: DUSK }, { opacity: DUSK_P }], 100, 900); o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 900); o(dGrade, [{ opacity: 0 }, { opacity: 1 }], 100, 900);
     if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 400);
-    o(plinth, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700);
-    /* the ring, its markers and VFINAL's own rings resolve away as the wheel lands (700-1000): the base crossfades to its
-       ring-free twin, the sculpture's rings fade; the rest is the finished Projects view */
-    /* NO BASE ON PROJECTS (owner, 2026-12-08 wheel brief: "No plinth. No central pedestal."): the base fades out as the
-       wheel lands and its ring-free twin is no longer shown (it rose to 0.8); the Landing's base is unchanged */
-    if (pcore) { o(pcore, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 300, 700); o(plinth, [{ opacity: 0.8 }, { opacity: 0 }], 700, 300, 'linear'); }
-    if (jg) {
-      var os = (2 * R / 470).toFixed(3);
-      o(jg, [{ transform: 'scale(0.4) rotateX(-14deg)' }, { transform: 'scale(0.4) rotateX(-35.264deg)' }], 150, 850);
-      o(turn, [{ transform: 'rotateY(' + th0 + 'deg)' }, { transform: 'rotateY(' + th1 + 'deg)' }], 150, 850);
-      o(ldc, [{ perspective: '1400px' }, { perspective: '12000px' }], 150, 850);
-      o(orb, [{ transform: 'translateY(160px) rotateX(90deg)' }, { transform: 'translateY(150px) rotateX(90deg) scale(' + os + ')' }], 150, 850);
-      o(omy, [{ transform: 'translateY(160px) rotateY(315deg)' }, { transform: 'translateY(150px) rotateY(315deg) scale(' + os + ')' }], 150, 850);
-      o(orb, [{ opacity: +getComputedStyle(orb).opacity }, { opacity: 0 }], 700, 300, 'linear'); o(omy, [{ opacity: +getComputedStyle(omy).opacity }, { opacity: 0 }], 700, 300, 'linear'); /* from where VFINAL's own cycle has them */
-      slabs.forEach(function (s, i) { var a = (90 + i * 360 / n) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), rot = -(i * 360 / n);
-        o(s, [{ transform: m0[i], opacity: 1, offset: 0 },
-              { transform: 'translate3d(' + (R * 0.45 * ca).toFixed(1) + 'px,' + (-40 - i * 6) + 'px,' + (R * 0.45 * sa).toFixed(1) + 'px) rotateY(' + (rot * 0.5).toFixed(1) + 'deg) rotateX(90deg) scale(0.62)', opacity: 1, offset: 0.42 },
-              { transform: 'translate3d(' + (R * ca).toFixed(1) + 'px,150px,' + (R * sa).toFixed(1) + 'px) rotateY(' + rot.toFixed(1) + 'deg) rotateX(90deg) scale(0.45)', opacity: 0, offset: 1 }], 150, 850); }); /* they settled flat on the ring at 0.7 until the wheel of standing sheets (2026-12-08) took its place: now they fade as they reach it */
-    }
     heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 250, 'ease-in'); });
     if (hd && Math.abs(hdy) > 0.5) o(hd, [{ translate: '0 ' + hdy.toFixed(1) + 'px' }, { translate: '0 0' }], 900, 250, EO);
     o(root.querySelector('.stage'), [{ opacity: 0 }, { opacity: 1 }], 850, 250, EO);
@@ -822,7 +765,7 @@
   }
   function camPm() { var c = camLanding(); return { C: c.C, s: c.s, f: [c.f[0], c.f[1] + mDy] }; }
   function mBuild(force) {
-    var mode0 = H5().getAttribute('data-w05'), parts = [dusk, wash, haze, shade, floorG, dGrade, glow, up].filter(Boolean), lv, pv;
+    var mode0 = H5().getAttribute('data-w05'), parts = [dusk, wash, haze, shade, floorG, dGrade].filter(Boolean), lv, pv;
     var ops = function () { return parts.map(function (x) { return +getComputedStyle(x).opacity; }); };
     H5().setAttribute('data-w05', 'landing'); lv = ops(); var L = camX(camLanding());
     H5().setAttribute('data-w05', 'projects'); pv = ops();
@@ -832,33 +775,30 @@
     H5().setAttribute('data-w05', mode0);
     var E = 'cubic-bezier(.2,.7,.2,1)', list = [], o = function (el, kf, delay, dur, ease) { if (!el) return; var a = el.animate(kf, { delay: delay, duration: dur, endDelay: MDUR - delay - dur, easing: ease || E, fill: 'both' }); a.__w05 = 1; a.pause(); list.push(a); return a; };
     o(cam, [{ transform: L.cam }, { transform: P.cam }], 100, 500); /* first: the clock */
-    o(glow, [{ transform: L.glow }, { transform: P.glow }], 100, 500); o(up, [{ transform: L.up }, { transform: P.up }], 100, 500);
-    parts.forEach(function (x, i) { if (Math.abs(lv[i] - pv[i]) > 0.01 && x !== glow && x !== up) o(x, [{ opacity: lv[i] }, { opacity: pv[i] }], 100, 500); });
+    parts.forEach(function (x, i) { if (Math.abs(lv[i] - pv[i]) > 0.01) o(x, [{ opacity: lv[i] }, { opacity: pv[i] }], 100, 500); });
     if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 200, 'ease-in');
     heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 200, 'ease-in'); });
     o(root.querySelector('.mnav'), [{ opacity: 1 }, { opacity: 0 }], 0, 200, 'ease-in'); /* the Landing's Illustration / Music links go with the copy (2026-12-10): the scene above no longer pushes them off screen */
-    if (vfEmb) o(vfEmb.el, [{ opacity: 1 }, { opacity: 0 }], 200, 200, 'ease-in');
     /* the old rows and their title came in here; where the phone scene is mounted (app.js mscenes) they are its data only,
        never shown, and the scene crosses in over this same clock instead (owner, 2026-12-10) */
     if (!document.getElementById('mscn')) [gt].concat(inView).forEach(function (x) { o(x, [{ opacity: 0 }, { opacity: 1 }], 400, 250); });
-    o(plinth, [{ opacity: +getComputedStyle(plinth).opacity || 0.8 }, { opacity: 0 }], 450, 250, 'linear');
     return list;
   }
   function travel(on) { if (on) { H5().setAttribute('data-w05', 'travel'); window.scrollTo(0, 0); } lock(on); }
   function jDone() {
     if (!J) return; var end = J.end, pop = J.pop, user = J.user; J.running = false; travelling = null;
     document.removeEventListener('keydown', onKey, true); lock(false); setMode(end ? 'projects' : 'landing'); arrived = performance.now();
-    if (!end || J.m) { J.anims.forEach(function (a) { a.cancel(); }); J = null; rest(); vfPause(false); trafficRun(); } else placeArt();
+    if (!end || J.m) { J.anims.forEach(function (a) { a.cancel(); }); J = null; rest(); trafficRun(); } else placeArt();
     if (user) focusHeading();
   }
   /* settle Projects at rest (direct visit, resize): the journey's animations, built and held at their end */
-  function jRest() { if (J && J.running) return; if (J) J.anims.forEach(function (a) { a.cancel(); }); vfPause(true); J = { anims: jBuild(), end: 1, running: false }; J.anims.forEach(function (a) { a.currentTime = DUR; }); J.anims[0].onfinish = jDone; placeArt(); }
+  function jRest() { if (J && J.running) return; if (J) J.anims.forEach(function (a) { a.cancel(); }); J = { anims: jBuild(), end: 1, running: false }; J.anims.forEach(function (a) { a.currentTime = DUR; }); J.anims[0].onfinish = jDone; placeArt(); }
   function jGo(end, pop) {
     var to = end ? 'projects' : 'landing';
     var mob = !isD && !still() && ((J && J.m) || (end ? mode === 'landing' : mode === 'projects' && window.scrollY < 40));
     if (mob) { /* phones and tablets: MOBILE, the y move */
       if (J && J.running && J.end === end) return;
-      if (!J) { if (to === mode) return; vfPause(true); J = { anims: mBuild(!!end), end: end, running: false, m: 1 }; J.anims[0].onfinish = jDone; if (!end) J.anims.forEach(function (a) { a.currentTime = MDUR; }); }
+      if (!J) { if (to === mode) return; J = { anims: mBuild(!!end), end: end, running: false, m: 1 }; J.anims[0].onfinish = jDone; if (!end) J.anims.forEach(function (a) { a.currentTime = MDUR; }); }
       if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
       J.end = end; J.pop = !!pop; J.user = true; J.running = true; travelling = J;
       travel(true);
@@ -872,7 +812,7 @@
       lock(true); crossfade(to, function () { lock(false); arrived = performance.now(); focusHeading(); }); return;
     }
     if (J && J.running && J.end === end) return;
-    if (!J) { if (to === mode) return; vfPause(true); J = { anims: jBuild(), end: end, running: false }; J.anims[0].onfinish = jDone; }
+    if (!J) { if (to === mode) return; J = { anims: jBuild(), end: end, running: false }; J.anims[0].onfinish = jDone; }
     else if (!J.running && to === mode) return;
     /* the route moves at the start (Back mid-move then reverses this same journey) */
     if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
@@ -960,7 +900,7 @@
   W05.range = function () { return (window.innerWidth < 1170 || window.innerHeight < 731) ? 'm' : 'd'; };
   W05.progress = function () { return J ? +(J.anims[0].currentTime / DUR).toFixed(3) : (mode === 'projects' ? 1 : 0); }; /* read-only, for tests and tooling */
   /* tooling: hold the journey at progress p (0-1) for frame-by-frame inspection; any input or intent resumes it */
-  W05.poseAt = function (p) { if (!W05.on || still() || !isD) return false; if (!J) { vfPause(true); J = { anims: jBuild(), end: 1, running: false }; J.anims[0].onfinish = jDone; }
+  W05.poseAt = function (p) { if (!W05.on || still() || !isD) return false; if (!J) { J = { anims: jBuild(), end: 1, running: false }; J.anims[0].onfinish = jDone; }
     H5().setAttribute('data-w05', 'travel'); placeArt(); J.anims.forEach(function (a) { a.pause(); a.currentTime = p * DUR; }); return true; };
   W05.isProjects = function () { return /\/projects\/?$/.test(location.pathname); };
   W05.mount = function (c, opt) {

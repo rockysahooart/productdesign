@@ -6,6 +6,7 @@
 import sys,math,json,heapq
 sys.path.insert(0,'.')
 import r4lib as R
+import airport as AP
 from r4lib import pts,box,building,vehicle,streetlight,trafficlight,utilpole,shelter,tree,H,lerp
 CELL=54.0;KX=.70711;KY=.40825;KZ=.8165
 MOODS={
@@ -62,7 +63,11 @@ def render(key,cfg):
   # travelling between two squares sees both, with every lot seeded by its absolute position: one persistent city
   SQ=cfg.get('squares') or ([(Xc,Yc,DISK)] if DISK else [])
   if SQ:DISK=max(q[2] for q in SQ)
+  # THE AIRPORT (owner, 2026-12-11; tools/w05/airport.py): replaces square A, its plinth and the sculpture; its 3 x 5 lots
+  # leave the lattice, its inside is airport (the bounding streets stay city)
+  AIR=cfg.get('airport')
   def inplaza(X,Y,m=0):
+    if AIR and AP.inside(X,Y):return True
     if SQ:return any(math.hypot(X-a,Y-b)<r+m for a,b,r in SQ)
     return -m<X<PLAZA+m and -m<Y<PLAZA+m
   def rdist(x,y,w,d,a,b):dx=max(x-a,0,a-(x+w));dy=max(y-b,0,b-(y+d));return math.hypot(dx,dy)
@@ -72,6 +77,7 @@ def render(key,cfg):
   for ai in range(k0,k1+1):
     for aj in range(j0,j1+1):
       li,lj=ai*5,aj*5
+      if AIR and AP.lot_in(li,lj):continue
       if (not DISK and inplaza(li+2,lj+2)) or (DISK and any(all(math.hypot(px-a,py-b)<r for px,py in ((li,lj),(li+4,lj),(li,lj+4),(li+4,lj+4))) for a,b,r in SQ)):continue
       # keep lots whose footprint touches the frame
       q=[P(li,lj),P(li+4,lj),P(li+4,lj+4),P(li,lj+4)]
@@ -95,9 +101,11 @@ def render(key,cfg):
         if DISK:
           if rd(b['x'],b['y'],b['w'],b['d'])<0.35:continue
           if front(b['x'],b['y'],b['w'],b['d']) and rd(b['x'],b['y'],b['w'],b['d'])<4:b['h']=min(b['h'],0.7)  # keep the foreground low in front of the plinth
+        if AIR and lj==AP.RECT[3]+0.5 and AP.RECT[0]-4.5<=li<=AP.RECT[2]+0.5:b['h']=min(b['h'],0.7)  # the row in front of the airfield stays low: the runway and the taxiing aircraft read over it
         blocks.append(b)
         for s_ in (q[5] if len(q)>5 else []):
           if DISK and (rd(li+s_[0],lj+s_[1],s_[2],s_[3])<0.35 or (front(li+s_[0]-1,lj+s_[1]-1,s_[2],s_[3]) and rd(li+s_[0],lj+s_[1],s_[2],s_[3])<4)):continue
+          if AIR and lj==AP.RECT[3]+0.5 and AP.RECT[0]-4.5<=li<=AP.RECT[2]+0.5:continue
           blocks.append(dict(x=li+s_[0],y=lj+s_[1],w=s_[2],d=s_[3],h=s_[4]*k,z0=b['h'],on=len(blocks)-1))
       if DISK and any(inplaza(px,py,0.5) for px,py in ((li,lj),(li+4,lj),(li,lj+4),(li+4,lj+4),(li+2,lj),(li,lj+2),(li+4,lj+2),(li+2,lj+4))):
         # a lot the round square cuts into: fill what remains with low-rise blocks, kept clear of the square's edge
@@ -111,7 +119,7 @@ def render(key,cfg):
   ground=[];defs=[];items=[];signs=[];cnt={}
   def add(kind,X,Y,svg,fp=(0.05,0.05),pr=None):
     if SPARSE and kind!='Buildings':return  # Projects district: architecture only, barely perceptible
-    if DISK and not pr and kind!='Buildings' and inplaza(X,Y,0.4):return
+    if DISK and not pr and kind!='Buildings' and not kind.startswith('Airport') and inplaza(X,Y,0.4):return
     it=dict(kind=kind,x=X-fp[0]/2,y=Y-fp[1]/2,w=fp[0],d=fp[1],svg=svg)
     if pr:it.update(x=pr['x'],y=pr['y'],w=pr['w'],d=pr['d'],pr=pr)
     items.append(it);cnt[kind]=cnt.get(kind,0)+1
@@ -138,7 +146,7 @@ def render(key,cfg):
       a=P(u,Yc-hh);b=P(u,Yc+hh);c=P(Xc-hh,Yc+dx);d=P(Xc+hh,Yc+dx)
       gl+='<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/><line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>'%(a+b+c+d)
     ground.append(('Civic square (round, on the city grid)','<g stroke="#2c2c30" stroke-width=".7">%s</g>'%gl))
-  if SQ:Xc,Yc=SQ[0][0],SQ[0][1]
+  if SQ:Xc,Yc=cfg.get('focus') or (SQ[0][0],SQ[0][1])
   if not SQ:
     q=[P(-0.0,0),P(PLAZA,0),P(PLAZA,PLAZA),P(0,PLAZA)]
     ground.append(('Civic square','<polygon points="%s" fill="%s" stroke="#3e3e43" stroke-width="1.2"/>'%(pts(q),R.col('#19191c',1,1))))
@@ -214,6 +222,7 @@ def render(key,cfg):
       elif b['h']<0.5:t='comm'
       else:t=['res','res','comm','office','civic'][int(H(b['x'],b['y'])*5)]
     b['t']=t;add('Buildings',0,0,building(sc,b,t,signs),pr=b)
+  if AIR:AP.build(sc,gF,add,ground,defs,signs)
   # ---------------- traffic on every street, parked cars along kerbs
   KINDS=[('car',74),('taxi',7),('van',10),('truck',6),('bus',3)]
   CC=['#4a3a3a','#3a4a4c','#4c4a42','#3c4252','#55565a','#2f3e3a','#5a5650','#383840','#4a4038']
