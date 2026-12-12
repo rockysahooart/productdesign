@@ -35,6 +35,11 @@
   --g: 24px; --top: 20px;
   --t-title: 48px/56px; --t-lede: 18px/27px; --t-lab: 12px/18px; --t-val: 16px/22px; --t-toc: 15px/22px;
   --t-hd: 28px/34px; --t-sub: 22px/28px; --t-cap: 11px/16px; --t-end: 28px/34px; --t-link: 20px/26px;
+  /* the editorial rhythm (2026-12-11): spacing alone separates the story, in the viewport's own height (dvh), so each
+     idea reads as roughly one screen. --gap-out between sections, --gap-in between ideas inside one, --band the cobalt
+     moments' inner padding. Figma: 452:2736 (240 / 160 / 144 at 1440 x 900). */
+  --gap-out: clamp(96px, 14dvh, 128px); --gap-in: clamp(64px, 9dvh, 88px); --band: 64px;
+  --cobalt-deep: #1B3B7A;
 }
 * { box-sizing: border-box; }
 html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
@@ -63,12 +68,13 @@ h1 { font: var(--t-title) var(--display); letter-spacing: 0; margin-top: 12px; }
 .toc li { padding: 3px 0; }
 .toc span { display: inline-block; min-width: 2.2em; font-variant-numeric: tabular-nums; }
 
-/* sections */
-.sec { border-top: 1px solid var(--rule); margin-top: 80px; padding-top: 20px; }
-.sec:first-of-type { margin-top: 64px; }
+/* sections: no rule between them any more (2026-12-11, "spacing alone separates the sections"); each is set off by
+   --gap-out, and a second idea inside one (.sub) by --gap-in. The rule was 1px var(--rule) at the top of each. */
+.sec { margin-top: var(--gap-out); }
+.sec:first-of-type { margin-top: var(--gap-out); }
 .lab { font: var(--t-lab) var(--mono); color: var(--muted); }
 .hd { font: var(--t-hd) var(--display); margin-top: 14px; max-width: 1040px; }
-.sub { font: var(--t-sub) var(--display); margin-top: 48px; max-width: 1040px; }
+.sub { font: var(--t-sub) var(--display); margin-top: var(--gap-in); max-width: 1040px; }
 .fig { margin-top: 24px; }
 figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12px; max-width: 1200px; }
 .strip img { display: block; height: auto; }
@@ -82,9 +88,28 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
   .strip { display: flex; }
   .ov .swipe { display: block; }
 }
-.end { border-top: 1px solid var(--ink); margin-top: 96px; padding: 40px 0 96px; }
+/* Three cobalt moments (2026-12-11), chosen from the story: the problem (04, people pay for a missed policy), the
+   finding that set the direction (08), and the closing reflection. Full width in TexCivic's own cobalt (Figma ec/cobalt
+   #254FA0; white on it is 7.8:1), only ever behind words: the visual that follows each sits on the paper. The band
+   bleeds out of the column by the gutter, so the words keep the column's edge. */
+.band { margin: 0 calc(-1 * var(--g)); padding: var(--band) var(--g); background: var(--cobalt); color: #fff; }
+.band .hd { margin-top: 0; }
+.band + .fig { margin-top: calc(var(--band) * 0.6); }
+.end { margin: var(--gap-out) calc(-1 * var(--g)) 0; padding: var(--band) var(--g) calc(var(--band) * 1.25); background: var(--cobalt); color: #fff; }
 .end p { font: var(--t-end) var(--display); max-width: 1040px; }
-.end a { display: inline-block; margin-top: 24px; font: var(--t-link) var(--sans); color: var(--cobalt); }
+.end a { display: inline-block; margin-top: 24px; font: var(--t-link) var(--sans); }
+/* The texascivic.org link: a quiet text link with a small diagonal arrow, never a button. On the paper it is cobalt
+   with a faint underline that fills in on hover; on cobalt it is white and always underlined, since colour alone can't
+   tell it from the words around it. The arrow is drawn (the self-hosted Inter subset has no U+2197) and sits on the
+   x-height. It replaced a bare cobalt "texascivic.org" at both places. */
+.go { color: var(--cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgba(37, 79, 160, .35); transition: color .15s ease, text-decoration-color .15s ease; }
+.go:hover { color: var(--cobalt-deep); text-decoration-color: currentColor; }
+.go svg { display: inline-block; width: .62em; height: .62em; margin-left: .22em; vertical-align: .02em; transition: transform .15s ease; }
+.go:hover svg { transform: translate(.08em, -.08em); }
+.end .go { color: #fff; text-decoration-color: rgba(255, 255, 255, .7); }
+.end .go:hover { color: #fff; text-decoration-color: #fff; text-decoration-thickness: 2px; }
+.end .go:focus-visible { outline-color: #fff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .go, .go svg { transition: none; } .go:hover svg { transform: none; } }
 
 /* 768 to 1023: the desktop column, smaller */
 @media (min-width: 768px) {
@@ -94,7 +119,7 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
   .meta { grid-template-columns: repeat(3, minmax(0, 360px)); grid-auto-flow: column; grid-template-rows: auto auto; gap: 8px 40px; }
   .toc { columns: 2; column-gap: 40px; max-width: 1160px; }
   .toc li { break-inside: avoid; }
-  .sec { margin-top: 120px; padding-top: 28px; }
+  :root { --gap-out: clamp(128px, 17dvh, 176px); --gap-in: clamp(88px, 11dvh, 120px); --band: 104px; }
   .hd { margin-top: 20px; } .fig { margin-top: 40px; } figcaption { margin-top: 20px; }
 }
 /* 1024 and up: frame 414:2333 (1440), a 1200 px column with a 120 px margin at 1440 */
@@ -108,11 +133,10 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
   .meta dt { font: 14px/20px var(--mono); }
   .toc-l { margin-top: 64px; font: 14px/20px var(--mono); } .toc { margin-top: 16px; columns: 2; column-gap: 40px; }
   .toc li { padding: 3px 0; }
-  .sec { margin-top: 140px; padding-top: 32px; }
-  .sec:first-of-type { margin-top: 206px; }
-  .hd { margin-top: 24px; } .sub { margin-top: 96px; } .fig { margin-top: 48px; } figcaption { margin-top: 24px; }
+  :root { --gap-out: clamp(160px, 26dvh, 280px); --gap-in: clamp(112px, 17dvh, 184px); --band: 144px; }
+  .hd { margin-top: 24px; } .fig { margin-top: 48px; } figcaption { margin-top: 24px; }
   .strip img { width: calc(var(--w) / 1200 * 100%); max-width: 100%; }
-  .end { margin-top: 224px; padding: 64px 0 168px; } .end a { margin-top: 40px; }
+  .end a { margin-top: 40px; }
 }
 /* 2200 and up: frame 416:2333 (2560), labels in their own column, the work in a 1440 px column at 2560 */
 @media (min-width: 2200px) {
@@ -127,10 +151,12 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
   .meta { grid-template-columns: repeat(3, 440px); gap: 8px 40px; margin-top: 56px; } .meta dt { font: 16px/22px var(--mono); }
   .toc-l { font: 16px/22px var(--mono); }
   .lab { grid-column: 1; padding-top: 16px; } .col { grid-column: 2; }
-  .sec { margin-top: 160px; padding-top: 40px; } .sec:first-of-type { margin-top: 230px; }
-  .hd { margin-top: 0; max-width: 1300px; } .sub { margin-top: 120px; max-width: 1300px; } .fig { margin-top: 56px; } figcaption { margin-top: 28px; max-width: none; }
+  :root { --gap-out: clamp(200px, 22dvh, 320px); --gap-in: clamp(140px, 15dvh, 200px); --band: 176px; }
+  .hd { margin-top: 0; max-width: 1300px; } .sub { max-width: 1300px; } .fig { margin-top: 56px; } figcaption { margin-top: 28px; max-width: none; }
   .strip img { width: calc(var(--w) / 1200 * 100%); }
-  .end { display: grid; grid-template-columns: 30.77% 1fr; margin-top: 260px; padding: 80px 0 200px; }
+  .end { display: grid; grid-template-columns: 30.77% 1fr; }
+  /* the column is 69.23% of the section, so the label column is 44.45% of it: a band reaches back over both */
+  .band { margin-left: calc(-1 * var(--g) - 44.45%); padding-left: calc(var(--g) + 44.45%); }
   .end > * { grid-column: 2; } .end p { max-width: 1300px; }
 }
 
@@ -194,7 +220,7 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 <dl class="meta">
 <dt>Role</dt><dd>Research, design and product lead</dd>
 <dt>Timeline</dt><dd>Nov 26 – Dec 9, 2026</dd>
-<dt>Live</dt><dd><a href="https://texascivic.org/" rel="noopener">texascivic.org</a></dd>
+<dt>Live</dt><dd><a class="go" href="https://texascivic.org/" rel="noopener">texascivic.org<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></dd>
 </dl>
 <p class="toc-l" id="toc-l">Contents</p>
 <ul class="toc" aria-labelledby="toc-l">
@@ -245,7 +271,7 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 <section class="sec" id="s04" aria-labelledby="h04">
 <p class="lab">04 · Documented consequences</p>
 <div class="col">
-<h2 id="h04" class="hd">I found that when Texans miss a policy that applies to them, they pay for it.</h2>
+<div class="band"><h2 id="h04" class="hd">I found that when Texans miss a policy that applies to them, they pay for it.</h2></div>
 <figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2482.webp" width="1200" height="250" alt="Misinformation; Administrative burden; Legislative unawareness; Unclaimed benefits; $173M; 2.1M; 12.4%; 113,000; in added Texas hospital costs from COVID-19 vaccine misinformation, 2021; Texans denied Medicaid at renewal; 65% of denials were procedural; of mail ballots rejected after a new ID rule, March 2022 primary; Harris County homeowners who may qualify for a homestead exemption and haven’t claimed it" loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>HHSC unwinding data through Apr 10, 2024 · Texas Tribune, Apr 6, 2022 and Oct 20, 2026 · Health Affairs Scholar, Feb 16, 2026 (modelled).</figcaption></figure>
 </div></section>
 <section class="sec" id="s05" aria-labelledby="h05">
@@ -273,7 +299,7 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 <section class="sec" id="s08" aria-labelledby="h08">
 <p class="lab">08 · Synthesis and opportunity</p>
 <div class="col">
-<h2 id="h08" class="hd">Two findings set my direction: people want relevance, and search fails when they don’t know what to ask.</h2>
+<div class="band"><h2 id="h08" class="hd">Two findings set my direction: people want relevance, and search fails when they don’t know what to ask.</h2></div>
 <figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2757.webp" width="1200" height="517" alt="Stage 03 · Texas Legislature Online; 1 in 10; found a bill unaided on the official site. Search works when people know what to ask, so I put choices about life and work first and moved search one step back." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Stage 03 competitive usability report · Stage 01 Q12 · Research-to-design traceability, Figma frame 161:2723</figcaption></figure>
 <h3 class="sub">I designed TexCivic to act on the barriers, before their consequences compound.</h3>
 <figure class="fig" style="--w:1200"><div class="strip"><img src="img/cs-2764.webp" width="1200" height="399" alt="What TexCivic does; Information barriers; Consequences; TexCivic acts before these compound. It can’t guarantee preventing them.; Plain-language explanations; Legislative incomprehension; Information inaccessibility; Contextual impact lines; Poor discoverability; Participation guidance; Immediate: misunderstood rights, wrong eligibility assumptions, missed deadlines, unclaimed benefits, administrative errors, uninformed decisions.; Political misinformation; Outside TexCivic’s reach; Personalized discovery; Institutional miscommunication; Downstream: financial hardship, missed opportunities, health care barriers, reduced participation, distrust, division, threats, safety risks." loading="lazy" decoding="async"></div><p class="swipe" aria-hidden="true">Swipe to see all of it →</p><figcaption>Capabilities as shipped on texascivic.org, Dec 8, 2026. Barriers and consequences from my research synthesis.</figcaption></figure>
@@ -386,7 +412,7 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 <dialog class="faq-dlg" aria-labelledby="faq-dlg-c"><div class="faq-dlg-bar"><p id="faq-dlg-c"></p><button type="button" class="faq-x">Close</button></div><div class="faq-dlg-b"></div></dialog>
 <footer class="end">
 <p>Public policy shapes people’s lives whether they understand it or not. I designed TexCivic to make that relationship visible, understandable and independently verifiable.</p>
-<a href="https://texascivic.org/" rel="noopener">texascivic.org</a>
+<a class="go" href="https://texascivic.org/" rel="noopener">texascivic.org<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
 </footer>
 </main>
 </div>
