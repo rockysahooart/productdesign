@@ -132,6 +132,11 @@ def main():
             continue
         if k == 'Buildings':
             p = it['pr']; q = boxhull(p['x'], p['y'], p['w'], p['d'], p.get('z0', 0.0), p['h'] + 0.25)
+        elif k.startswith('Airport') and it.get('pr') and it['pr']['h'] >= 0.3:
+            # THE AIRPORT's volumes (owner, 2026-12-11: "cars are going through the tower"): the tower, terminal,
+            # hangars, garage and the rest are their own kind, so they occluded nothing until listed here; flat or
+            # low pieces (markings, lights, vehicles under 0.3 cell) stay out, as the city's ground does
+            p = it['pr']; q = boxhull(p['x'], p['y'], p['w'], p['d'], p.get('z0', 0.0), p['h'] + 0.1)
         elif k == 'Parked cars':
             q = boxhull(it['x'], it['y'], it['w'], it['d'], 0, 0.55)
         elif k == 'Transit stops':
