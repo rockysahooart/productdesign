@@ -31,12 +31,12 @@
   "Y0": -950
  },
  "world_dusk": {
-  "bytes": 4015828,
+  "bytes": 4013582,
   "counts": {
    "Buildings": 612,
    "Airport": 20,
-   "Airport lights": 4,
-   "Airport vehicles": 8,
+   "Airport lights": 3,
+   "Airport vehicles": 7,
    "Traffic": 521,
    "Parked cars": 354,
    "Street lights": 163,
@@ -57,12 +57,12 @@
   "k": 1.3837
  },
  "world_night": {
-  "bytes": 4126348,
+  "bytes": 4124102,
   "counts": {
    "Buildings": 612,
    "Airport": 20,
-   "Airport lights": 4,
-   "Airport vehicles": 8,
+   "Airport lights": 3,
+   "Airport vehicles": 7,
    "Traffic": 521,
    "Parked cars": 384,
    "Street lights": 164,

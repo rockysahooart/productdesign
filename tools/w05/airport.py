@@ -260,14 +260,16 @@ def build(sc, gF, add, ground, defs, signs):
         hall += '<polygon points="%s" fill="%s" stroke="#000" stroke-opacity=".3" stroke-width=".5"/>' % (
             pts([P(hx0 + ia, hy0 + ia, hh + zb), P(hx1 - ia, hy0 + ia, hh + zb), P(hx1 - ia, hy1 - ia, hh + zb), P(hx0 + ia, hy1 - ia, hh + zb)]), col('#3f3a34', 1.1 + 0.08 * k, F))
     item('Airport', hx0, hy0, hx1 - hx0, hy1 - hy0, hh + 0.15, hall)
-    # jet bridges to the three parked aircraft (and the open stand)
+    # jet bridges to the three parked aircraft, each reaching its nose (to 4.5; the nose is at 4.54); the open stand
+    # keeps its rotunda only (owner, 2026-12-12: "objects clashing"; its bridge ran out to no aircraft)
     for cx in GATES + (STAND4,):
         Fb = max(0.3, F0(cx, 3.6))
         s = box(cx - 0.42, 2.95, 0.5, 0.45, 0.32, 0.0, col('#3b3935', 1.1, Fb), col('#34322e', 1.0, Fb), col('#262421', 1.0, Fb))   # rotunda
-        s += box(cx - 0.1, 3.4, 0.2, 0.95, 0.18, 0.26, col('#4a4640', 1.1, Fb), col('#3d3a35', 1.0, Fb), col('#2b2926', 1.0, Fb))
-        a, b = P(cx, 4.1, 0), P(cx, 4.1, 0.26)
-        s += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.6"/>' % (a + b + (col('#2a2826', 1, Fb),))
-        item('Airport', cx - 0.42, 2.95, 0.84, 1.4, 0.5, s)
+        if cx != STAND4:
+            s += box(cx - 0.1, 3.4, 0.2, 1.1, 0.18, 0.26, col('#4a4640', 1.1, Fb), col('#3d3a35', 1.0, Fb), col('#2b2926', 1.0, Fb))
+            a, b = P(cx, 4.25, 0), P(cx, 4.25, 0.26)
+            s += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.6"/>' % (a + b + (col('#2a2826', 1, Fb),))
+        item('Airport', cx - 0.42, 2.95, 0.84, 1.55, 0.5, s)
     # the control tower at the terminal's west end: shaft, lit cab, roof, mast. Its cab is the airport's one brighter
     # light (owner, 2026-12-11: "the airport tower should be made brighter, but not too bright"): glazing .55/.40 ->
     # .80/.62 and held near full regardless of the falloff, the shaft a step lighter, the beacon .70 -> .85; no halo
@@ -304,9 +306,12 @@ def build(sc, gF, add, ground, defs, signs):
         item('Airport', xa, 5.0, xb - xa, 3.3, 1.3, hangar(sc, xa, 5.0, xb - xa, 3.3, 0.85, 0.45, F0))
     b = dict(x=13.4, y=13.15, w=1.7, d=0.85, h=0.46, z0=0.0)
     item('Airport', b['x'], b['y'], b['w'], b['d'], b['h'], building(sc, b, 'garage', []))
-    # floodlight masts along the apron's edge
-    for X in (1.2, 4.4, 7.4, 10.4):
-        Xm, Ym = X + 0.6, TAXI_Y - 0.62
+    # floodlight masts along the apron's edge, each in a screen column clear of the aircraft (owner, 2026-12-12:
+    # "objects clashing"): at x 5.0 / 8.0 / 11.0 a mast's head stood in the column of the aircraft's tail behind it
+    # (tails span x - y in [gate - 8.3, gate - 6.7]); now x 3.2 / 6.3 / 9.3, between those columns, and no fourth mast
+    # by the open stand under View Projects
+    for Xm in (3.2, 6.3, 9.3):
+        Ym = TAXI_Y - 0.62
         Fm = max(0.4, F0(Xm, Ym))
         a, b2 = P(Xm, Ym, 0), P(Xm, Ym, 2.1)
         s = '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#3b3b3f" stroke-width="2"/>' % (a + b2)
@@ -317,9 +322,10 @@ def build(sc, gF, add, ground, defs, signs):
     for cx in GATES:
         Fp = max(0.35, F0(cx, 6.2))
         item('Airport', cx - 1.32, 4.55, 2.64, 3.2, 1.0, plane(cx, 6.1, 3, Fp))
-    # ground vehicles: tugs and a baggage train, a fuel truck, a catering van
+    # ground vehicles: tugs and a baggage train, a catering truck beside the nose of the third aircraft (was under its
+    # wing, at 9.95, 6.9), a service car; the van on the open stand is gone (it stood under View Projects)
     for (X, Y, ax, dirn, kind, c) in ((3.95, 7.6, 1, 1, 'car', '#6a5a3a'), (6.95, 4.9, 1, -1, 'van', '#55565a'),
-                                      (9.95, 6.9, 1, 1, 'truck', '#6a5838'), (STAND4 + 0.3, 6.2, 1, -1, 'van', '#4c4a42'),
+                                      (9.46, 5.1, 1, 1, 'truck', '#6a5838'),
                                       (15.6, 9.1, 0, 1, 'car', '#8a7740')):
         add('Airport vehicles', X, Y, vehicle(sc, X, Y, ax, dirn, kind, c), (0.9, 0.42) if ax == 0 else (0.42, 0.9))
     for k in range(3):   # a baggage train behind its tug
