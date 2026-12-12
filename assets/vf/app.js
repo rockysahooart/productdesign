@@ -571,7 +571,7 @@
      before the decision that answers it, a deliverable before the result that measured it. */
   var DECKS = {};
   function deck(host) {
-    var key = R.k === 'case' ? String(route().s).toLowerCase() : '', spec = DECKS[key];
+    var key = R.k === 'case' ? String(route().s).toLowerCase() : '', spec = DECKS[key], MK = spec && spec.mode ? 'vf-dk-mode:' + key : 'vf-dk-mode';
     var main = spec && host.querySelector('main.case, main.cl'); if (!main || main.querySelector('.vf-dk')) return;
     var wrap = main.querySelector('.cs-wrap'), faq = main.querySelector('section.vf-faq'); if (!wrap || !faq) return;
     var S = spec.states, n = S.length, rmq = null; try { rmq = matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) {}
@@ -816,7 +816,7 @@
     function skip(e) { e.preventDefault(); scrollTo({ top: faq.getBoundingClientRect().top + pageYOffset - 24, behavior: 'auto' }); var hq = faq.querySelector('h2'); if (hq) { hq.setAttribute('tabindex', '-1'); try { hq.focus({ preventScroll: true }); } catch (x) {} } }
     bSkip.addEventListener('click', skip); fb2.addEventListener('click', skip);
     function mode(m) {
-      try { sessionStorage.setItem('vf-dk-mode', m); } catch (e) {}
+      try { sessionStorage.setItem(MK, m); } catch (e) {}
       dk.classList.toggle('vf-dk--flat', m === 'flat'); main.classList.toggle('vf-dk-on', m !== 'full'); main.classList.toggle('vf-dk-off', m === 'full');
       home(m === 'full');
       layout(); dispatchEvent(new Event('resize'));
@@ -831,7 +831,9 @@
     function rs() { if (innerWidth === lw && Math.abs(innerHeight - lh) < 120) return; lw = innerWidth; lh = innerHeight; clearTimeout(rq); rq = setTimeout(layout, 120); }
     /* the live demos are moved, not copied, so they keep working; the full write-up gets them back in place */
     function home(back) { moved.forEach(function (x) { if (back) { if (x[1].parentNode) x[1].parentNode.insertBefore(x[0], x[1]); x[0].style.removeProperty('margin'); } else { x[2].insertBefore(x[0], x[2].firstChild); x[0].style.setProperty('margin', '0', 'important'); } }); }
-    var m0 = 'deck'; try { m0 = sessionStorage.getItem('vf-dk-mode') || 'deck'; } catch (e) {}
+    /* a study can open as a page (spec.mode): SBL reads better that way (owner, 2026-12-12). Its choice is kept under
+       its own key, so switching it never changes how the other four open, and its Stage button still works */
+    var m0 = spec.mode || 'deck'; try { m0 = sessionStorage.getItem(MK) || m0; } catch (e) {}
     dk.classList.toggle('vf-dk--flat', m0 === 'flat'); main.classList.add(m0 === 'full' ? 'vf-dk-off' : 'vf-dk-on'); home(m0 === 'full');
     layout();
     [].forEach.call(dk.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { layout(); }, { once: true }); });
@@ -844,7 +846,7 @@
      So the story turns on restraint: keep every screen bankers know, then add the two things they lacked (one place
      listing every open item, and a reason beside every blocked control), and close the loop when underwriting answers.
      No research study or alternative directions are documented, and the slides say so rather than imply them. */
-  DECKS.sbl = { states: [
+  DECKS.sbl = { mode: 'flat', states: [
     { sec: 'Overview', h: 'I redesigned the tool bankers use to set up loans backed by a client’s investments', s: 'At PNC, relationship bankers use this console to set up loans over $100k backed by a client’s investments. Underwriting, the team that approves the loan, depends on what they send.',
       c: '<dl><dt>Role</dt><dd>Sole UX designer, about three months</dd><dt>With</dt><dd>Engineering and business stakeholders</dd><dt>For</dt><dd>Relationship bankers, and downstream, underwriting reviewers and borrowers</dd><dt>See it</dt><dd><a href="assets/vf/sbl/" target="_blank" rel="noopener">Demo experience</a> (my reconstruction, fictional data)</dd></dl>',
       v: { img: 'assets/vf/cs/sbl/sbl-05-after-console.webp', w: 1440, h: 900, alt: 'After: console tabs, Pending Evaluations, Evaluations, Submitted Applications' } },
