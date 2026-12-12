@@ -228,9 +228,14 @@ def build(sc, gF, add, ground, defs, signs):
     # ---- volumes (each an item in the city's painter's order)
     ident = [0]
 
-    def item(kind, x, y, w, d, h, svg, z0=0.0):
+    def item(kind, x, y, w, d, h, svg, z0=0.0, occ=None):
+        # occ: the volume's real boxes (x, y, w, d, z0, h) where its bounding box is not its shape; w05_traffic.py
+        # masks the cars with them (the tower: a box the cab's width down to the ground cut cars beside the shaft)
         ident[0] += 1
-        add(kind, 0, 0, svg, pr=dict(x=x, y=y, w=w, d=d, h=h, z0=z0, i=-ident[0], air=1))
+        pr = dict(x=x, y=y, w=w, d=d, h=h, z0=z0, i=-ident[0], air=1)
+        if occ:
+            pr['occ'] = occ
+        add(kind, 0, 0, svg, pr=pr)
 
     def tone(c, k, X, Y):
         return col(c, k, max(0.3, F0(X, Y)))
@@ -278,7 +283,9 @@ def build(sc, gF, add, ground, defs, signs):
     a, b = P(tx, ty, 3.4), P(tx, ty, 3.85)
     t += '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="1.2"/>' % (a + b + (col('#4a4640', 1, Ft),))
     t += '<circle cx="%.1f" cy="%.1f" r="1.9" fill="#F3C15A" fill-opacity=".85"/>' % b
-    item('Airport', tx - 0.46, ty - 0.46, 0.92, 0.92, 3.9, t)
+    item('Airport', tx - 0.46, ty - 0.46, 0.92, 0.92, 3.9, t,
+         occ=[(tx - 0.24, ty - 0.24, 0.48, 0.48, 0.0, 2.85), (tx - 0.46, ty - 0.46, 0.92, 0.92, 2.85, 0.55),
+              (tx - 0.03, ty - 0.03, 0.06, 0.06, 3.4, 0.45)])
     # the parking garage between the terminal and the service road
     b = dict(x=12.35, y=0.6, w=1.55, d=2.2, h=0.82, z0=0.0)
     item('Airport', b['x'], b['y'], b['w'], b['d'], b['h'], building(sc, b, 'garage', signs))

@@ -136,7 +136,13 @@ def main():
             # THE AIRPORT's volumes (owner, 2026-12-11: "cars are going through the tower"): the tower, terminal,
             # hangars, garage and the rest are their own kind, so they occluded nothing until listed here; flat or
             # low pieces (markings, lights, vehicles under 0.3 cell) stay out, as the city's ground does
-            p = it['pr']; q = boxhull(p['x'], p['y'], p['w'], p['d'], p.get('z0', 0.0), p['h'] + 0.1)
+            p = it['pr']
+            if p.get('occ'):   # the volume's own boxes where its bounding box is not its shape (the tower: shaft, cab, mast)
+                for (ox, oy, ow, od, oz, oh) in p['occ']:
+                    qq = boxhull(ox, oy, ow, od, oz, oh)
+                    solid.append(dict(c=(ox + ow / 2, oy + od / 2), q=qq, b=bbox(qq)))
+                continue
+            q = boxhull(p['x'], p['y'], p['w'], p['d'], p.get('z0', 0.0), p['h'] + 0.1)
         elif k == 'Parked cars':
             q = boxhull(it['x'], it['y'], it['w'], it['d'], 0, 0.55)
         elif k == 'Transit stops':
