@@ -243,23 +243,29 @@
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     var sub = root.querySelector('.vf-sub'); if (sub) { sub.classList.add('w05-sub'); hero.appendChild(sub); }
-    /* THE LOGO ROW (owner, 2026-12-11, second brief; replaces the identity block, its Odia name, the "Previously worked
-       with" label and the moving marquee). The header already carries both names, so the byline under the supporting
-       line went; five employers stand still in one row, in the owner's order, as the introduction's last element. Each
-       mark is the board's own mask (its --m, --ar and optically normalised --h, tools/vfinal_build.py LOGOS), so the
-       marks, their monochrome ink and their sizes stay defined in one place. The board's marquee stays where it was,
-       hidden and out of the tab order, so the board's own geometry does not move. */
+    /* THE LOGO MARQUEE (owner, 2026-12-11, second brief; replaces the identity block, its Odia name, the "Previously
+       worked with" label and the eight-mark marquee; 2026-12-12: "it's a logo marquee, not static", so the one-day static
+       row moves again). The header already carries both names, so the byline under the supporting line went; five
+       employers, in the owner's order, travel slowly left to right as the introduction's last element: the list, then an
+       identical decorative copy (aria-hidden), moved by exactly one set's width so the loop has no seam. Each mark is the
+       board's own mask (its --m, --ar and optically normalised --h, tools/vfinal_build.py LOGOS), so marks, ink and sizes
+       stay defined in one place. Hover, keyboard focus, the site's pause and reduced motion hold it (w05.css). The board's
+       marquee stays where it was, hidden and out of the tab order, so the board's own geometry does not move. */
     var row = null, mq = root.querySelector('.vf-logos');
     if (mq) {
       mq.style.visibility = 'hidden'; mq.removeAttribute('tabindex');
       var lis = [].slice.call(mq.querySelectorAll('.vf-mq-s:not([aria-hidden]) li'));
       var pick = function (k) { for (var j = 0; j < lis.length; j++) if (lis[j].style.getPropertyValue('--m').indexOf('/' + k + '.png') > -1) return lis[j]; return null; };
-      row = el('ul', 'w05-lgrow', hero); row.setAttribute('role', 'list'); row.setAttribute('aria-label', 'Trusted by');
-      ['natera', 'pnc', 'cognizant', 'fub', 'cvs'].forEach(function (k) {
-        var src = pick(k); if (!src) return;
-        var li = el('li', '', row); li.style.cssText = src.style.cssText;
-        li.style.setProperty('--m', 'url("' + new URL('assets/vf/logos/' + k + '.png', document.baseURI).href + '")'); /* absolute: a url() in a custom property resolves against the stylesheet using it (w05.css, in assets/vf/) */
-        var sp = src.querySelector('span'), m = el('span', '', li); m.setAttribute('role', 'img'); m.setAttribute('aria-label', sp ? sp.getAttribute('aria-label') : k);
+      row = el('div', 'w05-lgrow', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Trusted by'); row.tabIndex = 0;
+      var trk = el('div', 'w05-lgt', row);
+      [false, true].forEach(function (copy) {
+        var ul = el('ul', '', trk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
+        ['natera', 'pnc', 'cognizant', 'fub', 'cvs'].forEach(function (k) {
+          var src = pick(k); if (!src) return;
+          var li = el('li', '', ul); li.style.cssText = src.style.cssText;
+          li.style.setProperty('--m', 'url("' + new URL('assets/vf/logos/' + k + '.png', document.baseURI).href + '")'); /* absolute: a url() in a custom property resolves against the stylesheet using it (w05.css, in assets/vf/) */
+          var sp = src.querySelector('span'), m = el('span', '', li); if (!copy) { m.setAttribute('role', 'img'); m.setAttribute('aria-label', sp ? sp.getAttribute('aria-label') : k); }
+        });
       });
     }
     var cta = el('a', 'w05-cta', hero); /* before the logos in reading order (both are placed, not flowed) */
@@ -316,7 +322,7 @@
         P.cta.style.transformOrigin = '0 0';
         P.cta.style.right = 'auto'; P.cta.style.left = mx + 'px';
       }
-      if (P.row) { P.row.style.left = mx + 'px'; P.row.style.top = y + 'px'; P.row.style.transform = 'scale(' + sb + ')'; P.row.style.transformOrigin = '0 0'; y += P.row.offsetHeight * sb + 32 * sb; }
+      if (P.row) { P.row.style.width = '520px'; P.row.style.left = mx + 'px'; P.row.style.top = y + 'px'; P.row.style.transform = 'scale(' + sb + ')'; P.row.style.transformOrigin = '0 0'; y += P.row.offsetHeight * sb + 32 * sb; }
       if (P.cta.style.left !== 'auto') P.cta.style.top = Math.round(y) + 'px'; /* in the column: under the logo group, left of the pill */
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
@@ -338,7 +344,7 @@
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
       var yy = P.h.offsetTop + P.h.offsetHeight + 24;
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = Math.min(300 * k, W - 2 * x) + 'px'; P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
-      if (P.row) { var rk = Math.min(1, (W - 2 * x) / P.row.offsetWidth); P.row.style.left = x + 'px'; P.row.style.top = (yy + 12) + 'px'; P.row.style.transform = 'scale(' + rk.toFixed(3) + ')'; P.row.style.transformOrigin = '0 0'; } /* the logo row where the byline stood, scaled to the column */
+      if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = (yy + 12) + 'px'; P.row.style.transform = ''; } /* the marquee where the byline stood, the column's width */
       var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
     } else {
       var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
@@ -347,7 +353,7 @@
       P.h.style.setProperty('--w05-h', f2.toFixed(1) + 'px'); P.h.style.left = x2 + 'px'; P.h.style.top = Math.round(158 * H / 1180) + 'px'; /* the frame at 158: its first line holds the portrait */
       var y2 = P.h.offsetTop + P.h.offsetHeight + 42;
       if (P.sub) { P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 28; }
-      if (P.row) { P.row.style.left = x2 + 'px'; P.row.style.top = y2 + 'px'; P.row.style.transform = ''; y2 += P.row.offsetHeight + 34; } /* the logo row where the identity stood */
+      if (P.row) { P.row.style.width = Math.min(520, W - 2 * x2) + 'px'; P.row.style.left = x2 + 'px'; P.row.style.top = y2 + 'px'; P.row.style.transform = ''; y2 += P.row.offsetHeight + 34; } /* the marquee where the identity stood */
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
     }
   }
