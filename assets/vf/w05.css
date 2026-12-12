@@ -160,13 +160,13 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 }
 @media (min-width: 600px) and (prefers-reduced-motion: reduce) { .w05-h1 .w05-glass::after { transition: none; } }
 .w05-sub { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: rgba(242,237,231,.82); max-width: 430px; }
-.w05-id { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: rgba(185,177,168,.9); }
-.w05-id .or { display: block; font-family: 'Noto Sans Oriya', sans-serif; font-size: 17px; color: #F2EDE7; margin-top: 4px; }
-/* the logo group (owner, 2026-12-11, label and tighten): a quiet label in the identity line's face and tone, on the copy
-   column's left edge; the marks a step brighter (.74, was .62), still one monochrome ink */
-.w05-lglab { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 12px; line-height: 1.4; letter-spacing: .02em; color: rgba(185,177,168,.72); white-space: nowrap; }
-.w05-logos { position: absolute; opacity: .74; }
-.w05-logos.vf-logos { margin: 0 !important; }
+/* the logo row (owner, 2026-12-11, second brief; replaces the identity block with its Odia name, the "Previously worked
+   with" label and the marquee, .w05-id / .w05-lglab / .w05-logos): five marks at rest in one row, the masks' own
+   normalised heights, one monochrome ink a step brighter than the marquee's (.72 here, was .64 in all) */
+.w05-lgrow { position: absolute; display: flex; align-items: center; gap: 32px; margin: 0; padding: 0; list-style: none; white-space: nowrap; }
+.w05-lgrow li { flex: none; display: flex; align-items: center; }
+.w05-lgrow span { display: block; height: calc(var(--h) * 1px); aspect-ratio: var(--ar); background: #CFCDC8; opacity: .72;
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
 
 /* primary CTA: solid warm off-white by default; restrained Liquid Glass and a localized warm glow on hover only
    (pointer devices); pressed state; keyboard focus ring only on :focus-visible */

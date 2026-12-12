@@ -61,7 +61,7 @@
   function fitNarrow(s, fx) {
     var P = heroParts, H = window.innerHeight, k = s / M.s0, Ay = isoW(A[0], A[1])[1], pt = M.stage.top[1];
     var Ts = pt - 186 * NVS / 0.48, Pb = pt + PSN * 132.3, span = Pb - Ts;
-    var yT = P.id ? P.id.offsetTop + P.id.offsetHeight : H * 0.46, yC = P.cta ? P.cta.offsetTop : H - 86;
+    var yT = P.row ? rect(P.row).bottom : H * 0.46, /* the copy's last element: the logo row (was the identity line) */ yC = P.cta ? P.cta.offsetTop : H - 86;
     if (yC < H * 0.7) { yT = yC + 52; yC = H - 16; } /* tablet: the CTA is in the copy column; the stage is below it */
     var G = H < 720 ? 48 : 60, room = yC - 18 - (yT + G);
     /* never smaller than 0.42 (a 320 x 568 phone): there the plinth's foot passes behind the CTA rather than the
@@ -243,17 +243,27 @@
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     var sub = root.querySelector('.vf-sub'); if (sub) { sub.classList.add('w05-sub'); hero.appendChild(sub); }
-    var id = el('p', 'w05-id', hero), idSrc = root.querySelector('.lc > p.g') || root.querySelector('header .g[data-mc]');
-    id.textContent = idSrc ? idSrc.textContent.replace(/\s+/g, ' ').trim() : 'Sarthak Sahoo · Product Designer · Austin, TX';
-    if (!/Sarthak Sahoo/.test(id.textContent)) id.textContent = 'Sarthak Sahoo · ' + id.textContent;
-    var orSrc = root.querySelector('.or[lang="or"]'); if (orSrc) { var o = el('span', 'or', id); o.lang = 'or'; o.textContent = orSrc.textContent; }
+    /* THE LOGO ROW (owner, 2026-12-11, second brief; replaces the identity block, its Odia name, the "Previously worked
+       with" label and the moving marquee). The header already carries both names, so the byline under the supporting
+       line went; five employers stand still in one row, in the owner's order, as the introduction's last element. Each
+       mark is the board's own mask (its --m, --ar and optically normalised --h, tools/vfinal_build.py LOGOS), so the
+       marks, their monochrome ink and their sizes stay defined in one place. The board's marquee stays where it was,
+       hidden and out of the tab order, so the board's own geometry does not move. */
+    var row = null, mq = root.querySelector('.vf-logos');
+    if (mq) {
+      mq.style.visibility = 'hidden'; mq.removeAttribute('tabindex');
+      var lis = [].slice.call(mq.querySelectorAll('.vf-mq-s:not([aria-hidden]) li'));
+      var pick = function (k) { for (var j = 0; j < lis.length; j++) if (lis[j].style.getPropertyValue('--m').indexOf('/' + k + '.png') > -1) return lis[j]; return null; };
+      row = el('ul', 'w05-lgrow', hero); row.setAttribute('role', 'list'); row.setAttribute('aria-label', 'Trusted by');
+      ['natera', 'pnc', 'cognizant', 'fub', 'cvs'].forEach(function (k) {
+        var src = pick(k); if (!src) return;
+        var li = el('li', '', row); li.style.cssText = src.style.cssText;
+        li.style.setProperty('--m', 'url("' + new URL('assets/vf/logos/' + k + '.png', document.baseURI).href + '")'); /* absolute: a url() in a custom property resolves against the stylesheet using it (w05.css, in assets/vf/) */
+        var sp = src.querySelector('span'), m = el('span', '', li); m.setAttribute('role', 'img'); m.setAttribute('aria-label', sp ? sp.getAttribute('aria-label') : k);
+      });
+    }
     var cta = el('a', 'w05-cta', hero); /* before the logos in reading order (both are placed, not flowed) */
-    /* LABEL AND TIGHTEN (owner, 2026-12-11: the logos read as randomly placed, cut off from the introduction, with no
-       context). A quiet label, the owner's words, names what the marks are and labels the region for assistive tech; it
-       and the marquee sit right under the identity line as one group (layoutHero). */
-    var logos = !narrow && root.querySelector('.vf-logos'), lab = null;
-    if (logos) { lab = el('p', 'w05-lglab', hero); lab.id = 'w05-lglab'; lab.textContent = 'Previously worked with';
-      logos.removeAttribute('aria-label'); logos.setAttribute('aria-labelledby', lab.id); logos.classList.add('w05-logos'); hero.appendChild(logos); } cta.href = '/projects'; cta.innerHTML = 'View Projects <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h12M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    cta.href = '/projects'; cta.innerHTML = 'View Projects <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h12M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     cta.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go('projects', true); });
     var pill = null, nav = !narrow && root.querySelector('header.hd nav');
     if (nav) {
@@ -267,7 +277,7 @@
         if (/^projects$/i.test(b.textContent)) projectsLink(b);
       });
     }
-    heroParts = { h: h, sub: sub, id: id, lab: lab, logos: logos, cta: cta, pill: pill };
+    heroParts = { h: h, sub: sub, row: row, cta: cta, pill: pill };
     /* READING ORDER (stability pass 2026-12-01: keyboard focus went Trusted by -> View Projects -> the pill -> the name ->
        pause -> theme, the header last). The hero is fixed and z-indexed, so where it sits in the DOM changes nothing on
        screen; after the board, the header (name, pause, theme) comes first, then View Projects, Trusted by, the pill. */
@@ -279,7 +289,7 @@
     var W = window.innerWidth, H = window.innerHeight, P = heroParts, c = camLanding();
     if (!P.h) return;
     /* the phone values below are inline; every other range starts from the shared rules (a rotation or resize) */
-    if (!phone) { P.h.style.removeProperty('line-height'); if (P.sub) { P.sub.style.lineHeight = ''; P.sub.style.color = ''; } P.id.style.color = ''; var or0 = P.id.querySelector('.or'); if (or0) or0.style.display = ''; }
+    if (!phone) { P.h.style.removeProperty('line-height'); if (P.sub) { P.sub.style.lineHeight = ''; P.sub.style.color = ''; } }
     if (!narrow) {
       var su = Math.min(W / 1440, H / 900), sh = su * (W < 1300 ? 0.95 : 1), sb = Math.max(1, su), tv = W >= 1900 && H <= 1100;
       /* the headline frame at 200 (Figma 789:8837): its first line is 113 tall around the 0.957em portrait, so the text of
@@ -290,15 +300,15 @@
       var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
       P.h.style.setProperty('--w05-h', (uk ? 160 * uk : 92 * sh).toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
       y += P.h.offsetHeight + (uk ? 33 * uk : 25 * sb);
-      if (P.sub) { P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + (uk ? 76 * uk : 44 * sb); }
-      P.id.style.left = mx + 'px'; P.id.style.top = y + 'px'; P.id.style.transform = 'scale(' + sb + ')'; P.id.style.transformOrigin = '0 0'; y += P.id.offsetHeight * sb + (uk ? 28 * uk : 32 * sb); /* identity to the logo group: 32 (was 65, which left the logos stranded between the copy and the pill) */
+      if (P.sub) { P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + (uk ? 64 * uk : 40 * sb); } /* supporting line to the logo row: 40 (the identity line stood 44 below it) */
+      var y0 = y; /* the row's top, before it is placed */
       var kk = c.s / 0.6752, R = c.f[0] + (1352 - 1096.1) * kk, CY = c.f[1] + (647 - 564.8) * kk, safe = tv ? 96 : mx;
       P.cta.style.transform = 'scale(' + sb + ')'; P.cta.style.width = 'auto';
       if (W - R >= safe) {
         /* the CTA stands off the plinth's front-right corner, as in the frames */
         P.cta.style.transformOrigin = '100% 50%';
         P.cta.style.left = 'auto'; P.cta.style.right = Math.round(W - R) + 'px'; P.cta.style.top = Math.round(CY - 26) + 'px';
-        if (uk) { P.cta.style.transformOrigin = '100% 0'; P.cta.style.top = P.id.style.top; } /* ultrawide: on the identity row (Figma 1086 / 1087) */
+        if (uk) { P.cta.style.transformOrigin = '100% 0'; P.cta.style.top = Math.round(y0 + ((P.row ? P.row.offsetHeight : 0) - P.cta.offsetHeight) * sb / 2) + 'px'; } /* ultrawide: level with the logo row (was on the identity row, Figma 1086 / 1087) */
       } else {
         /* narrow landscape (1024 - ~1300): clamping the corner position onto the screen pushed the CTA over the plinth;
            it joins the copy column instead, under the logo group (owner, 2026-12-11: it stood between the identity line
@@ -306,18 +316,19 @@
         P.cta.style.transformOrigin = '0 0';
         P.cta.style.right = 'auto'; P.cta.style.left = mx + 'px';
       }
-      if (P.lab) { P.lab.style.left = mx + 'px'; P.lab.style.top = y + 'px'; P.lab.style.transform = 'scale(' + (uk ? uk * 1.25 : sb) + ')'; P.lab.style.transformOrigin = '0 0';
-        y += P.lab.offsetHeight * (uk ? uk * 1.25 : sb) + (uk ? 14 * uk : 12 * sb); } /* the label 12 above the marks */
-      if (P.logos) { P.logos.style.left = mx + 'px'; P.logos.style.top = y + 'px'; P.logos.style.width = (520 * sb) + 'px'; y += P.logos.offsetHeight + 32 * sb; }
+      if (P.row) { P.row.style.left = mx + 'px'; P.row.style.top = y + 'px'; P.row.style.transform = 'scale(' + sb + ')'; P.row.style.transformOrigin = '0 0'; y += P.row.offsetHeight * sb + 32 * sb; }
       if (P.cta.style.left !== 'auto') P.cta.style.top = Math.round(y) + 'px'; /* in the column: under the logo group, left of the pill */
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
       /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
          rises together (never above 120px, clear of the header) instead of the two overlapping */
-      var low = P.logos || (P.cta.style.left !== 'auto' ? P.cta : null);
+      var low = P.row || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
       if (P.pill && low) {
         var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
-        if (lift > 0) [P.h, P.sub, P.id, P.lab, P.logos, P.cta.style.left !== 'auto' ? P.cta : null].forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top) - lift) + 'px'; });
+        /* REBALANCED (owner, 2026-12-11): with the identity block gone the column ended ~120px higher and left a hole above
+           the pill; where there is room it settles back down, up to 56 (x scale), keeping at least 96 above the pill */
+        if (over < 0) lift = -Math.min(Math.max(-over - Math.round(76 * sb), 0), Math.round((uk ? 56 * uk : 56 * sb)));
+        if (lift) col.forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top) - lift) + 'px'; });
       }
     } else if (phone) {
       var k = Math.min(W / 390, 1.15), fs = 37 * k, x = Math.round(20 * k);
@@ -327,8 +338,7 @@
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
       var yy = P.h.offsetTop + P.h.offsetHeight + 24;
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = Math.min(300 * k, W - 2 * x) + 'px'; P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
-      P.id.style.left = x + 'px'; P.id.style.top = yy + 'px'; P.id.style.fontSize = '12px'; P.id.style.color = '#A3A099'; P.id.style.transform = '';
-      var orl = P.id.querySelector('.or'); if (orl) orl.style.display = 'none';
+      if (P.row) { var rk = Math.min(1, (W - 2 * x) / P.row.offsetWidth); P.row.style.left = x + 'px'; P.row.style.top = (yy + 12) + 'px'; P.row.style.transform = 'scale(' + rk.toFixed(3) + ')'; P.row.style.transformOrigin = '0 0'; } /* the logo row where the byline stood, scaled to the column */
       var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
     } else {
       var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
@@ -337,7 +347,7 @@
       P.h.style.setProperty('--w05-h', f2.toFixed(1) + 'px'); P.h.style.left = x2 + 'px'; P.h.style.top = Math.round(158 * H / 1180) + 'px'; /* the frame at 158: its first line holds the portrait */
       var y2 = P.h.offsetTop + P.h.offsetHeight + 42;
       if (P.sub) { P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 28; }
-      P.id.style.left = x2 + 'px'; P.id.style.top = y2 + 'px'; P.id.style.transform = ''; y2 += P.id.offsetHeight + 34;
+      if (P.row) { P.row.style.left = x2 + 'px'; P.row.style.top = y2 + 'px'; P.row.style.transform = ''; y2 += P.row.offsetHeight + 34; } /* the logo row where the identity stood */
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
     }
   }
@@ -728,7 +738,7 @@
     WH.el.classList.add('w05-landing'); WH.el.parentNode.classList.remove('w05-turning');
     WH.hold = setTimeout(function () { WH.el.classList.remove('w05-landing'); }, 240);
   }
-  function heroList() { return [heroParts.h, heroParts.sub, heroParts.id, heroParts.lab, heroParts.logos, heroParts.cta, heroParts.pill].filter(Boolean); }
+  function heroList() { return [heroParts.h, heroParts.sub, heroParts.row, heroParts.cta, heroParts.pill].filter(Boolean); }
   function uiList() { return [].slice.call(root.querySelectorAll('.pns, .lc, .w05-ptitle, header.hd nav > a, header.hd .w05-book')).concat([].slice.call(document.querySelectorAll('.w05-intro'))); }
   function jBuild() {
     /* measured in the Landing layout, then the destination's (the header is one element in two places) */
