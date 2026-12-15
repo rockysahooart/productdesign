@@ -234,12 +234,14 @@
        anchors to) but becomes a <p> with the same class and content, so the composed headline is the page's only h1 */
     if (src) { var p = document.createElement('p'); p.className = src.className; p.innerHTML = src.innerHTML; p.setAttribute('aria-hidden', 'true'); src.parentNode.replaceChild(p, src); }
     var fimg = face ? '<span class="w05-glass"><img class="w05-face" src="' + face.getAttribute('src') + '" alt="" width="54" height="54" decoding="async"></span>' : ''; /* the span carries the size and, above the phone, the glass (w05.css THE PORTRAIT) */
-    if (/^I.m Rocky, a product designer and creative technologist\.$/.test(said)) {
+    if (/^I.m Rocky, a Product Designer based in Austin, TX\.$/.test(said)) {
       /* the approved composition: one size for every word, three phrase-locked lines; colour, the italic and the
-         portrait carry the hierarchy; each role word keeps its own gradient */
+         portrait carry the hierarchy; each role word keeps its own gradient. Owner, 2026-12-15 (for recruiters who give
+         the site under 30 seconds): "I'm Rocky, a Product Designer based in Austin, TX", the portrait still before
+         Rocky; was "a product designer and creative technologist." */
       h.innerHTML = '<span class="ln"><span class="cn">I’m</span>' + fimg + '<em class="vf-rk w">Rocky</em><span class="cn">,</span></span>' +
-        '<span class="ln"><span class="cn">a</span> <span class="vf-gt w">product</span> <span class="vf-gt w">designer</span> <span class="cn">and</span></span>' +
-        '<span class="ln"><span class="vf-gt w">creative</span> <span class="vf-gt w">technologist</span><span class="cn">.</span></span>';
+        ' <span class="ln"><span class="cn">a</span> <span class="vf-gt w">Product</span> <span class="vf-gt w">Designer</span></span>' +
+        ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* the spaces between lines keep the words apart for anything that reads the text */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     var sub = root.querySelector('.vf-sub'); if (sub) { sub.classList.add('w05-sub'); hero.appendChild(sub); }

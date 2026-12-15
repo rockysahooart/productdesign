@@ -571,10 +571,38 @@
      They replaced fourteen study-specific names (The problem, Findings, Handoff…) that made two studies impossible to
      compare on the progress column. A study shows only the sections it has evidence for, and a problem is always stated
      before the decision that answers it, a deliverable before the result that measured it. */
-  /* RESULT ON THE FIRST SCREEN (owner, 2026-12-15, a strong first impression in a 20 second skim): each Overview's
-     facts list ends with the study's result, lifted from its own Outcome state with its qualifier, so the first screen
-     answers what happened as well as who, with whom and how long. Audit's Delivered row already says it. */
+  /* FOUR-LINE SUMMARY BEFORE THE STORY (owner, 2026-12-15, for recruiters who give the site under 30 seconds): each
+     study's first screen answers the problem, my role and team, what shipped (or, where nothing shipped, what I
+     delivered) and the result, with the owner's numbers kept exactly as written (PNC: submissions +55%, completion time
+     -30%) and every qualifier the study already states. Replaced the same day's Role / Team / Time / Result list. */
   var DECKS = {};
+  /* DECISIONS AND TRADE-OFFS, UP FRONT (owner, 2026-12-15, for recruiters who give the site under 30 seconds: "show
+     decisions and trade-offs (edge cases, error states, validation rules, what I cut and why), plus one before/after").
+     Under each study's four-line summary, a short list names the calls the study already makes, each one line drawn
+     from its own state and a button to that state; the last is its before/after. Nothing here is new: [label, line,
+     the start of the headline it jumps to]. */
+  var DEC = {
+    sbl: [['Validation', 'Next, Submit and Start Request stay disabled until a step is complete, with the reason and a fix beside the button.', 'When a banker can’t continue'],
+      ['Edge case', 'When underwriting sets a condition, the request is marked Action Required, with the condition and Respond to condition.', 'When underwriting needs more'],
+      ['What I kept, and why', 'Every screen, section and label stayed where bankers expected it, so no one had to relearn the console.', 'I kept every screen'],
+      ['Before / after', 'The same Evaluation sections, before and after the redesign.', 'Bankers were piecing']],
+    craigslist: [['Error-prone taps', '“Categories” and “my searches” sat side by side and taps hit the wrong one, so saved searches got their own entry.', 'Home: I put'],
+      ['Filters', 'Every active filter, price included, sits in one row with an × to remove it.', 'Results: every active'],
+      ['What I cut', 'Saved-search alerts stayed an untested concept, outside the tested flows.', 'I explored helping'],
+      ['Before / after', 'Five screens of the current app above the same five steps in my redesign.', 'I redesigned how people shop']],
+    carry: [['What I cut, and why', 'Answers written by the app: a patient can’t check a summary against the room, so every answer quotes their own recording.', 'I ruled out answers'],
+      ['Error states', 'If a recording fails to upload, fails to transcribe or answers nothing, the patient sees what happened, what was kept and what to do.', 'When something goes wrong'],
+      ['Consent', 'Saying no to uploading a recording is a real option, explained before the file picker opens.', 'Patients decide whether'],
+      ['Before / after', 'In the first version, patients’ questions looked like the app’s suggestions; now suggestions are opt-in, with an undo.', 'A long question is never']],
+    specimen: [['Constraint', 'The box was already in production, so the sheet stayed put and I changed its order.', 'I reordered the sheet'],
+      ['Error prevention', 'The reasons a lab refuses a sample became six named symbols, read before the decision they prevent.', 'I turned the rejection'],
+      ['Validation', 'Every test needs the same tissue block, so the slide count is the one value that differs.', 'I made the slide count'],
+      ['Before / after', 'The original instruction sheet on the left, mine on the right.', 'I reordered the sheet']],
+    audit: [['Error states', 'Every failed submission now says what went wrong, why, and how to fix it.', 'A failed submission'],
+      ['Accessibility', 'No status relies on colour alone, and every pairing is measured against WCAG AA.', 'No status relies'],
+      ['Privacy', 'Rows show protected health information, so every status, detail and error was reviewed for privacy.', 'What a row shows'],
+      ['Before / after', 'One failed submission, worked through the old portal and then the new one.', 'One failed submission']]
+  };
   function deck(host) {
     var key = R.k === 'case' ? String(route().s).toLowerCase() : '', spec = DECKS[key], MK = spec && spec.mode ? 'vf-dk-mode:' + key : 'vf-dk-mode';
     var main = spec && host.querySelector('main.case, main.cl'); if (!main || main.querySelector('.vf-dk')) return;
@@ -628,7 +656,7 @@
         '.vf-dk__v{grid-area:v;position:relative;overflow:hidden;min-height:0}',
         '.vf-dk__f{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .6s ' + EASE + '}',
         '.vf-dk__f>img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--dk-rule)}',
-        '.vf-dk__v--full{position:fixed!important;inset:0;z-index:2147483000;background:var(--dk-bg);opacity:1!important;pointer-events:auto!important}.vf-dk__x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;padding:8px 14px;border:1px solid var(--dk-rule);border-radius:999px;font:13px var(--dk-sans);color:var(--dk-ink);background:var(--dk-bg)}' +
+        '.vf-dk__v--full{position:fixed!important;inset:0;z-index:2147483000;background:var(--dk-bg);opacity:1!important;pointer-events:auto!important}.vf-dk__v--full>.vf-dk__x{position:fixed!important}.vf-dk__x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;padding:8px 14px;border:1px solid var(--dk-rule);border-radius:999px;font:13px var(--dk-sans);color:var(--dk-ink);background:var(--dk-bg)}' +
         '.vf-dk__hl{position:absolute;border:3px solid var(--dk-ink);border-radius:10px;opacity:0;transition:opacity .35s;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.35)}.vf-dk__hl.on{opacity:1}',
         '.vf-dk__k,.vf-dk__h,.vf-dk__t{opacity:0;transition:opacity .4s ' + EASE + '}',
         '.vf-dk__s.is-on .vf-dk__k,.vf-dk__s.is-on .vf-dk__h,.vf-dk__s.is-on .vf-dk__t{opacity:1;pointer-events:auto}',
@@ -669,7 +697,11 @@
         '.vf-dk.vf-dk--flat .vf-dk__s:first-child .vf-dk__h{font-size:clamp(30px,3vw + 14px,64px);line-height:1.06;max-width:18em;margin-bottom:20px}',
         '.vf-dk--flat .vf-dk__sub{font-size:clamp(17px,.4vw + 15px,20px);line-height:1.55;opacity:1}.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{font-size:clamp(18px,.6vw + 15px,23px);line-height:1.5}',
         '.vf-dk--flat .vf-dk__t{margin-bottom:clamp(24px,3vw,40px);gap:16px}.vf-dk--flat .vf-dk__c{position:static;width:auto;height:auto;clip:auto;font-size:15px;line-height:1.6}',
-        '.vf-dk.vf-dk--flat .vf-dk__c dl{gap:6px 20px}.vf-dk--flat .vf-dk__c dt{color:var(--dk-muted)}.vf-dk--flat .vf-dk__c dd{color:var(--dk-ink)}',
+        '.vf-dk__dec{margin:20px 0 4px;padding:16px 0 0;border-top:1px solid rgba(242,237,231,.14)}.vf-dk__dech.vf-dk__dech{font:500 13px/1.3 Geist,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#C9C4BC;margin:0 0 10px}' +
+        '.vf-dk .vf-dk__dec ul{list-style:none;margin:0;padding:0!important;display:grid;gap:10px}.vf-dk .vf-dk__dec li{margin:0;padding:0;display:grid;grid-template-columns:150px 1fr auto;gap:4px 24px;align-items:baseline;font-size:15px;line-height:1.5}.vf-dk__dec b{font-weight:500;color:#F2EDE7}' +
+        '.vf-dk__go{font:inherit;font-size:14px;color:#F2EDE7;background:none;border:0;padding:4px 0;min-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.vf-dk__go:focus-visible{outline:2px solid #F7C9A0;outline-offset:2px}' +
+        '@media (max-width:640px){.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{grid-template-columns:1fr;gap:2px 0}.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum dd{margin-bottom:8px}.vf-dk .vf-dk__dec li{grid-template-columns:1fr auto}.vf-dk__dec li span{grid-column:1 / -1;grid-row:2}}' +
+        '.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{grid-template-columns:150px 1fr;gap:10px 24px;margin:0 0 12px;font-size:16px}.vf-dk.vf-dk--flat .vf-dk__c dl{gap:6px 20px}.vf-dk--flat .vf-dk__c dt{color:var(--dk-muted)}.vf-dk--flat .vf-dk__c dd{color:var(--dk-ink)}',
         '.vf-dk--flat .vf-dk__v{position:relative;opacity:1}.vf-dk--flat .vf-dk__more,.vf-dk--flat .vf-dk__mob{display:none}.vf-dk--flat .vf-dk__hl.mine{opacity:1}',
         /* the contents rail, from 1024: sticky beside the text, the section in view in ink */
         '@media (min-width:1024px){.vf-dk--flat .vf-dk__stage{display:grid;grid-template-columns:148px minmax(0,1fr);column-gap:clamp(32px,4vw,72px)}',
@@ -724,6 +756,12 @@
       var k = E('p', 'vf-dk__k'); k.appendChild(E('b', null, (i < 9 ? '0' : '') + (i + 1))); k.appendChild(document.createTextNode(s.sec));
       var h = E(i ? 'h2' : 'h1', 'vf-dk__h', s.h), t = E('div', 'vf-dk__t'), sub = E('p', 'vf-dk__sub', s.s); t.appendChild(sub);
       var c = null; if (s.c) { c = E('div', 'vf-dk__c'); c.innerHTML = s.c; t.appendChild(c); }
+      if (!i && DEC[key]) { var dw = E('div', 'vf-dk__dec'); dw.appendChild(E('h2', 'vf-dk__dech', 'Decisions and trade-offs')); var ul = E('ul');
+        DEC[key].forEach(function (d) { var to = -1; S.forEach(function (x, j) { if (to < 0 && x.h.indexOf(d[2]) === 0) to = j; });
+          var li = E('li'), b = E('b', null, d[0]); li.appendChild(b); li.appendChild(E('span', null, d[1]));
+          if (to > 0) { var go = E('button', 'vf-dk__go', 'See it'); go.type = 'button'; go.setAttribute('data-go', to); go.setAttribute('aria-label', 'See it: ' + d[0]); li.appendChild(go); }
+          ul.appendChild(li); });
+        dw.appendChild(ul); (c || t).appendChild(dw); }
       var more = E('button', 'vf-dk__more', 'More about this'); more.type = 'button'; t.appendChild(more);
       a.appendChild(k); a.appendChild(h); a.appendChild(t);
       var f = null;
@@ -766,7 +804,11 @@
       var v = fits[i].parentNode, x = E('button', 'vf-dk__x', 'Close'); x.type = 'button'; v.classList.add('vf-dk__v--full'); v.appendChild(x); frame(i, i);
       function done() { v.classList.remove('vf-dk__v--full'); x.remove(); removeEventListener('keydown', esc); frame(i, i); try { from.focus(); } catch (e) {} }
       function esc(e) { if (e.key === 'Escape') done(); }
-      x.addEventListener('click', done); addEventListener('keydown', esc); x.focus();
+      x.addEventListener('click', done); addEventListener('keydown', esc); try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); }
+      /* a phone's 1:1 view opens on the prototype's first control, not the empty corner of its frame */
+      if (innerWidth < 768) setTimeout(function () { var f = fits[i], q0 = f && f.querySelector('button, a[href], input, select, textarea');
+        if (q0) { var ph = q0; while (ph.parentNode && ph.parentNode !== f && ph.parentNode.getBoundingClientRect().width <= innerWidth * 1.15) ph = ph.parentNode; /* the phone, not the whole frame */
+          var qr = ph.getBoundingClientRect(), fr = f.getBoundingClientRect(); v.scrollLeft = Math.max(0, qr.left - fr.left - (innerWidth - qr.width) / 2); v.scrollTop = Math.max(0, qr.top - fr.top - 64); } }, 60);
     }
     function open(i) {
       var s = S[i]; dlg.innerHTML = ''; dlg.appendChild(E('h3', null, s.h)); dlg.appendChild(E('p', null, s.s));
@@ -793,7 +835,13 @@
       var f = fits[i]; if (!f) return; var s = S[i], box = f.parentNode, bw = box.clientWidth, flat = dk.classList.contains('vf-dk--flat');
       var nz = natural(f, s, bw), W = nz[0], H = nz[1]; f.style.width = W + 'px';
       var z = null;
-      if (flat) { var kf = Math.min(1, bw / W); box.style.height = Math.round(H * kf) + 'px'; f.style.transform = 'scale(' + kf + ')'; return; }
+      /* A PREVIEW, NOT A CONTROL (2026-12-15, WCAG 2.2 AA, axe target-size): on a phone a working prototype scaled to the
+         column (Carry's question list, Audit's player) shrinks its buttons below 24px. There it is inert, a picture of
+         itself; the Full size button beside it opens the same prototype at 1:1, panned, where its controls keep their size. */
+      var fv = box.classList.contains('vf-dk__v--full');
+      if (flat && fv && innerWidth < 768) { box.style.height = ''; box.style.overflow = 'auto'; f.style.transform = 'translateY(56px)'; f.inert = false; return; } /* Full size on a phone: 1:1, panned (full() opens it on its first control) */
+      if (flat) { box.style.overflow = ''; var kf = Math.min(1, bw / W); box.style.height = Math.round(H * kf) + 'px'; f.style.transform = 'scale(' + kf + ')';
+        f.inert = kf < 1 && innerWidth < 768 && !fv && !!f.querySelector('a[href], button, input, select, textarea, [tabindex]'); return; }
       box.style.height = ''; var bh = box.clientHeight, fl = box.classList.contains('vf-dk__v--full'); if (fl) bh -= 56; if (!bw || !bh) return;
       var r = z || [0, 0, W, H], k = Math.min(bw / r[2], bh / r[3], 1);
       var tx = bw / 2 - (r[0] + r[2] / 2) * k, ty = wide || fl ? bh / 2 - (r[1] + r[3] / 2) * k : 0; if (fl) ty += 56;
@@ -841,6 +889,8 @@
       var p = (pageYOffset - top0()) / step; set(Math.max(0, Math.min(n - 1, Math.round(p))));
       fill.style.height = (Math.max(0, Math.min(1, p / (n - 1))) * 100) + '%';
     }
+    dk.addEventListener('click', function (e) { var g = e.target.closest && e.target.closest('.vf-dk__go'); if (!g) return; var j = +g.getAttribute('data-go'); jump(j, true);
+      var hj = arts[j] && arts[j].querySelector('.vf-dk__h'); if (hj) { hj.setAttribute('tabindex', '-1'); try { hj.focus({ preventScroll: true }); } catch (x) {} } });
     function jump(i, smooth) {
       if (dk.classList.contains('vf-dk--flat')) { scrollTo({ top: arts[i].getBoundingClientRect().top + pageYOffset - 24, behavior: 'auto' }); return; }
       var y = top0() + i * step + 1, far = Math.abs(i - cur) > 2;
@@ -881,7 +931,7 @@
      No research study or alternative directions are documented, and the slides say so rather than imply them. */
   DECKS.sbl = { mode: 'flat', states: [
     { sec: 'Overview', h: 'I redesigned the tool bankers use to set up loans backed by a client’s investments', s: 'At PNC, relationship bankers use this console to set up loans over $100k backed by a client’s investments, for underwriting to approve.',
-      c: '<dl><dt>Role</dt><dd>Sole UX designer, about three months</dd><dt>With</dt><dd>Engineering and business stakeholders</dd><dt>For</dt><dd>Relationship bankers, then underwriting and borrowers</dd><dt>Result</dt><dd>In an internal pilot, more applications were submitted, in less time</dd><dt>See it</dt><dd><a href="assets/vf/sbl/" target="_blank" rel="noopener">Demo experience</a> (my reconstruction, fictional data)</dd></dl>',
+      c: '<dl class="vf-sum"><dt>Problem</dt><dd>Bankers built each application across separate tools, so missing information surfaced late, causing errors, rework and delays.</dd><dt>Role and team</dt><dd>Sole UX designer for about three months, with engineering and business stakeholders</dd><dt>Delivered</dt><dd>The application experience on PNC’s new platform: one panel listing every open item, a reason beside every blocked step, and a queue for underwriting conditions</dd><dt>Result</dt><dd>Submissions +55%, application completion time -30%, in an internal pilot</dd></dl><p><a href="assets/vf/sbl/" target="_blank" rel="noopener">Try the demo</a> (my reconstruction, fictional data)</p>',
       v: { img: 'assets/vf/cs/sbl/sbl-05-after-console.webp', w: 1440, h: 900, alt: 'After: console tabs, Pending Evaluations, Evaluations, Submitted Applications' } },
     { sec: 'Discover', h: 'Bankers were piecing each application together from disconnected tools', s: 'Separate tools, spreadsheets and a legacy platform meant missing information surfaced late, causing errors, rework and delays.', v: { img: 'assets/vf/cs/sbl/sbl-02-before-console.webp', w: 1440, h: 900, alt: 'Before: the original console tabs' } },
     { sec: 'Define', h: 'PNC chose a new platform. I designed how bankers would use it.', s: 'Engineering had chosen the system. I designed the application experience on it, and the prototypes stakeholders used to decide.',
@@ -894,8 +944,8 @@
       c: '<p>Going back and saving a draft are never blocked.</p>', same: 1, hl: [[1030, 832, 392, 56], [32, 218, 222, 236]] },
     { sec: 'Develop', h: 'When underwriting needs more, the banker sees exactly what to do', s: 'When underwriting sets a condition, my review queue marks the request Action Required, shows the condition and offers Respond to condition.', v: { img: 'assets/vf/cs/sbl/sbl-09-after-condition.webp', w: 1440, h: 900, alt: 'After, in the demo: a request with one open condition from Credit Underwriting' }, hl: [[57, 290, 1326, 84]] },
     { sec: 'Deliver', h: 'Side by side: everything bankers knew is still there', s: 'The header, menu, tabs, evaluation and review queue all carry over. The one addition is Active Credit, for loans already made.', v: { node: function (m) { return m.querySelector('table.st'); }, w: 1200, fluid: 1 } },
-    { sec: 'Outcome', h: 'In our pilot, more applications were submitted, in less time', s: 'An internal controlled pilot, same tasks, comparable participants: applications reached underwriting sooner.',
-      c: '<p>Pilot results, not company-wide. They belong to the workstream, not my designs alone, and the records are confidential.</p>',
+    { sec: 'Outcome', h: 'In our pilot, more applications were submitted, in less time', s: 'An internal controlled pilot, same tasks, comparable participants: submissions +55%, application completion time -30%.',
+      c: '<p>Pilot results, not company-wide. They belong to the workstream, not my designs alone.</p>',
       v: { html: '<div class="vf-dk__stat"><div><b>+55%</b><span>successfully submitted applications</span></div><div><b>−30%</b><span>time to complete an application</span></div></div>', w: 760, fluid: 1 } },
     { sec: 'Reflection', h: 'What I learned: keep what experts rely on, and explain why a step is blocked', s: 'The most useful thing I added wasn’t a new flow. It was a reason, shown where the banker is stuck.',
       c: '<p>Screens are sanitized, with fictional data. The demo is my reconstruction, not PNC’s production application.</p>', v: { img: 'assets/vf/cs/sbl/sbl-06-after-pending-review.webp', w: 1440, h: 900, alt: 'After: Pending Review, the post-underwriting review queue' } }
@@ -909,7 +959,7 @@
      (approximate counts, reported vs observed, averages not yet reconciled) is part of it. */
   DECKS.craigslist = { states: [
     { sec: 'Overview', h: 'I redesigned how people shop for used cars in Craigslist’s iPhone app', s: 'One journey, home screen to listing: finding cars nearby, comparing them, and judging whether a seller seems trustworthy.',
-      c: '<dl><dt>Context</dt><dd>A paid design challenge set by LiveFront. Craigslist was not a client.</dd><dt>My part</dt><dd>Research, design, the Figma file, the deck and a coded prototype</dd><dt>Result</dt><dd>In timed tests with about 11 to 15 people, the redesigned flows were consistently faster</dd></dl>',
+      c: '<dl class="vf-sum"><dt>Problem</dt><dd>Car buyers struggled to find cars nearby and to tell how near each one was.</dd><dt>Role and team</dt><dd>Research, design, the Figma file, the deck and a coded prototype, for a paid design challenge set by LiveFront (Craigslist was not a client)</dd><dt>Delivered</dt><dd>A redesigned used-car journey, home screen to listing, as a working iPhone-size prototype</dd><dt>Result</dt><dd>In timed tests with about 11 to 15 people, the redesigned flows were consistently faster</dd></dl>',
       v: { img: 'assets/vf/cs/craigslist/before-after-deck-19.png', w: 1920, h: 1080, alt: 'From the deck I presented: five screens of the current app above the same five steps in my redesign' } },
     { sec: 'Discover', h: 'Better browsing gives buyers a reason to return, and sellers a reason to post', s: 'Sellers pay $5 a post to reach local buyers. If buyers trust the app, more come back and sellers keep posting.',
       v: { html: '<p class="vf-dk__big">Clearer browsing → more trust → buyers return → sellers post again</p>', w: 900, fluid: 1 } },
@@ -944,7 +994,7 @@
   function dq(i) { return function (m) { return m.querySelectorAll('section.ar-demo')[i]; }; }
   DECKS.carry = { states: [
     { sec: 'Overview', h: 'I designed how patients prepare for a follow-up visit and remember it afterward', s: 'Carry lets patients write down their questions before an appointment, then read back what was said afterward.',
-      c: '<dl><dt>Role</dt><dd>Product designer: session observation, research synthesis, patient flow, interaction design, states, prototype</dd><dt>Team</dt><dd>Three designers, inside a larger healthcare technology client</dd><dt>Time</dt><dd>3 weeks leading into the design workshop</dd><dt>Result</dt><dd>In usability testing, about 85–90% of patients prepared without help. The build never shipped.</dd></dl>',
+      c: '<dl class="vf-sum"><dt>Problem</dt><dd>After a follow-up visit, patients lose the whole conversation, not one fact.</dd><dt>Role and team</dt><dd>Product designer, one of three designers inside a larger healthcare technology client, for 3 weeks</dd><dt>Delivered</dt><dd>The prepare-and-read-back flow and every failure state, handed to a first build. It never shipped.</dd><dt>Result</dt><dd>In usability testing, about 85–90% of patients prepared without help, and about 80–90% understood that an answer was quoted from their own recording</dd></dl>',
       v: { node: function (m) { return m.querySelector('.cs-mastimg'); }, move: 1, w: 1200 } },
     { sec: 'Discover', h: 'After a visit, patients lose the whole conversation, not one fact', s: 'Feedback described losing the conversation, not one detail. I mapped how a patient’s confidence drops after a visit.',
       v: { node: function (m) { return m.querySelector('figure.pp__flow'); }, move: 1, w: 1200 } },
@@ -976,7 +1026,7 @@
      one place to sit. Both went into manufactured kits. The rejection figure belongs to the wider initiative. */
   DECKS.specimen = { states: [
     { sec: 'Overview', h: 'I helped redesign a cancer-testing kit so tissue samples arrive ready to test', s: 'Clinicians pack a patient’s tissue in this kit and ship it to the lab. If the lab rejects it, the test is lost, and tumour tissue can’t simply be collected again.',
-      c: '<dl><dt>Role</dt><dd>Support UX designer: workflow observation, instruction redesign and graphics, in-box storage proposal</dd><dt>Team</dt><dd>Two senior designers and me, with operations and engineering partners</dd><dt>Time</dt><dd>A two-week design engagement</dd><dt>Result</dt><dd>About 20% faster handling on the tasks my instructions changed, internally reported</dd></dl>', v: { img: 'assets/vf/cs/specimen/aaf75c37b8c5.webp', w: 2000, h: 1040, alt: 'The kit open, photographed twice: the redesigned instructions in the lid, and the foam insert in the base' } },
+      c: '<dl class="vf-sum"><dt>Problem</dt><dd>If the lab rejects a tissue sample, the test is lost, and the kit had every instruction on one sheet and nothing holding the sample.</dd><dt>Role and team</dt><dd>Support UX designer with two senior designers, operations and engineering partners, for two weeks</dd><dt>What shipped</dt><dd>Reordered instructions with six named rejection symbols, and a foam insert I specified, in manufactured kits</dd><dt>Result</dt><dd>About 20% faster handling on the tasks my instructions changed, internally reported</dd></dl>', v: { img: 'assets/vf/cs/specimen/aaf75c37b8c5.webp', w: 2000, h: 1040, alt: 'The kit open, photographed twice: the redesigned instructions in the lid, and the foam insert in the base' } },
     { sec: 'Overview', h: 'I was the support designer on a three-person team', s: 'One senior designer set direction; another contributed design. I pulled together the research, presented it and wrote our Jira tickets.',
       c: '<p>The lid redesign and in-box storage proposal was the one piece I owned end to end.</p>', v: { node: function (m) { return m.querySelectorAll('figure.sk-fig')[7]; }, move: 1, w: 1200 } },
     { sec: 'Discover', h: 'The kit arrived with every instruction on one sheet and nothing holding the sample', s: 'The instructions were on one sheet inside the lid, and the base below was empty.', v: { img: 'assets/vf/cs/specimen/6d12f2d2348d.webp', w: 1100, h: 1131, alt: 'The kit as it shipped: the printed preparation sheet in the inner lid, the empty base below it' } },
@@ -1004,7 +1054,7 @@
   function an(sel, i) { return function (m) { return m.querySelectorAll(sel)[i || 0]; }; }
   DECKS.audit = { states: [
     { sec: 'Overview', h: 'I audited a clinical portal by the decisions people make in it', s: 'Oncologists, nurses and testing coordinators use it between patients to order tests, track samples and read results. I reviewed four workflows and rewrote what slowed them down.',
-      c: '<dl><dt>Role</dt><dd>The only designer on the audit: findings, component and copy standards, handoff</dd><dt>Partners</dt><dd>Product, engineering and the design system team</dd><dt>Delivered</dt><dd>Documentation and system rules; engineering built the row pattern into production</dd></dl>', v: { node: an('section.wr'), move: 1, w: 1200 } },
+      c: '<dl class="vf-sum"><dt>Problem</dt><dd>The portal matched its design system, yet the same action looked different from row to row and no status said who had to act.</dd><dt>Role and team</dt><dd>The only designer, with product, engineering and the design system team</dd><dt>What shipped</dt><dd>One shared row pattern, which engineering built into production, plus status, error and contrast rules</dd><dt>Result</dt><dd>The row pattern is in production; the 15% less rework was the spec’s target, never measured</dd></dl>', v: { node: an('section.wr'), move: 1, w: 1200 } },
     { sec: 'Discover', h: 'The components matched the design system, yet the screens still slowed providers down', s: 'One action was a button in one row and a link or menu item in others, and no status said who had to act.',
       c: '<p>My question for every screen: can a provider tell what’s happening, what needs attention and what to do next?</p>', v: { node: an('figure.au-fig'), move: 1, w: 1200 } },
     { sec: 'Discover', h: 'Three kinds of provider use the portal, mostly between other work', s: 'For the oncologist and nurse it’s a quick stop between patients; the coordinator works from its queue. Screens must read at a glance.',
@@ -2242,8 +2292,12 @@
     var src = sc.textContent, ord = /D\.nums=\[([^\]]*)\]/.exec(src);
     if (!ord || ord[1].indexOf('"' + X.after + '"') < 0) return;
     var s0 = /this\.sel='(\d+)'/.exec(src), first = s0 ? s0[1] : '';
-    src = src.replace(ord[0], 'D.nums=["' + X.n + '",' + ord[1] + ']')
-      .replace("this.sel='" + first + "'", "this.sel='" + X.n + "'")
+    /* CONSUMER WORK FIRST (owner, 2026-12-15, for recruiters who give the site under 30 seconds): Carry, then TexCivic,
+       then SBL (PNC), then OptiFlow, then the rest in their previous order. Was TexCivic first, then the board's order. */
+    var nn = ['02', '11', '08', '04'], all = [X.n].concat(ord[1].replace(/"/g, '').split(','));
+    all.forEach(function (k) { if (nn.indexOf(k) < 0) nn.push(k); });
+    src = src.replace(ord[0], 'D.nums=' + JSON.stringify(nn))
+      .replace("this.sel='" + first + "'", "this.sel='" + nn[0] + "'")
       .replace('"navigationTitle": {', '"navigationTitle": {"' + X.n + '": ' + JSON.stringify(X.nav) + ', ')
       .replace('"T": {', '"T": {"' + X.n + '": ' + JSON.stringify(X.title) + ', ');
     sc.textContent = src;
@@ -2263,7 +2317,17 @@
       var f = first && [].filter.call(o.parentNode.children, function (e) { return e.getAttribute('data-n') === first && e.tagName === o.tagName; })[0];
       o.parentNode.insertBefore(c, f || o.nextSibling);
     });
-    /* every printed position follows the new order: TexCivic 01, the others one later (the hidden two keep theirs) */
+    /* every keyed list (index, panels, rows, artworks, wheel) takes the same order: the elements keep their slots and
+       swap contents by id, so nothing else in the board moves */
+    var par = []; [].forEach.call(doc.querySelectorAll('[data-n]'), function (e) { if (!e.closest('script, template') && par.indexOf(e.parentNode) < 0) par.push(e.parentNode); });
+    par.forEach(function (pn) {
+      var kids = [].filter.call(pn.children, function (e) { return e.hasAttribute('data-n') && nn.indexOf(e.getAttribute('data-n')) > -1; });
+      if (kids.length < 2) return;
+      var slots = kids.map(function (e) { var m = document.createComment(''); pn.insertBefore(m, e); return m; });
+      kids.slice().sort(function (a, b) { return nn.indexOf(a.getAttribute('data-n')) - nn.indexOf(b.getAttribute('data-n')); })
+        .forEach(function (e, i) { pn.insertBefore(e, slots[i]); }); slots.forEach(function (m) { pn.removeChild(m); });
+    });
+    /* every printed position follows the new order (the hidden two keep theirs) */
     [].forEach.call(doc.querySelectorAll('.idx > li[data-n]:not([hidden])'), function (li, i) { var v = ('0' + (i + 1)).slice(-2), n = li.getAttribute('data-n');
       var set = function (e) { if (e && /^\s*\d\d\s*$/.test(e.textContent)) e.textContent = v; };
       set(q(li, '.c')); [].forEach.call(doc.querySelectorAll('.pn[data-n="' + n + '"] .pnn'), set);
@@ -3200,6 +3264,44 @@
     /* the theme and motion controls (app.js control) land in the first Primary nav - this one - and move to the right */
     setTimeout(function () { var r = h.querySelector('.vf-dhr'), bk = r.querySelector('.w05-book'); [].forEach.call(nv.querySelectorAll('.vf-ctl'), function (b) { r.insertBefore(b, bk); }); }, 0);
   }
+  /* RESUME FIRST (owner, 2026-12-15: "add a Resume link to the current PDF and make Book a call secondary"). Every
+     header's right-hand group (the Projects and Landing header from w05.js, the case-study and About header above) and
+     the phone menu get Resume, the owner's current PDF, as the one solid pill; Book a call steps down to a quiet text
+     link beside it, shown wherever the group is. Runs again a little later because w05.js builds its group after the
+     board mounts; it never adds a second link. */
+  var CV = '/Sarthak-Sahoo-Product-Designer.pdf';
+  function resume(host) {
+    if (!document.getElementById('vf-cv-css')) { var st = document.createElement('style'); st.id = 'vf-cv-css';
+      st.textContent = '#vf .vf-cv{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:#F2EDE7;color:#0A0A0B!important;text-decoration:none;font:500 14px/1 Geist,system-ui,sans-serif;white-space:nowrap}' +
+        '#vf .vf-cv:hover{background:#FFFFFF}#vf .vf-cv:focus-visible{outline:2px solid #F7C9A0;outline-offset:3px}' +
+        '#vf .vf-2nd.vf-2nd{display:inline-flex!important;border-color:transparent!important;background:none!important;padding:0 4px!important;color:#D9D5CF!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}' +
+        '#vf .vf-2nd.vf-2nd:hover{color:#F2EDE7!important}' +
+        'html[data-w05] #vf .root .w05-hr .vf-cv{height:calc(38px / var(--vfz, 1));padding:0 calc(18px / var(--vfz, 1));font-size:calc(14px / var(--vfz, 1))}' +
+        'html[data-w05] #vf .root .w05-hr .vf-2nd{padding:0 calc(4px / var(--vfz, 1))!important;font-size:calc(14px / var(--vfz, 1))!important}' +
+        /* w05.css sizes the desktop header on --F with !important; these follow it, one step more specific */
+        'html[data-w05][data-w05-d] #vf .root .w05-hr .vf-cv{height:calc(38 * var(--F));padding:0 calc(18 * var(--F));font-size:calc(14 * var(--F))}' +
+        'html[data-w05] #vf .root .w05-hr .w05-book.vf-2nd{border-color:transparent!important;background:none!important;color:#D9D5CF!important;text-decoration:underline!important;text-underline-offset:4px;padding:0 4px!important}' +
+        'html[data-w05][data-w05-d] #vf .root .w05-hr .w05-book.vf-2nd{padding:0 calc(4 * var(--F))!important;font-weight:400!important}' +
+        '#vf header.vf-dh .vf-dhr .w05-book.vf-2nd{border-color:transparent!important;text-decoration:underline!important;text-underline-offset:4px}';
+      document.head.appendChild(st); }
+    function mk(cls) { var a = document.createElement('a'); a.className = cls; a.href = CV; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Resume'; a.setAttribute('aria-label', 'Resume (PDF, opens in a new tab)'); return a; }
+    function run() {
+      [].forEach.call(host.querySelectorAll('.w05-hr, .vf-dhr'), function (g) { if (g.querySelector('.vf-cv')) return;
+        var bk = g.querySelector('.w05-book'); if (bk) { bk.classList.add('vf-2nd'); g.insertBefore(mk('vf-cv'), bk.nextSibling); } else g.appendChild(mk('vf-cv')); });
+      [].forEach.call(document.querySelectorAll('ul.mnl'), function (ul) { if (ul.querySelector('a[href="' + CV + '"]')) return;
+        var li = document.createElement('li'); li.appendChild(mk('mni')); ul.appendChild(li); });
+    }
+    run(); setTimeout(run, 60); setTimeout(run, 600);
+    /* LABEL IN NAME (2026-12-15, WCAG 2.2 AA 2.5.3, axe): a link or button whose aria-label leaves out its own short
+       visible text ("01" labelled "Carry", the wordmark with the Odia name labelled "Sarthak Sahoo, home") gets that text
+       put first, so speech users can say what they see: "01, Carry". Long or empty text is left alone. */
+    function nm() { [].forEach.call(document.querySelectorAll('a[aria-label], button[aria-label]'), function (e) {
+      var v = (e.textContent || '').replace(/\s+/g, ' ').trim(), l = e.getAttribute('aria-label') || '';
+      if (!v || v.length > 40 || l.toLowerCase().indexOf(v.toLowerCase()) >= 0) return;
+      e.setAttribute('aria-label', v + ', ' + l.replace(/^Sarthak Sahoo, /, '')); }); }
+    nm(); setTimeout(nm, 60); setTimeout(nm, 600); setTimeout(nm, 2000);
+    if (!document.__vfNm) { document.__vfNm = 1; document.addEventListener('click', function () { setTimeout(nm, 80); }, true); } /* controls rebuilt after a choice */
+  }
   function mobileHead(host, src) {
     if (!MOB || (R.k !== 'case' && R.k !== 'about')) return;
     var root = host.querySelector('.root') || host, old = R.k === 'about' ? root.querySelector('header') : root.querySelector('header.nav');
@@ -3309,7 +3411,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
@@ -3361,6 +3463,19 @@
     function onKey(e) { if (!done && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); skipNow(); } }
     document.addEventListener('keydown', onKey);
     ov.addEventListener('click', skipNow);
+    /* HALF THE WAIT (owner, 2026-12-15, for recruiters who give the site under 30 seconds: "shorten the duration by 50%").
+       The Loading's whole sequence runs on two clocks: the board's CSS animations and transitions (the build, the bar,
+       the fades, the morph's transforms) and vf/frame.html's morph schedule (setTimeout, to 5900ms, after which the board
+       may hand off). Both run LD_RATE times faster: every animation's playbackRate is raised each frame (so ones started
+       later, and the board's own settle(), never fall back), and the frame's setTimeout is wrapped as soon as the frame
+       document exists, before the morph schedules anything. Same frames, same order; vf/frame.html and the boards are
+       unchanged. Measured fresh, first visit, navigation to frame gone: 6.4-6.6 s before, 3.2-3.3 s after at 390 and 1440
+       (2.2, not 2: the page's own load time does not scale). */
+    var LD_RATE = 2.2;
+    (function spd() { if (done) return; try { var dd = ov.contentDocument, cw = ov.contentWindow;
+      if (cw && !cw.__vfHalf && /frame\.html$/.test(cw.location.pathname)) { var st0 = cw.setTimeout; cw.__vfHalf = 1;
+        cw.setTimeout = function (f, ms) { var a = [].slice.call(arguments); a[1] = (+ms || 0) / LD_RATE; return st0.apply(cw, a); }; }
+      if (dd && dd.getAnimations) dd.getAnimations().forEach(function (a) { if (a.playbackRate < LD_RATE) a.playbackRate = LD_RATE; }); } catch (e) {} requestAnimationFrame(spd); })();
     /* HAND-OFF CHOREOGRAPHY (owner, 2026-11-21). (1) The Loading form settles into its stack (the board's own
        finish) while gliding onto the Landing's sculpture - same geometry, measured on both pages - so the form
        carries the eye across; (2) the frame cross-fades away (300ms) and the Landing headline rises in (8px, 600ms);
@@ -3493,6 +3608,16 @@
     });
   }
 
+  /* IN-PAGE LINKS ON A CASE STUDY (2026-12-15, with OptiFlow's decision list): a link to an id on the page ("#of-four")
+     is not a route, and the router would read it as the Landing. On a case study such a link scrolls to its target and
+     moves focus there instead; route links (#/...) are untouched. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || R.k !== 'case' || e.defaultPrevented) return;
+    var h = a.getAttribute('href'); if (h.length < 2 || h.charAt(1) === '/') return;
+    var t = document.getElementById(h.slice(1)); if (!t) return;
+    e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + pageYOffset - 24, behavior: 'auto' });
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (x) {}
+  });
   window.addEventListener('hashchange', function () {
     var n = route();
     if (n.k !== R.k || n.s !== R.s) { window.scrollTo(0, 0); internalReload(); }
