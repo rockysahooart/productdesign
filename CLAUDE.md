@@ -81,12 +81,12 @@ store a credential. Don't produce an upload manifest unless the owner asks for o
 ## Do not touch without asking
 
 - The two blocking `<head>` scripts (slop redirect; theme + stage arming). Their position before first paint *is* the feature. The stage is armed for every visitor, reduced motion included (owner's brief, 2026-10-24).
-- **Dark first (owner, 2026-11-21; replaced forced light).** A first visit opens dark; light only via the site's toggle, persisted in `localStorage['vf-theme']`. The theme is set in the blocking head script before first paint; never add a `matchMedia` color-scheme listener.
+- **Dark only (owner, 2026-12-15: "remove light mode too"; replaced dark first, 2026-11-21).** The blocking head script always sets dark and clears any stored `vf-theme`; `toggle()` in `assets/vf/app.js` builds no theme switch. The `-light` boards stay in the repo, unused. Never add a `matchMedia` color-scheme listener.
 - **The thread measure rule.** The hero player measures its column once. Never change the column's inline size between states. The landing states centre it by changing the grid's *outer* tracks so the middle one keeps its width; keep it that way.
 - The three-column project-browser split and aspect-locked embeds. Never widen the visual column; scale `.slot > img`, never `.slot`.
 - The message pace, `--msg-pace` on `.hero__thread` (0.7), read by both CSS and `js/thread.js`. Change the speed there, never per value.
 - The three landing states, INTRO → CONVERSATION → PORTFOLIO at every width (`data-landing`: intro → ready on `pf:cta`, where the introduction clears (480ms), the box stands empty (720ms) and the conversation begins in the same place, nothing else laid out however many turns → work only on an explicit choice: Browse more, Projects or About in the navigation, a deep link). No cascade, no scroll or focus hatch, no reveal timer after ready; reduced motion gets the same states without movement. `CEILING_MS = 26000` only if the introduction never ends; loader safety nets `setTimeout(mark, 8000)` / `setTimeout(dissolve, 6000)`.
-- Project order. The browser reads `data-rank` on the slides (carousel, ultrawide grid, the list); `PF.PROJECTS` drives case-study prev/next; the phone `#work` order repeats it. Change them together (see the architecture doc).
+- Project order (owner, 2026-12-15, consumer work first): Carry, TexCivic, SBL (PNC), OptiFlow, then the rest, set in `ninth()` in `assets/vf/app.js` over the Landing board's `D.nums`. First United has no case study on the site and is not listed. Older notes: the browser reads `data-rank` on the slides (carousel, ultrawide grid, the list); `PF.PROJECTS` drives case-study prev/next; the phone `#work` order repeats it. Change them together (see the architecture doc).
 - Act two, the conversation after the introduction (`js/ask.js`, `PF.ASK`): authored and deterministic, no free text. Every answer is drawn from text already on the site; what it shows is read off the page (a project's slide, *Where I've been*, Off the clock, the Music menu). Never add an answer that is not true of the work, never copy page data into `PF.ASK`, and keep every question a question about the designer. See [docs/design-system.md](docs/design-system.md#the-conversation-after-the-introduction-jsaskjs-css35-askcss).
 - Canonical external URLs: PNC `https://spiky-experiences-472785.framer.app/case-study`, First United Bank `https://spiky-experiences-472785.framer.app/fub`, identical at every entry point.
 - No external runtime requests: fonts, scripts and images are self-hosted. No CDN, no Google Fonts.
@@ -128,5 +128,6 @@ Don't leave throwaway scripts in the repo root.
 See [docs/current-state.md](docs/current-state.md#open-items). Summary: no favicon.
 
 Recently shipped (see [docs/current-state.md](docs/current-state.md#recently-shipped)):
-`Hello Team.`, the conversation centred vertically as well as across while it is
-alone, light mode held with scripts off, and the `tools/` generator and harness.
+the recruiter pass (`eb5e71e`: four-line summaries and decisions on every case study,
+Resume link, half-length loader, axe WCAG 2.2 AA clean on 10 routes) and case studies
+as pages, dark only, copy cut by about 30% (`2752896`).
