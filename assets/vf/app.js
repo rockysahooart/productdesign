@@ -103,7 +103,9 @@
     return b;
   }
   /* the toggle names the theme it switches to; the light boards are separate approved boards, so it reloads into them */
+  /* dark only (owner, 2026-12-15, "remove light mode too"): no toggle is built; the head script never sets light */
   function toggle(host) {
+    return;
     var b = control(host, 'vf-tg');
     if (!b) return;
     face(b, theme === 'dark' ? 'Light mode' : 'Dark mode', theme === 'dark' ? 'sun' : 'moon');
@@ -569,6 +571,9 @@
      They replaced fourteen study-specific names (The problem, Findings, Handoff…) that made two studies impossible to
      compare on the progress column. A study shows only the sections it has evidence for, and a problem is always stated
      before the decision that answers it, a deliverable before the result that measured it. */
+  /* RESULT ON THE FIRST SCREEN (owner, 2026-12-15, a strong first impression in a 20 second skim): each Overview's
+     facts list ends with the study's result, lifted from its own Outcome state with its qualifier, so the first screen
+     answers what happened as well as who, with whom and how long. Audit's Delivered row already says it. */
   var DECKS = {};
   function deck(host) {
     var key = R.k === 'case' ? String(route().s).toLowerCase() : '', spec = DECKS[key], MK = spec && spec.mode ? 'vf-dk-mode:' + key : 'vf-dk-mode';
@@ -646,13 +651,33 @@
         '.vf-dk__list{font-size:16px;gap:12px}.vf-dk__list li{grid-template-columns:32px 1fr;padding-top:12px}.vf-dk__big{font-size:38px}' +
         '.vf-dk__h{font-size:clamp(22px,5.4vw,34px)}.vf-dk__sub{font-size:15px}.vf-dk__stat b{font-size:64px}}',
         '@media (min-width:1024px){.vf-dk__mob{display:none}}',
-        /* read as a page: the same states, still */
-        '.vf-dk--flat .vf-dk__track{height:auto!important}.vf-dk--flat .vf-dk__stage{position:static;height:auto;overflow:visible;display:block;padding-top:24px}',
+        /* READ AS A PAGE, NOW THE ONLY READING (owner, 2026-12-15: "case studies back to scrollable pages", aimed at a
+           strong first impression in a 20 second skim). The same states, in the same order, read top to bottom like a
+           document: no pinned stage, no crossfade. The first state is the page's h1 and its first screen holds the
+           title, the one-line summary, role, team and time, and the top of the first visual. Every other headline
+           states a finding, so the headlines alone tell the story. A new section opens with a rule and a wider gap,
+           never a label above the title (owner, 2026-12-11, "no tiny text above titles"). From 1024 the progress column
+           becomes a contents rail that stays beside the text and marks the section in view. Replaced 2026-12-10's
+           stage as the default and its 60rem measure (about 120 characters a line at 16px). */
+        '.vf-dk--flat .vf-dk__track{height:auto!important}.vf-dk--flat .vf-dk__stage{position:static;height:auto;overflow:visible;display:block;max-width:1600px;margin:0 auto;padding:clamp(16px,3vw,40px) clamp(20px,4vw,56px) 0}',
         '.vf-dk--flat .vf-dk__prog{display:none}.vf-dk--flat .vf-dk__body{position:static}.vf-dk--flat .vf-dk__flatbar{display:flex}',
-        '.vf-dk__flatbar{display:none;gap:20px;margin:0 0 24px}.vf-dk__flatbar>*{all:unset;cursor:pointer;font:13px var(--dk-sans)!important;color:var(--dk-ink);border-bottom:1px solid var(--dk-rule)}',
-        '.vf-dk--flat .vf-dk__s{position:static;display:block;margin:0 0 clamp(56px,8vw,96px);pointer-events:auto}',
-        '.vf-dk--flat .vf-dk__s>*{opacity:1!important}.vf-dk--flat .vf-dk__s>:not(.vf-dk__v){height:auto!important;max-width:60rem}.vf-dk--flat .vf-dk__h{margin:10px 0 12px}.vf-dk--flat .vf-dk__t{margin-bottom:20px}.vf-dk--flat .vf-dk__c{position:static;width:auto;height:auto;clip:auto}',
+        '.vf-dk__flatbar{display:none;flex-wrap:wrap;gap:12px 20px;max-width:1600px;box-sizing:border-box;margin:0 auto 8px;padding:0 clamp(20px,4vw,56px)}.vf-dk__flatbar>*{all:unset;cursor:pointer;font:14px/1.4 var(--dk-sans)!important;color:var(--dk-muted);border-bottom:1px solid var(--dk-rule)}.vf-dk__flatbar>*:hover{color:var(--dk-ink)}',
+        '.vf-dk--flat .vf-dk__s{position:static;display:block;margin:0 0 clamp(64px,8vw,112px);pointer-events:auto}',
+        '.vf-dk--flat .vf-dk__s.vf-dk__s--sec{padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--dk-rule)}',
+        '.vf-dk--flat .vf-dk__s>*{opacity:1!important}.vf-dk--flat .vf-dk__s>:not(.vf-dk__v){height:auto!important;max-width:44rem}',
+        '.vf-dk.vf-dk--flat .vf-dk__h{margin:0 0 16px;max-width:22em;font-size:clamp(26px,2.2vw + 8px,42px);line-height:1.15}',
+        '.vf-dk.vf-dk--flat .vf-dk__s:first-child .vf-dk__h{font-size:clamp(30px,3vw + 14px,64px);line-height:1.06;max-width:18em;margin-bottom:20px}',
+        '.vf-dk--flat .vf-dk__sub{font-size:clamp(17px,.4vw + 15px,20px);line-height:1.55;opacity:1}.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{font-size:clamp(18px,.6vw + 15px,23px);line-height:1.5}',
+        '.vf-dk--flat .vf-dk__t{margin-bottom:clamp(24px,3vw,40px);gap:16px}.vf-dk--flat .vf-dk__c{position:static;width:auto;height:auto;clip:auto;font-size:15px;line-height:1.6}',
+        '.vf-dk.vf-dk--flat .vf-dk__c dl{gap:6px 20px}.vf-dk--flat .vf-dk__c dt{color:var(--dk-muted)}.vf-dk--flat .vf-dk__c dd{color:var(--dk-ink)}',
         '.vf-dk--flat .vf-dk__v{position:relative;opacity:1}.vf-dk--flat .vf-dk__more,.vf-dk--flat .vf-dk__mob{display:none}.vf-dk--flat .vf-dk__hl.mine{opacity:1}',
+        /* the contents rail, from 1024: sticky beside the text, the section in view in ink */
+        '@media (min-width:1024px){.vf-dk--flat .vf-dk__stage{display:grid;grid-template-columns:148px minmax(0,1fr);column-gap:clamp(32px,4vw,72px)}',
+        '.vf-dk--flat .vf-dk__prog{display:flex;grid-column:1;align-self:start;position:sticky;top:32px;padding-top:6px}.vf-dk--flat .vf-dk__body{grid-column:2}',
+        '.vf-dk--flat .vf-dk__n,.vf-dk--flat .vf-dk__ticks,.vf-dk--flat .vf-dk__tools>button:first-child{display:none}.vf-dk--flat .vf-dk__secs a{font-size:14px!important}',
+        '.vf-dk--flat .vf-dk__flatbar{display:none}}',
+        /* phones: an artifact scaled to the column can be opened at full size */
+        '@media (max-width:767px){.vf-dk--flat .vf-dk__mob{display:flex;margin-top:12px}.vf-dk--flat .vf-dk__mob>:not(.vf-dk__fs){display:none}}',
         '@media (prefers-reduced-motion: reduce){.vf-dk *{transition:none!important}}'
       ].join('');
       document.head.appendChild(st);
@@ -695,9 +720,9 @@
     S.forEach(function (s, i) {
       vo[i] = s.same && i ? vo[i - 1] : i;
       var a = E('article', 'vf-dk__s'); a.setAttribute('role', 'group'); a.setAttribute('aria-roledescription', 'slide');
-      a.setAttribute('aria-label', (i + 1) + ' of ' + n + ': ' + s.sec);
+      a.setAttribute('aria-label', (i + 1) + ' of ' + n + ': ' + s.sec); if (i && S[i - 1].sec !== s.sec) a.classList.add('vf-dk__s--sec');
       var k = E('p', 'vf-dk__k'); k.appendChild(E('b', null, (i < 9 ? '0' : '') + (i + 1))); k.appendChild(document.createTextNode(s.sec));
-      var h = E(i ? 'h3' : 'h2', 'vf-dk__h', s.h), t = E('div', 'vf-dk__t'), sub = E('p', 'vf-dk__sub', s.s); t.appendChild(sub);
+      var h = E(i ? 'h2' : 'h1', 'vf-dk__h', s.h), t = E('div', 'vf-dk__t'), sub = E('p', 'vf-dk__sub', s.s); t.appendChild(sub);
       var c = null; if (s.c) { c = E('div', 'vf-dk__c'); c.innerHTML = s.c; t.appendChild(c); }
       var more = E('button', 'vf-dk__more', 'More about this'); more.type = 'button'; t.appendChild(more);
       a.appendChild(k); a.appendChild(h); a.appendChild(t);
@@ -714,7 +739,7 @@
       var mob = E('div', 'vf-dk__mob'); a.appendChild(mob);
       /* on a phone every state has Details: the whole subtitle and context, whatever the stage had room for */
       if (true) { var md = E('button', null, 'Details'); md.type = 'button'; md.addEventListener('click', function () { open(i); }); mob.appendChild(md); }
-      if (s.v) { var mi = E('button', null, 'Full size'); mi.type = 'button'; mi.addEventListener('click', function () { if (s.v.img) inspect(s.v); else full(i, mi); }); mob.appendChild(mi); }
+      if (s.v) { var mi = E('button', 'vf-dk__fs', 'Full size'); mi.type = 'button'; mi.addEventListener('click', function () { if (s.v.img) inspect(s.v); else full(i, mi); }); mob.appendChild(mi); }
       var mf = E('button', null, 'Read as a page'); mf.type = 'button'; mf.addEventListener('click', function () { mode('flat'); }); mob.appendChild(mf);
       more.addEventListener('click', function () { open(i); });
       a.addEventListener('focusin', function () { if (!dk.classList.contains('vf-dk--flat') && cur !== i) jump(i, false); });
@@ -750,11 +775,11 @@
       var x = E('button', null, 'Close'); x.type = 'button'; x.addEventListener('click', function () { dlg.close(); }); dlg.appendChild(x);
       try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
     }
-    var fb1 = E('button', null, 'Back to the presentation'), fb2 = E('a', null, 'Skip to questions'); fb1.type = 'button'; fb2.href = '#';
-    flatbar.appendChild(fb1); flatbar.appendChild(fb2);
+    var fb1 = E('button', null, 'Full write-up'), fb2 = E('a', null, 'Skip to questions'); fb1.type = 'button'; fb2.href = '#';
+    flatbar.appendChild(fb2); flatbar.appendChild(fb1);
     stage.appendChild(prog); stage.appendChild(body); track.appendChild(stage); dk.appendChild(flatbar); dk.appendChild(track); dk.appendChild(dlg);
     main.insertBefore(dk, main.firstChild);
-    var ret = E('button', 'vf-dk-return', 'Back to the presentation'); ret.type = 'button'; wrap.insertBefore(ret, wrap.firstChild);
+    var ret = E('button', 'vf-dk-return', 'Back to the case study'); ret.type = 'button'; wrap.insertBefore(ret, wrap.firstChild);
     /* geometry */
     var step = 400, cur = -1, wide = true;
     function natural(f, s, boxW) {
@@ -805,11 +830,19 @@
     function top0() { return track.getBoundingClientRect().top + pageYOffset; }
     function tick() {
       q = 0; if (!main.isConnected) { removeEventListener('scroll', sch); removeEventListener('resize', rs); return; }
-      if (dk.classList.contains('vf-dk--flat') || main.classList.contains('vf-dk-off') ) return;
+      if (main.classList.contains('vf-dk-off')) return;
+      if (dk.classList.contains('vf-dk--flat')) {
+        /* the page: the state whose top has passed a third of the screen is the one being read */
+        var at = 0, ln = innerHeight / 3; arts.forEach(function (a, j) { if (a.getBoundingClientRect().top <= ln) at = j; });
+        secNames.forEach(function (nm) { secLinks[nm].setAttribute('aria-current', S[at].sec === nm ? 'true' : 'false'); });
+        var r0 = body.getBoundingClientRect(); fill.style.height = (Math.max(0, Math.min(1, (ln - r0.top) / Math.max(1, r0.height))) * 100) + '%';
+        return;
+      }
       var p = (pageYOffset - top0()) / step; set(Math.max(0, Math.min(n - 1, Math.round(p))));
       fill.style.height = (Math.max(0, Math.min(1, p / (n - 1))) * 100) + '%';
     }
     function jump(i, smooth) {
+      if (dk.classList.contains('vf-dk--flat')) { scrollTo({ top: arts[i].getBoundingClientRect().top + pageYOffset - 24, behavior: 'auto' }); return; }
       var y = top0() + i * step + 1, far = Math.abs(i - cur) > 2;
       scrollTo({ top: y, behavior: smooth && !far && !(rmq && rmq.matches) ? 'smooth' : 'auto' });
     }
@@ -823,8 +856,8 @@
       var to = m === 'full' ? ret : m === 'flat' ? fb1 : bFlat; scrollTo({ top: (m === 'full' ? main : dk).getBoundingClientRect().top + pageYOffset - 16, behavior: 'auto' });
       try { to.focus({ preventScroll: true }); } catch (x) {}
     }
-    bFlat.addEventListener('click', function () { mode('flat'); }); fb1.addEventListener('click', function () { mode('deck'); });
-    bFull.addEventListener('click', function () { mode('full'); }); ret.addEventListener('click', function () { mode('deck'); });
+    bFlat.addEventListener('click', function () { mode('flat'); }); fb1.addEventListener('click', function () { mode('full'); });
+    bFull.addEventListener('click', function () { mode('full'); }); ret.addEventListener('click', function () { mode('flat'); });
     var q = 0, rq = 0, lw = innerWidth, lh = innerHeight;
     function sch() { if (!q) q = requestAnimationFrame(tick); }
     /* a phone's address bar changes the height as you scroll: only a real resize re-lays the stage */
@@ -833,9 +866,9 @@
     function home(back) { moved.forEach(function (x) { if (back) { if (x[1].parentNode) x[1].parentNode.insertBefore(x[0], x[1]); x[0].style.removeProperty('margin'); } else { x[2].insertBefore(x[0], x[2].firstChild); x[0].style.setProperty('margin', '0', 'important'); } }); }
     /* a study can open as a page (spec.mode): SBL reads better that way (owner, 2026-12-12). Its choice is kept under
        its own key, so switching it never changes how the other four open, and its Stage button still works */
-    var m0 = spec.mode || 'deck'; try { m0 = sessionStorage.getItem(MK) || m0; } catch (e) {}
+    var m0 = 'flat'; try { if (sessionStorage.getItem(MK) === 'full') m0 = 'full'; } catch (e) {}
     dk.classList.toggle('vf-dk--flat', m0 === 'flat'); main.classList.add(m0 === 'full' ? 'vf-dk-off' : 'vf-dk-on'); home(m0 === 'full');
-    layout();
+    layout(); tick();
     [].forEach.call(dk.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { layout(); }, { once: true }); });
     addEventListener('scroll', sch, { passive: true }); addEventListener('resize', rs);
   }
@@ -847,27 +880,25 @@
      listing every open item, and a reason beside every blocked control), and close the loop when underwriting answers.
      No research study or alternative directions are documented, and the slides say so rather than imply them. */
   DECKS.sbl = { mode: 'flat', states: [
-    { sec: 'Overview', h: 'I redesigned the tool bankers use to set up loans backed by a client’s investments', s: 'At PNC, relationship bankers use this console to set up loans over $100k backed by a client’s investments. Underwriting, the team that approves the loan, depends on what they send.',
-      c: '<dl><dt>Role</dt><dd>Sole UX designer, about three months</dd><dt>With</dt><dd>Engineering and business stakeholders</dd><dt>For</dt><dd>Relationship bankers, and downstream, underwriting reviewers and borrowers</dd><dt>See it</dt><dd><a href="assets/vf/sbl/" target="_blank" rel="noopener">Demo experience</a> (my reconstruction, fictional data)</dd></dl>',
+    { sec: 'Overview', h: 'I redesigned the tool bankers use to set up loans backed by a client’s investments', s: 'At PNC, relationship bankers use this console to set up loans over $100k backed by a client’s investments, for underwriting to approve.',
+      c: '<dl><dt>Role</dt><dd>Sole UX designer, about three months</dd><dt>With</dt><dd>Engineering and business stakeholders</dd><dt>For</dt><dd>Relationship bankers, then underwriting and borrowers</dd><dt>Result</dt><dd>In an internal pilot, more applications were submitted, in less time</dd><dt>See it</dt><dd><a href="assets/vf/sbl/" target="_blank" rel="noopener">Demo experience</a> (my reconstruction, fictional data)</dd></dl>',
       v: { img: 'assets/vf/cs/sbl/sbl-05-after-console.webp', w: 1440, h: 900, alt: 'After: console tabs, Pending Evaluations, Evaluations, Submitted Applications' } },
-    { sec: 'Discover', h: 'Bankers were piecing each application together from disconnected tools', s: 'As demand grew, bankers built each application across separate tools, spreadsheets and a legacy third-party platform. Missing information surfaced late, causing errors, rework and delays.',
-      c: '<p>Client, collateral and underwriting details sat on dense, separate screens, on top of older patterns, inconsistent components, accessibility gaps and strict compliance rules.</p>', v: { img: 'assets/vf/cs/sbl/sbl-02-before-console.webp', w: 1440, h: 900, alt: 'Before: the original console tabs' } },
-    { sec: 'Define', h: 'PNC chose a new platform. I designed how bankers would use it.', s: 'Engineering had already chosen one centralized system to replace the separate tools. I designed the application experience on top of it, plus the prototypes and visuals stakeholders used to decide.',
-      c: '<p>This is the first step of the original loan request, before my redesign, rebuilt in my demo.</p>', v: { img: 'assets/vf/cs/sbl/sbl-08-before-loan-request.webp', w: 1440, h: 900, alt: 'Before, in the demo: the original loan request, step 1 Customer Information' } },
-    { sec: 'Define', h: 'Bankers knew this console well, so I modernized it instead of reinventing it', s: 'The business asked for a modern tool, not a new way of working, and lending is a regulated process. So I kept the console’s structure and changed how it looks and behaves.',
-      c: '<p>I didn’t run primary user research for this workstream. I analyzed the existing workflows and the stakeholder research, and worked from the brief and the console itself.</p>', v: { img: 'assets/vf/cs/sbl/sbl-03-before-evaluation.webp', w: 1440, h: 900, alt: 'Before: Evaluation, Customer Details, Auto, Manual and Total Evaluation' } },
-    { sec: 'Develop', h: 'I kept every screen, section and label where bankers expected them', s: 'If things moved, every banker would have to relearn the console. This is the Evaluation screen, where bankers review the accounts a client offers as collateral: the same sections as before, presented more clearly.', v: { img: 'assets/vf/cs/sbl/sbl-04-after-evaluation.webp', w: 1440, h: 900, alt: 'After: the same Evaluation sections, redesigned' } },
-    { sec: 'Develop', h: 'I gave each application one panel that shows what’s still missing', s: 'Missing information used to surface late. Now an Application status panel compares the amount requested with the most the client can borrow against their investments, and lists every open item by step. Each item links straight to the field that completes it.', v: { img: 'assets/vf/cs/sbl/sbl-07-after-loan-request.webp', w: 1440, h: 900, alt: 'After, in the demo: loan request with the Application status panel and Submission readiness' }, hl: [[1068, 220, 340, 600]] },
-    { sec: 'Develop', h: 'When a banker can’t continue, the screen says why', s: 'Next, Submit and Start Request stay disabled until a step’s required items are done, and the reason sits beside the button with links to fix it. If an earlier step is unfinished, the message names it.',
+    { sec: 'Discover', h: 'Bankers were piecing each application together from disconnected tools', s: 'Separate tools, spreadsheets and a legacy platform meant missing information surfaced late, causing errors, rework and delays.', v: { img: 'assets/vf/cs/sbl/sbl-02-before-console.webp', w: 1440, h: 900, alt: 'Before: the original console tabs' } },
+    { sec: 'Define', h: 'PNC chose a new platform. I designed how bankers would use it.', s: 'Engineering had chosen the system. I designed the application experience on it, and the prototypes stakeholders used to decide.',
+      c: '<p>The original loan request’s first step, rebuilt in my demo.</p>', v: { img: 'assets/vf/cs/sbl/sbl-08-before-loan-request.webp', w: 1440, h: 900, alt: 'Before, in the demo: the original loan request, step 1 Customer Information' } },
+    { sec: 'Define', h: 'Bankers knew this console well, so I modernized it instead of reinventing it', s: 'The business wanted modern, not new, in a regulated process. I kept the structure and changed how it looks and behaves.',
+      c: '<p>I didn’t run primary research; I worked from the existing workflows, stakeholder research, the brief and the console.</p>', v: { img: 'assets/vf/cs/sbl/sbl-03-before-evaluation.webp', w: 1440, h: 900, alt: 'Before: Evaluation, Customer Details, Auto, Manual and Total Evaluation' } },
+    { sec: 'Develop', h: 'I kept every screen, section and label where bankers expected them', s: 'Moving things would make every banker relearn the console. The Evaluation screen keeps its sections, presented more clearly.', v: { img: 'assets/vf/cs/sbl/sbl-04-after-evaluation.webp', w: 1440, h: 900, alt: 'After: the same Evaluation sections, redesigned' } },
+    { sec: 'Develop', h: 'I gave each application one panel that shows what’s still missing', s: 'It compares the amount requested with the most the client can borrow, and lists every open item, each linked to the field that completes it.', v: { img: 'assets/vf/cs/sbl/sbl-07-after-loan-request.webp', w: 1440, h: 900, alt: 'After, in the demo: loan request with the Application status panel and Submission readiness' }, hl: [[1068, 220, 340, 600]] },
+    { sec: 'Develop', h: 'When a banker can’t continue, the screen says why', s: 'Next, Submit and Start Request stay disabled until a step is complete, with the reason and a fix beside the button.',
       c: '<p>Going back and saving a draft are never blocked.</p>', same: 1, hl: [[1030, 832, 392, 56], [32, 218, 222, 236]] },
-    { sec: 'Develop', h: 'When underwriting needs more, the banker sees exactly what to do', s: 'Underwriting can come back with conditions the banker must answer. My review queue marks that request Action Required, shows the open condition and offers Respond to condition.',
-      c: '<p>Requests can also be returned, declined or approved, and each keeps its full history.</p>', v: { img: 'assets/vf/cs/sbl/sbl-09-after-condition.webp', w: 1440, h: 900, alt: 'After, in the demo: a request with one open condition from Credit Underwriting' }, hl: [[57, 290, 1326, 84]] },
-    { sec: 'Deliver', h: 'Side by side: everything bankers knew is still there', s: 'This table compares each part of the console before and after my redesign. The header, menu, tabs, evaluation and review queue all carry over. The one addition is Active Credit, for loans already made.', v: { node: function (m) { return m.querySelector('table.st'); }, w: 1200, fluid: 1 } },
-    { sec: 'Outcome', h: 'In our pilot, more applications were submitted, in less time', s: 'We compared the old and new workflows in an internal controlled pilot, with the same tasks and comparable participants. With one centralized workflow, applications reached underwriting sooner.',
-      c: '<p>Pilot results under tested conditions, not company-wide improvements. They belong to the workstream, not to my designs alone; the records are confidential.</p>',
+    { sec: 'Develop', h: 'When underwriting needs more, the banker sees exactly what to do', s: 'When underwriting sets a condition, my review queue marks the request Action Required, shows the condition and offers Respond to condition.', v: { img: 'assets/vf/cs/sbl/sbl-09-after-condition.webp', w: 1440, h: 900, alt: 'After, in the demo: a request with one open condition from Credit Underwriting' }, hl: [[57, 290, 1326, 84]] },
+    { sec: 'Deliver', h: 'Side by side: everything bankers knew is still there', s: 'The header, menu, tabs, evaluation and review queue all carry over. The one addition is Active Credit, for loans already made.', v: { node: function (m) { return m.querySelector('table.st'); }, w: 1200, fluid: 1 } },
+    { sec: 'Outcome', h: 'In our pilot, more applications were submitted, in less time', s: 'An internal controlled pilot, same tasks, comparable participants: applications reached underwriting sooner.',
+      c: '<p>Pilot results, not company-wide. They belong to the workstream, not my designs alone, and the records are confidential.</p>',
       v: { html: '<div class="vf-dk__stat"><div><b>+55%</b><span>successfully submitted applications</span></div><div><b>−30%</b><span>time to complete an application</span></div></div>', w: 760, fluid: 1 } },
-    { sec: 'Reflection', h: 'What I learned: keep what experts rely on, and explain why a step is blocked', s: 'In a process people already know well, the most useful thing I added wasn’t a new flow. It was a reason, shown right where the banker is stuck.',
-      c: '<p>I delivered interaction designs, prototypes and visualizations. Screens are original project artifacts sanitized for publication; every name, account and amount is fictional. The demo is my own reconstruction, not PNC’s production application.</p>', v: { img: 'assets/vf/cs/sbl/sbl-06-after-pending-review.webp', w: 1440, h: 900, alt: 'After: Pending Review, the post-underwriting review queue' } }
+    { sec: 'Reflection', h: 'What I learned: keep what experts rely on, and explain why a step is blocked', s: 'The most useful thing I added wasn’t a new flow. It was a reason, shown where the banker is stuck.',
+      c: '<p>Screens are sanitized, with fictional data. The demo is my reconstruction, not PNC’s production application.</p>', v: { img: 'assets/vf/cs/sbl/sbl-06-after-pending-review.webp', w: 1440, h: 900, alt: 'After: Pending Review, the post-underwriting review queue' } }
   ] };
 
 
@@ -877,33 +908,32 @@
      prototype. The story is screen-level judgement with a named tradeoff each time, and the honesty about evidence
      (approximate counts, reported vs observed, averages not yet reconciled) is part of it. */
   DECKS.craigslist = { states: [
-    { sec: 'Overview', h: 'I redesigned how people shop for used cars in Craigslist’s iPhone app', s: 'I focused on one journey in the app, from the home screen to a single listing: finding cars nearby, comparing them, and deciding whether a seller seems trustworthy.',
-      c: '<dl><dt>Context</dt><dd>A paid design challenge set by LiveFront. Craigslist was not a client.</dd><dt>My part</dt><dd>Research, design decisions, the Figma file, the deck and a coded prototype</dd></dl>',
+    { sec: 'Overview', h: 'I redesigned how people shop for used cars in Craigslist’s iPhone app', s: 'One journey, home screen to listing: finding cars nearby, comparing them, and judging whether a seller seems trustworthy.',
+      c: '<dl><dt>Context</dt><dd>A paid design challenge set by LiveFront. Craigslist was not a client.</dd><dt>My part</dt><dd>Research, design, the Figma file, the deck and a coded prototype</dd><dt>Result</dt><dd>In timed tests with about 11 to 15 people, the redesigned flows were consistently faster</dd></dl>',
       v: { img: 'assets/vf/cs/craigslist/before-after-deck-19.png', w: 1920, h: 1080, alt: 'From the deck I presented: five screens of the current app above the same five steps in my redesign' } },
-    { sec: 'Discover', h: 'Better browsing gives buyers a reason to return, and sellers a reason to post', s: 'Buyers come to Craigslist for local listings, and sellers pay $5 a post. If buyers trust the app more, more of them come back, and sellers have a reason to keep posting. I started from that loop.',
+    { sec: 'Discover', h: 'Better browsing gives buyers a reason to return, and sellers a reason to post', s: 'Sellers pay $5 a post to reach local buyers. If buyers trust the app, more come back and sellers keep posting.',
       v: { html: '<p class="vf-dk__big">Clearer browsing → more trust → buyers return → sellers post again</p>', w: 900, fluid: 1 } },
-    { sec: 'Discover', h: 'I narrowed a whole marketplace to one journey: shopping for a used car', s: 'I couldn’t redesign everything Craigslist sells and do it well, so I chose cars. These are the questions a buyer needs answered before contacting a seller.',
+    { sec: 'Discover', h: 'I narrowed a whole marketplace to one journey: shopping for a used car', s: 'These are the questions a buyer needs answered before contacting a seller.',
       v: { html: '<ol class="vf-dk__list"><li><b>01</b><span>Can I afford it?</span></li><li><b>02</b><span>Will it fit my space?</span></li><li><b>03</b><span>Is it safe to pick up?</span></li><li><b>04</b><span>Is it still available?</span></li><li><b>05</b><span>Is it in good condition?</span></li></ol>', w: 900, fluid: 1 } },
-    { sec: 'Discover', h: 'I watched about 15 people shop for cars. Finding ones nearby was the hard part.', s: 'In research sessions on the current app, I followed each person through every screen. Two problems came up again and again: finding cars near them, and telling how near each one was. These are the issues I noted.',
-      c: '<p>I can’t trace each issue back to its session notes, so I don’t put counts on them. Each one is marked as something people reported or something I observed.</p>', v: { html: '<ol class="vf-dk__list"><li><b>01</b><span>On the first screen, “categories” and “my searches” sit next to the search field, and taps landed on the wrong one.</span></li><li><b>02</b><span>The cars and trucks category was hard to find in a long list of every category.</span></li><li><b>03</b><span>Setting a price meant going back through a confusing filter screen.</span></li><li><b>04</b><span>Recent searches repeated the same location on every line.</span></li><li><b>05</b><span>On a listing, the trash icon looked like it would delete someone else’s post, and the star didn’t seem to do anything.</span></li></ol>', w: 900, fluid: 1 } },
-    { sec: 'Define', h: 'Before designing, I set three rules for comfort, clarity and effort', s: 'Every screen had to pass these three tests. I also worked from Apple’s own iOS design kit and guidelines, and kept Craigslist’s type and colours so the app would still feel like Craigslist.',
+    { sec: 'Discover', h: 'I watched about 15 people shop for cars. Finding ones nearby was the hard part.', s: 'I followed each person through the current app. Finding cars nearby, and telling how near each one was, kept coming up.',
+      c: '<p>I can’t trace each issue to its session notes, so there are no counts; each is marked as reported or observed.</p>', v: { html: '<ol class="vf-dk__list"><li><b>01</b><span>On the first screen, “categories” and “my searches” sit next to the search field, and taps landed on the wrong one.</span></li><li><b>02</b><span>The cars and trucks category was hard to find in a long list of every category.</span></li><li><b>03</b><span>Setting a price meant going back through a confusing filter screen.</span></li><li><b>04</b><span>Recent searches repeated the same location on every line.</span></li><li><b>05</b><span>On a listing, the trash icon looked like it would delete someone else’s post, and the star didn’t seem to do anything.</span></li></ol>', w: 900, fluid: 1 } },
+    { sec: 'Define', h: 'Before designing, I set three rules for comfort, clarity and effort', s: 'Every screen had to pass them. I worked from Apple’s iOS guidelines and kept Craigslist’s type and colours.',
       c: '<p>The guideline pages informed my decisions; they don’t prove compliance, and the accessibility items are untested.</p>', v: { html: '<ol class="vf-dk__list"><li><b>01</b><span>Touch targets comfortable enough to avoid misclicks.</span></li><li><b>02</b><span>A clear hierarchy that follows what people are trying to do.</span></li><li><b>03</b><span>Main actions that take no extra effort with smaller hands, a bigger phone, or both.</span></li></ol>', w: 900, fluid: 1 } },
-    { sec: 'Develop', h: 'Home: I put nearby listings and search first', s: '“Categories” and “my searches” sat side by side, and taps hit the wrong one. I gave saved searches their own labelled entry and put categories behind an “All categories” button, so nearby listings come first.',
-      c: '<p>I also showed the search area as a 25-mile radius on a map. Tradeoff: categories are no longer visible at a glance, and longtime users may need to relearn the path.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/12d471814688.webp" width="430" height="932" alt="Redesign: Home in Minneapolis"></div>', w: 430 } },
-    { sec: 'Develop', h: 'Browsing: I showed what buyers compare at a glance', s: 'The price now sits on the photo, with mileage, seller type, time posted and area beneath it. Category, location and radius share one row, and Filters and Save search have visible labels instead of bare icons.',
+    { sec: 'Develop', h: 'Home: I put nearby listings and search first', s: '“Categories” and “my searches” sat side by side and taps hit the wrong one. Saved searches got their own entry; categories moved behind “All categories”.',
+      c: '<p>Tradeoff: categories are no longer visible at a glance.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/12d471814688.webp" width="430" height="932" alt="Redesign: Home in Minneapolis"></div>', w: 430 } },
+    { sec: 'Develop', h: 'Browsing: I showed what buyers compare at a glance', s: 'The price sits on the photo, with mileage, seller type, time posted and area beneath. Filters and Save search have labels instead of bare icons.',
       c: '<p>Tradeoff: fewer listings fit on one screen.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/99e70b62d143.webp" width="430" height="932" alt="Redesign: Cars and trucks browsing"></div>', w: 430 } },
-    { sec: 'Develop', h: 'Results: every active filter sits in one row you can see and remove', s: 'After a search, it should be obvious what’s narrowing the results. A price limit joins location, radius and category in one row, each with an × to remove it, and Filters shows how many are on.',
-      c: '<p>Tradeoff: when the row runs past the screen edge, people have to scroll it sideways. In search, the query now comes first, and the area shows only when it differs.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/95c516214a6b.webp" width="430" height="581" alt="Redesign: the Price sheet set to a maximum of $10,000"><img src="assets/vf/cs/craigslist/1579b4e217c7.webp" width="430" height="932" alt="Redesign: the four results up to $10,000"></div>', w: 888 } },
-    { sec: 'Develop', h: 'A listing: I grouped the facts a buyer checks before contacting a seller', s: 'The seller’s details sit together in one grid, with the description and an approximate pickup area. The trash icon looked like it would delete someone else’s post, so I proposed a labelled More menu instead.',
-      c: '<p>I also proposed asking sellers for key facts up front, pulling only facts the seller actually wrote from the description, keeping their original text and marking anything missing “Not provided”. The tests timed whole flows, not each of these changes.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/47888859f3ab.webp" width="430" height="932" alt="Redesign: the 2016 Volkswagen Golf item details"></div>', w: 430 } },
-    { sec: 'Deliver', h: 'I built the redesign as a working prototype you can try', s: 'Static screens show how it looks; I wanted people to feel how it behaves. I coded it in HTML, CSS and JavaScript at iPhone size, from my Figma file and handoff notes.',
-      c: '<p><a href="https://rockysahooart.github.io/craigslist-livefront-prototype/" target="_blank" rel="noopener">Try the live prototype</a>. Listings and sellers are fictional; vehicle photos are AI-generated samples. I also delivered the Figma file, developer handoff notes written for a React Native build, and the deck I presented on October 14.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/proto-01-home.webp" width="430" height="932" alt="Prototype: Home"><img src="assets/vf/cs/craigslist/proto-03-results.webp" width="430" height="932" alt="Prototype: Results"><img src="assets/vf/cs/craigslist/proto-05-map.webp" width="430" height="932" alt="Prototype: Map view"><img src="assets/vf/cs/craigslist/proto-07-details.webp" width="430" height="932" alt="Prototype: Details"></div>', w: 1804 } },
-    { sec: 'Deliver', h: 'I explored helping people return to a saved search, as an untested concept', s: 'Save a search with optional alerts, a “Continue your search” entry on the home screen, and price-drop alerts on a saved listing. I haven’t tested it, and its notifications are simulated.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/proto-08-save-search.webp" width="430" height="932" alt="Prototype: Save search, an exploratory concept"></div>', w: 430 } },
-    { sec: 'Outcome', h: 'In timed tests, the redesigned flows were consistently faster', s: 'About 11 to 15 people, separate from the research group, did the same tasks on the current app and on my redesign.',
-      c: '<p>Next, a round with car shoppers that isolates individual decisions, to see which of them actually reduce the hesitation.</p>',
+    { sec: 'Develop', h: 'Results: every active filter sits in one row you can see and remove', s: 'Every active filter, price included, sits in one row with an × to remove it, and Filters shows how many are on.',
+      c: '<p>Tradeoff: a long row scrolls sideways.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/95c516214a6b.webp" width="430" height="581" alt="Redesign: the Price sheet set to a maximum of $10,000"><img src="assets/vf/cs/craigslist/1579b4e217c7.webp" width="430" height="932" alt="Redesign: the four results up to $10,000"></div>', w: 888 } },
+    { sec: 'Develop', h: 'A listing: I grouped the facts a buyer checks before contacting a seller', s: 'Seller details sit in one grid with the description and pickup area. The trash icon looked like it deleted someone else’s post, so I proposed a labelled More menu.',
+      c: '<p>I also proposed marking missing facts “Not provided”. The tests timed whole flows, not each change.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/47888859f3ab.webp" width="430" height="932" alt="Redesign: the 2016 Volkswagen Golf item details"></div>', w: 430 } },
+    { sec: 'Deliver', h: 'I built the redesign as a working prototype you can try', s: 'I coded it at iPhone size from my Figma file, so people could feel how it behaves.',
+      c: '<p><a href="https://rockysahooart.github.io/craigslist-livefront-prototype/" target="_blank" rel="noopener">Try the live prototype</a>. Listings are fictional; vehicle photos are AI-generated.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/proto-01-home.webp" width="430" height="932" alt="Prototype: Home"><img src="assets/vf/cs/craigslist/proto-03-results.webp" width="430" height="932" alt="Prototype: Results"><img src="assets/vf/cs/craigslist/proto-05-map.webp" width="430" height="932" alt="Prototype: Map view"><img src="assets/vf/cs/craigslist/proto-07-details.webp" width="430" height="932" alt="Prototype: Details"></div>', w: 1804 } },
+    { sec: 'Deliver', h: 'I explored helping people return to a saved search, as an untested concept', s: 'Saved searches with alerts, “Continue your search” on the home screen, and price-drop alerts. Untested; notifications are simulated.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/proto-08-save-search.webp" width="430" height="932" alt="Prototype: Save search, an exploratory concept"></div>', w: 430 } },
+    { sec: 'Outcome', h: 'In timed tests, the redesigned flows were consistently faster', s: 'About 11 to 15 people, separate from the research group, did the same tasks on both versions.',
+      c: '<p>Next: test individual decisions with car shoppers to see which reduce hesitation.</p>',
       v: { html: '<p class="vf-dk__big">Consistently faster across the measured tasks, including used-car discovery</p>', w: 900, fluid: 1 } },
-    { sec: 'Reflection', h: 'What I learned: show fewer findings I can trace', s: 'Revising this project changed how I present research. I’d rather show fewer findings I can trace to their source than numbers I can’t stand behind.',
-      c: '<p>I narrowed a marketplace to the one journey that mattered, used research to find where people hesitated, and kept every claim to what I can trace.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/12d471814688.webp" width="430" height="932" alt="Redesign: Home in Minneapolis"><img src="assets/vf/cs/craigslist/99e70b62d143.webp" width="430" height="932" alt="Redesign: Cars and trucks browsing"><img src="assets/vf/cs/craigslist/f009f85f2577.webp" width="430" height="932" alt="Redesign: results for Volkswagen Golf"><img src="assets/vf/cs/craigslist/1579b4e217c7.webp" width="430" height="932" alt="Redesign: the four results up to $10,000"><img src="assets/vf/cs/craigslist/47888859f3ab.webp" width="430" height="932" alt="Redesign: the 2016 Volkswagen Golf item details"></div>', w: 2262 } }
+    { sec: 'Reflection', h: 'What I learned: show fewer findings I can trace', s: 'I’d rather show fewer findings I can trace than numbers I can’t stand behind.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/12d471814688.webp" width="430" height="932" alt="Redesign: Home in Minneapolis"><img src="assets/vf/cs/craigslist/99e70b62d143.webp" width="430" height="932" alt="Redesign: Cars and trucks browsing"><img src="assets/vf/cs/craigslist/f009f85f2577.webp" width="430" height="932" alt="Redesign: results for Volkswagen Golf"><img src="assets/vf/cs/craigslist/1579b4e217c7.webp" width="430" height="932" alt="Redesign: the four results up to $10,000"><img src="assets/vf/cs/craigslist/47888859f3ab.webp" width="430" height="932" alt="Redesign: the 2016 Volkswagen Golf item details"></div>', w: 2262 } }
   ] };
 
 
@@ -913,31 +943,30 @@
      I synthesized it. The first build never shipped. The demos are moved into the stage, not copied, so they still work. */
   function dq(i) { return function (m) { return m.querySelectorAll('section.ar-demo')[i]; }; }
   DECKS.carry = { states: [
-    { sec: 'Overview', h: 'I designed a way for patients to prepare for a follow-up visit and remember it afterward', s: 'Carry lets patients write down what they want to ask before an appointment, then read back what was said once it’s over. I was one of three designers, working inside a larger patient app.',
-      c: '<dl><dt>Role</dt><dd>Product designer: session observation, research synthesis, patient flow, interaction design, states, prototype</dd><dt>Team</dt><dd>Three designers, inside a larger healthcare technology client</dd><dt>Time</dt><dd>3 weeks leading into the design workshop</dd></dl>',
+    { sec: 'Overview', h: 'I designed how patients prepare for a follow-up visit and remember it afterward', s: 'Carry lets patients write down their questions before an appointment, then read back what was said afterward.',
+      c: '<dl><dt>Role</dt><dd>Product designer: session observation, research synthesis, patient flow, interaction design, states, prototype</dd><dt>Team</dt><dd>Three designers, inside a larger healthcare technology client</dd><dt>Time</dt><dd>3 weeks leading into the design workshop</dd><dt>Result</dt><dd>In usability testing, about 85–90% of patients prepared without help. The build never shipped.</dd></dl>',
       v: { node: function (m) { return m.querySelector('.cs-mastimg'); }, move: 1, w: 1200 } },
-    { sec: 'Discover', h: 'After a visit, patients lose the whole conversation, not one fact', s: 'The feedback the team already held rarely described forgetting one detail. It described losing the conversation. I mapped how a patient’s confidence drops after a visit, using profiles of typical patients built from what we saw in testing.',
+    { sec: 'Discover', h: 'After a visit, patients lose the whole conversation, not one fact', s: 'Feedback described losing the conversation, not one detail. I mapped how a patient’s confidence drops after a visit.',
       v: { node: function (m) { return m.querySelector('figure.pp__flow'); }, move: 1, w: 1200 } },
-    { sec: 'Discover', h: 'Carry had to fit inside an app patients already used, without changing it', s: 'Carry is a small part of PatientX, a larger patient app that already handled sign-in, appointments and navigation. My first task was finding where Carry could sit without changing any of that.',
+    { sec: 'Discover', h: 'Carry had to fit inside an app patients already used, without changing it', s: 'PatientX already handled sign-in, appointments and navigation. I had to find where Carry could sit without changing any of it.',
       v: { node: function (m) { return m.querySelector('figure.px'); }, move: 1, w: 1200 } },
-    { sec: 'Define', h: 'I drew one journey: prepare before the visit, read it back after', s: 'Before the visit, patients write their questions. Afterward, they upload a recording they made, and Carry matches parts of it to their questions. During the visit, Carry does nothing at all.',
-      c: '<p>It doesn’t record, listen, prompt or advise. There was no interview study behind this journey; I worked from the team’s premises and the three weeks I had.</p>', v: { node: function (m) { return m.querySelectorAll('figure.ar-fig.ar-wide')[1]; }, move: 1, w: 1200 } },
-    { sec: 'Define', h: 'Before drawing a screen, I settled three rules', s: 'Patients keep rewriting their questions, so editing happens in place and can be undone. Carry never writes answers. And Carry never records: after a scope conversation with product, consent to record stayed outside the app.',
-      c: '<p>I treated a review under HIPAA, the US health-privacy law, as a gate before the first version. Try it: add a suggested question, then undo it.</p>', v: { node: dq(0), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'I ruled out answers written by the app. Every answer is a quote from the visit.', s: 'A patient can’t check a summary against what was said in the room, and a wrong answer about a result can mean months of follow-up monitoring. So every answer is a labelled quote from their own recording.',
-      c: '<p>Each quote links back to its moment in the recording. It cost the feature that demoed best, and I took that to product and engineering while it was still a drawing. Where nothing is quotable, the question stays visibly unanswered.</p>', v: { node: dq(2), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'Patients decide whether to upload a recording, and saying no is a real option', s: 'Carry never records the appointment itself. A patient can upload a recording they made, and before the file picker opens, Carry explains in plain words why it needs access.', v: { node: dq(3), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'When something goes wrong, the patient knows what happened and what to do', s: 'A recording might fail to upload, fail to turn into text, or not answer a question. In each case the patient sees what happened, what was kept and what to do next.',
+    { sec: 'Define', h: 'I drew one journey: prepare before the visit, read it back after', s: 'Patients write questions before the visit, then upload their own recording, and Carry matches parts of it to the questions. During the visit, it does nothing.',
+      c: '<p>No interview study was behind this journey; I worked from the team’s premises.</p>', v: { node: function (m) { return m.querySelectorAll('figure.ar-fig.ar-wide')[1]; }, move: 1, w: 1200 } },
+    { sec: 'Define', h: 'Before drawing a screen, I settled three rules', s: 'Editing happens in place and can be undone. Carry never writes answers. And Carry never records: consent to record stayed outside the app.',
+      c: '<p>A HIPAA (US health-privacy) review was a gate before the first version. Try it: add a suggested question, then undo it.</p>', v: { node: dq(0), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'I ruled out answers written by the app. Every answer is a quote from the visit.', s: 'A patient can’t check a summary against the room, and a wrong answer about a result can mean months of monitoring. So every answer quotes their own recording.',
+      c: '<p>Each quote links to its moment. It cost the feature that demoed best, which I raised while it was still a drawing. If nothing is quotable, the question stays unanswered.</p>', v: { node: dq(2), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'Patients decide whether to upload a recording, and saying no is a real option', s: 'Before the file picker opens, Carry explains in plain words why it needs access to the patient’s own recording.', v: { node: dq(3), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'When something goes wrong, the patient knows what happened and what to do', s: 'If a recording fails to upload, fails to transcribe or answers nothing, the patient sees what happened, what was kept and what to do next.',
       c: '<p>I walked every recovery path with engineering before drawing any of them.</p>', v: { node: dq(5), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'A long question is never cut off, or mistaken for a suggestion', s: 'In the first version, a patient’s own questions looked just like the app’s suggestions. I made suggestions something a patient chooses to add, with an undo, and let each row grow to fit its question.',
-      c: '<p>Rows are at least 56 points tall, and every tap target is at least 44 points, Apple’s recommended minimum.</p>', v: { node: dq(1), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'Testing with patients showed their questions belonged above the checklist', s: 'Teammates moderated sessions with 11 to 15 patients onsite, alongside an unmoderated online study in Maze, a testing tool. I observed the sessions and turned what we saw into the next version.',
-      c: '<p>In week two, appointment logistics still came first on the screen, and that turned out to be the wrong call.</p>', v: { node: dq(6), move: 1, w: 1200 } },
-    { sec: 'Deliver', h: 'I handed the flows and every state to a first build. It never shipped.', s: 'Every failure state and the unanswered case went to the first build as designed screens. It was running in a test environment when priorities changed above me, and it never shipped.',
-      c: '<p>I left three questions open in Jira rather than decide them quietly: transcription time, timestamps for excerpts, and the file-access wording.</p>', v: { node: function (m) { return m.querySelector('table.ar-table'); }, move: 1, w: 1200, fluid: 1 } },
-    { sec: 'Outcome', h: 'Patients prepared on their own and understood where answers came from', s: 'In the usability evaluation (11 to 15 patients onsite, plus the online study), about 85–90% completed the preparation tasks without help, and about 80–90% understood that an answer was quoted from their own recording.',
-      c: '<p>Ranges, because the exact study exports are no longer available. These describe the prototype evaluation, not a launch.</p>', v: { node: function (m) { return m.querySelector('.bim'); }, move: 1, w: 1200 } },
-    { sec: 'Reflection', h: 'Next time I would test the assumptions first', s: 'I assumed patients want to prepare, will record their own visit and will come back to read it. With the time again, I’d test those before designing around them.', v: { node: dq(4), move: 1, w: 1200 } }
+    { sec: 'Develop', h: 'A long question is never cut off, or mistaken for a suggestion', s: 'In the first version, patients’ questions looked like the app’s suggestions. Now suggestions are opt-in, with an undo, and each row grows to fit its question.', v: { node: dq(1), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'Testing with patients showed their questions belonged above the checklist', s: 'Teammates moderated 11 to 15 patients onsite, plus an online study in Maze. I observed and fed what we saw into the next version.',
+      c: '<p>In week two, appointment logistics still came first, and that was the wrong call.</p>', v: { node: dq(6), move: 1, w: 1200 } },
+    { sec: 'Deliver', h: 'I handed the flows and every state to a first build. It never shipped.', s: 'Every failure state went to a first build. It was in testing when priorities changed above me.',
+      c: '<p>I left three questions open in Jira: transcription time, excerpt timestamps and the file-access wording.</p>', v: { node: function (m) { return m.querySelector('table.ar-table'); }, move: 1, w: 1200, fluid: 1 } },
+    { sec: 'Outcome', h: 'Patients prepared on their own and understood where answers came from', s: 'In usability testing, about 85–90% prepared without help, and about 80–90% understood that an answer was quoted from their own recording.',
+      c: '<p>Ranges, because the exact exports are gone. A prototype evaluation, not a launch.</p>', v: { node: function (m) { return m.querySelector('.bim'); }, move: 1, w: 1200 } },
+    { sec: 'Reflection', h: 'Next time I would test the assumptions first', s: 'I assumed patients want to prepare, will record their visit and will come back to read it. Next time I’d test that first.', v: { node: dq(4), move: 1, w: 1200 } }
   ] };
 
 
@@ -946,26 +975,25 @@
      a lid sheet reordered so the reasons a sample is refused read first, and a foam insert specified so the specimen has
      one place to sit. Both went into manufactured kits. The rejection figure belongs to the wider initiative. */
   DECKS.specimen = { states: [
-    { sec: 'Overview', h: 'I helped redesign a cancer-testing kit so tissue samples arrive ready to test', s: 'A clinician prepares a patient’s tissue to the lab’s specification, packs it in this kit and ships it to the lab. If the lab rejects the sample, the whole test is lost, and tumour tissue can’t simply be collected again.',
-      c: '<dl><dt>Role</dt><dd>Support UX designer: workflow observation, instruction redesign and graphics, in-box storage proposal</dd><dt>Team</dt><dd>Two senior designers and me, with operations and engineering partners</dd><dt>Time</dt><dd>A two-week design engagement</dd></dl>', v: { img: 'assets/vf/cs/specimen/aaf75c37b8c5.webp', w: 2000, h: 1040, alt: 'The kit open, photographed twice: the redesigned instructions in the lid, and the foam insert in the base' } },
-    { sec: 'Overview', h: 'I was the support designer on a three-person team', s: 'One senior designer set the direction and another contributed design. I pulled together the onsite research, presented what we found, and wrote and maintained our team’s Jira tickets.',
+    { sec: 'Overview', h: 'I helped redesign a cancer-testing kit so tissue samples arrive ready to test', s: 'Clinicians pack a patient’s tissue in this kit and ship it to the lab. If the lab rejects it, the test is lost, and tumour tissue can’t simply be collected again.',
+      c: '<dl><dt>Role</dt><dd>Support UX designer: workflow observation, instruction redesign and graphics, in-box storage proposal</dd><dt>Team</dt><dd>Two senior designers and me, with operations and engineering partners</dd><dt>Time</dt><dd>A two-week design engagement</dd><dt>Result</dt><dd>About 20% faster handling on the tasks my instructions changed, internally reported</dd></dl>', v: { img: 'assets/vf/cs/specimen/aaf75c37b8c5.webp', w: 2000, h: 1040, alt: 'The kit open, photographed twice: the redesigned instructions in the lid, and the foam insert in the base' } },
+    { sec: 'Overview', h: 'I was the support designer on a three-person team', s: 'One senior designer set direction; another contributed design. I pulled together the research, presented it and wrote our Jira tickets.',
       c: '<p>The lid redesign and in-box storage proposal was the one piece I owned end to end.</p>', v: { node: function (m) { return m.querySelectorAll('figure.sk-fig')[7]; }, move: 1, w: 1200 } },
-    { sec: 'Discover', h: 'The kit arrived with every instruction on one sheet and nothing holding the sample', s: 'When I opened the kit, the preparation instructions were printed on a single sheet inside the lid, and the base below was empty.', v: { img: 'assets/vf/cs/specimen/6d12f2d2348d.webp', w: 1100, h: 1131, alt: 'The kit as it shipped: the printed preparation sheet in the inner lid, the empty base below it' } },
-    { sec: 'Define', h: 'On the instruction sheet, the costliest mistakes were the last thing anyone read', s: 'I checked the lid’s instruction sheet against the decisions a clinician has to make. The type was cramped, one requirement was printed three times, and the reasons a lab refuses a sample sat at the bottom.',
-      c: '<p>I had no interview transcripts. These are my observations of the kit and of how the lab checks samples in, kept separate from what I concluded.</p>', v: { node: function (m) { return m.querySelector('figure.sk-fig--flow'); }, move: 1, w: 1200 } },
-    { sec: 'Define', h: 'With nothing holding it, the sample could arrive damaged', s: 'The base had no insert, tray or liner. The sample travels either in a rigid holder of glass slides or in a container for a tissue block. This chart from the project file shows what the box goes through in transit.', v: { img: 'assets/vf/cs/specimen/330503890df4.webp', w: 1800, h: 1626, alt: 'From the project file: what the box takes in transit' } },
-    { sec: 'Develop', h: 'I reordered the sheet so the reasons a sample gets refused come first', s: 'The box was already being manufactured, so the sheet had to stay where it was. I changed the order of what it says instead. The original is on the left, my version on the right.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/specimen/c800188e5bcf.webp" width="1700" height="1768" alt="The original preparation sheet"><img src="assets/vf/cs/specimen/d0da7cacd4a6.webp" width="1700" height="1554" alt="The redesigned sheet"></div>', w: 3428 } },
-    { sec: 'Develop', h: 'I made the slide count the one value that differs between tests', s: 'The table had a row per test. Every test needs the same tissue block, the preserved piece of tissue, but a different number of slides. I merged the repeated block requirement into one cell, so the slide count stands out.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/specimen/8caa97a68f49.webp" width="956" height="840" alt="The original table, repeating the block specification in all three tests"><img src="assets/vf/cs/specimen/477f0bf09e8d.webp" width="802" height="662" alt="The redesigned table: one block specification cell spanning the three rows"></div>', w: 1786 } },
-    { sec: 'Develop', h: 'I turned the rejection rules into six named symbols', s: 'The reasons a lab refuses a sample were a run-on list under the table, read after the decision they were meant to prevent. Now each kind of sample the lab can’t test has its own symbol and name.', v: { html: '<div class="vf-dk__row vf-dk__row--col"><img src="assets/vf/cs/specimen/a86bb61ef26c.webp" width="1056" height="122" alt="The original: specimen types not accepted, a run-in list at the foot of the page"><img src="assets/vf/cs/specimen/44e1a23550f9.webp" width="884" height="220" alt="The redesign: a row of six marks, each specimen type named under its own icon"></div>', w: 1056 } },
-    { sec: 'Develop', h: 'I specified a foam insert so the sample has one place to sit', s: 'Instead of leaving the clinician to improvise, a one-piece foam insert fits the kit’s standard 8 × 8 × 2.5 in shipping box, with a space cut to the shape of each kind of sample holder.',
+    { sec: 'Discover', h: 'The kit arrived with every instruction on one sheet and nothing holding the sample', s: 'The instructions were on one sheet inside the lid, and the base below was empty.', v: { img: 'assets/vf/cs/specimen/6d12f2d2348d.webp', w: 1100, h: 1131, alt: 'The kit as it shipped: the printed preparation sheet in the inner lid, the empty base below it' } },
+    { sec: 'Define', h: 'On the instruction sheet, the costliest mistakes were the last thing anyone read', s: 'The type was cramped, one requirement appeared three times, and the reasons a lab refuses a sample sat at the bottom.',
+      c: '<p>These are my observations of the kit and the lab’s check-in; there were no interview transcripts.</p>', v: { node: function (m) { return m.querySelector('figure.sk-fig--flow'); }, move: 1, w: 1200 } },
+    { sec: 'Define', h: 'With nothing holding it, the sample could arrive damaged', s: 'The base had no insert, tray or liner for the slide holder or tissue-block container. This chart shows what the box goes through in transit.', v: { img: 'assets/vf/cs/specimen/330503890df4.webp', w: 1800, h: 1626, alt: 'From the project file: what the box takes in transit' } },
+    { sec: 'Develop', h: 'I reordered the sheet so the reasons a sample gets refused come first', s: 'The box was already in production, so the sheet stayed put and I changed its order. Original left, mine right.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/specimen/c800188e5bcf.webp" width="1700" height="1768" alt="The original preparation sheet"><img src="assets/vf/cs/specimen/d0da7cacd4a6.webp" width="1700" height="1554" alt="The redesigned sheet"></div>', w: 3428 } },
+    { sec: 'Develop', h: 'I made the slide count the one value that differs between tests', s: 'Every test needs the same tissue block but different slides, so I merged the block requirement into one cell.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/specimen/8caa97a68f49.webp" width="956" height="840" alt="The original table, repeating the block specification in all three tests"><img src="assets/vf/cs/specimen/477f0bf09e8d.webp" width="802" height="662" alt="The redesigned table: one block specification cell spanning the three rows"></div>', w: 1786 } },
+    { sec: 'Develop', h: 'I turned the rejection rules into six named symbols', s: 'The rejection reasons were a run-on list read after the decision they should prevent. Now each has its own symbol and name.', v: { html: '<div class="vf-dk__row vf-dk__row--col"><img src="assets/vf/cs/specimen/a86bb61ef26c.webp" width="1056" height="122" alt="The original: specimen types not accepted, a run-in list at the foot of the page"><img src="assets/vf/cs/specimen/44e1a23550f9.webp" width="884" height="220" alt="The redesign: a row of six marks, each specimen type named under its own icon"></div>', w: 1056 } },
+    { sec: 'Develop', h: 'I specified a foam insert so the sample has one place to sit', s: 'A one-piece foam insert fits the standard 8 × 8 × 2.5 in box, cut to each kind of sample holder.',
       c: '<p>I specified the insert; I did not engineer it.</p>', v: { img: 'assets/vf/cs/specimen/2706f079ce50.webp', w: 1900, h: 1886, alt: 'The insert I specified: dimensions, cavities, material and the three steps a clinician follows' } },
-    { sec: 'Develop', h: 'The insert holds either kind of sample', s: 'There’s a space shaped for a rigid holder of up to 25 slides, and one for a tissue block container.', v: { node: function (m) { return m.querySelector('.sk-cfg'); }, move: 1, w: 640 } },
-    { sec: 'Deliver', h: 'Both changes had to fit a box that was already being made', s: 'The box folds from one flat sheet: the instructions print on panel A, inside the lid, and the foam sits on panel B, the base. Because it’s one piece, I kept both changes in one ticket.',
-      c: '<p>The lid carries preparation guidance only; patient information stays off it.</p>', v: { img: 'assets/vf/cs/specimen/bf4343d37f39.webp', w: 1700, h: 1160, alt: 'The box flat: panel A carries the instructions, panel B the foam' } },
-    { sec: 'Deliver', h: 'The instructions and the insert went into manufactured kits, and I saw them there', s: 'The instructions and their graphics are my direct work; the insert is the part I specified. Here are the same two panels with the artwork applied.', v: { img: 'assets/vf/cs/specimen/65cb44096f8a.webp', w: 1300, h: 1791, alt: 'The same two panels with the artwork applied' } },
-    { sec: 'Outcome', h: 'Handling got about 20% faster on the tasks my instructions changed', s: 'Measured before and after, and internally reported: about 20% faster on the tasks my instructions changed. Separately, the wider packaging program, not my work alone, saw about 0.5 percentage points fewer samples rejected on arrival.',
-      c: '<p>A financial model projects $75K to $90K in labor savings per 10,000 kits, counting only the tasks my instructions improved. It is modelled, not realized.</p>', v: { node: function (m) { return m.querySelector('.bim'); }, move: 1, w: 1200 } },
-    { sec: 'Reflection', h: 'Neither the instructions nor the insert added information. Both changed where it sits.', s: 'I merged a repeated requirement, moved the rejection rules to the top, and cut a space the shape of each holder so there’s one place to put it.', v: { img: 'assets/vf/cs/specimen/d0da7cacd4a6.webp', w: 1700, h: 1554, alt: 'The redesigned sheet' } }
+    { sec: 'Develop', h: 'The insert holds either kind of sample', s: 'One space holds up to 25 slides; the other, a tissue block container.', v: { node: function (m) { return m.querySelector('.sk-cfg'); }, move: 1, w: 640 } },
+    { sec: 'Deliver', h: 'Both changes had to fit a box that was already being made', s: 'The box folds from one sheet: instructions on panel A, the lid; foam on panel B, the base. So both changes went in one ticket.', v: { img: 'assets/vf/cs/specimen/bf4343d37f39.webp', w: 1700, h: 1160, alt: 'The box flat: panel A carries the instructions, panel B the foam' } },
+    { sec: 'Deliver', h: 'The instructions and the insert went into manufactured kits, and I saw them there', s: 'The instructions and graphics are my work; the insert I specified. The same two panels, with the artwork applied.', v: { img: 'assets/vf/cs/specimen/65cb44096f8a.webp', w: 1300, h: 1791, alt: 'The same two panels with the artwork applied' } },
+    { sec: 'Outcome', h: 'Handling got about 20% faster on the tasks my instructions changed', s: 'Measured before and after, internally reported. The wider packaging program, not my work alone, saw about 0.5 percentage points fewer rejected samples.',
+      c: '<p>A model projects $75K to $90K in labor savings per 10,000 kits from those tasks alone: modelled, not realized.</p>', v: { node: function (m) { return m.querySelector('.bim'); }, move: 1, w: 1200 } },
+    { sec: 'Reflection', h: 'Neither the instructions nor the insert added information. Both changed where it sits.', s: 'I merged a repeated requirement, moved the rejection rules up, and gave each holder one place to sit.', v: { img: 'assets/vf/cs/specimen/d0da7cacd4a6.webp', w: 1700, h: 1554, alt: 'The redesigned sheet' } }
   ] };
 
 
@@ -975,29 +1003,28 @@
      delivered as documentation; the rework figure is a target, never measured, and the deck says so. */
   function an(sel, i) { return function (m) { return m.querySelectorAll(sel)[i || 0]; }; }
   DECKS.audit = { states: [
-    { sec: 'Overview', h: 'I audited a clinical portal by the decisions people make in it', s: 'Oncologists, nurses and testing coordinators use this portal between patients to order tests, track samples and read results, much of it from a work queue with one row per item. I reviewed four workflows and rewrote what slowed them down.',
+    { sec: 'Overview', h: 'I audited a clinical portal by the decisions people make in it', s: 'Oncologists, nurses and testing coordinators use it between patients to order tests, track samples and read results. I reviewed four workflows and rewrote what slowed them down.',
       c: '<dl><dt>Role</dt><dd>The only designer on the audit: findings, component and copy standards, handoff</dd><dt>Partners</dt><dd>Product, engineering and the design system team</dd><dt>Delivered</dt><dd>Documentation and system rules; engineering built the row pattern into production</dd></dl>', v: { node: an('section.wr'), move: 1, w: 1200 } },
-    { sec: 'Discover', h: 'The components matched the design system, yet the screens still slowed providers down', s: 'It passed a standard check against its component library. Yet the same action was a button in one row and a link or a menu item in others, and no status said who had to act.',
-      c: '<p>The question I asked of every screen: can a provider quickly tell what is happening, what needs attention and what to do next?</p>', v: { node: an('figure.au-fig'), move: 1, w: 1200 } },
-    { sec: 'Discover', h: 'Three kinds of provider use the portal, mostly between other work', s: 'For the oncologist and the nurse, the portal is a quick stop between patients. The testing coordinator works from its queue. None of them stays long, so a screen has to be clear at a glance.',
-      c: '<p>These are composites of the roles these workflows serve, not people I interviewed. The oncologist’s day is shown here; the nurse and the coordinator are in the full write-up.</p>', v: { node: function (m) { var c = m.querySelectorAll('.ape__card')[0]; if (c) c.setAttribute('data-ape-on', '1'); return c; }, move: 1, w: 1200 } },
-    { sec: 'Discover', h: 'Each workflow broke in its own way, for the same reasons', s: 'I ran each of the four workflows (orders, samples, results and tasks) twice on the same record: once as the portal was, once with my changes. Choose a workflow to see what was breaking and what I changed.', v: { node: function (m) { var w = m.querySelector('section.wfx'); return w && w.parentNode; }, move: 1, w: 1200, fluid: 1 } },
-    { sec: 'Discover', h: 'Part of the inconsistency started at the handoff to engineering', s: 'When I traced it back, the design spec showed screens, components and labels, but left behaviour, approved wording, states, accessibility and acceptance criteria for engineers to guess.', v: { node: an('figure.au-fig', 3), move: 1, w: 1200 } },
-    { sec: 'Define', h: 'What a row shows at a glance is also a privacy decision', s: 'Each row shows patient and workflow details, which is protected health information. So I reviewed the status wording, row details and error text for privacy before the design moved forward, and kept checking as each state was specified.',
+    { sec: 'Discover', h: 'The components matched the design system, yet the screens still slowed providers down', s: 'One action was a button in one row and a link or menu item in others, and no status said who had to act.',
+      c: '<p>My question for every screen: can a provider tell what’s happening, what needs attention and what to do next?</p>', v: { node: an('figure.au-fig'), move: 1, w: 1200 } },
+    { sec: 'Discover', h: 'Three kinds of provider use the portal, mostly between other work', s: 'For the oncologist and nurse it’s a quick stop between patients; the coordinator works from its queue. Screens must read at a glance.',
+      c: '<p>Composites of the roles, not people I interviewed. The nurse and coordinator are in the full write-up.</p>', v: { node: function (m) { var c = m.querySelectorAll('.ape__card')[0]; if (c) c.setAttribute('data-ape-on', '1'); return c; }, move: 1, w: 1200 } },
+    { sec: 'Discover', h: 'Each workflow broke in its own way, for the same reasons', s: 'I ran each one twice on the same record, before and after. Choose one to see what broke and what I changed.', v: { node: function (m) { var w = m.querySelector('section.wfx'); return w && w.parentNode; }, move: 1, w: 1200, fluid: 1 } },
+    { sec: 'Discover', h: 'Part of the inconsistency started at the handoff to engineering', s: 'The spec showed screens, components and labels, but left behaviour, approved wording, states, accessibility and acceptance criteria for engineers to guess.', v: { node: an('figure.au-fig', 3), move: 1, w: 1200 } },
+    { sec: 'Define', h: 'What a row shows at a glance is also a privacy decision', s: 'Rows show protected health information, so I reviewed every status, detail and error for privacy as each state was specified.',
       v: { html: '<ol class="vf-dk__list"><li><b>01</b><span>Status copy</span></li><li><b>02</b><span>The patient and workflow context a row shows at a glance</span></li><li><b>03</b><span>Error text</span></li></ol>', w: 760, fluid: 1 } },
-    { sec: 'Develop', h: 'I replaced four different rows with one shared row', s: 'Orders, samples, results and tasks each had their own row, but all asked the same thing: what’s happening, what needs attention and what to do next. One shared row, the Provider Action Queue, now answers it everywhere.', v: { node: an('figure.au-fig', 2), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'In every row, the one required action sits in the same place', s: 'The same four problems showed up in every workflow, so one shared fix made more sense than four redesigns. The next step is always in the same column, and everything else in the row steps back.', v: { node: an('div.au-ba', 1), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'I rewrote every status to say whose move it is', s: 'The colours were already working; the words weren’t. “Pending” and “Review” described the system, not the person. Each status now says who owns the next step and whether the provider has to act.', v: { node: an('ol.au-seq'), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'A failed submission now says exactly what’s missing', s: 'When an order fails to submit, the patient’s test is held up, so I treated it as the costliest error. Every error now says what went wrong, the specific cause, how to fix it and what to do next.',
-      c: '<p>The button says what pressing it does, and the status no longer sounds final.</p>', v: { node: an('figure.au-fig--row'), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'No status relies on colour alone', s: 'Colour alone fails anyone who can’t tell the shades apart. Every status also has visible text, and warnings and errors add an icon. Before handover I measured every status colour pairing against the WCAG AA contrast standard.',
-      c: '<p>The submission error’s contrast (how readable text is against its background) measured 3.95:1, which passes AA only for large text. I reported it as measured rather than adjusting the number.</p>', v: { node: an('table.au-tbl--tok'), move: 1, w: 1200 } },
-    { sec: 'Develop', h: 'One failed submission, worked through the old portal and then the new one', s: 'Same record, same problem, shown in the old portal and then the new one, so the only thing that changes is the design.', v: { node: an('section.ap'), move: 1, w: 1200 } },
-    { sec: 'Deliver', h: 'I handed the row over as a spec engineers could test against', s: 'Product took the behaviour and acceptance criteria; engineering took the nine states a row can be in and the approved labels. This is the row exactly as I handed it over.', v: { node: an('div.au-spec'), move: 1, w: 1200 } },
-    { sec: 'Deliver', h: 'The spec was detailed enough for an AI coding tool to build from', s: 'Compare two requests to an AI coding tool. A one-line request leaves fields, states, labels, accessibility and behaviour to whoever builds it. The request written from my spec names the fields, the approved labels, all nine states and the colour rule.', v: { node: an('figure.au-fig', 4), move: 1, w: 1200 } },
-    { sec: 'Outcome', h: 'Engineering built my row pattern into production', s: 'I handed product and engineering the row pattern, status labels, contrast measurements, error rules and acceptance criteria. Engineering built the row; I designed and specified it, and didn’t write the code.',
-      c: '<p>I can’t show which of the other rules shipped with it, so they stay recommendations here. The 15% less rework is the target the spec was written toward, never measured.</p>', v: { node: an('.bim'), move: 1, w: 1200 } },
-    { sec: 'Reflection', h: 'Next time I would build the check, not just write the rules', s: 'Every rule here can be tested, but none was set up to catch a regression automatically before a screen ships. I also changed the wording before watching anyone read it.',
+    { sec: 'Develop', h: 'I replaced four different rows with one shared row', s: 'Each workflow had its own row, but all asked the same thing. The Provider Action Queue now answers it everywhere.', v: { node: an('figure.au-fig', 2), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'In every row, the one required action sits in the same place', s: 'The same four problems appeared everywhere, so one fix beat four redesigns. Everything but the next step steps back.', v: { node: an('div.au-ba', 1), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'I rewrote every status to say whose move it is', s: 'The colours worked; the words didn’t. Each status now says who owns the next step and whether the provider must act.', v: { node: an('ol.au-seq'), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'A failed submission now says exactly what’s missing', s: 'A failed order holds up the patient’s test. Every error now says what went wrong, why, and how to fix it.', v: { node: an('figure.au-fig--row'), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'No status relies on colour alone', s: 'Every status has text, and warnings and errors add an icon. I measured every pairing against WCAG AA.',
+      c: '<p>The submission error measured 3.95:1, passing AA only for large text. I reported it as measured.</p>', v: { node: an('table.au-tbl--tok'), move: 1, w: 1200 } },
+    { sec: 'Develop', h: 'One failed submission, worked through the old portal and then the new one', s: 'Same record, same problem, so only the design changes.', v: { node: an('section.ap'), move: 1, w: 1200 } },
+    { sec: 'Deliver', h: 'I handed the row over as a spec engineers could test against', s: 'Product took the behaviour and acceptance criteria; engineering took the nine row states and labels.', v: { node: an('div.au-spec'), move: 1, w: 1200 } },
+    { sec: 'Deliver', h: 'The spec was detailed enough for an AI coding tool to build from', s: 'A one-line request leaves fields, states and labels to chance. One written from my spec names the fields, the approved labels, all nine states and the colour rule.', v: { node: an('figure.au-fig', 4), move: 1, w: 1200 } },
+    { sec: 'Outcome', h: 'Engineering built my row pattern into production', s: 'I designed and specified the row, labels, contrast measurements, error rules and acceptance criteria; engineering built it.',
+      c: '<p>I can’t show which other rules shipped, so they stay recommendations. The 15% less rework was the spec’s target, never measured.</p>', v: { node: an('.bim'), move: 1, w: 1200 } },
+    { sec: 'Reflection', h: 'Next time I would build the check, not just write the rules', s: 'Every rule can be tested, but nothing catches a regression automatically. I also changed the wording before watching anyone read it.',
       v: { html: '<p class="vf-dk__big">A component set can be consistent and still leave a provider unsure whose move it is.</p>', w: 900, fluid: 1 } }
   ] };
 
@@ -1147,7 +1174,9 @@
       if (o.fr) { o.fr.style.height = ''; if (o.onset) o.onset(-1, o); }
       o.items.forEach(function (it) { it.classList.remove('is-on'); });
       if (o.deck) o.deck.classList.add('is-on');
-      if (innerWidth < 1024 || still()) return;
+      /* never pinned now (owner, 2026-12-15, case studies back to scrollable pages): OptiFlow's roles and tickets, and
+         Audit's roles, stack at their natural height at every width, as phones and reduced motion always had them */
+      if (true || innerWidth < 1024 || still()) return;
       o.w.classList.remove('vf-st--flat'); o.w.classList.add('vf-st--pin');
       if (!o.deck) o.items.forEach(function (it, k) { it.classList.toggle('is-on', k === Math.max(o.at, 0)); });
       if (o.fr) { var room = innerHeight - TOP - 24 - (o.s.offsetHeight - o.fr.offsetHeight) - 16; o.fr.style.height = Math.max(0, Math.min(room, 640)) + 'px'; if (room < 360) { o.fr.style.height = ''; o.s.style.height = '99999px'; } }
@@ -3238,7 +3267,7 @@
     h.appendChild(d); h.appendChild(m); /* one is display: none at each width, so the heading is read once */
   }
   function title(host) {
-    var h = host.querySelector('h1'); if (h && h.querySelector('.vf-td')) h = h.querySelector('.vf-td');
+    var h = host.querySelector('h1:not(.vf-dk__h)'); if (h && h.querySelector('.vf-td')) h = h.querySelector('.vf-td');
     if (R.k === 'about') document.title = 'About · ' + TITLE;
     else if (R.k === 'projects') document.title = 'Projects · ' + TITLE;
     else if (R.k === 'case' && h) document.title = h.textContent.replace(/\s+/g, ' ').trim() + ' · ' + TITLE;

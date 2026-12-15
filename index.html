@@ -121,7 +121,9 @@
     /* VFINAL keeps its theme under its own key. 'pf-theme' belongs to the previous site, whose original code still runs
        inside the live project previews and reads it: left set, those originals would switch to their own dark theme
        (and an opaque frame) instead of the state the approved boards show. It is retired here. */
-    try { if (sessionStorage.getItem('vf-internal') === '1' && sessionStorage.getItem('vf-theme') === 'light') t = 'light';
+    /* DARK ONLY (owner, 2026-12-15, "remove light mode too"): the toggle is gone and a light choice left over in
+       sessionStorage from an earlier visit is cleared, never honoured. The light boards and rules stay in the repo. */
+    try { sessionStorage.removeItem('vf-theme');
       localStorage.removeItem('vf-theme'); /* the retired persistent choice */ localStorage.removeItem('pf-theme'); } catch (e) {}
     /* data-vf-theme, not data-theme: the live project previews run the previous site's code, which follows its host
        page's data-theme. On the approved boards their host had none, so they show their own default state. */
@@ -131,8 +133,8 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   })();
 </script>
-<link rel="stylesheet" href="assets/vf/fonts/fonts.css?v=c1903a4cae">
-<link rel="stylesheet" href="assets/vf/w05.css?v=c1903a4cae">
+<link rel="stylesheet" href="assets/vf/fonts/fonts.css?v=336e5ded01">
+<link rel="stylesheet" href="assets/vf/w05.css?v=336e5ded01">
 <style>
 /* VFINAL page ground: the board tokens' --bg, so nothing flashes before the board mounts. */
 html{background:#0A0A0B}html[data-vf-theme="light"]{background:#EEECE7}
@@ -550,12 +552,12 @@ html[data-vf-theme="light"] #vf .cs5 .pnav__n{color:#625F59!important;opacity:1!
 #vf-loading.out{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion: reduce){#vf-loading{transition:none}}
 </style>
-<script src="assets/vf/dc.js?v=c1903a4cae"></script>
-<script src="assets/vf/journeys.js?v=c1903a4cae" defer></script>
-<script src="assets/vf/faq.js?v=c1903a4cae" defer></script>
-<script src="assets/vf/w05/meta.js?v=c1903a4cae" defer></script>
-<script src="assets/vf/w05.js?v=c1903a4cae" defer></script>
-<script src="assets/vf/app.js?v=c1903a4cae" defer></script>
+<script src="assets/vf/dc.js?v=336e5ded01"></script>
+<script src="assets/vf/journeys.js?v=336e5ded01" defer></script>
+<script src="assets/vf/faq.js?v=336e5ded01" defer></script>
+<script src="assets/vf/w05/meta.js?v=336e5ded01" defer></script>
+<script src="assets/vf/w05.js?v=336e5ded01" defer></script>
+<script src="assets/vf/app.js?v=336e5ded01" defer></script>
 </head>
 <body>
 <div id="vf"></div>
