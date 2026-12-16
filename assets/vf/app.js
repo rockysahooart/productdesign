@@ -3354,6 +3354,9 @@
     var mk = function (t, c, p) { var e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
     var rows = [].filter.call(gal.querySelectorAll('.vf-ch[data-n]'), function (c) { return MSC[c.dataset.n]; });
     if (!rows.length) return; var order = rows.map(function (c) { return c.dataset.n; });
+    /* TexCivic first on the phone too (owner, 2026-12-16: "texcivic should also be the first project on mobile"), as in
+       the desktop Scenes and Grid; the rest keep the consumer-first order */
+    if (order.indexOf('11') > 0) order = ['11'].concat(order.filter(function (n) { return n !== '11'; }));
     var L = mk('section', '', document.body); L.id = 'mscn'; L.setAttribute('aria-label', 'Project'); L.setAttribute('aria-roledescription', 'carousel');
     var h1 = mk('h1', 'w05-gsr', L); h1.textContent = 'Projects'; h1.setAttribute('tabindex', '-1'); /* as on desktop (#pscn) */
     var stage = mk('div', 'mscn-st', L), bar = mk('nav', 'mscn-bar', L); bar.setAttribute('aria-label', 'Projects');
