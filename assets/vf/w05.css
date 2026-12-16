@@ -28,7 +28,9 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
    THE PAGE OPENS FROM DARKNESS (owner, 2026-12-11 lighting correction: "dim the city further overall ... the city
    should emerge more gradually ... the viewer's eye clearly landing on the text first"): the Landing city 0.42 -> 0.34
    (0.30, Projects' level, hid the airport), with the wider copy shade and no stage glow; the cars dim with it. */
-.w05-cam .w05-dusk { opacity: .34; }
+/* A LITTLE BRIGHTER (owner, 2026-12-15: "city needs to be a little brighter"): .34 -> .40 on desktop and ultrawide,
+   the cars .55 -> .65 with it; the mobile range keeps its own .44 (MOBILE CITY below) */
+.w05-cam .w05-dusk { opacity: .40; }
 /* once decoded, the night city sits at an invisible .001 so its layer is rasterised while the Landing idles, not on
    the first frame of a journey (the first-journey spike: 66-133ms) */
 .w05-cam .w05-night.w05-ready { opacity: .001; }
@@ -42,7 +44,7 @@ html[data-w05="projects"] .w05-cam .w05-dusk { opacity: .30; }
    journey's fade, 1 -> 0); the cars are moved by one script loop on the Landing only (the CSS-animated cars it replaced,
    154 of them, are retired) */
 .w05-cam .w05-traffic { position: absolute; pointer-events: none; }
-.w05-cam .w05-traffic svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .55; } /* .68 at the city's .42; held in proportion at .34 */
+.w05-cam .w05-traffic svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .65; } /* .55 at the city's .34 (2026-12-11); .65 at .40 (2026-12-15) */ /* .68 at the city's .42; held in proportion at .34 */
 html[data-w05="projects"] .w05-cam .w05-traffic { display: none; }
 /* FIGMA LIGHT (owner, 2026-12-01 urgent addendum; replaces LIGHT FROM DARKNESS, the recovery pass's brightness /
    saturate / contrast filters on the city, the .w05-dim darkness mask and the washes cut to a trace). The approved

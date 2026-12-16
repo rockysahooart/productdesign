@@ -25,7 +25,7 @@
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
   var M = null, host = null, root = null, isD = false, narrow = false, phone = false, mode = 'landing';
-  var NVS = 0.40, PSN = 0.72, DUSK = 0.34, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, hero, wash, shade, floorG, haze, grade, veil = null;
+  var NVS = 0.40, PSN = 0.72, DUSK = 0.40, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, hero, wash, shade, floorG, haze, grade, veil = null;
   var cur = null, ver = '', travelling = null;
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function still() { return RM || document.documentElement.classList.contains('vf-still'); }
@@ -406,9 +406,9 @@
       var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
       if (P.pill && low) {
         var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
-        /* REBALANCED (owner, 2026-12-11): with the identity block gone the column ended ~120px higher and left a hole above
-           the pill; where there is room it settles back down, up to 56 (x scale), keeping at least 96 above the pill */
-        if (over < 0) lift = -Math.min(Math.max(-over - Math.round(76 * sb), 0), Math.round((uk ? 56 * uk : 56 * sb)));
+        /* the downward settle of 2026-12-11 (with the identity block gone, the column dropped up to 56 x scale toward the pill)
+           is retired (owner, 2026-12-15: "the title should move upwards ... the subtitle is too low"); the three-line
+           rotating subtitle fills that room, and the headline is back on its frame's anchor (200 of 900) */
         if (lift) col.forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top) - lift) + 'px'; });
       }
     } else if (phone) {
