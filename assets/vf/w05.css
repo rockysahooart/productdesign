@@ -853,7 +853,8 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
 .w05-opl { position: fixed; left: 50%; top: 50%; translate: -50% -50%; z-index: 40; width: min(560px, calc(100vw - 48px)); margin: 0;
   pointer-events: none; text-align: center; text-wrap: balance; font: 400 clamp(17px, 0.9vw + 10px, 24px)/1.5 Geist, system-ui, sans-serif;
   color: #F2EDE7; opacity: 0; transition: opacity .4s cubic-bezier(.2,.7,.2,1); }
-.w05-opl span { color: #EE9350; }
+.w05-opl span { color: #EE9350; transition: opacity .2s; }
+.w05-opl span.out { opacity: 0; } /* the phrase turning (w05.js opening()) */
 html.w05-op1 .w05-opl { opacity: 1; }
 html[data-w05].w05-op :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) {
   opacity: 0 !important; translate: 0 10px !important; transition: opacity .6s cubic-bezier(.2,.7,.2,1), translate .6s cubic-bezier(.2,.7,.2,1) !important; }

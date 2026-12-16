@@ -469,11 +469,20 @@
       if (openTxt) {
         line = el('p', 'w05-opl', document.body); line.setAttribute('aria-hidden', 'true');
         var i = openTxt.indexOf(ROT[0]);
-        if (i > -1) { line.appendChild(document.createTextNode(openTxt.slice(0, i))); el('span', '', line).textContent = ROT[0]; line.appendChild(document.createTextNode(openTxt.slice(i + ROT[0].length))); }
+        var ph = null;
+        if (i > -1) { line.appendChild(document.createTextNode(openTxt.slice(0, i))); ph = el('span', '', line); ph.textContent = ROT[0]; line.appendChild(document.createTextNode(openTxt.slice(i + ROT[0].length))); }
         else line.textContent = openTxt;
         at(50, function () { H.classList.add('w05-op1'); });
-        at(2050, function () { H.classList.remove('w05-op1'); });
-        d = 2550;
+        /* THE PHRASE TURNS (owner, 2026-12-16: the rotating phrase, "enough time for true legibility, show all the
+           phrases"): the first group 2.6s while the whole sentence is read, each of the other four 1.7s, a 200ms
+           cross-fade between them; the line holds about 9.6s once in (was 1.6s with the first group only). Any key,
+           click, scroll or touch still ends the opening at once (end()) */
+        if (ph) ROT.slice(1).forEach(function (txt, k) {
+          at(3050 + k * 1700, function () { ph.classList.add('out'); });
+          at(3250 + k * 1700, function () { ph.textContent = txt; ph.classList.remove('out'); });
+        });
+        at(ph ? 10050 : 4450, function () { H.classList.remove('w05-op1'); });
+        d = ph ? 10550 : 4950;
       }
       at(d, function () { H.classList.add('w05-op3'); });
       at(d + 500, function () { H.classList.add('w05-op4'); });
