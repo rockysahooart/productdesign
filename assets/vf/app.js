@@ -1245,13 +1245,14 @@
   /* Phones (2026-12-10, owner's mobile brief: "The case-study layout adapts to mobile. The original design artifacts do
      not."): a wide artifact used to sit in a sideways-scrolling box (SBL's state table, Craigslist's hero comparison,
      the Carry and Audit tables, OptiFlow's pipeline). Below 768px the one artifact in such a box is now laid out at its
-     own width and scaled whole to the column: no panning, no crop, same proportions. Wider screens are untouched. It
-     re-runs when the page width changes or the case study switches between the stage and the full write-up. */
+     own width and scaled whole to the column: no panning, no crop, same proportions. Since 2026-12-16 this holds at every
+     width (owner: "there shouldn't be any reason to scroll left or right on the case study"; OptiFlow's pipeline still
+     panned at 768); it does nothing where the artifact already fits. It re-runs when the page width changes or the case study switches between the stage and the full write-up. */
   function fitwide(host) {
     var main = host.querySelector('main.case, main.cl'); if (!main || R.k !== 'case') return;
     var SEL = '.tw, .vf-ba-scroll, .ar-table__wrap, figure.ofd-w';
     function run() {
-      var nar = innerWidth < 768;
+      var nar = true;
       [].forEach.call(main.querySelectorAll(SEL), function (w) {
         var c = w.firstElementChild;
         if (!c || w.children.length !== 1 || w.closest('.vf-dk')) return;

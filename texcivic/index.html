@@ -95,14 +95,11 @@ h1 { grid-row: 2; align-self: end; font: 400 clamp(64px, 19vw, 160px)/0.95 var(-
 figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12px; max-width: 1200px; }
 .strip img { display: block; height: auto; }
 .swipe { display: none; font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12px; }
-/* phone and tablet: the visual keeps Figma's 0.7 scale and swipes sideways (frame 416:3925, "Swipe strip") */
+/* phone and tablet: the visual scales down whole to the column, so nothing on the page scrolls sideways (owner,
+   2026-12-16: "there shouldn't be any reason to scroll left or right"; replaced Figma frame 416:3925's swipe strip,
+   where the visual kept a 0.7 scale and swiped, with "Swipe to see all of it" under it) */
 @media (max-width: 1023px) {
-  .strip { margin: 0 calc(-1 * var(--g)); padding: 0 var(--g); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  .strip::-webkit-scrollbar { display: none; }
-  .strip img { width: calc(var(--w) * 0.7px); max-width: none; flex: none; } /* a lazy image has no size of its own yet: never let the strip squeeze it */
-  .strip::after { content: ""; display: block; width: 1px; height: 1px; } /* keeps the right gutter when scrolled to the end */
-  .strip { display: flex; }
-  .ov .swipe { display: block; }
+  .strip img { width: 100%; max-width: 100%; }
 }
 /* Three cobalt moments (2026-12-11), chosen from the story: the problem (04, people pay for a missed policy), the
    finding that set the direction (08), and the closing reflection. Full width in TexCivic's own cobalt (Figma ec/cobalt
