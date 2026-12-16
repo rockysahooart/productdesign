@@ -762,7 +762,7 @@ body{margin:0;background:var(--bg)}
 .cs5 #carry .px[data-px] .px__steps > li{ opacity: 0; transform: translateY(5px); transition: opacity 320ms linear var(--d, 0ms),
               transform 320ms cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms); }
 .cs5 #carry .px[data-px="4"] .px__steps > li{ opacity: 1; transform: none; }
-.cs5 #carry .px[data-px="4"] .px__steps > .px__step--off{ opacity: 0.72; }
+.cs5 #carry .px[data-px="4"] .px__steps > .px__step--off{ opacity: 1; } /* was .72: its muted text fell to 3.6:1; the dashed border still marks the step as off (2026-12-15, axe) */
 @media (prefers-reduced-motion: reduce) {.cs5 #carry .px[data-px] .px__slice,.cs5 #carry .px[data-px] .px__fan,.cs5 #carry .px[data-px] .px__box--mine,.cs5 #carry .px[data-px] .px__steps > li,.cs5 #carry .px[data-px] .px__slice::after{ transition: none; }}
 .cs5 .case .us{ display: grid; gap: 18px; margin: 0px; }
 .cs5 .case .us__item{ margin: 0px; padding: 0px 0px 0px 16px; border-inline-start: 2px solid var(--border); }

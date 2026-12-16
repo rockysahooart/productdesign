@@ -225,13 +225,18 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 .meta.sum { grid-template-columns: auto minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; gap: 10px 1.4em; }
 .meta.sum dd { font-size: clamp(16px, calc(1.6 * var(--u)), 28px); line-height: 1.45; }
 @media (min-width: 1024px) { .meta.sum { grid-column: 8 / -1; } }
-.dec { padding: var(--pad) 0 0; max-width: 64rem; }
-.dec h2 { font: var(--t-lab) var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 16px; }
-.dec dl { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 14px 1.4em; margin: 0; }
-.dec dt { font: var(--t-lab) var(--mono); color: var(--muted); padding-top: .2em; }
-.dec dd { margin: 0; font: var(--t-val) var(--sans); }
-.dec a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-@media (max-width: 767px) { .dec dl { grid-template-columns: 1fr; gap: 2px 0; } .dec dd { margin-bottom: 12px; } }
+/* the decisions as cards (owner, 2026-12-15: "nothing looks crammed ... like in cards"), as on the other case
+   studies, in this page's own light palette: 12 between cards, 22 padding, 8 label to line */
+.dec { padding: var(--pad) 0 0; max-width: 72rem; }
+.dec h2 { font: var(--t-lab) var(--mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 12px; }
+.dec dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.dec dl > div { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border: 1px solid var(--rule); border-radius: 14px; background: #F7F8FA; }
+.dec dt { font: 500 16px/1.3 var(--sans); color: var(--ink); }
+.dec dd { margin: 0; font: var(--t-val) var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink); }
+.dec dl > div > dd { display: flex; flex-direction: column; flex: 1; }
+.dec a { align-self: flex-start; margin-top: auto; padding-top: 8px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.dec a::after { content: " \2192" / ""; }
+@media (max-width: 767px) { .dec dl { grid-template-columns: 1fr; } .dec dl > div { padding: 16px 18px; } }
 </style>
 </head>
 <body>
@@ -256,11 +261,11 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 <section class="dec" aria-labelledby="dec-h">
 <h2 id="dec-h">Decisions and trade-offs</h2>
 <dl>
-<dt>What I cut, and why</dt><dd>My first version was a search box. I set it aside because search only helps people who already know what to ask. <a href="#s09">See it</a></dd>
-<dt>Scope</dt><dd>I cut 52 detailed options down to four everyday areas holding 28 plain choices. <a href="#s11">See it</a></dd>
-<dt>Validation</dt><dd>A summary has to pass automated checks and my approval before anyone sees it; 559 of 583 were approved in bulk, and the site says so. <a href="#s17">See it</a></dd>
-<dt>Shortcoming</dt><dd>All five people rated the explanations 5 of 5 for clarity, yet none met my comprehension criterion without help. <a href="#s21">See it</a></dd>
-<dt>Before / after</dt><dd>Changing a choice on a phone took a 488 px scroll back up, 2 taps and two page jumps; in my redesign it takes 1 tap and no scroll. <a href="#s12">See it</a></dd>
+<div><dt>What I cut, and why</dt><dd>My first version was a search box. I set it aside because search only helps people who already know what to ask. <a href="#s09">See it</a></dd></div>
+<div><dt>Scope</dt><dd>I cut 52 detailed options down to four everyday areas holding 28 plain choices. <a href="#s11">See it</a></dd></div>
+<div><dt>Validation</dt><dd>A summary has to pass automated checks and my approval before anyone sees it; 559 of 583 were approved in bulk, and the site says so. <a href="#s17">See it</a></dd></div>
+<div><dt>Shortcoming</dt><dd>All five people rated the explanations 5 of 5 for clarity, yet none met my comprehension criterion without help. <a href="#s21">See it</a></dd></div>
+<div><dt>Before / after</dt><dd>Changing a choice on a phone took a 488 px scroll back up, 2 taps and two page jumps; in my redesign it takes 1 tap and no scroll. <a href="#s12">See it</a></dd></div>
 </dl>
 </section>
 <nav class="contents" aria-labelledby="toc-l">
@@ -523,6 +528,28 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
       dlg.addEventListener('close', function () { db.innerHTML = ''; });
     } else { var bg = fq.querySelectorAll('.faq-big'); for (var m = 0; m < bg.length; m++) bg[m].hidden = true; }
   }
+})();
+</script>
+<script>
+/* A PRESENTATION ON A PHONE (owner, 2026-12-15: "all information should fade into clarity while scrolling on mobile ...
+   feels like a presentation and not a long report"), as on the other case studies: below 768px each block (a heading,
+   a paragraph, a card, a figure) starts faint and 16px low and comes into focus once as it scrolls in. Opacity and a
+   rise only; nothing hidden from screen readers; a focused block shows at once; scripts off and reduced motion show
+   everything as before. No scroll snapping (reversed 2026-12-11). */
+(function () {
+  if (innerWidth >= 768 || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var st = document.createElement('style');
+  st.textContent = '.tc-rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.tc-rv:not(.is-in){opacity:.08;transform:translateY(16px)}';
+  document.head.appendChild(st);
+  var S = 'h1,h2,h3,p,figure,table,dl > div,.meta,ul,ol,blockquote,details', scope = document.querySelector('.wrap') || document.body;
+  var all = [].slice.call(scope.querySelectorAll(S)).filter(function (e) {
+    if (e.closest('a.skip, .back')) return false;
+    for (var a = e.parentElement; a && a !== scope; a = a.parentElement) if (a.matches(S)) return false;
+    return e.getBoundingClientRect().height > 0;
+  });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+  all.forEach(function (e) { e.classList.add('tc-rv'); io.observe(e); });
+  scope.addEventListener('focusin', function (e) { var b = e.target.closest && e.target.closest('.tc-rv'); if (b) b.classList.add('is-in'); });
 })();
 </script>
 </body>

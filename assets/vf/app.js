@@ -697,11 +697,23 @@
         '.vf-dk.vf-dk--flat .vf-dk__s:first-child .vf-dk__h{font-size:clamp(30px,3vw + 14px,64px);line-height:1.06;max-width:18em;margin-bottom:20px}',
         '.vf-dk--flat .vf-dk__sub{font-size:clamp(17px,.4vw + 15px,20px);line-height:1.55;opacity:1}.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{font-size:clamp(18px,.6vw + 15px,23px);line-height:1.5}',
         '.vf-dk--flat .vf-dk__t{margin-bottom:clamp(24px,3vw,40px);gap:16px}.vf-dk--flat .vf-dk__c{position:static;width:auto;height:auto;clip:auto;font-size:15px;line-height:1.6}',
-        '.vf-dk__dec{margin:20px 0 4px;padding:16px 0 0;border-top:1px solid rgba(242,237,231,.14)}.vf-dk__dech.vf-dk__dech{font:500 13px/1.3 Geist,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#C9C4BC;margin:0 0 10px}' +
-        '.vf-dk .vf-dk__dec ul{list-style:none;margin:0;padding:0!important;display:grid;gap:10px}.vf-dk .vf-dk__dec li{margin:0;padding:0;display:grid;grid-template-columns:150px 1fr auto;gap:4px 24px;align-items:baseline;font-size:15px;line-height:1.5}.vf-dk__dec b{font-weight:500;color:#F2EDE7}' +
-        '.vf-dk__go{font:inherit;font-size:14px;color:#F2EDE7;background:none;border:0;padding:4px 0;min-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.vf-dk__go:focus-visible{outline:2px solid #F7C9A0;outline-offset:2px}' +
-        '@media (max-width:640px){.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{grid-template-columns:1fr;gap:2px 0}.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum dd{margin-bottom:8px}.vf-dk .vf-dk__dec li{grid-template-columns:1fr auto}.vf-dk__dec li span{grid-column:1 / -1;grid-row:2}}' +
-        '.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{grid-template-columns:150px 1fr;gap:10px 24px;margin:0 0 12px;font-size:16px}.vf-dk.vf-dk--flat .vf-dk__c dl{gap:6px 20px}.vf-dk--flat .vf-dk__c dt{color:var(--dk-muted)}.vf-dk--flat .vf-dk__c dd{color:var(--dk-ink)}',
+        /* SUMMARY AND DECISIONS AS CARDS (owner, 2026-12-15: "nothing looks crammed ... organized better, like in cards"):
+           the four summary lines are four cards, two across (Result outlined in the accent); the decisions are cards too,
+           each label, line and See it. One spacing scale: 8 inside a card between label and line, 12 between cards, 22
+           card padding, 40 between the summary and the decisions. The first section's text may run to 60rem so two cards
+           fit; its subtitle keeps the 44rem measure. Replaced label-and-line rows (10px apart) from earlier the same day. */
+        '.vf-dk--flat .vf-dk__s:first-child>.vf-dk__t{max-width:60rem}.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{max-width:44rem}' +
+        '.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 0}.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum+p{margin:20px 0 0}' +
+        '.vf-dk .vf-sum__c,.vf-dk.vf-dk .vf-dk__dec li{margin:0!important;padding:20px 22px;border:1px solid rgba(242,237,231,.12);border-radius:14px;background:rgba(242,237,231,.035);display:flex;flex-direction:column;gap:8px}' +
+        '.vf-dk.vf-dk--flat .vf-sum__c dt,.vf-dk__dech.vf-dk__dech{font:500 12px/1.3 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A9A49C}' +
+        '.vf-dk.vf-dk--flat .vf-sum__c dd{margin:0;font-size:16px;line-height:1.55;color:var(--dk-ink)}' +
+        '.vf-dk .vf-sum__c--res{border-color:rgba(247,201,160,.4);background:rgba(247,201,160,.06)}.vf-dk.vf-dk--flat .vf-sum__c--res dt{color:#F7C9A0}' +
+        '.vf-dk__dec{margin:40px 0 0;padding:0;border:0}.vf-dk__dech.vf-dk__dech{margin:0 0 12px}' +
+        '.vf-dk .vf-dk__dec ul{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}' +
+        '.vf-dk .vf-dk__dec li{font-size:15px;line-height:1.55}.vf-dk__dec b{font-weight:500;font-size:16px;color:#F2EDE7}.vf-dk__dec li span{color:#D9D5CF}' +
+        '.vf-dk__go{align-self:flex-start;margin-top:auto;font:inherit;font-size:14px;color:#F2EDE7;background:none;border:0;padding:8px 0 0;min-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.vf-dk__go:focus-visible{outline:2px solid #F7C9A0;outline-offset:2px}.vf-dk__go::after{content:" \\2192" / ""}' +
+        '@media (max-width:640px){.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum,.vf-dk .vf-dk__dec ul{grid-template-columns:1fr}.vf-dk .vf-sum__c,.vf-dk .vf-dk__dec li{padding:16px 18px}.vf-dk__dec{margin-top:32px}}' +
+        '.vf-dk.vf-dk--flat .vf-dk__c dl{gap:6px 20px}.vf-dk--flat .vf-dk__c dt{color:var(--dk-muted)}.vf-dk--flat .vf-dk__c dd{color:var(--dk-ink)}',
         '.vf-dk--flat .vf-dk__v{position:relative;opacity:1}.vf-dk--flat .vf-dk__more,.vf-dk--flat .vf-dk__mob{display:none}.vf-dk--flat .vf-dk__hl.mine{opacity:1}',
         /* the contents rail, from 1024: sticky beside the text, the section in view in ink */
         '@media (min-width:1024px){.vf-dk--flat .vf-dk__stage{display:grid;grid-template-columns:148px minmax(0,1fr);column-gap:clamp(32px,4vw,72px)}',
@@ -756,6 +768,8 @@
       var k = E('p', 'vf-dk__k'); k.appendChild(E('b', null, (i < 9 ? '0' : '') + (i + 1))); k.appendChild(document.createTextNode(s.sec));
       var h = E(i ? 'h2' : 'h1', 'vf-dk__h', s.h), t = E('div', 'vf-dk__t'), sub = E('p', 'vf-dk__sub', s.s); t.appendChild(sub);
       var c = null; if (s.c) { c = E('div', 'vf-dk__c'); c.innerHTML = s.c; t.appendChild(c); }
+      var sm = c && c.querySelector('dl.vf-sum'); /* each label and line becomes one card (see SUMMARY AND DECISIONS AS CARDS) */
+      if (sm) [].slice.call(sm.querySelectorAll('dt')).forEach(function (dt) { var cd = E('div', 'vf-sum__c'), dd = dt.nextElementSibling; sm.insertBefore(cd, dt); cd.appendChild(dt); if (dd && dd.tagName === 'DD') cd.appendChild(dd); if (/^Result/.test(dt.textContent)) cd.classList.add('vf-sum__c--res'); });
       if (!i && DEC[key]) { var dw = E('div', 'vf-dk__dec'); dw.appendChild(E('h2', 'vf-dk__dech', 'Decisions and trade-offs')); var ul = E('ul');
         DEC[key].forEach(function (d) { var to = -1; S.forEach(function (x, j) { if (to < 0 && x.h.indexOf(d[2]) === 0) to = j; });
           var li = E('li'), b = E('b', null, d[0]); li.appendChild(b); li.appendChild(E('span', null, d[1]));
@@ -3269,6 +3283,31 @@
      the phone menu get Resume, the owner's current PDF, as the one solid pill; Book a call steps down to a quiet text
      link beside it, shown wherever the group is. Runs again a little later because w05.js builds its group after the
      board mounts; it never adds a second link. */
+  /* A PRESENTATION ON A PHONE (owner, 2026-12-15: "all information should fade into clarity while scrolling on mobile,
+     everything in sections so that when the user is scrolling it feels like a presentation and not a long report").
+     Below 768px every block of a case study (a heading, a paragraph, a card, a visual) starts faint and a little low
+     and comes into focus as it scrolls into view, once; each section shows its number and name above its headline, like
+     a slide. Only opacity and a 16px rise: nothing is hidden from screen readers, a block that takes keyboard focus is
+     shown at once, scripts off shows everything, and reduced motion gets no fade at all. Wider screens are untouched.
+     No scroll snapping (reversed on TexCivic, 2026-12-11: "scroll is too sensitive"). */
+  function present(host) {
+    if (R.k !== 'case' || innerWidth >= 768 || !('IntersectionObserver' in window)) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!document.getElementById('vf-rv-css')) { var st = document.createElement('style'); st.id = 'vf-rv-css';
+      st.textContent = '@media (max-width:767px){.vf-rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)!important}.vf-rv:not(.is-in){opacity:.08!important;transform:translateY(16px)!important}' +
+        '.vf-dk--flat .vf-dk__k{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:flex;gap:10px;align-items:baseline;margin:0 0 12px;font:500 12px/1.3 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A9A49C;opacity:1}.vf-dk--flat .vf-dk__k b{color:#F7C9A0;font-weight:500}}';
+      document.head.appendChild(st); }
+    var root = host.querySelector('.vf-dk') || host.querySelector('main') || host;
+    var S = 'h1,h2,h3,h4,p,figure,table,blockquote,details,.vf-sum__c,.vf-dk__dec li,.vf-dk__v,.bim__item,.ar-meta__row,ul:not(.vf-dk__dec ul),ol,.vf-dk__k';
+    var all = [].slice.call(root.querySelectorAll(S)).filter(function (e) {
+      if (e.closest('.vf-dk__prog, .vf-dk__mob, header.hd, header.nav, header.vf-dh, nav, dialog, .vf-dk-return')) return false;
+      for (var a = e.parentElement; a && a !== root; a = a.parentElement) if (a.matches(S)) return false; /* the outermost block moves, not its parts */
+      return e.getBoundingClientRect().height > 0;
+    });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+    all.forEach(function (e) { e.classList.add('vf-rv'); io.observe(e); });
+    root.addEventListener('focusin', function (e) { var b = e.target.closest && e.target.closest('.vf-rv'); if (b) b.classList.add('is-in'); });
+  }
   var CV = '/Sarthak-Sahoo-Product-Designer.pdf';
   function resume(host) {
     if (!document.getElementById('vf-cv-css')) { var st = document.createElement('style'); st.id = 'vf-cv-css';
@@ -3411,7 +3450,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
