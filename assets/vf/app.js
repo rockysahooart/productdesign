@@ -2549,6 +2549,13 @@
       [].forEach.call(doc.querySelectorAll('.art img, .orbs img'), function (i) { var u = i.getAttribute('src'); if (u) i.setAttribute('data-vf-src', u); i.removeAttribute('src'); i.removeAttribute('srcset'); });
       [].forEach.call(doc.querySelectorAll('.art [style*="background-image"]'), function (e) { e.style.backgroundImage = 'none'; });
     } else [].forEach.call(doc.querySelectorAll('.art img'), function (i) { i.setAttribute('loading', 'lazy'); });
+    /* GRID = SCENES (owner, 2026-12-16: "make sure the visuals of the projects viewed as a grid are the same as the ones
+       viewed as scenes"): each Grid card is a still of that project's desktop scene as it settles (1440 x 900, captured
+       from the scene itself, no page chrome), so the Grid never shows an older sheet; replaced the Set 3 sheets
+       (set3-NN.jpg) and the old cards. Still, not live: in the Grid nothing animates (owner, same day). Recapture a
+       card whenever its scene changes. */
+    ['01', '02', '03', '04', '05', '06', '08', '10', '11'].forEach(function (n) { [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"]'), function (a) {
+      a.setAttribute('data-card', 'assets/vf/pcv3/grid-' + n + '.webp' + (VER ? '?v=' + VER : '')); }); });
   }
   /* THE SET 3 SCENES, LIVE (owner, 2026-12-09: "Animate the Original Product Artifacts Inside the New PCVs", and its
      correction: "Preserve Both Set 3 Screens and Integrate Live Prototypes"). The scene composition is the visual source
