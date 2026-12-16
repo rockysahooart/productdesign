@@ -492,7 +492,7 @@
            fades in on its own line, in the line's own colour, and the two hold together 3.7s before the opening goes on.
            Laid out from the start, transparent, so the centred line never moves when it arrives. True of the work (the
            projects behind View Projects), claiming no more. The opening is 2.65s longer (line out 9.95s -> 12.6s). */
-        var me = el('span', 'w05-opme', line); me.textContent = 'I\u2019m the designer behind a few of those days.';
+        var me = el('span', 'w05-opme', line); me.textContent = 'I helped make some of them easier.'; /* owner's pick, 2026-12-16 (was "I\u2019m the designer behind a few of those days.") */
         at(ph ? 8900 : 3200, function () { me.classList.add('in'); });
         at(ph ? 12600 : 6900, function () { H.classList.remove('w05-op1'); });
         d = ph ? 13100 : 7400;
