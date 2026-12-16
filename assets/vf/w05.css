@@ -689,9 +689,11 @@ html.pscn-on #vf .root .stage { display: none !important; }
 html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !important; }
 /* while the journey runs on a desktop, the board the scenes replace is never shown: the journey lands on the scene
    (2026-12-09; it used to fade the board in from 400 ms, then swap it for the scene when it ended). Same range as
-   W05.range() 'd' (1170 x 731). */
+   W05.range() 'd' (1170 x 731). Nor when it lands on the Grid, now the first view (owner, 2026-12-16): the rule
+   used to skip the Grid, and the Orbit showed for four frames near the journey's end ("the projects are in orbit
+   appearing for a quick flash"). */
 @media (min-width: 1170px) and (min-height: 731px) {
-  html[data-w05="travel"]:not([data-w05-view="grid"]) #vf .root :is(.stage, .lc, .pns, .w05-ptitle) { visibility: hidden !important; } }
+  html[data-w05="travel"] #vf .root :is(.stage, .lc, .pns, .w05-ptitle) { visibility: hidden !important; } }
 .pscn-st, .pscn-sc { position: absolute; inset: 0; }
 .pscn-sc { display: none; transform-origin: 72% 50%; }
 .pscn-sc.is-on { display: block; }
