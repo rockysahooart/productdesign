@@ -1251,7 +1251,7 @@
           overlay carries (OVL, cropped to the kit); Audit's is its deliverable (OPENF). On a wide screen the section fills the window under the header; phones take
           its natural height.
        2. the scene's illustration alone (sbl-NN.svg and its story layers ST[n], finished, no product), cropped to the
-          scene's own box SB[n] (or the room's, ILLB), edges fading into the page, never taller than 80% of a wide window.
+          scene's own box SB[n] (or the room's, ILLB), its edges square (no fade since the same day, owner), never taller than 80% of a wide window.
        3. everything after, unchanged.
      A prototype runs only while it is on screen (an IntersectionObserver: slotOn, and its document's own animations
      paused), as in the scenes. TexCivic is its own page and is not touched here. */
@@ -1274,9 +1274,7 @@
       '.vf-open__st{position:relative;width:100%;flex:none}' +
       '.vf-open__kit{position:absolute;inset:0;background:no-repeat}' +
       '.vf-ill{margin:0 auto clamp(56px,9vh,112px);align-self:center;box-sizing:border-box;max-width:100%;position:relative;overflow:hidden;' +
-        '-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);' +
-        'mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);' +
-        '-webkit-mask-composite:source-in;mask-composite:intersect}' +
+        '}' + /* square edges (owner, 2026-12-16: "no faded edges"; was a 5% / 6% mask fading each side into the page) */
       '.vf-ill>i{position:absolute;background:no-repeat 0 0/100% 100%}'; }
     /* 1. the opening */
     var op = E('section', 'vf-open'); op.setAttribute('aria-labelledby', h1.id || (h1.id = key + '-title'));
