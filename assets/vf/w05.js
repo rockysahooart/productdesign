@@ -487,8 +487,15 @@
           at(3950 + k * 3000, function () { ph.classList.add('out'); });
           at(4150 + k * 3000, function () { ph.textContent = txt; ph.classList.remove('out'); });
         });
-        at(ph ? 9950 : 4450, function () { H.classList.remove('w05-op1'); });
-        d = ph ? 10450 : 4950;
+        /* THE LINE COMES BACK TO ME (owner, 2026-12-16: "for the opening subtitle, add another sentence with appropriate
+           pause, connecting it back to me"): after the last group has been read (a 1.75s beat), the sentence below
+           fades in on its own line, in the line's own colour, and the two hold together 3.7s before the opening goes on.
+           Laid out from the start, transparent, so the centred line never moves when it arrives. True of the work (the
+           projects behind View Projects), claiming no more. The opening is 2.65s longer (line out 9.95s -> 12.6s). */
+        var me = el('span', 'w05-opme', line); me.textContent = 'I\u2019m the designer behind a few of those days.';
+        at(ph ? 8900 : 3200, function () { me.classList.add('in'); });
+        at(ph ? 12600 : 6900, function () { H.classList.remove('w05-op1'); });
+        d = ph ? 13100 : 7400;
       }
       at(d, function () { H.classList.add('w05-op3'); });
       at(d + 500, function () { H.classList.add('w05-op4'); });
