@@ -224,7 +224,7 @@
     });
   }
   /* ---------------------------------------------------------------- the Landing composition (from the board's own nodes) */
-  var heroParts = {};
+  var heroParts = {}, openTxt = '';
   function buildHero() {
     hero = el('div', 'w05-hero lc'); hero.setAttribute('data-w05', 'hero');
     var src = root.querySelector('h1.h1'), face = root.querySelector('img.vf-me');
@@ -244,7 +244,13 @@
         ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* the spaces between lines keep the words apart for anything that reads the text */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
-    var sub = root.querySelector('.vf-sub'); if (sub) { sub.classList.add('w05-sub'); hero.appendChild(sub); rotSub(sub); }
+    /* THE OPENING (owner, 2026-12-15, Figma "Landing · Invitation direction", prototype A; replaces the rotating
+       supporting line of earlier the same day): the supporting sentence is the opening's first beat, alone and centred
+       over the city once the Loading lifts (opening() below), and is not part of the Landing after it, which reads
+       headline, logos, View Projects. The board's own line is taken out of the page, so nothing reads it twice; rotSub
+       stays below for the record, unused. */
+    var sub = root.querySelector('.vf-sub'); openTxt = sub ? sub.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (sub) { sub.style.setProperty('display', 'none', 'important'); sub = null; }
     /* THE LOGO MARQUEE (owner, 2026-12-11, second brief; replaces the identity block, its Odia name, the "Previously
        worked with" label and the eight-mark marquee; 2026-12-12: "it's a logo marquee, not static", so the one-day static
        row moves again). The header already carries both names, so the byline under the supporting line went; five
@@ -260,10 +266,13 @@
       /* matched on the raw style attribute: WebKit serialises a custom property's value with CSS escapes
          (url(assets\/vf\/logos\/pnc\.png)), so reading --m back found nothing on Safari and the phones' marquee was empty */
       var pick = function (k) { for (var j = 0; j < lis.length; j++) if ((lis[j].getAttribute('style') || '').indexOf('/' + k + '.png') > -1) return lis[j]; return null; };
-      row = el('div', 'w05-lgrow', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Trusted by'); row.tabIndex = 0;
+      /* STILL (owner, 2026-12-15, the same Figma page: "logos below the header text and then the view projects cta"): the
+         five marks stand in one row under the headline, no longer a marquee; one list, no decorative copy, nothing to
+         pause, so the row is not a Tab stop (w05.css .w05-lgstill) */
+      row = el('div', 'w05-lgrow w05-lgstill', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Trusted by');
       if (sub) hero.insertBefore(row, sub); /* reading order follows the page: headline, marquee, supporting line */
       var trk = el('div', 'w05-lgt', row);
-      [false, true].forEach(function (copy) {
+      [false].forEach(function (copy) {
         var ul = el('ul', '', trk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
         ['natera', 'pnc', 'cognizant', 'fub', 'cvs'].forEach(function (k) {
           var src = pick(k); if (!src) return;
@@ -386,7 +395,9 @@
       if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + 32 * sb; }
       var kk = c.s / 0.6752, R = c.f[0] + (1352 - 1096.1) * kk, CY = c.f[1] + (647 - 564.8) * kk, safe = tv ? 96 : mx;
       P.cta.style.transform = 'scale(' + sb + ')'; P.cta.style.width = 'auto';
-      if (W - R >= safe) {
+      /* the column, always, since the logos stand under the headline (owner, 2026-12-15: headline, logos, then View
+         Projects); the plinth corner is kept only for a Landing without logos */
+      if (W - R >= safe && !P.row) {
         /* the CTA stands off the plinth's front-right corner, as in the frames */
         P.cta.style.transformOrigin = '100% 50%';
         P.cta.style.left = 'auto'; P.cta.style.right = Math.round(W - R) + 'px'; P.cta.style.top = Math.round(CY - 26) + 'px';
@@ -420,7 +431,7 @@
       var yy = P.h.offsetTop + P.h.offsetHeight + 20;
       if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = (W - 2 * x) + 'px'; /* the column's width, as the marquee (was min(300k, the column) for the earlier sentence; the rotating line needs the room for its groups on one line) */ if (P.sub.__fit) P.sub.__fit(); P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
-      var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
+      var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = Math.round(yy + 8) + 'px'; P.cta.style.transform = ''; /* under the logos (owner, 2026-12-15); it stood full width at the foot of the screen */
     } else {
       var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
       /* iPad portrait 01 Landing (Figma 792:65881, 820x1180): the headline's text from 173 (frame 158), the supporting line 42 below
@@ -431,6 +442,43 @@
       if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 34; }
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
     }
+  }
+
+  /* THE OPENING (owner, 2026-12-15: "keep the current loading animation ... and then after this this sequence starts";
+     Figma "Landing · Invitation direction", prototype A). Once the Loading lifts, over the city: the supporting sentence
+     alone, centred (fades in 0.4 s, holds 2 s, fades out), then "I'm [portrait] Rocky," (0.5 s), then the rest of the
+     headline together with the logos, View Projects, the header and the navigation (0.6 s); about 3.8 s in all. Opacity
+     and an 10px rise only, classes on <html> (w05.css THE OPENING), nothing laid out again. Only after the Loading, on
+     the Landing: deep links, reduced motion, the site's pause and a skipped Loading show the Landing at once, and any
+     key, click, wheel or touch during it finishes it at once (so Tab never lands on something not yet shown). */
+  function opening() {
+    var H = H5(), vf = document.getElementById('vf'), t = [], line = null, over = false, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
+    H.classList.add('w05-op');
+    function end() {
+      if (over) return; over = true; t.forEach(clearTimeout);
+      EV.forEach(function (e) { removeEventListener(e, end, true); });
+      H.classList.remove('w05-op', 'w05-op1', 'w05-op3', 'w05-op4');
+      if (line) setTimeout(function () { if (line) line.remove(); }, 450);
+    }
+    function start() {
+      if (!vf || !vf.classList.contains('vf-stage') || RM || H.classList.contains('vf-still') || mode !== 'landing') return end(); /* the Loading was skipped, or no motion */
+      EV.forEach(function (e) { addEventListener(e, end, true); });
+      var at = function (ms, f) { t.push(setTimeout(f, ms)); }, d = 0;
+      if (openTxt) {
+        line = el('p', 'w05-opl', document.body); line.setAttribute('aria-hidden', 'true');
+        var i = openTxt.indexOf(ROT[0]);
+        if (i > -1) { line.appendChild(document.createTextNode(openTxt.slice(0, i))); el('span', '', line).textContent = ROT[0]; line.appendChild(document.createTextNode(openTxt.slice(i + ROT[0].length))); }
+        else line.textContent = openTxt;
+        at(50, function () { H.classList.add('w05-op1'); });
+        at(2050, function () { H.classList.remove('w05-op1'); });
+        d = 2550;
+      }
+      at(d, function () { H.classList.add('w05-op3'); });
+      at(d + 500, function () { H.classList.add('w05-op4'); });
+      at(d + 1200, end);
+    }
+    var mo = new MutationObserver(function () { if (!document.getElementById('vf-loading')) { mo.disconnect(); start(); } });
+    mo.observe(document.body, { childList: true });
   }
 
   /* ---------------------------------------------------------------- Projects mode additions */
@@ -1016,6 +1064,7 @@
     setMode(mode);
     var relayout = function () { if (travelling) return; layoutHero(); lcLift(); if (isD || mode !== 'projects' || innerWidth !== mW || !cur) rest(); /* phones: a toolbar show / hide never moves the camera */ galleryPlinths(); if (mode === 'landing') trafficView(); };
     relayout();
+    if (mode === 'landing' && document.getElementById('vf-loading')) opening(); /* THE OPENING: after the Loading only */
     window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); });
     /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
     var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}

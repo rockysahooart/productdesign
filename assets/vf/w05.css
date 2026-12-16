@@ -201,6 +201,13 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
   -webkit-mask: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); }
 .w05-lgrow:focus-visible { outline: 1px solid #F7C9A0; outline-offset: 6px; -webkit-mask: none; mask: none; }
 .w05-lgt { display: flex; width: max-content; animation: w05-lg 34s linear infinite; will-change: transform; }
+/* STILL (owner, 2026-12-15): the row stands still, as it did under reduced motion (below); w05.js builds one list */
+.w05-lgrow.w05-lgstill { -webkit-mask: none; mask: none; width: max-content !important; max-width: calc(100vw - 40px); } /* as wide as the five marks (the marquee's 520px window cut the last one) */
+.w05-lgrow.w05-lgstill .w05-lgt { animation: none; width: auto; transform: none; }
+.w05-lgrow.w05-lgstill ul { flex: 1 1 auto; flex-wrap: wrap; row-gap: 16px; }
+@media (max-width: 599px) { /* phones: the five marks smaller, so they hold one line (Figma phone frame); they wrap if not */
+  .w05-lgrow.w05-lgstill li { margin-right: 18px; }
+  .w05-lgrow.w05-lgstill span { height: calc(var(--h) * .6px); } }
 .w05-lgrow:hover .w05-lgt { animation-play-state: paused; }
 /* apart from the :hover rule: on touch screens w05.js touchClean moves every :hover rule inside @media (hover: hover),
    which took the site's pause and keyboard focus with it */
@@ -327,7 +334,7 @@ html.vf-still .w05-cta, html.vf-still .w05-cta svg { transition: none; }
 @media (min-width: 600px) {
   html[data-w05] #vf .root:has(> header.top) { width: 100% !important; max-width: none !important; margin: 0 !important; }
   html[data-w05] #vf .root > header.top { width: auto !important; padding-left: 48px !important; padding-right: 48px !important; }
-  html[data-w05] #vf .root > #mnb { left: auto !important; right: 48px !important; }
+  html[data-w05] #vf .root > [id="mnb"] { left: auto !important; right: 48px !important; }
   html[data-w05] #vf .root main, html[data-w05] #vf .root main > section { width: auto !important; max-width: none !important; }
   html[data-w05] #vf .vf-gal { width: min(560px, calc(100% - 96px)) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box; }
   html[data-w05] .w05-gtitle { max-width: min(560px, calc(100% - 96px)); padding-left: 0; padding-right: 0; padding-top: 16px; }
@@ -837,3 +844,20 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
 .mscn-cta { height: var(--mb); padding: 0 clamp(11px, 3.6vw, 22px); gap: 8px; font-size: clamp(14px, 4.1vw, 17px); }
 @media (max-width: 340px) { .mscn-row { gap: 4px; } .mscn-n { font-size: 12px; } .mscn-cta { gap: 5px; padding: 0 10px; font-size: 13.5px; } }
 @media (max-height: 740px) { .mscn-marks { margin-bottom: 18px; } }
+
+/* THE OPENING (w05.js opening(); owner, 2026-12-15, Figma "Landing · Invitation direction", prototype A). After the
+   Loading: the supporting sentence alone, centred over the city (.w05-opl, w05-op1), then the headline's first line
+   (w05-op3), then everything else together (w05-op4). Until a step, its parts are transparent and 10px low; the city is
+   never hidden. Opacity and translate only. The phone's Menu is matched as [id="mnb"], not #mnb: a second id in the list
+   raised every rule above the step that shows the first line, which then never showed alone. */
+.w05-opl { position: fixed; left: 50%; top: 50%; translate: -50% -50%; z-index: 40; width: min(560px, calc(100vw - 48px)); margin: 0;
+  pointer-events: none; text-align: center; text-wrap: balance; font: 400 clamp(17px, 0.9vw + 10px, 24px)/1.5 Geist, system-ui, sans-serif;
+  color: #F2EDE7; opacity: 0; transition: opacity .4s cubic-bezier(.2,.7,.2,1); }
+.w05-opl span { color: #EE9350; }
+html.w05-op1 .w05-opl { opacity: 1; }
+html[data-w05].w05-op :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) {
+  opacity: 0 !important; translate: 0 10px !important; transition: opacity .6s cubic-bezier(.2,.7,.2,1), translate .6s cubic-bezier(.2,.7,.2,1) !important; }
+html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child),
+html[data-w05].w05-op.w05-op4 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) {
+  opacity: 1 !important; translate: none !important; }
+html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child) { transition-duration: .5s !important; }

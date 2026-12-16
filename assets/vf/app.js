@@ -3665,7 +3665,11 @@
        document exists, before the morph schedules anything. Same frames, same order; vf/frame.html and the boards are
        unchanged. Measured fresh, first visit, navigation to frame gone: 6.4-6.6 s before, 3.2-3.3 s after at 390 and 1440
        (2.2, not 2: the page's own load time does not scale). */
-    var LD_RATE = 2.2;
+    /* 30% SHORTER AGAIN (owner, 2026-12-15, with the opening that now follows it: "keep the current loading animation,
+       but reduce its duration by 30%"): the same two clocks, faster. About 1.1 s of the wait is the page's own load and
+       does not scale, so 30% of the whole wait needs 3.8 (3.14 cut it by 21%). Measured fresh at 1440, navigation to
+       frame gone: 3.7-3.8 s at 2.2 in the same run. */
+    var LD_RATE = 3.8;
     (function spd() { if (done) return; try { var dd = ov.contentDocument, cw = ov.contentWindow;
       if (cw && !cw.__vfHalf && /frame\.html$/.test(cw.location.pathname)) { var st0 = cw.setTimeout; cw.__vfHalf = 1;
         cw.setTimeout = function (f, ms) { var a = [].slice.call(arguments); a[1] = (+ms || 0) / LD_RATE; return st0.apply(cw, a); }; }
