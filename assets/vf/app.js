@@ -690,29 +690,41 @@
         '.vf-dk--flat .vf-dk__track{height:auto!important}.vf-dk--flat .vf-dk__stage{position:static;height:auto;overflow:visible;display:block;max-width:1600px;margin:0 auto;padding:clamp(16px,3vw,40px) clamp(20px,4vw,56px) 0}',
         '.vf-dk--flat .vf-dk__prog{display:none}.vf-dk--flat .vf-dk__body{position:static}.vf-dk--flat .vf-dk__flatbar{display:flex}',
         '.vf-dk__flatbar{display:none;flex-wrap:wrap;gap:12px 20px;max-width:1600px;box-sizing:border-box;margin:0 auto 8px;padding:0 clamp(20px,4vw,56px)}.vf-dk__flatbar>*{all:unset;cursor:pointer;font:14px/1.4 var(--dk-sans)!important;color:var(--dk-muted);border-bottom:1px solid var(--dk-rule)}.vf-dk__flatbar>*:hover{color:var(--dk-ink)}',
-        '.vf-dk--flat .vf-dk__s{position:static;display:block;margin:0 0 clamp(64px,8vw,112px);pointer-events:auto}',
-        '.vf-dk--flat .vf-dk__s.vf-dk__s--sec{padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--dk-rule)}',
+        /* ONE STATE, ONE SLIDE (owner, 2026-12-15: "enough spacing between sections so that when the user scrolls, its
+           obvious that it is sectioned out and reads as if its a slideshow but instead of left to right, its just
+           scrolling"). Every state is at least a screen tall with its content centred in it, and 12vh of air above and
+           below, so two ideas never share a screen and the gap itself says "next slide". A new section adds a rule at
+           the top of its slide. Replaced a 64-112px margin between states, which zoomed out read as one long column.
+           No scroll snapping (reversed on TexCivic, 2026-12-11: "scroll is too sensitive"). */
+        '.vf-dk--flat .vf-dk__s{position:static;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;min-height:100svh;margin:0;padding:clamp(64px,12vh,160px) 0;pointer-events:auto}',
+        '.vf-dk--flat .vf-dk__s:first-child{min-height:0;padding-top:clamp(24px,6vh,72px)}.vf-dk--flat .vf-dk__s.vf-dk__s--sec{border-top:1px solid var(--dk-rule)}',
         '.vf-dk--flat .vf-dk__s>*{opacity:1!important}.vf-dk--flat .vf-dk__s>:not(.vf-dk__v){height:auto!important;max-width:44rem}',
         '.vf-dk.vf-dk--flat .vf-dk__h{margin:0 0 16px;max-width:22em;font-size:clamp(26px,2.2vw + 8px,42px);line-height:1.15}',
         '.vf-dk.vf-dk--flat .vf-dk__s:first-child .vf-dk__h{font-size:clamp(30px,3vw + 14px,64px);line-height:1.06;max-width:18em;margin-bottom:20px}',
         '.vf-dk--flat .vf-dk__sub{font-size:clamp(17px,.4vw + 15px,20px);line-height:1.55;opacity:1}.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{font-size:clamp(18px,.6vw + 15px,23px);line-height:1.5}',
         '.vf-dk--flat .vf-dk__t{margin-bottom:clamp(24px,3vw,40px);gap:16px}.vf-dk--flat .vf-dk__c{position:static;width:auto;height:auto;clip:auto;font-size:15px;line-height:1.6}',
-        /* SUMMARY AND DECISIONS AS CARDS (owner, 2026-12-15: "nothing looks crammed ... organized better, like in cards"):
-           the four summary lines are four cards, two across (Result outlined in the accent); the decisions are cards too,
-           each label, line and See it. One spacing scale: 8 inside a card between label and line, 12 between cards, 22
-           card padding, 40 between the summary and the decisions. The first section's text may run to 60rem so two cards
-           fit; its subtitle keeps the 44rem measure. Replaced label-and-line rows (10px apart) from earlier the same day. */
+        /* SUMMARY AND DECISIONS, EDITORIAL (owner, 2026-12-15, later the same day: the boxed cards looked like "ai slop").
+           No boxes, tints or rounded corners: the four summary facts sit two across, each under a hairline with its label
+           above it (Result's label in the accent); 40px between rows, 48 between columns. The decisions are not part of
+           the first slide any more: on the page they move below the first visual (CSS order, the DOM is unchanged) and
+           open their own slide, a serif headline over a numbered list of rows, title, line and See it. Replaced the cards
+           (12px apart, 22 padding) from earlier the same day, which replaced label-and-line rows 10px apart. */
         '.vf-dk--flat .vf-dk__s:first-child>.vf-dk__t{max-width:60rem}.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{max-width:44rem}' +
-        '.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 0}.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum+p{margin:20px 0 0}' +
-        '.vf-dk .vf-sum__c,.vf-dk.vf-dk .vf-dk__dec li{margin:0!important;padding:20px 22px;border:1px solid rgba(242,237,231,.12);border-radius:14px;background:rgba(242,237,231,.035);display:flex;flex-direction:column;gap:8px}' +
-        '.vf-dk.vf-dk--flat .vf-sum__c dt,.vf-dk__dech.vf-dk__dech{font:500 12px/1.3 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A9A49C}' +
-        '.vf-dk.vf-dk--flat .vf-sum__c dd{margin:0;font-size:16px;line-height:1.55;color:var(--dk-ink)}' +
-        '.vf-dk .vf-sum__c--res{border-color:rgba(247,201,160,.4);background:rgba(247,201,160,.06)}.vf-dk.vf-dk--flat .vf-sum__c--res dt{color:#F7C9A0}' +
-        '.vf-dk__dec{margin:40px 0 0;padding:0;border:0}.vf-dk__dech.vf-dk__dech{margin:0 0 12px}' +
-        '.vf-dk .vf-dk__dec ul{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}' +
-        '.vf-dk .vf-dk__dec li{font-size:15px;line-height:1.55}.vf-dk__dec b{font-weight:500;font-size:16px;color:#F2EDE7}.vf-dk__dec li span{color:#D9D5CF}' +
-        '.vf-dk__go{align-self:flex-start;margin-top:auto;font:inherit;font-size:14px;color:#F2EDE7;background:none;border:0;padding:8px 0 0;min-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.vf-dk__go:focus-visible{outline:2px solid #F7C9A0;outline-offset:2px}.vf-dk__go::after{content:" \\2192" / ""}' +
-        '@media (max-width:640px){.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum,.vf-dk .vf-dk__dec ul{grid-template-columns:1fr}.vf-dk .vf-sum__c,.vf-dk .vf-dk__dec li{padding:16px 18px}.vf-dk__dec{margin-top:32px}}' +
+        '.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin:24px 0 0}.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum+p{margin:32px 0 0}' +
+        '.vf-dk .vf-sum__c{margin:0!important;padding:16px 0 0;border-top:1px solid var(--dk-rule);display:flex;flex-direction:column;gap:8px}' +
+        '.vf-dk.vf-dk--flat .vf-sum__c dt{font:500 12px/1.3 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A9A49C}' +
+        '.vf-dk.vf-dk--flat .vf-sum__c dd{margin:0;font-size:16px;line-height:1.55;color:var(--dk-ink)}.vf-dk.vf-dk--flat .vf-sum__c--res dt{color:#F7C9A0}' +
+        '.vf-dk__dec{margin:40px 0 0;padding:0;border:0}.vf-dk__dech.vf-dk__dech{margin:0 0 24px;font:400 clamp(26px,2.2vw + 8px,42px)/1.15 var(--dk-display);letter-spacing:-.005em;color:var(--dk-ink)}' +
+        '.vf-dk .vf-dk__dec ul{list-style:none;margin:0;padding:0!important;counter-reset:dec;border-bottom:1px solid var(--dk-rule)}' +
+        '.vf-dk.vf-dk .vf-dk__dec li{counter-increment:dec;margin:0;padding:22px 0;border-top:1px solid var(--dk-rule);display:grid;grid-template-columns:3rem minmax(0,14rem) minmax(0,1fr) auto;gap:6px 32px;align-items:baseline;font-size:16px;line-height:1.55}' +
+        '.vf-dk .vf-dk__dec li::before{content:counter(dec,decimal-leading-zero);font:500 13px/1.3 Geist,system-ui,sans-serif;color:#F7C9A0}' +
+        '.vf-dk__dec b{font-weight:500;font-size:17px;color:#F2EDE7}.vf-dk__dec li span{color:#D9D5CF}' +
+        '.vf-dk__go{font:inherit;font-size:14px;color:#F2EDE7;background:none;border:0;padding:0;min-height:24px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.vf-dk__go:focus-visible{outline:2px solid #F7C9A0;outline-offset:2px}.vf-dk__go::after{content:" \\2192" / ""}' +
+        /* on the page the first slide's text opens up (display:contents) so the decisions can follow the first visual */
+        '.vf-dk--flat .vf-dk__s:first-child>.vf-dk__t,.vf-dk--flat .vf-dk__s:first-child .vf-dk__c{display:contents}.vf-dk--flat .vf-dk__s:first-child .vf-dk__c>*{max-width:60rem}' +
+        '.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{margin-bottom:8px}.vf-dk--flat .vf-dk__s:first-child>.vf-dk__v{margin-top:clamp(32px,4vw,56px)}' +
+        '.vf-dk.vf-dk--flat .vf-dk__dec{order:9;max-width:60rem;margin:clamp(128px,24vh,320px) 0 0;padding-top:clamp(64px,12vh,160px);border-top:1px solid var(--dk-rule)}' +
+        '@media (max-width:640px){.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{grid-template-columns:1fr;gap:24px}.vf-dk.vf-dk .vf-dk__dec li{grid-template-columns:2.25rem minmax(0,1fr);gap:6px 12px}.vf-dk__dec li>span,.vf-dk__dec li>.vf-dk__go{grid-column:2}.vf-dk__go{justify-self:start}}' +
         '.vf-dk.vf-dk--flat .vf-dk__c dl{gap:6px 20px}.vf-dk--flat .vf-dk__c dt{color:var(--dk-muted)}.vf-dk--flat .vf-dk__c dd{color:var(--dk-ink)}',
         '.vf-dk--flat .vf-dk__v{position:relative;opacity:1}.vf-dk--flat .vf-dk__more,.vf-dk--flat .vf-dk__mob{display:none}.vf-dk--flat .vf-dk__hl.mine{opacity:1}',
         /* the contents rail, from 1024: sticky beside the text, the section in view in ink */
