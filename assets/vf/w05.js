@@ -287,6 +287,26 @@
         });
       });
     }
+    /* THE TOOLS MARQUEE (owner, 2026-12-16: "a logo marquee of tools that i use ... above the header, and in the
+       opposite direction as the company logo marquees"). Above the headline, the clients' row turned the other way (w05.css
+       .w05-tools). Squared marks: each tool's white glyph on a rounded tile in its brand colour. The glyphs are Simple
+       Icons 16.41.0 (CC0), self-hosted in assets/vf/tools/, filled white; only the tools that collection still carries
+       (owner: "only for the ones that are free"): Adobe Creative Cloud, Photoshop, Illustrator and OpenAI / ChatGPT were
+       withdrawn from it at their owners' request and are left out */
+    var TOOLS = [['figma', 'Figma', '#F24E1E'], ['vercel', 'Vercel', '#000000'], ['supabase', 'Supabase', '#3FCF8E'], ['nextdotjs', 'Next.js', '#000000'], ['github', 'GitHub', '#181717'], ['miro', 'Miro', '#050038']];
+    var tools = el('div', 'w05-lgrow w05-tools', hero); tools.setAttribute('role', 'region'); tools.setAttribute('aria-labelledby', 'w05-tllab'); tools.tabIndex = 0;
+    hero.insertBefore(tools, row || null); /* reading order: headline, tools, clients */
+    var tlab = el('span', 'w05-lglab', tools); tlab.id = 'w05-tllab'; tlab.textContent = 'Tools I use';
+    var ttrk = el('div', 'w05-lgt', el('div', 'w05-lgv', tools));
+    /* two lists for the loop, as the clients' row; six tiles are narrower than the window, so each list holds the set
+       twice (the repeat, and the whole second list, hidden from assistive tech) */
+    [false, true].forEach(function (copy) {
+      var ul = el('ul', '', ttrk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
+      TOOLS.concat(TOOLS).forEach(function (t, i) {
+        var li = el('li', '', ul), tile = el('span', 'w05-tile', li); tile.style.background = t[2]; if (!copy && i >= TOOLS.length) li.setAttribute('aria-hidden', 'true');
+        var im = el('img', '', tile); im.src = new URL('assets/vf/tools/' + t[0] + '.svg', document.baseURI).href; im.alt = copy || i >= TOOLS.length ? '' : t[1]; im.width = 16; im.height = 16; im.decoding = 'async';
+      });
+    });
     var cta = el('a', 'w05-cta', hero); /* before the logos in reading order (both are placed, not flowed) */
     cta.href = '/projects'; cta.innerHTML = 'View Projects <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h12M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     cta.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go('projects', true); });
@@ -302,7 +322,7 @@
         if (/^projects$/i.test(b.textContent)) projectsLink(b);
       });
     }
-    heroParts = { h: h, sub: sub, row: row, cta: cta, pill: pill };
+    heroParts = { h: h, sub: sub, row: row, tools: tools, cta: cta, pill: pill };
     /* READING ORDER (stability pass 2026-12-01: keyboard focus went Trusted by -> View Projects -> the pill -> the name ->
        pause -> theme, the header last). The hero is fixed and z-indexed, so where it sits in the DOM changes nothing on
        screen; after the board, the header (name, pause, theme) comes first, then View Projects, Trusted by, the pill. */
@@ -391,6 +411,8 @@
       var uk = W >= 2400 ? H / 1440 : 0;
       var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
       P.h.style.setProperty('--w05-h', (uk ? 160 * uk : 92 * sh).toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
+      /* the tools marquee above the headline, 28 above it, as wide and as scaled as the clients' row (owner, 2026-12-16) */
+      if (P.tools) { P.tools.style.width = '520px'; P.tools.style.left = mx + 'px'; P.tools.style.transform = 'scale(' + sb + ')'; P.tools.style.transformOrigin = '0 0'; P.tools.style.top = Math.round(y - (P.tools.offsetHeight + 28) * sb) + 'px'; }
       y += P.h.offsetHeight + (uk ? 33 * uk : 25 * sb);
       /* THE MARQUEE UNDER THE HEADLINE (owner, 2026-12-12: "put it below the title above the subtitle"; it closed the
          introduction under the supporting line). Headline, then the marquee at the headline's old gap, then the
@@ -419,7 +441,7 @@
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
       /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
          rises together (never above 120px, clear of the header) instead of the two overlapping */
-      var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
+      var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.tools, P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
       if (P.pill && low) {
         var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
         /* the downward settle of 2026-12-11 (with the identity block gone, the column dropped up to 56 x scale toward the pill)
@@ -439,13 +461,16 @@
       /* ITS SIZE (owner, 2026-12-16: "make it uniform", after two sizes for the signature line were tried and dropped;
          the one-size rule of 2026-12-02 holds): one size for all three lines, the largest at which each stands on one
          line in the column (never above 80 x k), so nothing wraps raggedly. Then the headline moves so the logo marks'
-         middle sits at half the screen's height, never under the header (top 104 at least) */
+         middle sits at 42% of the screen's height (was half), never under the header (top 104 at least) */
       var cw0 = W - 2 * x, wmax = 0;
       P.h.style.setProperty('--w05-h', '100px');
       [].forEach.call(P.h.querySelectorAll('.ln'), function (l) { l.style.whiteSpace = 'nowrap'; l.style.width = 'max-content'; wmax = Math.max(wmax, l.getBoundingClientRect().width); l.style.whiteSpace = ''; l.style.width = ''; });
       fs = Math.min(80 * k, 100 * cw0 / (wmax || cw0)); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
-      P.h.style.top = Math.round(Math.max(104 * Math.min(1, H / 844), H / 2 - mc - P.h.offsetHeight)) + 'px';
+      if (P.tools) { P.tools.style.width = cw0 + 'px'; P.tools.style.left = x + 'px'; P.tools.style.transform = ''; }
+      var th = P.tools ? P.tools.offsetHeight + 18 : 0; /* the tools marquee stands 18 above the headline */
+      P.h.style.top = Math.round(Math.max(104 + th, H * 0.42 - mc - P.h.offsetHeight)) + 'px';
+      if (P.tools) P.tools.style.top = (P.h.offsetTop - th) + 'px'; /* the marks at 42% of the height (owner, 2026-12-16: "a bit higher"; they sat at the middle) */
       var yy = P.h.offsetTop + P.h.offsetHeight + 20;
       if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = (W - 2 * x) + 'px'; /* the column's width, as the marquee (was min(300k, the column) for the earlier sentence; the rotating line needs the room for its groups on one line) */ if (P.sub.__fit) P.sub.__fit(); P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
@@ -458,6 +483,9 @@
       /* iPad portrait 01 Landing (Figma 792:65881, 820x1180): the headline's text from 173 (frame 158), the supporting line 42 below
          it, the identity 28 below that, the CTA 34 below the Odia name (measured 2026-12-01; it stood 25-40px high) */
       P.h.style.setProperty('--w05-h', f2.toFixed(1) + 'px'); P.h.style.left = x2 + 'px'; P.h.style.top = Math.round(158 * H / 1180) + 'px'; /* the frame at 158: its first line holds the portrait */
+      /* the tools marquee 24 above the headline; the headline steps down if it would meet the header (owner, 2026-12-16) */
+      if (P.tools) { P.tools.style.width = Math.min(520, W - 2 * x2) + 'px'; P.tools.style.left = x2 + 'px'; P.tools.style.transform = '';
+        var th2 = P.tools.offsetHeight + 24; P.h.style.top = Math.max(P.h.offsetTop, 128 + th2) + 'px'; P.tools.style.top = (P.h.offsetTop - th2) + 'px'; }
       var y2 = P.h.offsetTop + P.h.offsetHeight + 28;
       if (P.row) { P.row.style.width = Math.min(520, W - 2 * x2) + 'px'; P.row.style.left = x2 + 'px'; P.row.style.top = y2 + 'px'; P.row.style.transform = ''; y2 += P.row.offsetHeight + 28; } /* the marquee under the headline (owner, 2026-12-12) */
       if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 34; }
@@ -921,7 +949,7 @@
     WH.el.classList.add('w05-landing'); WH.el.parentNode.classList.remove('w05-turning');
     WH.hold = setTimeout(function () { WH.el.classList.remove('w05-landing'); }, 240);
   }
-  function heroList() { return [heroParts.h, heroParts.sub, heroParts.row, heroParts.cta, heroParts.pill].filter(Boolean); }
+  function heroList() { return [heroParts.h, heroParts.sub, heroParts.tools, heroParts.row, heroParts.cta, heroParts.pill].filter(Boolean); }
   function uiList() { return [].slice.call(root.querySelectorAll('.pns, .lc, .w05-ptitle, header.hd nav > a, header.hd .w05-book')).concat([].slice.call(document.querySelectorAll('.w05-intro'))); }
   function jBuild() {
     /* measured in the Landing layout, then the destination's (the header is one element in two places) */
