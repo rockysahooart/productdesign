@@ -428,22 +428,22 @@
         if (lift) col.forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top) - lift) + 'px'; });
       }
     } else if (phone) {
-      /* the headline and its portrait at twice the size (owner, 2026-12-16: "double the size of the hero text (including the
-         pfp) on mobile"; it was 37 x k, Figma 792:9355); the portrait is .72em, so it follows the type */
+      /* the headline and its portrait larger (owner, 2026-12-16: "double the size of the hero text (including the pfp) on
+         mobile", then sized by the marquee, below; it was 37 x k, Figma 792:9355); the portrait is .72em, so it follows */
       var k = Math.min(W / 390, 1.15), fs = 74 * k, x = Math.round(20 * k);
       /* Mobile 01 Landing (Figma 792:9355): the headline's three lines 41px apart at 37 (1.108; the shared 1.04 rule is
          !important, so this must be too), the supporting line and the byline in #A3A099, and no Odia line under the
          byline (the header carries the name) */
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
       P.h.style.maxWidth = (W - 2 * x) + 'px'; /* the lines wrap inside the column (w05.css) */
-      /* short phones: the headline and the logos must end 20 above View Projects (at the foot, below); the type steps down
-         just enough, never the logos or the button (it holds at 74 x k where the screen is tall enough) */
-      var room = (H - 34 - 52 - 20) - (P.row ? P.row.offsetHeight + 20 : 0) - P.h.offsetTop - 20;
-      if (P.h.offsetHeight > room) { /* the largest size that fits (wrapping changes the line count, so it is searched) */
-        var lo = fs * 0.4, hi = fs;
-        for (var fi = 0; fi < 8; fi++) { var mid = (lo + hi) / 2; P.h.style.setProperty('--w05-h', mid.toFixed(1) + 'px'); if (P.h.offsetHeight <= room) lo = mid; else hi = mid; }
-        fs = lo; P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
-      }
+      /* ITS SIZE: the largest at which the logo marquee's middle sits at half the screen's height (owner, 2026-12-16: "this
+         is too big, it should be big enough so that the logo marquee is halfway on the y axis of screen"; twice the 37 x k
+         was too big). Searched, since wrapping changes the line count; never above 74 x k */
+      var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
+      var room = H / 2 - mc - P.h.offsetTop, lo = fs * 0.3, hi = fs;
+      for (var fi = 0; fi < 9; fi++) { var mid = (lo + hi) / 2; P.h.style.setProperty('--w05-h', mid.toFixed(1) + 'px'); if (P.h.offsetHeight <= room) lo = mid; else hi = mid; }
+      fs = lo; P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
+      P.h.style.top = Math.round(P.h.offsetTop + Math.max(0, room - P.h.offsetHeight)) + 'px'; /* what a line break leaves over: the headline moves down, so the marks land on the middle */
       var yy = P.h.offsetTop + P.h.offsetHeight + 20;
       if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = (W - 2 * x) + 'px'; /* the column's width, as the marquee (was min(300k, the column) for the earlier sentence; the rotating line needs the room for its groups on one line) */ if (P.sub.__fit) P.sub.__fit(); P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
