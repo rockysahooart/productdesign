@@ -104,8 +104,6 @@ Domain: Music education · Focus: Two-sided marketplace · [View project →](ht
 
 **Tools** — Figma, Axure, Miro, Notion, GitHub, Cursor, Wispr Flow
 
-**AI-assisted workflow** — Claude, ChatGPT, Gemini. *Human judgment, design decisions, AI execution.* AI-assisted design is one of my skills, and AI-generated work is something I build governance for (see 07), not something I hand decisions to.
-
 ---
 
 ## How this portfolio is built
@@ -116,9 +114,7 @@ The site is treated as a product: it was iterated against real constraints (a la
 - **The landing page is a sequence.** A conversation plays first, centered on the screen; *See the work* opens the rest of the portfolio around it.
 - **Project visuals are built, not screenshotted** where it helps: the LiveFront and Scale cards draw their phone screens in HTML/CSS, and several case-study previews are live embedded artifacts.
 - **Light by default**, with a site-controlled dark mode; `prefers-reduced-motion` is respected throughout.
-- **Tested in the repo.** `tools/check.py` drives headless Chrome to check routes, theme, the landing sequence at fifteen widths, keyboard order and copy; `tools/buildslop.py` generates the `/slop/` page.
-
-The implementation is AI-assisted (Claude Code). Framing, interaction logic, evidence, accessibility and product decisions stay mine.
+- **Tested before it ships.** Every change is checked in a real browser: routes, the landing sequence at fifteen widths, keyboard order and copy.
 
 ---
 
