@@ -237,6 +237,38 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 .dec a { align-self: flex-start; margin-top: auto; padding-top: 8px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .dec a::after { content: " \2192" / ""; }
 @media (max-width: 767px) { .dec dl { grid-template-columns: 1fr; } .dec dl > div { padding: 16px 18px; } }
+/* THE OPENING, THEN THE ROOM, THEN THE STUDY (owner, 2026-12-16, as the other six case studies have it since fd6ef92:
+   "the viewer is hit with the title and subtitle for the case study in its own section along with the right supporting
+   visuals, the isometric illustration in its own section, and then the rest of the case study properly sectioned
+   out"). 1. The cover holds the title and subtitle (unchanged) over the Projects scene's product visuals: the live
+   TexCivic snapshot (assets/vf/tc) in the owner's laptop and phone (pcv3/tc-laptop.svg, tc-phone.svg), at their scene
+   sizes (app.js SC '11': 990 x 792 and 306 x 540) side by side at one scale, as opener() in app.js lays them; the frames'
+   insets are w05.css's. The script below sizes them to what the window leaves under the words, and a frame loads and
+   plays only while it is on screen. 2. The scene's room on its own: sbl-11.svg and its story layers, finished, cropped
+   to the scene box SB '11' (100,150 to 1880,1116 of the 1920 x 1080 composition at 480,270 in the 2880 x 1620 artwork),
+   edges square (owner, same day: "no faded edges"), never taller than 80% of the window. 3. The four-line summary (moved out of the cover),
+   the decisions and the study, unchanged. The title was 27% of the window's height; it gives the devices room. */
+.cover { grid-template-rows: auto auto auto minmax(0, 1fr); }
+.cover > h1 { grid-row: 2; align-self: end; font-size: clamp(56px, 16vw, 112px); margin-top: calc(6 * var(--u)); }
+.cover > .lede { grid-row: 3; }
+.devs { grid-row: 4; grid-column: 1 / -1; align-self: center; display: flex; justify-content: center; margin: calc(4 * var(--u)) 0 0; }
+.devs__st { position: relative; width: 100%; aspect-ratio: 1408 / 840; flex: none; }
+.dev { position: absolute; display: block; background: transparent no-repeat 0 0 / 100% 100%; }
+.dev--lap { left: 1.705%; top: 2.857%; width: 70.313%; height: 94.286%; background-image: url(/assets/vf/pcv3/tc-laptop.svg); }
+.dev--ph { left: 76.563%; top: 17.857%; width: 21.733%; height: 64.286%; background-image: url(/assets/vf/pcv3/tc-phone.svg); }
+.dev > iframe { position: absolute; border: 0; transform-origin: 0 0; background: #FAFAF8; }
+.dev--lap > iframe { left: 13.482%; top: 3.295%; width: 1280px; height: 800px; transform: scale(calc(var(--s, .5) * 0.56915)); }
+.dev--ph > iframe { left: 18.513%; top: 14.842%; width: 390px; height: 797px; transform: scale(calc(var(--s, .2) * 1.59966)); border-radius: 0 0 48px 48px; }
+.illpg { min-height: var(--vh); display: flex; align-items: center; justify-content: center; padding: var(--pad) 0; }
+.ill { position: relative; overflow: hidden; margin: 0; width: min(100%, calc(80 * var(--u) * 1780 / 966)); aspect-ratio: 1780 / 966;
+}
+.ill > i { position: absolute; left: -32.584%; top: -43.478%; width: 161.798%; height: 167.702%; background: no-repeat 0 0 / 100% 100%; }
+.sumpg { padding: var(--pad) 0 0; max-width: 72rem; }
+.sumpg .meta { margin-top: 0; }
+@media (min-width: 1024px) {
+  .cover > h1 { font-size: clamp(72px, min(7vw, calc(12 * var(--u))), 280px); margin-bottom: calc(3 * var(--u)); }
+  .cover > .lede { grid-column: 1 / span 9; }
+}
 </style>
 </head>
 <body>
@@ -247,6 +279,10 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 <p class="eyebrow">Case study · 2026</p>
 <h1>TexCivic</h1>
 <p class="lede">I researched, designed and launched a public guide to Texas legislation that shows each reader the bills relevant to their life, in plain language, with the official record one click away.</p>
+<figure class="devs" aria-label="TexCivic, live and interactive, on a laptop and a phone"><div class="devs__st"><span class="dev dev--lap" data-t="TexCivic on a laptop, live and interactive: what applies to you?"></span><span class="dev dev--ph" data-t="TexCivic on a phone, live and interactive: what could change for you?"></span></div></figure>
+</header>
+<div class="illpg"><figure class="ill" role="img" aria-label="TexCivic: a public records reading room, labelled: Seven decades of filings; The official record; What applies to you?"><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/sbl-11.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-b.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-z1.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-a.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-z2.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-c.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-z3.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-d.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-e.svg)"></i><i aria-hidden="true" style="background-image:url(/assets/vf/pcv3/st-11-f.svg)"></i></figure></div>
+<div class="sumpg">
 <!-- FOUR-LINE SUMMARY BEFORE THE STORY (owner, 2026-12-15, for recruiters who give the site under 30 seconds): the
      problem, role and team, what shipped and the result, with the owner's "70% vs 10% task completion" and the two
      studies it comes from, as sections 03 and 21 report them. Replaced Role / Timeline / Live; the live link moved into
@@ -257,7 +293,7 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
 <dt>What shipped</dt><dd>A public guide to Texas legislation, launched Dec 8, 2026 at <a class="go" href="https://texascivic.org/" rel="noopener">texascivic.org<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.2 3H9v4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></dd>
 <dt>Result</dt><dd>70% vs 10% task completion: 35 of 50 tasks done without help on TexCivic; on the official site, 1 of 10 people found a named bill</dd>
 </dl>
-</header>
+</div>
 <section class="dec" aria-labelledby="dec-h">
 <h2 id="dec-h">Decisions and trade-offs</h2>
 <dl>
@@ -550,6 +586,30 @@ figcaption { font: var(--t-cap) var(--mono); color: var(--muted); margin-top: 12
   var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
   all.forEach(function (e) { e.classList.add('tc-rv'); io.observe(e); });
   scope.addEventListener('focusin', function (e) { var b = e.target.closest && e.target.closest('.tc-rv'); if (b) b.classList.add('is-in'); });
+})();
+</script>
+<script>
+/* The opening's devices: sized to the column, or on a wide screen to what the window leaves under the title; each live
+   frame is built the first time it comes near the screen, and its own animations pause while it is off screen. */
+(function () {
+  var st = document.querySelector('.devs__st'); if (!st) return;
+  var fig = st.parentNode, lap = st.querySelector('.dev--lap'), ph = st.querySelector('.dev--ph');
+  function lay() {
+    var cw = fig.clientWidth, w = cw;
+    if (innerWidth >= 1024) { var avail = innerHeight - (st.getBoundingClientRect().top + scrollY) - parseFloat(getComputedStyle(fig.parentNode).paddingBottom);
+      w = Math.min(cw, Math.max(280, avail) * 1408 / 840); }
+    st.style.width = w + 'px';
+    lap.style.setProperty('--s', String(w * 0.703125 / 1000)); ph.style.setProperty('--s', String(w * 0.217330 / 1000));
+  }
+  lay(); addEventListener('resize', lay); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+  function anim(sp, on) { var f = sp.querySelector('iframe'); try { f.contentDocument.getAnimations().forEach(function (a) { if (on) a.play(); else a.pause(); }); } catch (e) {} }
+  function build(sp) { if (sp.__b) return; sp.__b = 1; var f = document.createElement('iframe'); f.title = sp.getAttribute('data-t');
+    f.addEventListener('load', function () { anim(sp, !!sp.__on); }); f.src = '/assets/vf/tc/index.html'; sp.appendChild(f); }
+  var ds = [lap, ph];
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting; if (sp.__on) build(sp); anim(sp, sp.__on); }); }, { rootMargin: '120px 0px' });
+    ds.forEach(function (d) { io.observe(d); });
+  } else ds.forEach(function (d) { d.__on = true; build(d); });
 })();
 </script>
 </body>
