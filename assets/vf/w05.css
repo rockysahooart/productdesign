@@ -560,6 +560,7 @@ html[data-w05="projects"][data-w05-view="grid"].w05-navoff #vf .root header.hd:n
 .w05-gin { position: relative; padding: 96px 72px 112px; max-width: 1680px; margin: 0 auto; }
 .w05-ghd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
 .w05-ghd h2 { margin: 0; font: 300 44px/44px Newsreader, serif; letter-spacing: 0; color: #F2F0EC; }
+html.w05-gnow .w05-grid { transition: none !important; } /* the first Grid of a visit, no fade over the orbit (w05.js mount) */
 .w05-ghd h2:focus { outline: none; }
 .w05-grid .w05-seg { margin-top: 8px; height: 41px; padding: 4px; gap: 4px; box-sizing: border-box; border-color: rgba(255,255,255,.18); align-items: center; }
 .w05-grid .w05-seg button { height: 31px; padding: 0 16px; font: 500 13px/1 Geist, system-ui, sans-serif; }

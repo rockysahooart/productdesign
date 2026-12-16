@@ -987,6 +987,14 @@
     requestAnimationFrame(function () { document.addEventListener('keydown', onKey, true); }); /* armed a frame later: the key that started it cannot skip it */
   }
   function skip() { if (J && J.running) J.anims.forEach(function (a) { a.finish(); }); }
+    /* TO OR FROM THE GRID, NO JOURNEY (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that"):
+       the journey ends on the Scenes' orbit, which showed for its 1.15s before the Grid faded in over it. Between the
+       Landing and the Grid it is now the 200ms crossfade, the Grid at full strength under the grade (w05-gnow, no fade) */
+    if (grid && view === 'grid' && !(J && J.running) && to !== mode) {
+      if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
+      var Hx = H5(); Hx.classList.add('w05-gnow'); lock(true);
+      crossfade(to, function () { Hx.classList.remove('w05-gnow'); lock(false); arrived = performance.now(); focusHeading(); }); return;
+    }
   function go(to) { jGo(to === 'projects' ? 1 : 0); }
   window.addEventListener('popstate', function () {
     if (!W05.on) return;
@@ -1106,7 +1114,9 @@
        study; and the Grid the visitor left, at its scroll (handoff M-16: back to the origin view) */
     if (mode === 'projects' && grid) { var gv = !/[?&]view=scenes\b/.test(location.search), gr = null;
       try { if (sessionStorage.getItem('w05-gret') === '1') { if (sessionStorage.getItem('w05-view') === 'grid') gr = +sessionStorage.getItem('w05-gy') || 0; else gv = false; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
-      if (gv) { setView('grid'); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
+      /* the first Grid at full strength at once (w05-gnow, no fade): its .24s fade let the Scenes' orbit show through for
+         a split second on every arrival (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that") */
+      if (gv) { var Hg = H5(); Hg.classList.add('w05-gnow'); setView('grid'); requestAnimationFrame(function () { requestAnimationFrame(function () { Hg.classList.remove('w05-gnow'); }); }); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
     if (mode === 'projects') { try { var y = sessionStorage.getItem('w05-y'); if (y != null) { sessionStorage.removeItem('w05-y'); setTimeout(function () { window.scrollTo(0, +y); }, 60); } } catch (e) {} }
     /* leaving Projects for a case study: remember where the visitor was, so "← Projects" restores it */
     root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#/"], a[href^="./#/"], a[href^="/texcivic/"]'); if (a && mode === 'projects') { try { sessionStorage.setItem('w05-y', String(window.scrollY)); sessionStorage.setItem('w05-ret', '1');
