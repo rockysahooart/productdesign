@@ -999,6 +999,14 @@
     }
     if (J && J.running && J.end === end) return;
     if (end && mode === 'landing') setView('grid'); /* View Projects lands on the Grid first (owner, 2026-12-16); Scenes from its toggle */
+    /* TO OR FROM THE GRID, NO JOURNEY (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that"):
+       the journey ends on the Scenes' orbit, which showed for its 1.15s before the Grid faded in over it. Between the
+       Landing and the Grid it is now the 200ms crossfade, the Grid at full strength under the grade (w05-gnow, no fade) */
+    if (grid && view === 'grid' && !(J && J.running) && to !== mode) {
+      if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
+      var Hx = H5(); Hx.classList.add('w05-gnow'); lock(true);
+      crossfade(to, function () { Hx.classList.remove('w05-gnow'); lock(false); arrived = performance.now(); focusHeading(); }); return;
+    }
     if (!J) { if (to === mode) return; J = { anims: jBuild(), end: end, running: false }; J.anims[0].onfinish = jDone; }
     else if (!J.running && to === mode) return;
     /* the route moves at the start (Back mid-move then reverses this same journey) */
@@ -1009,14 +1017,6 @@
     requestAnimationFrame(function () { document.addEventListener('keydown', onKey, true); }); /* armed a frame later: the key that started it cannot skip it */
   }
   function skip() { if (J && J.running) J.anims.forEach(function (a) { a.finish(); }); }
-    /* TO OR FROM THE GRID, NO JOURNEY (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that"):
-       the journey ends on the Scenes' orbit, which showed for its 1.15s before the Grid faded in over it. Between the
-       Landing and the Grid it is now the 200ms crossfade, the Grid at full strength under the grade (w05-gnow, no fade) */
-    if (grid && view === 'grid' && !(J && J.running) && to !== mode) {
-      if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
-      var Hx = H5(); Hx.classList.add('w05-gnow'); lock(true);
-      crossfade(to, function () { Hx.classList.remove('w05-gnow'); lock(false); arrived = performance.now(); focusHeading(); }); return;
-    }
   function go(to) { jGo(to === 'projects' ? 1 : 0); }
   window.addEventListener('popstate', function () {
     if (!W05.on) return;
