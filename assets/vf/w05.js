@@ -428,15 +428,29 @@
         if (lift) col.forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top) - lift) + 'px'; });
       }
     } else if (phone) {
-      var k = Math.min(W / 390, 1.15), fs = 37 * k, x = Math.round(20 * k);
+      /* the headline and its portrait at twice the size (owner, 2026-12-16: "double the size of the hero text (including the
+         pfp) on mobile"; it was 37 x k, Figma 792:9355); the portrait is .72em, so it follows the type */
+      var k = Math.min(W / 390, 1.15), fs = 74 * k, x = Math.round(20 * k);
       /* Mobile 01 Landing (Figma 792:9355): the headline's three lines 41px apart at 37 (1.108; the shared 1.04 rule is
          !important, so this must be too), the supporting line and the byline in #A3A099, and no Odia line under the
          byline (the header carries the name) */
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
+      P.h.style.maxWidth = (W - 2 * x) + 'px'; /* the lines wrap inside the column (w05.css) */
+      /* short phones: the headline and the logos must end 20 above View Projects (at the foot, below); the type steps down
+         just enough, never the logos or the button (it holds at 74 x k where the screen is tall enough) */
+      var room = (H - 34 - 52 - 20) - (P.row ? P.row.offsetHeight + 20 : 0) - P.h.offsetTop - 20;
+      if (P.h.offsetHeight > room) { /* the largest size that fits (wrapping changes the line count, so it is searched) */
+        var lo = fs * 0.4, hi = fs;
+        for (var fi = 0; fi < 8; fi++) { var mid = (lo + hi) / 2; P.h.style.setProperty('--w05-h', mid.toFixed(1) + 'px'); if (P.h.offsetHeight <= room) lo = mid; else hi = mid; }
+        fs = lo; P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
+      }
       var yy = P.h.offsetTop + P.h.offsetHeight + 20;
       if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = (W - 2 * x) + 'px'; /* the column's width, as the marquee (was min(300k, the column) for the earlier sentence; the rotating line needs the room for its groups on one line) */ if (P.sub.__fit) P.sub.__fit(); P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
-      var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = Math.round(yy + 8) + 'px'; P.cta.style.transform = ''; /* under the logos (owner, 2026-12-15); it stood full width at the foot of the screen */
+      /* View Projects back at the foot of the screen, full column width, 34 above the bottom edge (owner, 2026-12-16: "put the
+         view projects cta at the bottom of the screen ... where it was. The CTA should go back to its old configuration";
+         it stood under the logos from 2026-12-15). innerHeight, so it follows the device and its toolbars */
+      var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
     } else {
       var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
       /* iPad portrait 01 Landing (Figma 792:65881, 820x1180): the headline's text from 173 (frame 158), the supporting line 42 below

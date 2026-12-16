@@ -139,6 +139,9 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-hero h1.w05-h1 .ln { display: block !important; white-space: nowrap !important; width: max-content; }
 .w05-hero h1.w05-h1 .ln > * { display: inline !important; }
 .w05-hero h1.w05-h1 .ln > .w05-glass { display: inline-block !important; }
+/* phones: at twice the size (owner, 2026-12-16) the three lines no longer fit the column, so each wraps inside it (the
+   column's width is set in w05.js layoutHero); they were one unbroken line each */
+@media (max-width: 599px) { .w05-hero h1.w05-h1 .ln { white-space: normal !important; width: auto; } }
 .w05-h1 .cn { color: #BFA08E; }
 /* hero words: one flat orange, the handoff gradient's own middle stop (owner, 2026-12-11, no gradient text; was
    #DA622A 0, #EE9350 55%, #F7C9A0 100% clipped to each word's letters). The rest of the line stays #BFA08E, so the
