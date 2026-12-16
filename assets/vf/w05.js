@@ -61,7 +61,7 @@
   function fitNarrow(s, fx) {
     var P = heroParts, H = window.innerHeight, k = s / M.s0, Ay = isoW(A[0], A[1])[1], pt = M.stage.top[1];
     var Ts = pt - 186 * NVS / 0.48, Pb = pt + PSN * 132.3, span = Pb - Ts;
-    var yT = P.row ? rect(P.row).bottom : H * 0.46, /* the copy's last element: the logo row (was the identity line) */ yC = P.cta ? P.cta.offsetTop : H - 86;
+    var yT = P.sub ? rect(P.sub).bottom : H * 0.46, /* the copy's last element: the supporting line (the marquee sits above it) */ yC = P.cta ? P.cta.offsetTop : H - 86;
     if (yC < H * 0.7) { yT = yC + 52; yC = H - 16; } /* tablet: the CTA is in the copy column; the stage is below it */
     var G = H < 720 ? 48 : 60, room = yC - 18 - (yT + G);
     /* never smaller than 0.42 (a 320 x 568 phone): there the plinth's foot passes behind the CTA rather than the
@@ -244,7 +244,7 @@
         ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* the spaces between lines keep the words apart for anything that reads the text */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
-    var sub = root.querySelector('.vf-sub'); if (sub) { sub.classList.add('w05-sub'); hero.appendChild(sub); }
+    var sub = root.querySelector('.vf-sub'); if (sub) { sub.classList.add('w05-sub'); hero.appendChild(sub); rotSub(sub); }
     /* THE LOGO MARQUEE (owner, 2026-12-11, second brief; replaces the identity block, its Odia name, the "Previously
        worked with" label and the eight-mark marquee; 2026-12-12: "it's a logo marquee, not static", so the one-day static
        row moves again). The header already carries both names, so the byline under the supporting line went; five
@@ -257,14 +257,17 @@
     if (mq) {
       mq.style.visibility = 'hidden'; mq.removeAttribute('tabindex');
       var lis = [].slice.call(mq.querySelectorAll('.vf-mq-s:not([aria-hidden]) li'));
-      var pick = function (k) { for (var j = 0; j < lis.length; j++) if (lis[j].style.getPropertyValue('--m').indexOf('/' + k + '.png') > -1) return lis[j]; return null; };
+      /* matched on the raw style attribute: WebKit serialises a custom property's value with CSS escapes
+         (url(assets\/vf\/logos\/pnc\.png)), so reading --m back found nothing on Safari and the phones' marquee was empty */
+      var pick = function (k) { for (var j = 0; j < lis.length; j++) if ((lis[j].getAttribute('style') || '').indexOf('/' + k + '.png') > -1) return lis[j]; return null; };
       row = el('div', 'w05-lgrow', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Trusted by'); row.tabIndex = 0;
+      if (sub) hero.insertBefore(row, sub); /* reading order follows the page: headline, marquee, supporting line */
       var trk = el('div', 'w05-lgt', row);
       [false, true].forEach(function (copy) {
         var ul = el('ul', '', trk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
         ['natera', 'pnc', 'cognizant', 'fub', 'cvs'].forEach(function (k) {
           var src = pick(k); if (!src) return;
-          var li = el('li', '', ul); li.style.cssText = src.style.cssText;
+          var li = el('li', '', ul); li.setAttribute('style', src.getAttribute('style') || '');
           li.style.setProperty('--m', 'url("' + new URL('assets/vf/logos/' + k + '.png', document.baseURI).href + '")'); /* absolute: a url() in a custom property resolves against the stylesheet using it (w05.css, in assets/vf/) */
           var sp = src.querySelector('span'), m = el('span', '', li); if (!copy) { m.setAttribute('role', 'img'); m.setAttribute('aria-label', sp ? sp.getAttribute('aria-label') : k); }
         });
@@ -293,6 +296,73 @@
     var mb = root.querySelector(':scope > #mnb'), ht = root.querySelector(':scope > header.top'); /* phone: the name, then Menu (fixed: no visual change) */
     if (mb && ht && mb.compareDocumentPosition(ht) & 4) root.insertBefore(mb, ht.nextSibling);
   }
+  /* THE SUPPORTING LINE ROTATES (owner, 2026-12-15; was "I make complicated things simple, for patients, bankers and
+     everyday Texans. Come see how."). The board carries the sentence with the first group; here it is set on three lines,
+     "Somewhere in this city," / the group / "are having an easier day.", and the middle line turns through the owner's
+     five groups, in order, looping. Every group is laid out at once in one grid cell, so the cell is always as wide and
+     as tall as the largest of them at this width: nothing around it ever moves, and nothing is measured while it turns
+     (one read at layout, sub.__fit below). A group holds 5 s, then the next crossfades in (w05.css .w05-rg: ~650 ms, a 3px drift); one
+     timer, class changes only. The clock starts once the line is on screen after the Loading, waits while the tab is
+     hidden, the line is off screen, the Landing is not showing or the site's Pause motion is on, and resumes with what
+     was left (no catching up). Every load starts at the first group. Screen readers get the one static sentence; the
+     visible lines are aria-hidden. Reduced motion: the first group, still (w05.css). */
+  var ROT = ['a patient, a banker, and a Texan', 'a developer, a music teacher, and a student', 'a doctor, a billing specialist, and a car buyer',
+    'a banker, a developer, and a patient', 'a music teacher, a doctor, and an everyday Texan'], ROT_A = 'Somewhere in this city,', ROT_Z = 'are having an easier day.';
+  function rotSub(sub) {
+    var said = sub.textContent.replace(/\s+/g, ' ').trim();
+    if (said !== ROT_A + ' ' + ROT[0] + ' ' + ROT_Z) return; /* copy changed upstream: keep it verbatim rather than guess */
+    sub.textContent = '';
+    el('span', 'w05-vh', sub).textContent = said;
+    var vis = el('span', 'w05-rv', sub); vis.setAttribute('aria-hidden', 'true');
+    el('span', 'w05-rl', vis).textContent = ROT_A;
+    var box = el('span', 'w05-rg', vis), gs = ROT.map(function (t, i) { var g = el('span', i ? '' : 'on', box); g.textContent = t; return g; });
+    el('span', 'w05-rl', vis).textContent = ROT_Z;
+    /* ONE LINE COUNT FOR EVERY GROUP (measured at layout, never while it turns): the cell is as tall as the tallest
+       group, so a group that took one line where another took two left a hole above "are having an easier day.". Each
+       group's one-line width is read once; if the longest fits the line, nothing is set; if not (a small phone), the cell
+       is narrowed to just under the shortest group, so all five break onto two lines, balanced (text-wrap) */
+    sub.__fit = function () {
+      box.style.maxWidth = '';
+      var z = sub.offsetWidth ? rect(sub).width / sub.offsetWidth : 1, ws = [];
+      /* nowrap on each group itself: its text-wrap: balance (w05.css) resets the wrap mode it would inherit */
+      gs.forEach(function (g) { g.style.whiteSpace = 'nowrap'; var r = document.createRange(); r.selectNodeContents(g); var w = r.getBoundingClientRect().width / (z || 1); g.style.whiteSpace = ''; if (w) ws.push(w); });
+      var av = parseFloat(getComputedStyle(sub).maxWidth) || 0, lo = Math.min.apply(Math, ws), hi = Math.max.apply(Math, ws);
+      if (ws.length > 1 && av && hi > av && hi < 2 * (lo - 1) * 0.92) box.style.maxWidth = Math.floor(lo - 1) + 'px';
+    };
+    var vf = document.getElementById('vf'), R = { i: 0, o: null, t: 0, due: 0, left: 5000, seen: true, rm: RM, first: true, live: false }, obs = [];
+    function want() {
+      return !R.rm && R.seen && !document.hidden && mode === 'landing' && !H5().classList.contains('vf-still') && !document.getElementById('vf-loading') &&
+        !(vf && vf.classList.contains('vf-stage') && !vf.classList.contains('vf-in-1'));
+    }
+    function sync() {
+      /* the line is built before the hero is in the page: only a line that was in it and has left takes everything down */
+      if (!sub.isConnected) { if (R.live) { clearTimeout(R.t); R.t = 0; obs.forEach(function (o) { o.disconnect(); }); document.removeEventListener('visibilitychange', sync); } return; }
+      R.live = true;
+      var w = want();
+      if (w && !R.t) {
+        /* the first start can come as the line begins its 600 ms entrance (index.html vf-in-1): the 5 s count from its end */
+        if (R.first) { R.first = false; if (vf && vf.classList.contains('vf-stage')) R.left += 600; }
+        R.due = performance.now() + R.left; R.t = setTimeout(tick, R.left);
+      } else if (!w && R.t) { clearTimeout(R.t); R.t = 0; R.left = Math.max(0, R.due - performance.now()); }
+    }
+    function tick() {
+      R.t = 0;
+      if (R.o) R.o.className = '';
+      R.o = gs[R.i]; R.o.className = 'out'; R.i = (R.i + 1) % gs.length; gs[R.i].className = 'on';
+      R.left = 5650; /* the crossfade (~650 ms), then 5 s fully visible */
+      sync();
+    }
+    function still(on) { R.rm = on; if (on) { gs.forEach(function (g, i) { g.className = i ? '' : 'on'; }); R.i = 0; R.o = null; R.left = 5000; } sync(); }
+    document.addEventListener('visibilitychange', sync);
+    var mo = new MutationObserver(sync); obs.push(mo);
+    mo.observe(H5(), { attributes: true, attributeFilter: ['class', 'data-w05'] });
+    if (vf) mo.observe(vf, { attributes: true, attributeFilter: ['class'] });
+    mo.observe(document.body, { childList: true }); /* the Loading frame leaving */
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { R.seen = es[es.length - 1].isIntersecting; sync(); }); io.observe(box); obs.push(io); }
+    try { var mq = matchMedia('(prefers-reduced-motion: reduce)'), ch = function () { still(mq.matches); window.dispatchEvent(new Event('resize')); }; /* the cell's height follows (w05.css), so the copy column is placed again */
+      if (mq.addEventListener) mq.addEventListener('change', ch); else mq.addListener(ch); } catch (e) {}
+    sync();
+  }
   function layoutHero() {
     var W = window.innerWidth, H = window.innerHeight, P = heroParts, c = camLanding();
     if (!P.h) return;
@@ -308,15 +378,19 @@
       var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
       P.h.style.setProperty('--w05-h', (uk ? 160 * uk : 92 * sh).toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
       y += P.h.offsetHeight + (uk ? 33 * uk : 25 * sb);
-      if (P.sub) { P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + (uk ? 64 * uk : 40 * sb); } /* supporting line to the logo row: 40 (the identity line stood 44 below it) */
-      var y0 = y; /* the row's top, before it is placed */
+      /* THE MARQUEE UNDER THE HEADLINE (owner, 2026-12-12: "put it below the title above the subtitle"; it closed the
+         introduction under the supporting line). Headline, then the marquee at the headline's old gap, then the
+         supporting line 28 below it; the headline itself does not move */
+      if (P.row) { P.row.style.width = '520px'; P.row.style.left = mx + 'px'; P.row.style.top = y + 'px'; P.row.style.transform = 'scale(' + sb + ')'; P.row.style.transformOrigin = '0 0'; y += P.row.offsetHeight * sb + (uk ? 40 * uk : 28 * sb); }
+      var y0 = y; /* the supporting line's top */
+      if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = mx + 'px'; P.sub.style.top = y + 'px'; P.sub.style.transform = 'scale(' + sb + ')'; P.sub.style.transformOrigin = '0 0'; y += P.sub.offsetHeight * sb + 32 * sb; }
       var kk = c.s / 0.6752, R = c.f[0] + (1352 - 1096.1) * kk, CY = c.f[1] + (647 - 564.8) * kk, safe = tv ? 96 : mx;
       P.cta.style.transform = 'scale(' + sb + ')'; P.cta.style.width = 'auto';
       if (W - R >= safe) {
         /* the CTA stands off the plinth's front-right corner, as in the frames */
         P.cta.style.transformOrigin = '100% 50%';
         P.cta.style.left = 'auto'; P.cta.style.right = Math.round(W - R) + 'px'; P.cta.style.top = Math.round(CY - 26) + 'px';
-        if (uk) { P.cta.style.transformOrigin = '100% 0'; P.cta.style.top = Math.round(y0 + ((P.row ? P.row.offsetHeight : 0) - P.cta.offsetHeight) * sb / 2) + 'px'; } /* ultrawide: level with the logo row (was on the identity row, Figma 1086 / 1087) */
+        if (uk) { P.cta.style.transformOrigin = '100% 0'; P.cta.style.top = Math.round(y0 + ((P.sub ? P.sub.offsetHeight : 0) - P.cta.offsetHeight) * sb / 2) + 'px'; } /* ultrawide: level with the supporting line, now the copy's last element (was level with the logo row (was on the identity row, Figma 1086 / 1087) */
       } else {
         /* narrow landscape (1024 - ~1300): clamping the corner position onto the screen pushed the CTA over the plinth;
            it joins the copy column instead, under the logo group (owner, 2026-12-11: it stood between the identity line
@@ -324,13 +398,12 @@
         P.cta.style.transformOrigin = '0 0';
         P.cta.style.right = 'auto'; P.cta.style.left = mx + 'px';
       }
-      if (P.row) { P.row.style.width = '520px'; P.row.style.left = mx + 'px'; P.row.style.top = y + 'px'; P.row.style.transform = 'scale(' + sb + ')'; P.row.style.transformOrigin = '0 0'; y += P.row.offsetHeight * sb + 32 * sb; }
       if (P.cta.style.left !== 'auto') P.cta.style.top = Math.round(y) + 'px'; /* in the column: under the logo group, left of the pill */
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
       /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
          rises together (never above 120px, clear of the header) instead of the two overlapping */
-      var low = P.row || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
+      var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
       if (P.pill && low) {
         var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
         /* REBALANCED (owner, 2026-12-11): with the identity block gone the column ended ~120px higher and left a hole above
@@ -344,18 +417,18 @@
          !important, so this must be too), the supporting line and the byline in #A3A099, and no Odia line under the
          byline (the header carries the name) */
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
-      var yy = P.h.offsetTop + P.h.offsetHeight + 24;
-      if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = Math.min(300 * k, W - 2 * x) + 'px'; P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
-      if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = (yy + 12) + 'px'; P.row.style.transform = ''; } /* the marquee where the byline stood, the column's width */
+      var yy = P.h.offsetTop + P.h.offsetHeight + 20;
+      if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
+      if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = (W - 2 * x) + 'px'; /* the column's width, as the marquee (was min(300k, the column) for the earlier sentence; the rotating line needs the room for its groups on one line) */ if (P.sub.__fit) P.sub.__fit(); P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
       var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
     } else {
       var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
       /* iPad portrait 01 Landing (Figma 792:65881, 820x1180): the headline's text from 173 (frame 158), the supporting line 42 below
          it, the identity 28 below that, the CTA 34 below the Odia name (measured 2026-12-01; it stood 25-40px high) */
       P.h.style.setProperty('--w05-h', f2.toFixed(1) + 'px'); P.h.style.left = x2 + 'px'; P.h.style.top = Math.round(158 * H / 1180) + 'px'; /* the frame at 158: its first line holds the portrait */
-      var y2 = P.h.offsetTop + P.h.offsetHeight + 42;
-      if (P.sub) { P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 28; }
-      if (P.row) { P.row.style.width = Math.min(520, W - 2 * x2) + 'px'; P.row.style.left = x2 + 'px'; P.row.style.top = y2 + 'px'; P.row.style.transform = ''; y2 += P.row.offsetHeight + 34; } /* the marquee where the identity stood */
+      var y2 = P.h.offsetTop + P.h.offsetHeight + 28;
+      if (P.row) { P.row.style.width = Math.min(520, W - 2 * x2) + 'px'; P.row.style.left = x2 + 'px'; P.row.style.top = y2 + 'px'; P.row.style.transform = ''; y2 += P.row.offsetHeight + 28; } /* the marquee under the headline (owner, 2026-12-12) */
+      if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 34; }
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
     }
   }

@@ -64,8 +64,10 @@ html[data-w05="travel"] :is(.w05-wash, .w05-shade, .w05-floor, .w05-haze, .w05-n
    longer, so the darkness stays dense behind the headline and the supporting copy and the city opens slowly to the
    right - near-black to half the screen (the copy column), then eased out by 80%, where the airport stands.
    Owner, 2026-12-15 ("make the city a little bit more visible by moving the black gradient ... closer to the left"):
-   the same ramp, narrowed from 80% to 68% of the width, so the dense part ends near 42% and the city is clear from 68% */
-.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 68%;
+   the same ramp, narrowed from 80% to 68% of the width, so the dense part ends near 42% and the city is clear from 68%.
+   Owner, 2026-12-15, again ("a bit more left to reveal more of the city"): 68% -> 60%, the dense part to ~37%, the
+   city clear from 60%; the same ramp and stops */
+.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 60%;
   background: linear-gradient(90deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.95) 62%, rgba(10,10,11,.72) 76%, rgba(10,10,11,.40) 87%, rgba(10,10,11,.12) 95%, rgba(10,10,11,0) 100%); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
   background: linear-gradient(180deg, rgba(10,10,11,0), rgba(10,10,11,.90)); }
@@ -170,6 +172,23 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 }
 @media (min-width: 600px) and (prefers-reduced-motion: reduce) { .w05-h1 .w05-glass::after { transition: none; } }
 .w05-sub { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: rgba(242,237,231,.82); max-width: 430px; }
+/* the rotating supporting line (owner, 2026-12-15; w05.js rotSub): three lines, the middle one the group, in the hero
+   words' orange (#EE9350, .w05-h1 .w); the two fixed phrases keep the line's own colour. Every group shares one grid
+   cell, so the cell holds the widest and tallest of the five and nothing around it moves. The change: the group leaving
+   fades and drifts up 3px (450 ms, easing in), the next rises 3px into place after 150 ms (500 ms, easing out), so they
+   barely overlap: ~650 ms in all. Opacity and transform only. Screen readers read .w05-vh, the one static sentence. */
+.w05-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.w05-rv, .w05-rl { display: block; }
+.w05-rg { display: grid; }
+.w05-rg > span { grid-area: 1 / 1; color: #EE9350; text-wrap: balance; opacity: 0; transform: translateY(3px);
+  transition: opacity .45s cubic-bezier(.4,0,1,1), transform .45s cubic-bezier(.4,0,1,1); }
+.w05-rg > .on { opacity: 1; transform: none; transition: opacity .5s cubic-bezier(0,0,.2,1) .15s, transform .5s cubic-bezier(0,0,.2,1) .15s; }
+.w05-rg > .out { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  .w05-rg > span { transition: none; }
+  .w05-rg > :not(:first-child) { display: none; } /* the first group alone, still: no cell held open for the others */
+  .w05-rg > :first-child { opacity: 1; transform: none; }
+}
 /* the logo marquee (owner, 2026-12-11, second brief; replaces the identity block with its Odia name, the "Previously
    worked with" label and the eight-mark marquee, .w05-id / .w05-lglab / .w05-logos; moving again 2026-12-12 after one
    day as a static row). Five marks, the masks' own normalised heights, one monochrome ink a step brighter than the old
@@ -180,7 +199,10 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
   -webkit-mask: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); }
 .w05-lgrow:focus-visible { outline: 1px solid #F7C9A0; outline-offset: 6px; -webkit-mask: none; mask: none; }
 .w05-lgt { display: flex; width: max-content; animation: w05-lg 34s linear infinite; will-change: transform; }
-.w05-lgrow:hover .w05-lgt, .w05-lgrow:focus-within .w05-lgt, html.vf-still .w05-lgt { animation-play-state: paused; }
+.w05-lgrow:hover .w05-lgt { animation-play-state: paused; }
+/* apart from the :hover rule: on touch screens w05.js touchClean moves every :hover rule inside @media (hover: hover),
+   which took the site's pause and keyboard focus with it */
+.w05-lgrow:focus-within .w05-lgt, html.vf-still .w05-lgt { animation-play-state: paused; }
 @keyframes w05-lg { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .w05-lgrow ul { display: flex; align-items: center; flex: none; margin: 0; padding: 0; list-style: none; }
 .w05-lgrow li { flex: none; display: flex; align-items: center; margin: 0 32px 0 0; }
