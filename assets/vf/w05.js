@@ -269,15 +269,25 @@
       /* THE MARQUEE AGAIN (owner, 2026-12-16: "make sure the logo marquee is on"), still under the headline and above View
          Projects as the Figma page placed it. It replaced the still row of 2026-12-15 (one list, class w05-lgstill, whose
          rules stay in w05.css unused): two lists again, the copy decorative, and the row a Tab stop so it can be paused */
-      row = el('div', 'w05-lgrow', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Trusted by'); row.tabIndex = 0;
+      /* THE LABEL (owner, 2026-12-16: "Trusted clients" to the left of the marquee, on its row, centred with the marks;
+         above it, left-aligned, on phones too narrow for one row). The row is now the label and a window beside it: the
+         window holds the track and its edge fades (w05.css .w05-lgv), so the marks never pass under the label. The row
+         keeps its width, its Tab stop and its pause; it is named by the label (was aria-label "Trusted by") */
+      row = el('div', 'w05-lgrow', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-labelledby', 'w05-lglab'); row.tabIndex = 0;
       if (sub) hero.insertBefore(row, sub); /* reading order follows the page: headline, marquee, supporting line */
-      var trk = el('div', 'w05-lgt', row);
+      var lab = el('span', 'w05-lglab', row); lab.id = 'w05-lglab'; lab.textContent = 'Trusted clients';
+      var trk = el('div', 'w05-lgt', el('div', 'w05-lgv', row));
       [false, true].forEach(function (copy) {
         var ul = el('ul', '', trk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
         ['natera', 'pnc', 'cognizant', 'fub', 'cvs'].forEach(function (k) {
           var src = pick(k); if (!src) return;
           var li = el('li', '', ul); li.setAttribute('style', src.getAttribute('style') || '');
           li.style.setProperty('--m', 'url("' + new URL('assets/vf/logos/' + k + '.png', document.baseURI).href + '")'); /* absolute: a url() in a custom property resolves against the stylesheet using it (w05.css, in assets/vf/) */
+          /* BRAND COLOUR (owner, 2026-12-16; replaces "keep them monochromatic"): each mark in its own colours, from the
+             owner's original files, trimmed and sized exactly as its mask (same box, same --h). The dark-ink parts (PNC's
+             blue wordmark, First United's navy, Cognizant's navy wordmark, CVS Health's black "Health") are white, as in
+             the brands' reversed lockups for dark grounds; the coloured marks keep their colours */
+          li.style.setProperty('--c', 'url("' + new URL('assets/vf/logos/' + k + '-color.png', document.baseURI).href + '")');
           var sp = src.querySelector('span'), m = el('span', '', li); if (!copy) { m.setAttribute('role', 'img'); m.setAttribute('aria-label', sp ? sp.getAttribute('aria-label') : k); }
         });
       });
