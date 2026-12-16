@@ -193,8 +193,8 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 }
 /* the logo marquee (owner, 2026-12-11, second brief; replaces the identity block with its Odia name, the "Previously
    worked with" label and the eight-mark marquee, .w05-id / .w05-lglab / .w05-logos; moving again 2026-12-12 after one
-   day as a static row). Five marks, the masks' own normalised heights, in brand colour since 2026-12-16 (was one
-   monochrome ink a step brighter than the old marquee's, .72, was .64 in all). The track holds the list twice and moves left to right by exactly one set (-50% -> 0):
+   day as a static row). Five marks, the masks' own normalised heights, one monochrome ink a step brighter than the old
+   marquee's (.72, was .64 in all; in brand colour for part of 2026-12-16, then monochrome again at the owner's word). The track holds the list twice and moves left to right by exactly one set (-50% -> 0):
    transform only, at the old marquee's speed (34s for this shorter set; was 52s for eight). The ends fade through a mask;
    hover, keyboard focus and the site's pause hold it; reduced motion shows the five at rest, wrapping. */
 /* THE LABEL (owner, 2026-12-16): "Trusted clients" leads the row, centred with the marks, in the old "Previously worked
@@ -223,9 +223,12 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 @keyframes w05-lg { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .w05-lgrow ul { display: flex; align-items: center; flex: none; margin: 0; padding: 0; list-style: none; }
 .w05-lgrow li { flex: none; display: flex; align-items: center; margin: 0 32px 0 0; }
-/* BRAND COLOUR (owner, 2026-12-16; replaces the one monochrome ink, #CFCDC8 at .72 through each mark's mask): each mark
-   is its own colour file (--c, w05.js), the same box and --h as its mask, so the optical sizing holds */
-.w05-lgrow span { display: block; height: calc(var(--h) * 1px); aspect-ratio: var(--ar); background: var(--c) center/contain no-repeat; }
+/* MONOCHROME AGAIN (owner, 2026-12-16, later the same day: "remove the color from the logos and go back to how they
+   were but maintain the marquee"): one ink through each mark's mask, as before the brand-colour version (e620692, which
+   painted each mark's colour file, assets/vf/logos/*-color.png, kept in the repo unused). The label and window stay.
+   Scoped to the marks (li span; was .w05-lgrow span): the label is a span in the row too, and took the ink as a box */
+.w05-lgrow li span { display: block; height: calc(var(--h) * 1px); aspect-ratio: var(--ar); background: #CFCDC8; opacity: .72;
+  -webkit-mask: var(--m) center/contain no-repeat; mask: var(--m) center/contain no-repeat; }
 @media (prefers-reduced-motion: reduce) {
   .w05-lgv { -webkit-mask: none; mask: none; }
   .w05-lgt { animation: none; width: auto; transform: none; }

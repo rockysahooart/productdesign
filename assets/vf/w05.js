@@ -283,11 +283,6 @@
           var src = pick(k); if (!src) return;
           var li = el('li', '', ul); li.setAttribute('style', src.getAttribute('style') || '');
           li.style.setProperty('--m', 'url("' + new URL('assets/vf/logos/' + k + '.png', document.baseURI).href + '")'); /* absolute: a url() in a custom property resolves against the stylesheet using it (w05.css, in assets/vf/) */
-          /* BRAND COLOUR (owner, 2026-12-16; replaces "keep them monochromatic"): each mark in its own colours, from the
-             owner's original files, trimmed and sized exactly as its mask (same box, same --h). The dark-ink parts (PNC's
-             blue wordmark, First United's navy, Cognizant's navy wordmark, CVS Health's black "Health") are white, as in
-             the brands' reversed lockups for dark grounds; the coloured marks keep their colours */
-          li.style.setProperty('--c', 'url("' + new URL('assets/vf/logos/' + k + '-color.png', document.baseURI).href + '")');
           var sp = src.querySelector('span'), m = el('span', '', li); if (!copy) { m.setAttribute('role', 'img'); m.setAttribute('aria-label', sp ? sp.getAttribute('aria-label') : k); }
         });
       });
