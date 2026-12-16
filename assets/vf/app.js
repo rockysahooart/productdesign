@@ -360,7 +360,7 @@
         { k: 'Where it fits', take: [m.querySelector('#ph-optiflow-02'), byText(m, 'section.pt', 'Part 2')] },
         { k: 'Who it served', take: [m.querySelector('#ph-optiflow-01')] },
         { k: 'The screen', take: [dec && dec.querySelector(':scope > .pt__h'), m.querySelector('figure.ofw'), dec] },
-        { k: 'The constraint', take: [m.querySelector('section.prp')], lead: m.querySelector('section.prp > p.cs-beat') },
+        { k: 'Patient rights', take: [m.querySelector('section.prp')], lead: m.querySelector('section.prp > p.cs-beat') },
         { k: 'Pushback', take: [byText(m, 'section.pt', 'Part 4')] },
         { k: 'What changed', take: [byText(m, 'section.pt', 'Part 5'), m.querySelector('.vf-bim-how'), mine, mineP] },
         { k: 'Reflection', take: [shows, note], lead: shows },
@@ -376,7 +376,7 @@
         { k: 'Who uses it', from: m.querySelector('#ph-audit-02') },
         { k: 'Before and after', from: m.querySelector('.cs-wrap > section.wfx') },
         { k: 'One action per row', from: secBy(m, 'What repeated across them') },
-        { k: 'The constraint', from: m.querySelector('.cs-wrap > section.prp') },
+        { k: 'Patient rights', from: m.querySelector('.cs-wrap > section.prp') },
         { k: 'The row pattern', from: m.querySelector('#ph-audit-03') },
         { k: 'Build spec', from: m.querySelector('#ph-audit-04') },
         { k: 'Reflection', from: m.querySelector('#ph-audit-05') },
@@ -388,7 +388,7 @@
         { k: 'What I contributed', from: m.querySelector('#ph-carry-01') },
         { k: 'Who it is for', from: m.querySelector('#ph-carry-02') },
         { k: 'The journey', from: m.querySelector('#ph-carry-03') },
-        { k: 'The constraint', from: m.querySelector('.cs-wrap > section.prp') },
+        { k: 'Patient rights', from: m.querySelector('.cs-wrap > section.prp') },
         { k: 'The patient’s own screen', from: m.querySelector('#ph-carry-04') },
         { k: 'Quoted, not written', from: byText(m, '.cs-wrap > p.cs-group', 'Answering without') },
         { k: 'After testing', from: byText(m, '.cs-wrap > p.cs-beat', 'I moved the preparation checklist') },
@@ -402,7 +402,7 @@
         { k: 'The engagement', from: m.querySelector('#ph-specimen-01') },
         { k: 'The lid', from: m.querySelector('#ph-specimen-02') },
         { k: 'Reordering the sheet', from: secBy(m, 'Design decision 01') },
-        { k: 'The constraint', from: m.querySelector('.cs-wrap > section.prp') },
+        { k: 'Patient rights', from: m.querySelector('.cs-wrap > section.prp') },
         { k: 'The foam insert', from: m.querySelector('#ph-specimen-03') },
         { k: 'The kits it holds', from: m.querySelector('#ph-specimen-04') },
         { k: 'Reflection', from: m.querySelector('#ph-specimen-05') },
@@ -438,6 +438,78 @@
     for (var i = 0; i < a.length; i++) { var h = a[i].querySelector('h2, h3, .acc__h'); if (h && h.textContent.replace(/\s+/g, ' ').trim().indexOf(t) === 0) return a[i]; }
     return null;
   }
+  /* THE TITLES, READ IN ORDER (owner, 2026-12-15: "audit the titles so that they flow one after each other and tell a
+     story"). One title per slide, in slide order; read down a list they are the study's argument. Each is the write-up's
+     own heading for that slide, or its own opening sentence where the slide had no heading (the three constraint slides).
+     Three slides had nothing to promote, and take their deck headline, already on the site: Specimen 02, Audit 02 and 04.
+     Audit 03 keeps its "So": it answers 02. OptiFlow's overview and reflection keep their own openings (a summary list,
+     a long lead). Before this, slides opened with whatever came first: a 30px heading, a 17px sentence, a 15px group
+     name, or nothing. */
+  var TITLES = {
+    sbl: ['Bankers needed to handle more loan applications without more effort', 'I modernized the console without changing how bankers work',
+      'Bankers now see every open item, and why a step is blocked', 'Side by side, every screen bankers knew is still there'],
+    craigslist: ['LiveFront asked me to rethink Craigslist’s iPhone app', 'I narrowed it to one journey: shopping for a used car',
+      'Watching people shop for a car, I saw them hesitate screen after screen', 'Before designing, I set three rules for comfort, clarity and effort',
+      'I kept the journey people knew and reorganized each screen', 'Five screens take a buyer from Home to a single car',
+      'I built a working prototype so you can try the redesign yourself', 'In timed tests the redesigned flows were consistently faster, and I know what to test next'],
+    carry: ['I joined a small design team with three weeks to turn this idea into something patients could test',
+      'Carry had to live inside an app patients already used, without changing it', 'I drew one complete journey, from writing questions to reading the answers back',
+      'I designed Carry so patients could return to their own care conversations without giving up control of the experience.',
+      'My first version covered the whole journey, but not what a patient sees when something goes wrong with a recording',
+      'We tested the third version with patients, in the room and through an unmoderated tool', 'Testing moved the checklist, kept the quotations, and left some questions open',
+      'I built the component set the other designers worked from', 'I handed the flows, states and component set to a first build'],
+    specimen: ['I audited the kit’s printed lid and came away with two changes', 'On the instruction sheet, the costliest mistakes were the last thing anyone read',
+      'I reordered the sheet so the reasons a sample gets refused read first', 'I designed the kit around the fact that every specimen belonged to a patient, not a shipping process.',
+      'I gave the specimen a cavity of its own so it couldn’t travel loose', 'Both changes had to fit a box that was already being made',
+      'Neither change added information; both were about where it sits'],
+    audit: ['The component library passed its own check, yet its screens slowed providers down', 'Each workflow broke in its own way, for the same reasons',
+      'So I audited the four workflows providers actually use, not the library', 'One failed submission, worked through the old portal and then the new one',
+      'The same four problems repeated in every workflow, so I ranked them', 'I designed provider workflows around what someone needed to act, not everything the system could expose.',
+      'I replaced four different rows with one pattern, and colour stopped carrying meaning alone', 'I wrote the row as a build spec engineers could test against',
+      'Delivering the rules taught me that design governance needs a check that runs on its own'],
+    optiflow: [null, 'I followed one billing letter through the pipeline to see where a person steps in', 'Three roles depended on this step, and only one of them worked inside my screen',
+      'I designed the moment a reviewer disagrees with the model', 'I treated every correction as a decision about a patient’s information, not just a fix to a model’s output.',
+      'I kept a record of how each ticket moved, and why the team sent work back', 'Each correction fed a cycle that made the model more confident week by week']
+  };
+  /* a slide's title (see THE WRITE-UP AS A VERTICAL DECK): the write-up's own heading or sentence with exactly that text
+     is set as the title, and any lead sentence or group name that stood above it moves under it, the first one as the
+     subtitle. Only text that already stood just above the heading moves; nothing else is reordered. A title with no
+     match on the page (three slides, each the deck's headline for it) is added as a heading. */
+  function slideTitle(inr, k, t) {
+    var norm = function (e) { return e.textContent.replace(/\s+/g, ' ').trim(); }, T = null;
+    var seen = function (x) { var r = x.getBoundingClientRect(); return r.height > 0 || r.width > 0; };
+    [].some.call(inr.querySelectorAll('h2, h3, .ar-h2, p.cs-beat'), function (e) { if (norm(e) === t) { T = e; return true; } return false; });
+    if (!T) { T = document.createElement('h2'); T.textContent = t; inr.insertBefore(T, k.nextSibling); }
+    else if (!/^H[1-6]$/.test(T.tagName) && !T.closest('h1, h2, h3, h4') && !T.hasAttribute('role')) { T.setAttribute('role', 'heading'); T.setAttribute('aria-level', '2'); }
+    T.classList.add('vf-sl-t');
+    var H = T.closest('.acc__h, .pt__h') || T, top = H; while (top.parentNode !== inr) top = top.parentNode;
+    /* every block the title opens loses its own top margin, padding and rule, and anything hidden above it its margins,
+       so the title sits 12px under the label; a block with something shown above the title keeps its own */
+    for (var a = T; a !== inr; a = a.parentNode) {
+      if (a !== T) a.classList.add('vf-sl-top');
+      var shown = false; for (var p = a.previousElementSibling; p; p = p.previousElementSibling) { if (seen(p)) { shown = true; break; } p.classList.add('vf-sl-gone'); }
+      if (shown && a.parentNode !== inr) break;
+    }
+    var lift = [], x = k.nextElementSibling;
+    for (; x && x !== top; x = x.nextElementSibling) if (x.matches('p.cs-beat, p.cs-group') && seen(x)) lift.push(x);
+    var at = H;
+    lift.forEach(function (b) { at.parentNode.insertBefore(b, at.nextSibling); at = b; });
+    var sb = lift[0] || (H.nextElementSibling && H.nextElementSibling.matches('p.cs-beat') && seen(H.nextElementSibling) ? H.nextElementSibling : null);
+    if (sb && sb.matches('p.cs-beat')) { sb.classList.add('vf-sl-sub'); T.classList.add('vf-sl-t--s'); if (at === H) at = sb; }
+    /* the deck's measures below the title: 16 to the lead line, 40 to what follows. The heading block's own bottom space
+       and the next block's top space would add to them, so both go */
+    if (H !== T) H.classList.add('vf-sl-hd');
+    for (var nx = at; nx && nx !== inr; nx = nx.parentNode) {
+      var sib = nx.nextElementSibling; while (sib && !seen(sib)) sib = sib.nextElementSibling;
+      if (sib) {
+        sib.classList.add('vf-sl-after');
+        /* and anything inside it that starts where it starts, whose top margin would show through */
+        var y0 = sib.getBoundingClientRect().top, ins = sib.querySelectorAll('*');
+        for (var q = 0; q < ins.length && q < 300; q++) { var rq = ins[q].getBoundingClientRect(); if (rq.top - y0 > 1) continue; if (parseFloat(getComputedStyle(ins[q]).marginTop) > 0) ins[q].classList.add('vf-sl-in1'); }
+        break;
+      }
+    }
+  }
   function slides(host) {
     var key = R.k === 'case' ? String(route().s).toLowerCase() : '', make = SLIDES[key];
     var main = make && host.querySelector('main.case, main.cl'), wrap = main && main.querySelector('.cs-wrap');
@@ -458,23 +530,44 @@
     if (!ok) return; /* the page is not the one this sequence was written for: leave it exactly as it is */
     if (!document.getElementById('vf-sl-css')) {
       var st = document.createElement('style'); st.id = 'vf-sl-css';
-      var PILL = 'R{left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%)}' +
-        'R>button{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface,#161617);color:var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
+      /* the transforms and the pill's fill are !important: the boards' .cs5 .ar > * {transform:none!important} and
+         .cs5 button {background:none} otherwise left the pill off-centre and see-through on phones, and the side rail
+         hanging from mid-screen (found 2026-12-15, when the write-up became the case study) */
+      var PILL = 'R{left:50%;bottom:max(14px,env(safe-area-inset-bottom))}:is(main.case,main.cl)>R{transform:translateX(-50%)!important}' +
+        'R>button{all:unset;cursor:pointer;display:inline-flex;gap:10px;align-items:center;padding:10px 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface,#161617)!important;color:var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
         'R>button span{color:var(--ink-muted);font-variant-numeric:tabular-nums}' +
         'R ol{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:240px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface,#161617);box-shadow:0 8px 24px rgba(0,0,0,.35)}' +
         'R[data-open=true] ol{display:block}';
       st.textContent = ('M>nav.pnav{display:none}M .vf-cut{display:none!important}' +
-        'M .vf-sl{margin-top:clamp(72px,9vw,128px)}' +
-        /* NO EYEBROWS (owner, 2026-12-11, "no tiny text above titles"): each slide's name was a 12px tracked uppercase
-           kicker with its number ("01  OVERVIEW"). It is the slide's own title, so it is set as one: sentence case, the
-           sans at 20px in ink, untracked. The number is hidden; the rail beside it carries the numbers. */
-        'M .vf-sl>.vf-sl-k{margin:0 0 18px;font-family:var(--font-sans);font-size:20px;line-height:1.3;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}' +
-        'M .vf-sl>.vf-sl-k b{display:none}' +
+        /* THE WRITE-UP AS A VERTICAL DECK (owner, 2026-12-15: "the full write ups are what i want, just with the new spacing
+           rule to make it look like a vertical scrolling deck"). The deck's slideshow rule (b1774c8), applied to these
+           slides: each is at least one screen tall with its content centred in it (an inner block, so the write-up's own
+           margins still collapse), 12vh of air above and below, and a hairline where it begins; no snapping. Was 72 to
+           128px of margin and no rule, so short slides ran into each other. */
+        'M .vf-sl,M section.vf-faq[data-sl]{box-sizing:border-box;margin:0;padding:clamp(64px,12vh,160px) 0;border-top:1px solid var(--border)}' +
+        'M .vf-sl{min-height:100svh;display:flex;flex-direction:column;justify-content:center}M .vf-sl__in{min-width:0}' +
+        /* EYEBROW, TITLE, LEAD, AS ON THE DECK (same day). Each slide opens the way a deck slide does: its number and name as
+           the deck's 12px label (number in the accent), one serif title, and the slide's own lead sentence under it. This
+           reverses NO EYEBROWS (owner, 2026-12-11, "no tiny text above titles"), which set the name as a 20px sans title:
+           the deck the owner points to carries the label, and phones have shown it since 35346f6. The titles are the
+           write-up's own headings, put first; three slides that had none take their deck headline (see SLIDES). */
+        'M .vf-sl__in>.vf-sl-k{display:flex;gap:10px;align-items:baseline;margin:0 0 12px;font:500 12px/1.3 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A9A49C}' +
+        'M .vf-sl__in>.vf-sl-k b{color:#F7C9A0;font-weight:500}' +
+        '#vf M .vf-sl .vf-sl-t.vf-sl-t{display:block;margin:0 0 clamp(24px,3vw,40px)!important;padding:0!important;border:0!important;background:none!important;max-width:22em;font-family:var(--vf-sl-face,var(--font-display))!important;font-weight:400!important;font-size:clamp(26px,2.2vw + 8px,42px)!important;line-height:1.15!important;letter-spacing:-.005em!important;color:var(--ink)!important;text-wrap:balance}' +
+        '#vf M .vf-sl .vf-sl-t.vf-sl-t--s{margin-bottom:16px!important}' +
+        '#vf M .vf-sl .vf-sl-sub.vf-sl-sub{display:block;margin:0 0 clamp(24px,3vw,40px)!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;max-width:44rem;font-size:clamp(17px,.4vw + 15px,20px)!important;line-height:1.55!important;color:var(--ink)!important;opacity:.86}' +
+        /* the write-up sets its lead sentences with an id rule (#vf .cs-beat), so these carry the id too */
+        '#vf M .vf-sl .vf-sl-top{margin-top:0!important;padding-top:0!important;border-top:0!important}#vf M .vf-sl .vf-sl-gone{margin-top:0!important;margin-bottom:0!important}' +
+        '#vf M .vf-sl .vf-sl-hd{padding-bottom:0!important;margin-bottom:0!important;border-bottom:0!important}#vf M .vf-sl .vf-sl-after{margin-top:0!important;padding-top:0!important}#vf M .vf-sl .vf-sl-in1{margin-top:0!important}' +
+        /* a scroll stage (OptiFlow's pipeline) is laid flat after the titles go in, so its first figure is named here */
+        '#vf M .vf-sl .vf-sl-after .vf-st__f>:first-child{margin-top:0!important}' +
+        /* the constraint slide is named for its kicker ("Patient rights & protections"), so the kicker is not said twice */
+        'M .vf-sl .prp__k{display:none}' +
         'M .vf-sl .pt__n{display:none}' +
-        'M .vf-sl>section.pt,M .vf-sl>section.prp{margin-top:0}' +
-        'M .vf-sl>.pt__h{margin-bottom:28px;padding-bottom:0}M .vf-sl>.pt__h+figure.ofw{margin-top:0}' +
-        '@media (min-width:768px){M .vf-sl>.vf-bim-how .bim__howbody{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px}M .vf-sl>.vf-bim-how .bim__howbody p{margin:0}}' +
-        'M .vf-sl>.vf-bim-how{margin:40px 0}' +
+        'M .vf-sl__in>section.pt,M .vf-sl__in>section.prp{margin-top:0}' +
+        'M .vf-sl__in>.pt__h{margin-bottom:28px;padding-bottom:0}M .vf-sl__in>.pt__h+figure.ofw{margin-top:0}' +
+        '@media (min-width:768px){M .vf-sl__in>.vf-bim-how .bim__howbody{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px}M .vf-sl__in>.vf-bim-how .bim__howbody p{margin:0}}' +
+        'M .vf-sl__in>.vf-bim-how{margin:40px 0}' +
         'M .vf-sl-lead{font-size:clamp(22px,2.2vw,30px)!important;line-height:1.3!important;color:var(--ink)!important;max-width:30ch;margin:0 0 24px!important}' +
         '.vf-rail{position:fixed;z-index:20;font-family:var(--font-sans)}' +
         '.vf-rail ol{list-style:none;margin:0;padding:0}' +
@@ -484,9 +577,9 @@
         '.vf-rail a[aria-current=true]{color:var(--ink);border-left-color:var(--ink)}' +
         '.vf-rail a:focus-visible,.vf-rail button:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}' +
         '.vf-rail>button{display:none}' +
-        '@media (min-width:1640px){.vf-rail:not(.vf-rail--pill){left:max(20px,calc(50vw - 600px - 210px));top:50%;transform:translateY(-50%);width:180px}}' +
+        '@media (min-width:1640px){.vf-rail:not(.vf-rail--pill){left:max(20px,calc(50vw - 600px - 210px));top:50%;width:180px}:is(main.case,main.cl)>.vf-rail:not(.vf-rail--pill){transform:translateY(-50%)!important}}' +
         /* between 1200 and 1640 the gutter holds the numbers only; each keeps its name for assistive tech and on hover */
-        '@media (min-width:1200px) and (max-width:1639px){.vf-rail:not(.vf-rail--pill){left:16px;top:50%;transform:translateY(-50%)}.vf-rail:not(.vf-rail--pill) a{padding-left:10px}.vf-rail:not(.vf-rail--pill) a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}' +
+        '@media (min-width:1200px) and (max-width:1639px){.vf-rail:not(.vf-rail--pill){left:16px;top:50%}:is(main.case,main.cl)>.vf-rail:not(.vf-rail--pill){transform:translateY(-50%)!important}.vf-rail:not(.vf-rail--pill) a{padding-left:10px}.vf-rail:not(.vf-rail--pill) a span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}' +
         /* studies laid out edge to edge (SBL, Craigslist) have no gutter: there the rail is always the button */
         ('@media (max-width:1199px){' + PILL.replace(/R/g, '.vf-rail') + '}' + PILL.replace(/R/g, '.vf-rail.vf-rail--pill')) +
         '@media (prefers-reduced-motion: reduce){.vf-rail a{transition:none}}').replace(/M /g, ':is(main.case,main.cl).vf-sl-on ').replace(/M>/g, ':is(main.case,main.cl).vf-sl-on>');
@@ -499,10 +592,10 @@
       var n = (i < 9 ? '0' : '') + (i + 1), el;
       if (sl.at) { el = sl.at; }
       else {
-        el = document.createElement('div'); el.className = 'vf-sl';
+        el = document.createElement('div'); el.className = 'vf-sl'; var inr = document.createElement('div'); inr.className = 'vf-sl__in'; el.appendChild(inr);
         var k = document.createElement('p'); k.className = 'vf-sl-k'; k.innerHTML = '<b></b><span></span>'; k.firstChild.textContent = n; k.lastChild.textContent = sl.k;
-        el.appendChild(k);
-        sl.take.forEach(function (t) { el.appendChild(t); });
+        inr.appendChild(k);
+        sl.take.forEach(function (t) { inr.appendChild(t); });
         /* the label stands where the first section's own top margin was (the boards set it with an id, so inline) */
         for (var f = 0; f < sl.take.length; f++) { var tk = sl.take[f]; if (!tk || tk.hidden) continue; tk.style.setProperty('margin-top', '0px', 'important'); if (!tk.classList.contains('vf-cut-at')) break; }
         if (sl.lead) { sl.lead.classList.add('vf-sl-lead'); sl.lead.setAttribute('role', 'heading'); sl.lead.setAttribute('aria-level', '2'); }
@@ -512,6 +605,10 @@
     });
     spec.forEach(function (sl) { (sl.cut || []).forEach(function (n) { n.hidden = true; n.classList.add('vf-cut'); }); });
     main.classList.add('vf-sl-on');
+    /* the titles, and the decisions' heading, are set in the face of the study's own title, read off the page */
+    var h1 = main.querySelector('h1'); if (h1) main.style.setProperty('--vf-sl-face', getComputedStyle(h1).fontFamily);
+    /* titles go in once the slides are laid out, so what is hidden in them can be told from what is shown */
+    spec.forEach(function (sl, i) { var tt = (TITLES[key] || [])[i], el = nodes[i]; if (tt && el.classList.contains('vf-sl')) slideTitle(el.firstChild, el.querySelector('.vf-sl-k'), tt); });
     /* the rail */
     var rail = document.createElement('nav'); rail.className = 'vf-rail' + (main.classList.contains('cl') ? ' vf-rail--pill' : ''); rail.setAttribute('aria-label', 'Sections of this case study');
     var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
@@ -580,28 +677,29 @@
      decisions and trade-offs (edge cases, error states, validation rules, what I cut and why), plus one before/after").
      Under each study's four-line summary, a short list names the calls the study already makes, each one line drawn
      from its own state and a button to that state; the last is its before/after. Nothing here is new: [label, line,
-     the start of the headline it jumps to]. */
+     the start of the headline it jumps to, and the start of the text in the write-up that tells it, which See it finds
+     now the write-up is the case study]. */
   var DEC = {
-    sbl: [['Validation', 'Next, Submit and Start Request stay disabled until a step is complete, with the reason and a fix beside the button.', 'When a banker can’t continue'],
-      ['Edge case', 'When underwriting sets a condition, the request is marked Action Required, with the condition and Respond to condition.', 'When underwriting needs more'],
-      ['What I kept, and why', 'Every screen, section and label stayed where bankers expected it, so no one had to relearn the console.', 'I kept every screen'],
-      ['Before / after', 'The same Evaluation sections, before and after the redesign.', 'Bankers were piecing']],
-    craigslist: [['Error-prone taps', '“Categories” and “my searches” sat side by side and taps hit the wrong one, so saved searches got their own entry.', 'Home: I put'],
-      ['Filters', 'Every active filter, price included, sits in one row with an × to remove it.', 'Results: every active'],
-      ['What I cut', 'Saved-search alerts stayed an untested concept, outside the tested flows.', 'I explored helping'],
-      ['Before / after', 'Five screens of the current app above the same five steps in my redesign.', 'I redesigned how people shop']],
-    carry: [['What I cut, and why', 'Answers written by the app: a patient can’t check a summary against the room, so every answer quotes their own recording.', 'I ruled out answers'],
-      ['Error states', 'If a recording fails to upload, fails to transcribe or answers nothing, the patient sees what happened, what was kept and what to do.', 'When something goes wrong'],
-      ['Consent', 'Saying no to uploading a recording is a real option, explained before the file picker opens.', 'Patients decide whether'],
-      ['Before / after', 'In the first version, patients’ questions looked like the app’s suggestions; now suggestions are opt-in, with an undo.', 'A long question is never']],
-    specimen: [['Constraint', 'The box was already in production, so the sheet stayed put and I changed its order.', 'I reordered the sheet'],
-      ['Error prevention', 'The reasons a lab refuses a sample became six named symbols, read before the decision they prevent.', 'I turned the rejection'],
-      ['Validation', 'Every test needs the same tissue block, so the slide count is the one value that differs.', 'I made the slide count'],
-      ['Before / after', 'The original instruction sheet on the left, mine on the right.', 'I reordered the sheet']],
-    audit: [['Error states', 'Every failed submission now says what went wrong, why, and how to fix it.', 'A failed submission'],
-      ['Accessibility', 'No status relies on colour alone, and every pairing is measured against WCAG AA.', 'No status relies'],
-      ['Privacy', 'Rows show protected health information, so every status, detail and error was reviewed for privacy.', 'What a row shows'],
-      ['Before / after', 'One failed submission, worked through the old portal and then the new one.', 'One failed submission']]
+    sbl: [['Validation', 'Next, Submit and Start Request stay disabled until a step is complete, with the reason and a fix beside the button.', 'When a banker can’t continue', 'Bankers now see every open item'],
+      ['Edge case', 'When underwriting sets a condition, the request is marked Action Required, with the condition and Respond to condition.', 'When underwriting needs more', 'Underwriting outcomes.'],
+      ['What I kept, and why', 'Every screen, section and label stayed where bankers expected it, so no one had to relearn the console.', 'I kept every screen', 'I modernized the console without changing'],
+      ['Before / after', 'The same Evaluation sections, before and after the redesign.', 'Bankers were piecing', 'Side by side, every screen bankers knew']],
+    craigslist: [['Error-prone taps', '“Categories” and “my searches” sat side by side and taps hit the wrong one, so saved searches got their own entry.', 'Home: I put', 'Home: search takes the lead'],
+      ['Filters', 'Every active filter, price included, sits in one row with an × to remove it.', 'Results: every active', 'Results: every filter in one row'],
+      ['What I cut', 'Saved-search alerts stayed an untested concept, outside the tested flows.', 'I explored helping', 'Exploratory concept.'],
+      ['Before / after', 'Five screens of the current app above the same five steps in my redesign.', 'I redesigned how people shop', 'Five screens take a buyer']],
+    carry: [['What I cut, and why', 'Answers written by the app: a patient can’t check a summary against the room, so every answer quotes their own recording.', 'I ruled out answers', 'A patient cannot check a generated summary'],
+      ['Error states', 'If a recording fails to upload, fails to transcribe or answers nothing, the patient sees what happened, what was kept and what to do.', 'When something goes wrong', 'Upload, transcription and matching can all fail'],
+      ['Consent', 'Saying no to uploading a recording is a real option, explained before the file picker opens.', 'Patients decide whether', 'Patients choose what to upload.'],
+      ['Before / after', 'In the first version, patients’ questions looked like the app’s suggestions; now suggestions are opt-in, with an undo.', 'A long question is never', 'The patient’s own questions looked just like']],
+    specimen: [['Constraint', 'The box was already in production, so the sheet stayed put and I changed its order.', 'I reordered the sheet', 'Both changes had to fit a box'],
+      ['Error prevention', 'The reasons a lab refuses a sample became six named symbols, read before the decision they prevent.', 'I turned the rejection', 'Criteria at the foot of the page'],
+      ['Validation', 'Every test needs the same tissue block, so the slide count is the one value that differs.', 'I made the slide count', 'The slide count was the only value'],
+      ['Before / after', 'The original instruction sheet on the left, mine on the right.', 'I reordered the sheet', 'I reordered the sheet so the reasons']],
+    audit: [['Error states', 'Every failed submission now says what went wrong, why, and how to fix it.', 'A failed submission', 'Errors were visible but did not say'],
+      ['Accessibility', 'No status relies on colour alone, and every pairing is measured against WCAG AA.', 'No status relies', 'No status may arrive as colour alone'],
+      ['Privacy', 'Rows show protected health information, so every status, detail and error was reviewed for privacy.', 'What a row shows', 'I designed provider workflows around what'],
+      ['Before / after', 'One failed submission, worked through the old portal and then the new one.', 'One failed submission', 'One failed submission, worked through']]
   };
   function deck(host) {
     var key = R.k === 'case' ? String(route().s).toLowerCase() : '', spec = DECKS[key], MK = spec && spec.mode ? 'vf-dk-mode:' + key : 'vf-dk-mode';
@@ -620,7 +718,7 @@
         'main.vf-dk-on>.cs-wrap{padding-top:clamp(48px,8vh,96px)}',
         'main.vf-dk-off>.vf-dk{display:none}',
         'main>.vf-dk{grid-column:1/-1!important;max-width:none!important;margin-left:0!important;margin-right:0!important}.vf-dk{grid-column:1/-1;position:relative;width:100%;min-width:0;font-family:var(--dk-sans);color:var(--dk-ink)}',
-        '.vf-dk__back{display:none}main.vf-dk-off .vf-dk-return{display:inline-flex}',
+        '.vf-dk__back{display:none}main .vf-dk-return{display:none!important}',
         '.vf-dk-return{display:none;all:unset;cursor:pointer;margin:0 0 32px;padding:10px 16px;border:1px solid var(--dk-rule);border-radius:999px;font:14px var(--dk-sans);color:var(--dk-ink)}',
         '.vf-dk__track{position:relative}',
         '.vf-dk__stage{position:sticky;top:0;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:clamp(24px,3vw,48px);padding:max(28px,env(safe-area-inset-top)) clamp(16px,2.6vw,44px) max(24px,env(safe-area-inset-bottom))}',
@@ -724,6 +822,19 @@
         '.vf-dk--flat .vf-dk__s:first-child>.vf-dk__t,.vf-dk--flat .vf-dk__s:first-child .vf-dk__c{display:contents}.vf-dk--flat .vf-dk__s:first-child .vf-dk__c>*{max-width:60rem}' +
         '.vf-dk--flat .vf-dk__s:first-child .vf-dk__sub{margin-bottom:8px}.vf-dk--flat .vf-dk__s:first-child>.vf-dk__v{margin-top:clamp(32px,4vw,56px)}' +
         '.vf-dk.vf-dk--flat .vf-dk__dec{order:9;max-width:60rem;margin:clamp(128px,24vh,320px) 0 0;padding-top:clamp(64px,12vh,160px);border-top:1px solid var(--dk-rule)}' +
+        /* in the write-up (THE WRITE-UP IS THE CASE STUDY): the same rows, out of the deck. The deck's variables are mapped
+           to the write-up's, so the unscoped rules above still apply; the scoped ones are repeated here. The decisions are
+           a slide of their own, as on the deck: a screen tall, centred, 12vh of air and a rule above. */
+        '.vf-wtop{--dk-display:var(--vf-sl-face,var(--font-display));--dk-ink:var(--ink);--dk-rule:var(--border)}' +
+        '.vf-wtop--sum dl.vf-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;max-width:60rem;margin:clamp(24px,3vw,40px) 0 0}' +
+        '.vf-wtop .vf-sum__c{margin:0;padding:16px 0 0;border-top:1px solid var(--dk-rule);display:flex;flex-direction:column;gap:8px}' +
+        '#vf .vf-wtop .vf-sum__c dt{margin:0!important;font:500 12px/1.3 Geist,system-ui,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#A9A49C!important}' +
+        '#vf .vf-wtop .vf-sum__c dd{margin:0!important;font:400 16px/1.55 Geist,system-ui,sans-serif!important;color:var(--dk-ink)!important}#vf .vf-wtop .vf-sum__c--res dt{color:#F7C9A0!important}' +
+        '.vf-wtop--dec{box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;justify-content:center;margin:clamp(64px,12vh,160px) 0 0;padding:clamp(64px,12vh,160px) 0;border-top:1px solid var(--dk-rule)}' +
+        '.vf-wtop .vf-dk__dec{margin:0;max-width:60rem}.vf-wtop .vf-dk__dec ul{list-style:none;margin:0;padding:0!important;counter-reset:dec;border-bottom:1px solid var(--dk-rule)}' +
+        '.vf-wtop .vf-dk__dec li{counter-increment:dec;margin:0!important;padding:22px 0;border-top:1px solid var(--dk-rule);display:grid;grid-template-columns:3rem minmax(0,14rem) minmax(0,1fr) auto;gap:6px 32px;align-items:baseline;font-size:16px;line-height:1.55;list-style:none}' +
+        '.vf-wtop .vf-dk__dec li::before{content:counter(dec,decimal-leading-zero);font:500 13px/1.3 Geist,system-ui,sans-serif;color:#F7C9A0}' +
+        '@media (max-width:640px){.vf-wtop--sum dl.vf-sum{grid-template-columns:1fr;gap:24px}.vf-wtop .vf-dk__dec li{grid-template-columns:2.25rem minmax(0,1fr);gap:6px 12px}}' +
         '@media (max-width:640px){.vf-dk.vf-dk--flat .vf-dk__c dl.vf-sum{grid-template-columns:1fr;gap:24px}.vf-dk.vf-dk .vf-dk__dec li{grid-template-columns:2.25rem minmax(0,1fr);gap:6px 12px}.vf-dk__dec li>span,.vf-dk__dec li>.vf-dk__go{grid-column:2}.vf-dk__go{justify-self:start}}' +
         '.vf-dk.vf-dk--flat .vf-dk__c dl{gap:6px 20px}.vf-dk--flat .vf-dk__c dt{color:var(--dk-muted)}.vf-dk--flat .vf-dk__c dd{color:var(--dk-ink)}',
         '.vf-dk--flat .vf-dk__v{position:relative;opacity:1}.vf-dk--flat .vf-dk__more,.vf-dk--flat .vf-dk__mob{display:none}.vf-dk--flat .vf-dk__hl.mine{opacity:1}',
@@ -785,7 +896,7 @@
       if (!i && DEC[key]) { var dw = E('div', 'vf-dk__dec'); dw.appendChild(E('h2', 'vf-dk__dech', 'Decisions and trade-offs')); var ul = E('ul');
         DEC[key].forEach(function (d) { var to = -1; S.forEach(function (x, j) { if (to < 0 && x.h.indexOf(d[2]) === 0) to = j; });
           var li = E('li'), b = E('b', null, d[0]); li.appendChild(b); li.appendChild(E('span', null, d[1]));
-          if (to > 0) { var go = E('button', 'vf-dk__go', 'See it'); go.type = 'button'; go.setAttribute('data-go', to); go.setAttribute('aria-label', 'See it: ' + d[0]); li.appendChild(go); }
+          if (to > 0) { var go = E('button', 'vf-dk__go', 'See it'); go.type = 'button'; go.setAttribute('data-go', to); if (d[3]) go.setAttribute('data-find', d[3]); go.setAttribute('aria-label', 'See it: ' + d[0]); li.appendChild(go); }
           ul.appendChild(li); });
         dw.appendChild(ul); (c || t).appendChild(dw); }
       var more = E('button', 'vf-dk__more', 'More about this'); more.type = 'button'; t.appendChild(more);
@@ -942,8 +1053,34 @@
     function home(back) { moved.forEach(function (x) { if (back) { if (x[1].parentNode) x[1].parentNode.insertBefore(x[0], x[1]); x[0].style.removeProperty('margin'); } else { x[2].insertBefore(x[0], x[2].firstChild); x[0].style.setProperty('margin', '0', 'important'); } }); }
     /* a study can open as a page (spec.mode): SBL reads better that way (owner, 2026-12-12). Its choice is kept under
        its own key, so switching it never changes how the other four open, and its Stage button still works */
-    var m0 = 'flat'; try { if (sessionStorage.getItem(MK) === 'full') m0 = 'full'; } catch (e) {}
+    /* THE WRITE-UP IS THE CASE STUDY (owner, 2026-12-15: "the full write ups are what i want, just with the new spacing
+       rule to make it look like a vertical scrolling deck"). Every study opens as its write-up, set as slides (THE
+       WRITE-UP AS A VERTICAL DECK); the deck is still built, for its summary and decisions, but no longer offered, and
+       the button back to it is gone. Was: the deck page first, the write-up one button away, the choice kept per tab. */
+    var m0 = 'full';
     dk.classList.toggle('vf-dk--flat', m0 === 'flat'); main.classList.add(m0 === 'full' ? 'vf-dk-off' : 'vf-dk-on'); home(m0 === 'full');
+    /* the four-line summary goes under the write-up's own standfirst, and the decisions become the slide after its first
+       visual, as they were on the deck; each See it finds its place in the write-up by the text it opens with (DEC) */
+    (function () {
+      var mh = main.querySelector(':scope > header'), sm = arts[0] && arts[0].querySelector('dl.vf-sum'), dw = arts[0] && arts[0].querySelector('.vf-dk__dec');
+      if (!mh) return;
+      var at = mh.querySelector('.ar-standfirst, .lede');
+      if (sm) { var w1 = E('div', 'vf-wtop vf-wtop--sum'); w1.appendChild(sm); if (at) at.parentNode.insertBefore(w1, at.nextSibling); else mh.appendChild(w1); }
+      if (dw) { var w2 = E('div', 'vf-wtop vf-wtop--dec'); w2.appendChild(dw); mh.appendChild(w2); }
+      main.addEventListener('click', function (e) {
+        var g = e.target.closest && e.target.closest('.vf-wtop .vf-dk__go'), t = g && g.getAttribute('data-find'), best = null;
+        if (!t) return;
+        [].forEach.call(main.querySelectorAll('h2, h3, h4, p, li, span, figcaption, dd, div, b, strong'), function (x) {
+          if (x.closest('.vf-dk, .vf-wtop')) return;
+          var tx = x.textContent.replace(/\s+/g, ' ').trim(); if (tx.indexOf(t) !== 0 || !x.getBoundingClientRect().height) return;
+          if (!best || tx.length < best.l) best = { e: x, l: tx.length };
+        });
+        if (!best) return;
+        scrollTo({ top: best.e.getBoundingClientRect().top + pageYOffset - 24, behavior: 'auto' });
+        if (!best.e.hasAttribute('tabindex')) best.e.setAttribute('tabindex', '-1');
+        try { best.e.focus({ preventScroll: true }); } catch (x) {}
+      });
+    })();
     layout(); tick();
     [].forEach.call(dk.querySelectorAll('img'), function (im) { if (!im.complete) im.addEventListener('load', function () { layout(); }, { once: true }); });
     addEventListener('scroll', sch, { passive: true }); addEventListener('resize', rs);
@@ -3309,13 +3446,19 @@
       st.textContent = '@media (max-width:767px){.vf-rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)!important}.vf-rv:not(.is-in){opacity:.08!important;transform:translateY(16px)!important}' +
         '.vf-dk--flat .vf-dk__k{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:flex;gap:10px;align-items:baseline;margin:0 0 12px;font:500 12px/1.3 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#A9A49C;opacity:1}.vf-dk--flat .vf-dk__k b{color:#F7C9A0;font-weight:500}}';
       document.head.appendChild(st); }
-    var root = host.querySelector('.vf-dk') || host.querySelector('main') || host;
-    var S = 'h1,h2,h3,h4,p,figure,table,blockquote,details,.vf-sum__c,.vf-dk__dec li,.vf-dk__v,.bim__item,.ar-meta__row,ul:not(.vf-dk__dec ul),ol,.vf-dk__k';
+    /* the write-up, now the case study, outside the deck (THE WRITE-UP IS THE CASE STUDY); was the deck first. Its
+       slide labels and titles come in as blocks of their own */
+    var mn = host.querySelector('main'), root = mn && mn.classList.contains('vf-dk-off') ? mn : (host.querySelector('.vf-dk') || mn || host);
+    var S = 'h1,h2,h3,h4,p,figure,table,blockquote,details,.vf-sum__c,.vf-dk__dec li,.vf-dk__v,.bim__item,.ar-meta__row,ul:not(.vf-dk__dec ul),ol,.vf-dk__k,.vf-sl-k,.vf-sl-t,.vf-sl-sub';
     var all = [].slice.call(root.querySelectorAll(S)).filter(function (e) {
-      if (e.closest('.vf-dk__prog, .vf-dk__mob, header.hd, header.nav, header.vf-dh, nav, dialog, .vf-dk-return')) return false;
+      if (e.closest('.vf-dk__prog, .vf-dk__mob, header.hd, header.nav, header.vf-dh, nav, dialog, .vf-dk-return') || (root === mn && e.closest('.vf-dk'))) return false;
       for (var a = e.parentElement; a && a !== root; a = a.parentElement) if (a.matches(S)) return false; /* the outermost block moves, not its parts */
       return e.getBoundingClientRect().height > 0;
     });
+    /* a block inside something that clips (a phone prototype, a card, a table that scrolls) is never seen by the
+       observer, so it stayed faint inside its demo: the clipping container comes in whole instead, its insides with it */
+    all = all.map(function (e) { var o = null; for (var a = e.parentElement; a && a !== root; a = a.parentElement) { var oy = getComputedStyle(a).overflowY; if (oy !== 'visible' && oy !== 'clip') o = a; } return o || e; });
+    all = all.filter(function (e, i) { return all.indexOf(e) === i && !all.some(function (o) { return o !== e && o.contains(e); }); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
     all.forEach(function (e) { e.classList.add('vf-rv'); io.observe(e); });
     root.addEventListener('focusin', function (e) { var b = e.target.closest && e.target.closest('.vf-rv'); if (b) b.classList.add('is-in'); });

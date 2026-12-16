@@ -57,8 +57,10 @@ html[data-w05="projects"] .w05-cam .w05-traffic { display: none; }
 html[data-w05="travel"] :is(.w05-wash, .w05-shade, .w05-floor, .w05-haze, .w05-night-grade, .w05-dgrade) { will-change: opacity, transform; }
 /* the copy's shade (owner, 2026-12-11 lighting correction; was 66% wide, one linear ramp from .96): wider and held
    longer, so the darkness stays dense behind the headline and the supporting copy and the city opens slowly to the
-   right - near-black to half the screen (the copy column), then eased out by 80%, where the airport stands */
-.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 80%;
+   right - near-black to half the screen (the copy column), then eased out by 80%, where the airport stands.
+   Owner, 2026-12-15 ("make the city a little bit more visible by moving the black gradient ... closer to the left"):
+   the same ramp, narrowed from 80% to 68% of the width, so the dense part ends near 42% and the city is clear from 68% */
+.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 68%;
   background: linear-gradient(90deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.95) 62%, rgba(10,10,11,.72) 76%, rgba(10,10,11,.40) 87%, rgba(10,10,11,.12) 95%, rgba(10,10,11,0) 100%); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
   background: linear-gradient(180deg, rgba(10,10,11,0), rgba(10,10,11,.90)); }
