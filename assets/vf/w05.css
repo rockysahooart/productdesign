@@ -232,15 +232,14 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
    which took the site's pause and keyboard focus with it */
 .w05-lgrow:focus-within .w05-lgt, html.vf-still .w05-lgt { animation-play-state: paused; }
 @keyframes w05-lg { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-/* THE TOOLS MARQUEE (owner, 2026-12-16; w05.js): the clients' row turned the other way and its marks as squared tiles,
-   each tool's white glyph on its brand colour; the near-black tiles (Vercel, Next.js, GitHub, Miro) carry a hairline so
-   they hold against the dark city */
+/* THE TOOLS MARQUEE (owner, 2026-12-16; w05.js): the clients' row turned the other way. Quiet since the same day ("too
+   much going on"; it was white glyphs on brand-coloured tiles with a "Tools I use" label): each glyph alone, in the
+   clients' ink (white files at .62, close to #CFCDC8 at .72), 18px, 30 apart */
 .w05-tools .w05-lgt { animation-direction: reverse; }
-.w05-lgrow.w05-tools li { margin-right: 14px; }
-@media (max-width: 599px) { .w05-tools .w05-lgv { flex-basis: 100%; } } /* phones: the label above the tiles at every width, as "Trusted clients" stands */
-.w05-tools li .w05-tile { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; aspect-ratio: auto; border-radius: 8px; opacity: 1;
-  -webkit-mask: none; mask: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
-.w05-tools li .w05-tile img { display: block; width: 16px; height: 16px; }
+.w05-lgrow.w05-tools li { margin-right: 30px; }
+.w05-tools li .w05-tile { display: block; width: auto; height: auto; aspect-ratio: auto; background: none; opacity: .62; -webkit-mask: none; mask: none; }
+.w05-tools li .w05-tile img { display: block; width: 18px; height: 18px; }
+@media (max-width: 599px) { .w05-lgrow.w05-tools li { margin-right: 24px; } .w05-tools li .w05-tile img { width: 16px; height: 16px; } }
 .w05-lgrow ul { display: flex; align-items: center; flex: none; margin: 0; padding: 0; list-style: none; }
 .w05-lgrow li { flex: none; display: flex; align-items: center; margin: 0 32px 0 0; }
 /* MONOCHROME AGAIN (owner, 2026-12-16, later the same day: "remove the color from the logos and go back to how they

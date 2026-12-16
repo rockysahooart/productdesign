@@ -294,16 +294,18 @@
        (owner: "only for the ones that are free"): Adobe Creative Cloud, Photoshop, Illustrator and OpenAI / ChatGPT were
        withdrawn from it at their owners' request and are left out */
     var TOOLS = [['figma', 'Figma', '#F24E1E'], ['vercel', 'Vercel', '#000000'], ['supabase', 'Supabase', '#3FCF8E'], ['nextdotjs', 'Next.js', '#000000'], ['github', 'GitHub', '#181717'], ['miro', 'Miro', '#050038']];
-    var tools = el('div', 'w05-lgrow w05-tools', hero); tools.setAttribute('role', 'region'); tools.setAttribute('aria-labelledby', 'w05-tllab'); tools.tabIndex = 0;
+    /* QUIET (owner, 2026-12-16: "too much going on", choosing quiet tools): no visible label and no coloured tiles; the
+       glyphs in the clients' grey ink, small, so the two rows read as one quiet frame round the headline. The region is
+       still named "Tools I use" for assistive tech (was a visible label, w05-tllab) */
+    var tools = el('div', 'w05-lgrow w05-tools', hero); tools.setAttribute('role', 'region'); tools.setAttribute('aria-label', 'Tools I use'); tools.tabIndex = 0;
     hero.insertBefore(tools, row || null); /* reading order: headline, tools, clients */
-    var tlab = el('span', 'w05-lglab', tools); tlab.id = 'w05-tllab'; tlab.textContent = 'Tools I use';
     var ttrk = el('div', 'w05-lgt', el('div', 'w05-lgv', tools));
     /* two lists for the loop, as the clients' row; six tiles are narrower than the window, so each list holds the set
        twice (the repeat, and the whole second list, hidden from assistive tech) */
     [false, true].forEach(function (copy) {
       var ul = el('ul', '', ttrk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
       TOOLS.concat(TOOLS).forEach(function (t, i) {
-        var li = el('li', '', ul), tile = el('span', 'w05-tile', li); tile.style.background = t[2]; if (!copy && i >= TOOLS.length) li.setAttribute('aria-hidden', 'true');
+        var li = el('li', '', ul), tile = el('span', 'w05-tile', li); if (!copy && i >= TOOLS.length) li.setAttribute('aria-hidden', 'true');
         var im = el('img', '', tile); im.src = new URL('assets/vf/tools/' + t[0] + '.svg', document.baseURI).href; im.alt = copy || i >= TOOLS.length ? '' : t[1]; im.width = 16; im.height = 16; im.decoding = 'async';
       });
     });
