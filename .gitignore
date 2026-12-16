@@ -23,3 +23,10 @@ tmp_obj_*
 .Trashes
 Thumbs.db
 .vscode/
+
+# ---------------------------------------------------------------------------
+# Working notes live in a separate private repo and are linked in locally.
+# ---------------------------------------------------------------------------
+/CLAUDE.md
+/docs
+/tools
