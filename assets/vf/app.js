@@ -1242,6 +1242,101 @@
   ] };
 
 
+  /* THE OPENING, THEN THE ROOM, THEN THE STUDY (owner, 2026-12-16: "the viewer is hit with the title and subtitle for the
+     case study in its own section along with the right supporting visuals, the isometric illustration in its own
+     section, and then the rest of the case study properly sectioned out"). Each case study now opens with:
+       1. its own title and subtitle (moved, not rewritten) over the product visuals its Projects scene shows: the same
+          live prototypes and stills (SC[n], built and played by slotBuild / slotOn, the same sources, unfiltered), at
+          their scene sizes, side by side, scaled whole to the column; Specimen's is the kit the scene's
+          overlay carries (OVL, cropped to the kit); Audit's is its deliverable (OPENF). On a wide screen the section fills the window under the header; phones take
+          its natural height.
+       2. the scene's illustration alone (sbl-NN.svg and its story layers ST[n], finished, no product), cropped to the
+          scene's own box SB[n] (or the room's, ILLB), edges fading into the page, never taller than 80% of a wide window.
+       3. everything after, unchanged.
+     A prototype runs only while it is on screen (an IntersectionObserver: slotOn, and its document's own animations
+     paused), as in the scenes. TexCivic is its own page and is not touched here. */
+  var CASEN = { craigslist: '01', carry: '02', optiflow: '04', specimen: '05', audit: '06', sbl: '08' };
+  var KIT = [1712, 400, 446, 800]; /* the kit in ovl-05.svg's own 2880 x 1620 space (its image sits at 1730, 420, 409 x 761) */
+  /* the room's own box where SB[n] does not suit it: OptiFlow's right half is the empty floor its screens stood on */
+  var ILLB = { '04': [340, 170, 1130, 970], '06': [550, 120, 1460, 1020] }; /* Audit: wider, so the edge fade clears the sheets' corners */
+  /* Audit's scene has no screen apart from its room: it opens on the deliverable, the Provider Action Queue table, a copy
+     (the original stays in its place in the study; the copy is hidden from screen readers so it is read once) */
+  var OPENF = { audit: 'One row structure, carrying all four workflows' };
+  function opener(host) {
+    var main = host.querySelector('main.case, main.cl'), key = route().s.toLowerCase(), n = main && CASEN[key]; if (!n || main.querySelector('.vf-open')) return;
+    var mh = main.querySelector(':scope > header'), h1 = mh && mh.querySelector('h1'), sub = mh.querySelector('.ar-standfirst, .lede'); if (!h1) return; /* the page's own header, not the deck's copy */
+    function E(t, c, p) { var e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; }
+    var V = VER ? '?v=' + VER : '';
+    if (!document.getElementById('vf-op-css')) { var css = E('style', '', document.head); css.id = 'vf-op-css'; css.textContent =
+      '.vf-open{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(28px,4vh,48px);margin:0 0 clamp(56px,9vh,112px)}' +
+      '.vf-open__tx>:last-child{margin-bottom:0}' +
+      '.vf-open__v{margin:0;display:flex;justify-content:center}' +
+      '.vf-open__st{position:relative;width:100%;flex:none}' +
+      '.vf-open__kit{position:absolute;inset:0;background:no-repeat}' +
+      '.vf-ill{margin:0 auto clamp(56px,9vh,112px);align-self:center;box-sizing:border-box;max-width:100%;position:relative;overflow:hidden;' +
+        '-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);' +
+        'mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);' +
+        '-webkit-mask-composite:source-in;mask-composite:intersect}' +
+      '.vf-ill>i{position:absolute;background:no-repeat 0 0/100% 100%}'; }
+    /* 1. the opening */
+    var op = E('section', 'vf-open'); op.setAttribute('aria-labelledby', h1.id || (h1.id = key + '-title'));
+    h1.parentNode.insertBefore(op, h1); var tx = E('div', 'vf-open__tx', op); tx.appendChild(h1); if (sub) tx.appendChild(sub);
+    var fig = E('figure', 'vf-open__v', op), st = E('div', 'vf-open__st', fig), box, slots = [];
+    var S = SC[n] || [];
+    if (S.length) {
+      /* side by side at one scale, centred on one line (the scene stacks OptiFlow's two, which left the tagging screen
+         too small to read in a column), each at its scene size, a phone with its body */
+      var H = 0, X = 24, W = 0, Y = 24; S.forEach(function (s) { var e = (PH[s.k] || s.ph) ? 0.019 * s.r[2] : 0; H = Math.max(H, s.r[3] + 2 * e); W = Math.max(W, s.r[2] + 2 * e); });
+      var at = S.map(function (s) { var e = (PH[s.k] || s.ph) ? 0.019 * s.r[2] : 0, p = [X + e, 24 + (H - s.r[3] - 2 * e) / 2 + e]; X += s.r[2] + 2 * e + 64; return p; });
+      /* on a phone a row wider than 2:1 stacks instead (OptiFlow's two screens side by side were 129 px tall at 390) */
+      var atC = S.map(function (s) { var e = (PH[s.k] || s.ph) ? 0.019 * s.r[2] : 0, p = [24 + (W - s.r[2] - 2 * e) / 2 + e, Y + e]; Y += s.r[3] + 2 * e + 48; return p; });
+      var boxR = [0, 0, X - 64 + 24, H + 48], boxC = [0, 0, W + 48, Y - 48 + 24]; box = boxR;
+      S.forEach(function (s, i) { var ph = PH[s.k] || s.ph, body = ph ? E('i', 'pscn-phone', st) : null;
+        var sp = E('span', 'pscn-slot' + (ph ? ' pscn-ph' : ''), st); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
+        if (s.k === 'pic' || s.k === 'sbl') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(' + s.src + V + ')'; }
+        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; }
+        slots.push({ s: s, sp: sp, body: body, at: at[i], atC: atC[i] }); });
+    } else if (OVL[n]) {
+      box = KIT; var k = E('div', 'vf-open__kit', st); k.setAttribute('role', 'img'); k.setAttribute('aria-label', (SET3[n] || '').split(';')[0] || 'The redesigned kit');
+      k.style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + V + ')';
+    } else { var of = OPENF[key] && [].filter.call(main.querySelectorAll('figure'), function (f) { var c = f.querySelector('figcaption'); return c && c.textContent.indexOf(OPENF[key]) >= 0; })[0];
+      if (of) { var cp = of.cloneNode(true); cp.setAttribute('aria-hidden', 'true'); [].forEach.call(cp.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+        var fc = cp.querySelector('figcaption'); if (fc) fc.parentNode.removeChild(fc); cp.style.margin = '0'; st.appendChild(cp); st.style.width = '100%'; } else op.removeChild(fig); }
+    /* 2. the room */
+    var sb = ILLB[n] || SB[n], ill = E('figure', 'vf-ill'); ill.setAttribute('role', 'img'); ill.setAttribute('aria-label', SET3[n] || '');
+    op.parentNode.insertBefore(ill, op.nextSibling);
+    ill.style.aspectRatio = (sb[2] - sb[0]) + ' / ' + (sb[3] - sb[1]);
+    ill.style.marginLeft = ill.style.marginRight = 'auto'; /* centred: the boards' figure margins outrank a class */
+    ['sbl-' + n].concat((ST[n] || []).filter(function (l) { return l[0].charAt(0) !== '~'; }).map(function (l) { return 'st-' + n + '-' + l[0]; })).forEach(function (f) {
+      var L = E('i', '', ill); L.setAttribute('aria-hidden', 'true'); L.style.backgroundImage = 'url(assets/vf/pcv3/' + f + '.svg' + V + ')';
+      /* the 2880 x 1620 artwork, its 1920 x 1080 composition at BX, BY, shown through the box SB[n] */
+      L.style.left = (-(BX + sb[0]) / (sb[2] - sb[0]) * 100) + '%'; L.style.top = (-(BY + sb[1]) / (sb[3] - sb[1]) * 100) + '%';
+      L.style.width = (2880 / (sb[2] - sb[0]) * 100) + '%'; L.style.height = (1620 / (sb[3] - sb[1]) * 100) + '%'; });
+    /* the visuals' size: the column's width, or on a wide screen what the window leaves under the words */
+    function lay() { /* the room: never taller than most of the window, centred (Audit's and OptiFlow's are near square) */
+      ill.style.width = innerWidth >= 1024 ? Math.min(op.clientWidth, 0.8 * innerHeight * (sb[2] - sb[0]) / (sb[3] - sb[1])) + 'px' : '';
+      if (!box) return; var cw = fig.clientWidth || main.clientWidth, w = cw, col = 0;
+      if (slots.length) { col = innerWidth < 768 && boxR[2] / boxR[3] > 2; box = col ? boxC : boxR; }
+      if (innerWidth >= 1024) { var y0 = op.getBoundingClientRect().top + scrollY; op.style.minHeight = (innerHeight - y0) + 'px';
+        var avail = innerHeight - (st.getBoundingClientRect().top + scrollY) - 40; w = Math.min(cw, Math.max(280, avail) * box[2] / box[3]); } else { op.style.minHeight = '';
+        if (!col) w = Math.min(cw, 0.62 * innerHeight * box[2] / box[3]); } /* a tall visual (Specimen's kit) never taller than most of a phone */
+      var u = w / box[2]; st.style.width = w + 'px'; st.style.height = box[3] * u + 'px'; st.style.setProperty('--u', String(u));
+      var kit = st.querySelector('.vf-open__kit'); if (kit) { kit.style.backgroundSize = 2880 * u + 'px ' + 1620 * u + 'px'; kit.style.backgroundPosition = (-box[0] * u) + 'px ' + (-box[1] * u) + 'px'; }
+      slots.forEach(function (o) { var q = o.s.r, sp = o.sp, a = col ? o.atC : o.at, x = a[0] * u, y = a[1] * u;
+        sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.width = q[2] * u + 'px'; sp.style.height = q[3] * u + 'px';
+        sp.style.setProperty('--s', String(q[2] * u / 1000)); sp.style.borderRadius = o.s.rad * u + 'px';
+        if (o.s.k === 'img') { sp.style.backgroundSize = 1920 * u + 'px ' + 1080 * u + 'px'; sp.style.backgroundPosition = (-q[0] * u) + 'px ' + (-q[1] * u) + 'px'; }
+        if (o.body) { var bb = 0.012 * q[2] * u, m = 0.007 * q[2] * u, e = bb + m, ph = o.body.style; /* as place() draws the scenes' phones */
+          ph.left = x - e + 'px'; ph.top = y - e + 'px'; ph.width = q[2] * u + 2 * e + 'px'; ph.height = q[3] * u + 2 * e + 'px'; ph.borderWidth = m + 'px'; ph.borderRadius = o.s.rad * u + e + 'px'; } }); }
+    lay(); addEventListener('resize', lay); if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+    /* only while it is on screen */
+    if (slots.length && 'IntersectionObserver' in window) {
+      var anim = function (sp, on) { [].forEach.call(sp.querySelectorAll('iframe'), function (f) { try { f.contentDocument.getAnimations().forEach(function (a) { if (on) a.play(); else a.pause(); }); } catch (e) {} }); };
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
+        if (sp.__on) { slotBuild(sp); anim(sp, true); } else anim(sp, false); slotOn(sp, sp.__on); }); }, { rootMargin: '120px 0px' });
+      slots.forEach(function (o) { io.observe(o.sp); });
+    }
+  }
   /* Phones (2026-12-10, owner's mobile brief: "The case-study layout adapts to mobile. The original design artifacts do
      not."): a wide artifact used to sit in a sideways-scrolling box (SBL's state table, Craigslist's hero comparison,
      the Carry and Audit tables, OptiFlow's pipeline). Below 768px the one artifact in such a box is now laid out at its
@@ -2799,6 +2894,56 @@
       if (k !== 'ecs' && k !== 'tc' && k !== 'tcm' && k !== 'dh') { f.setAttribute('tabindex', '-1'); f.style.width = (FX[k][0] * 100) + '%'; f.style.height = (FX[k][1] * 100) + '%'; }
       f.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { f.__ok = 1; slotOn(sp, !!sp.__on); }); }); });
       if (k === 'ecs') f.src = 'assets/vf/ecs/film.html'; else if (k === 'tc' || k === 'tcm') { f.removeAttribute('scrolling'); f.src = 'assets/vf/tc/index.html' + (VER ? '?v=' + VER : ''); } else f.srcdoc = html; sp.appendChild(f); }); }
+  /* SCENE DATA, read by scenes() below and since 2026-12-16 by the case studies' opening (opener(): the product
+     visuals and the illustration in their own sections). Moved here unchanged from inside scenes(), where the
+     comments that describe them still sit: SB and BX/BY under SCENE BOUNDS, OVL under its two-layer note, ST under
+     THE ENTRANCE, IN THREE STAGES, PH under A REAL PHONE ROUND EVERY PHONE. */
+  var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
+    '05': [16, 95, 1830, 1062], '10': [16, 90, 1870, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970],
+    '11': [100, 150, 1880, 1116] };
+  var BX = 480, BY = 270;
+  var PH = { lfx: 1, carry: 1, walk: 1 }; /* phone screens: a device body round each (build(), place()) */
+  var OVL = { '05': 1 };  /* '08' removed (owner, 2026-12-09: "remove the popup and the connector for project 02"): Securities-Based Lending is the room alone; ovl-08.svg is kept */
+  var ST = {
+    /* SBL: the advisor's two screens come on, then the client's statement is set on the desk. */
+    '08': [['a', 'on', 480], ['b', 'on', 680], ['c', 'rise', 1000], ['z3', 'still']],
+    /* Craigslist: the shopper's phone lights up. (The lots' light pools sit under the cars and buildings, so they stay
+       in the backdrop rather than be lifted over what stands in front of them.) */
+    '01': [['a', 'glow', 480], ['z1', 'still']],
+    /* Cryptography Explained: Alice mixes her colour, it travels to the router and on to Bob, and Eve, listening,
+       sees it pass; Bob mixes his, and Eve is left with the public colours and a question. ('~i' is the i-th signal
+       path of WIRE, drawn along its length.) */
+    '03': [['a', 'pop', 480, [770, 708]], ['~0', 'draw', 760], ['~1', 'draw', 1180], ['~2', 'draw', 1220],
+           ['b', 'pop', 1560, [1360, 755]], ['c', 'pop', 1780, [1150, 950]]],
+    /* Carry: the patient records the visit (the phone's light blinks), asks in a bubble that fills as it is spoken
+       (the phone, its sound, the question), and the doctor's answer, a check, comes back.
+       (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": with View case study under the
+       words, the patient's bubble sat under the button; it now opens above and to the right of her head, its tail
+       redrawn to the same point at her mouth (903, 730), so b keeps its origin and f moved with it. Cryptography:
+       Alice's bubble moved down to the left of her head for the same reason, its tail re-anchored to her head and its
+       stray 1px black outline removed; Figma 984:3229-3235.) */
+    '02': [['a', 'pulse', 500, [979, 841]], ['z1', 'still'], ['b', 'pop', 850, [903, 730]], ['c', 'fade', 1050], ['d', 'fade', 1150], ['e', 'fade', 1250],
+           ['f', 'pop', 1400, [1030, 640]], ['g', 'pop', 1750, [1240, 843]]],
+    /* Oncology: the gate confirms the specimen in green (its light and the tray's check), then the station's checks come
+       up one by one. (The red scan stays in the backdrop: the scientist stands in front of it.) */
+    '05': [['b', 'on', 480], ['c', 'fade', 900], ['d', 'fade', 1020], ['e', 'fade', 1140], ['z4', 'still']],
+    /* Scale: the practice phone on the side table glows. */
+    '10': [['a', 'glow', 520], ['z1', 'still']],
+    /* OptiFlow: the payor's letters move down the processors, the reviewer's screen fills, the change goes through
+       (the green mark), then the diagram's own labels, in the order of the work. */
+    '04': [['b', 'rise', 600], ['z1', 'still'], ['c', 'rise', 720], ['z2', 'still'], ['d', 'rise', 840], ['z3', 'still'], ['a', 'rise', 480], ['z4', 'still'],
+           ['e', 'on', 1000], ['z5', 'still'], ['f', 'pop', 1350, [1240, 917]], ['z6', 'still'], ['g', 'fade', 1600], ['h', 'fade', 1700], ['i', 'fade', 1800], ['j', 'fade', 1900]],
+    /* Design System Audit: the system's sheets are set down from the foundation up (gradients, swatches, type,
+       components), the tools come in (the toolbar, the layers panel), then the cursors land on the button and the
+       swatch. */
+    '06': [['a', 'rise', 480], ['b', 'rise', 620], ['c', 'rise', 760], ['d', 'rise', 900], ['f', 'fade', 1180], ['e', 'fade', 1280],
+           ['h', 'pop', 1480, [1612, 500]], ['g', 'pop', 1680, [1606, 976]], ['z8', 'still']],
+    /* TexCivic (Figma 912:2, 'Bleed · 11'): the filing cabinet opens and a record rises from it, the reading lamp comes
+       up, the laptop wakes, then the room's own three labels, in the order of the story: seven decades of filings, the
+       official record, what applies to you. */
+    '11': [['b', 'rise', 520], ['z1', 'still'], ['a', 'glow', 820], ['z2', 'still'], ['c', 'on', 1100], ['z3', 'still'],
+           ['d', 'pop', 1450, [781, 920]], ['e', 'pop', 1650, [1350, 790]], ['f', 'pop', 1850, [933, 1090]]]
+  };
   function scenes(host) {
     if (scenes.on || !window.W05 || !host.querySelector('.lc .idx > li')) return; scenes.on = 1;
     var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -2836,10 +2981,6 @@
          product and its screens and labels. Each scene is scaled to fit its own box inside the space between the header
          and the project bar (never cover), and centred on it; the environment fills whatever is left. A box is never
          cut by the window, and the artifacts keep their Set 3 positions relative to the illustration. */
-    var SB = { '08': [16, 95, 1864, 1062], '01': [110, 180, 1830, 1000], '03': [16, 90, 1810, 1062], '02': [16, 95, 1855, 1062],
-      '05': [16, 95, 1830, 1062], '10': [16, 90, 1870, 1062], '06': [580, 140, 1410, 1000], '04': [340, 170, 1864, 970],
-      '11': [100, 150, 1880, 1116] };
-    var BX = 480, BY = 270;
     /* VECTOR AND THE REVEAL (owner, 2026-12-09, "Projects | Vector Fidelity, Character Redesign & Sequenced Reveals").
        Measured cause of the soft scenes: sbl-NN.jpg is a 2880x1620 raster drawn at 2880u px, so above u 1 (any window
        past 1920 wide, every Retina screen, browser zoom) it was enlarged. The environment is now sbl-NN.svg, Figma's own
@@ -2907,7 +3048,6 @@
        device or visual surface"): the screen labels are gone from every overlay and from the Figma frames, so only the
        two drawn artifacts still need a second layer; the other ovl-NN.svg files are now empty and are not requested.
        The kit sits 170 Figma px nearer the lab (x 1730, was 1900), still clear of the room's wall. */
-    var OVL = { '05': 1 };  /* '08' removed (owner, 2026-12-09: "remove the popup and the connector for project 02"): Securities-Based Lending is the room alone; ovl-08.svg is kept */
     /* THE ENTRANCE, IN THREE STAGES (owner, 2026-12-09, "CRITICAL | Implement and Verify the Missing Sequenced Visuals":
        "I still don't see the intended sequenced visual reveals"). Measured cause: the stages overlapped (on direct entry
        the room, the leader and the card all started inside 300 ms, so they read as one fade), and on a return to Projects
@@ -2937,46 +3077,6 @@
        fixed time, decides when the leader and the product may come. Every layer holds its hidden state from the first
        frame (fill backwards); a newer choice holds an outgoing scene's waiting layers hidden; reduced motion shows the
        finished scene at once. Words and navigation are never held. Mobile keeps its own static backdrops (mill-NN). */
-    var ST = {
-      /* SBL: the advisor's two screens come on, then the client's statement is set on the desk. */
-      '08': [['a', 'on', 480], ['b', 'on', 680], ['c', 'rise', 1000], ['z3', 'still']],
-      /* Craigslist: the shopper's phone lights up. (The lots' light pools sit under the cars and buildings, so they stay
-         in the backdrop rather than be lifted over what stands in front of them.) */
-      '01': [['a', 'glow', 480], ['z1', 'still']],
-      /* Cryptography Explained: Alice mixes her colour, it travels to the router and on to Bob, and Eve, listening,
-         sees it pass; Bob mixes his, and Eve is left with the public colours and a question. ('~i' is the i-th signal
-         path of WIRE, drawn along its length.) */
-      '03': [['a', 'pop', 480, [770, 708]], ['~0', 'draw', 760], ['~1', 'draw', 1180], ['~2', 'draw', 1220],
-             ['b', 'pop', 1560, [1360, 755]], ['c', 'pop', 1780, [1150, 950]]],
-      /* Carry: the patient records the visit (the phone's light blinks), asks in a bubble that fills as it is spoken
-         (the phone, its sound, the question), and the doctor's answer, a check, comes back.
-         (owner, 2026-12-09, "Navigation, Project Order, Lighting & Design Refinement": with View case study under the
-         words, the patient's bubble sat under the button; it now opens above and to the right of her head, its tail
-         redrawn to the same point at her mouth (903, 730), so b keeps its origin and f moved with it. Cryptography:
-         Alice's bubble moved down to the left of her head for the same reason, its tail re-anchored to her head and its
-         stray 1px black outline removed; Figma 984:3229-3235.) */
-      '02': [['a', 'pulse', 500, [979, 841]], ['z1', 'still'], ['b', 'pop', 850, [903, 730]], ['c', 'fade', 1050], ['d', 'fade', 1150], ['e', 'fade', 1250],
-             ['f', 'pop', 1400, [1030, 640]], ['g', 'pop', 1750, [1240, 843]]],
-      /* Oncology: the gate confirms the specimen in green (its light and the tray's check), then the station's checks come
-         up one by one. (The red scan stays in the backdrop: the scientist stands in front of it.) */
-      '05': [['b', 'on', 480], ['c', 'fade', 900], ['d', 'fade', 1020], ['e', 'fade', 1140], ['z4', 'still']],
-      /* Scale: the practice phone on the side table glows. */
-      '10': [['a', 'glow', 520], ['z1', 'still']],
-      /* OptiFlow: the payor's letters move down the processors, the reviewer's screen fills, the change goes through
-         (the green mark), then the diagram's own labels, in the order of the work. */
-      '04': [['b', 'rise', 600], ['z1', 'still'], ['c', 'rise', 720], ['z2', 'still'], ['d', 'rise', 840], ['z3', 'still'], ['a', 'rise', 480], ['z4', 'still'],
-             ['e', 'on', 1000], ['z5', 'still'], ['f', 'pop', 1350, [1240, 917]], ['z6', 'still'], ['g', 'fade', 1600], ['h', 'fade', 1700], ['i', 'fade', 1800], ['j', 'fade', 1900]],
-      /* Design System Audit: the system's sheets are set down from the foundation up (gradients, swatches, type,
-         components), the tools come in (the toolbar, the layers panel), then the cursors land on the button and the
-         swatch. */
-      '06': [['a', 'rise', 480], ['b', 'rise', 620], ['c', 'rise', 760], ['d', 'rise', 900], ['f', 'fade', 1180], ['e', 'fade', 1280],
-             ['h', 'pop', 1480, [1612, 500]], ['g', 'pop', 1680, [1606, 976]], ['z8', 'still']],
-      /* TexCivic (Figma 912:2, 'Bleed · 11'): the filing cabinet opens and a record rises from it, the reading lamp comes
-         up, the laptop wakes, then the room's own three labels, in the order of the story: seven decades of filings, the
-         official record, what applies to you. */
-      '11': [['b', 'rise', 520], ['z1', 'still'], ['a', 'glow', 820], ['z2', 'still'], ['c', 'on', 1100], ['z3', 'still'],
-             ['d', 'pop', 1450, [781, 920]], ['e', 'pop', 1650, [1350, 790]], ['f', 'pop', 1850, [933, 1090]]]
-    };
     var MO = { pulse: [[{ opacity: 0 }, { opacity: 1, offset: 0.18 }, { opacity: 0.3, offset: 0.42 }, { opacity: 1, offset: 0.66 }, { opacity: 0.3, offset: 0.84 }, { opacity: 1 }], 900, 'linear'],
       pop: [[{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.04)', offset: 0.7 }, { opacity: 1, transform: 'none' }], 380, 'cubic-bezier(.2,.7,.2,1)'],
       fade: [[{ opacity: 0 }, { opacity: 1 }], 240, 'ease-out'],
@@ -2998,7 +3098,6 @@
        finished, the room, its objects, labels, connector, dim and devices together in the scene's one entrance; no
        staged reveal and no loop (LOOP['11'] now only keeps its dim layer). Its old story is ST['11'] above. */
     var STATIC = { '11': 1 };
-    var PH = { lfx: 1, carry: 1, walk: 1 }; /* phone screens: a device body round each (build(), place()) */
     function loop(sc, at) { var tk = sc.__lpT = ++lpT; clearTimeout(sc.__lp);
       var tick = function () { if (sc.__lpT !== tk || cur !== sc || !active()) return;
         var busy = [].some.call(sc.querySelectorAll('.pscn-slot'), function (sp) { var f = sp.querySelector('iframe');
@@ -3618,7 +3717,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); opener(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el);
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
