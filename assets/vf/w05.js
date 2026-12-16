@@ -475,15 +475,15 @@
         at(50, function () { H.classList.add('w05-op1'); });
         /* THE PHRASE TURNS (owner, 2026-12-16: the rotating phrase, "enough time for true legibility, show all the
            phrases"; then "only one cycle, no need for repeats"): the first three groups only, which name every role
-           once (the fourth and fifth repeat them). The first 2.6s while the whole sentence is read, the next two 1.7s
-           each, a 200ms cross-fade between them; the line holds about 6.2s once in (was 1.6s with the first group only,
-           then 9.6s with all five). Any key, click, scroll or touch still ends the opening at once (end()) */
+           once (the fourth and fifth repeat them). The first 3.5s while the whole sentence is read, the next two 2.8s
+           each ("more time on that intro", 2026-12-16; it was 2.6s and 1.7s), a 200ms cross-fade between them; the line
+           holds about 9.5s once in (was 1.6s with the first group only, 9.6s with all five, then 6.2s). Any key, click, scroll or touch still ends the opening at once (end()) */
         if (ph) ROT.slice(1, 3).forEach(function (txt, k) {
-          at(3050 + k * 1700, function () { ph.classList.add('out'); });
-          at(3250 + k * 1700, function () { ph.textContent = txt; ph.classList.remove('out'); });
+          at(3950 + k * 3000, function () { ph.classList.add('out'); });
+          at(4150 + k * 3000, function () { ph.textContent = txt; ph.classList.remove('out'); });
         });
-        at(ph ? 6650 : 4450, function () { H.classList.remove('w05-op1'); });
-        d = ph ? 7150 : 4950;
+        at(ph ? 9950 : 4450, function () { H.classList.remove('w05-op1'); });
+        d = ph ? 10450 : 4950;
       }
       at(d, function () { H.classList.add('w05-op3'); });
       at(d + 500, function () { H.classList.add('w05-op4'); });
