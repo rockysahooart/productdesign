@@ -637,6 +637,9 @@
     /* the persistent nav steps aside while the grid scrolls down and returns on the way up (handoff 806:195255) */
     var gy = 0; grid.addEventListener('scroll', function () { var y = grid.scrollTop; H5().classList.toggle('w05-navoff', y > 48 && y > gy); gy = y; }, { passive: true });
   }
+  /* a case study opened from the Scenes returns to the Scenes (M-16), now that the Grid is the default */
+  document.addEventListener('click', function (e) { var c = e.target && e.target.closest && e.target.closest('#pscn .pscn-cta');
+    if (c && view === 'orbit') try { sessionStorage.setItem('w05-gret', '1'); } catch (x) {} }, true);
   function setView(v, user) {
     if (!grid || !isD) return;
     var was = view; view = v === 'grid' ? 'grid' : 'orbit';
@@ -973,6 +976,7 @@
       lock(true); crossfade(to, function () { lock(false); arrived = performance.now(); focusHeading(); }); return;
     }
     if (J && J.running && J.end === end) return;
+    if (end && mode === 'landing') setView('grid'); /* View Projects lands on the Grid first (owner, 2026-12-16); Scenes from its toggle */
     if (!J) { if (to === mode) return; J = { anims: jBuild(), end: end, running: false }; J.anims[0].onfinish = jDone; }
     else if (!J.running && to === mode) return;
     /* the route moves at the start (Back mid-move then reverses this same journey) */
@@ -1097,9 +1101,11 @@
     /* the phone / narrow gallery only (app.js builds .vf-gal for that board alone): on desktop this observer saw every
        style write of the journey (each frame) and of the Orbit's FLIP, to place plinths that do not exist there */
     if (!isD) try { new MutationObserver(function () { clearTimeout(relayout.m); relayout.m = setTimeout(galleryPlinths, 80); }).observe(root, { subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); } catch (e) {}
-    /* the view: ?view=grid, or the Grid the visitor left for a case study (handoff M-16: back to the origin view) */
-    if (mode === 'projects' && grid) { var gv = /[?&]view=grid\b/.test(location.search), gr = null;
-      try { if (sessionStorage.getItem('w05-gret') === '1' && sessionStorage.getItem('w05-view') === 'grid') { gv = true; gr = +sessionStorage.getItem('w05-gy') || 0; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
+    /* the view: the Grid first (owner, 2026-12-16: "show grid view first before showing the scene version"; replaced
+       the Scenes default), the Scenes only for ?view=scenes or a visitor coming back to the Scenes they left for a case
+       study; and the Grid the visitor left, at its scroll (handoff M-16: back to the origin view) */
+    if (mode === 'projects' && grid) { var gv = !/[?&]view=scenes\b/.test(location.search), gr = null;
+      try { if (sessionStorage.getItem('w05-gret') === '1') { if (sessionStorage.getItem('w05-view') === 'grid') gr = +sessionStorage.getItem('w05-gy') || 0; else gv = false; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
       if (gv) { setView('grid'); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
     if (mode === 'projects') { try { var y = sessionStorage.getItem('w05-y'); if (y != null) { sessionStorage.removeItem('w05-y'); setTimeout(function () { window.scrollTo(0, +y); }, 60); } } catch (e) {} }
     /* leaving Projects for a case study: remember where the visitor was, so "← Projects" restores it */
