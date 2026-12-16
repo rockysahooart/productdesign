@@ -3580,6 +3580,10 @@
     if (t && t !== document.body) t.scrollIntoView();
   }
 
+  /* THE LOADING IS OFF FOR NOW (owner, 2026-12-15: "remove the loading animation for now"). Nothing of it is deleted:
+     set LOADER to true and the first visit of a tab shows it again, 30% shorter, with the opening after it. While it is
+     off, that first visit goes straight to the Landing's opening over the city. */
+  var LOADER = false;
   function start() {
     /* the pre-05W Projects page (#/projects) is retired wherever 05W runs: an old link or bookmark lands on /projects */
     if (R.k === 'projects' && window.W05 && window.W05.active(theme, 'landing')) { location.replace('/projects'); return; }
@@ -3589,7 +3593,8 @@
     first = entry();
     /* the Loading frame goes up before any page content is built, on the page's own ground, so no Landing / case
        content is ever visible before it */
-    if (first) { document.getElementById('vf').classList.add('vf-stage'); loading(board('loading', RG)); }
+    if (first && LOADER) { document.getElementById('vf').classList.add('vf-stage'); loading(board('loading', RG)); }
+    else if (first) window.VF_OPEN = 1; /* no Loading: the Landing's opening (w05.js opening()) plays at once instead */
     window.VF_BOARD = board(R.k, RG); /* which board is mounted (VFINAL2 boards carry no t-dark / t-light class; read by tools/vfcheck.py) */
     var jobs = [load(window.VF_BOARD)];
     if (R.k === 'case' && MOB) jobs.push(load(board('about', 'm')).catch(function () { return null; })); /* the phone menu (ONE MOBILE HEADER) */

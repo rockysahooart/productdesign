@@ -453,15 +453,17 @@
      key, click, wheel or touch during it finishes it at once (so Tab never lands on something not yet shown). */
   function opening() {
     var H = H5(), vf = document.getElementById('vf'), t = [], line = null, over = false, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
-    H.classList.add('w05-op');
+    H.classList.add('w05-op', 'w05-op0'); /* hidden at once (w05-op0: no transition), never faded out from the finished page */
+    requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.remove('w05-op0'); }); });
     function end() {
       if (over) return; over = true; t.forEach(clearTimeout);
       EV.forEach(function (e) { removeEventListener(e, end, true); });
-      H.classList.remove('w05-op', 'w05-op1', 'w05-op3', 'w05-op4');
+      H.classList.remove('w05-op', 'w05-op0', 'w05-op1', 'w05-op3', 'w05-op4');
       if (line) setTimeout(function () { if (line) line.remove(); }, 450);
     }
+    var ld = !!document.getElementById('vf-loading'); window.VF_OPEN = 0;
     function start() {
-      if (!vf || !vf.classList.contains('vf-stage') || RM || H.classList.contains('vf-still') || mode !== 'landing') return end(); /* the Loading was skipped, or no motion */
+      if (!vf || (ld && !vf.classList.contains('vf-stage')) || RM || H.classList.contains('vf-still') || mode !== 'landing') return end(); /* the Loading was skipped, or no motion */
       EV.forEach(function (e) { addEventListener(e, end, true); });
       var at = function (ms, f) { t.push(setTimeout(f, ms)); }, d = 0;
       if (openTxt) {
@@ -477,6 +479,7 @@
       at(d + 500, function () { H.classList.add('w05-op4'); });
       at(d + 1200, end);
     }
+    if (!ld) { requestAnimationFrame(start); return; } /* the Loading is off (app.js LOADER): from the first frame */
     var mo = new MutationObserver(function () { if (!document.getElementById('vf-loading')) { mo.disconnect(); start(); } });
     mo.observe(document.body, { childList: true });
   }
@@ -1064,7 +1067,7 @@
     setMode(mode);
     var relayout = function () { if (travelling) return; layoutHero(); lcLift(); if (isD || mode !== 'projects' || innerWidth !== mW || !cur) rest(); /* phones: a toolbar show / hide never moves the camera */ galleryPlinths(); if (mode === 'landing') trafficView(); };
     relayout();
-    if (mode === 'landing' && document.getElementById('vf-loading')) opening(); /* THE OPENING: after the Loading only */
+    if (mode === 'landing' && (document.getElementById('vf-loading') || window.VF_OPEN)) opening(); /* THE OPENING: a tab's first visit, after the Loading or, with it off (app.js LOADER), at once */
     window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); });
     /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
     var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}

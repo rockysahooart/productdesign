@@ -861,3 +861,5 @@ html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child),
 html[data-w05].w05-op.w05-op4 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) {
   opacity: 1 !important; translate: none !important; }
 html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child) { transition-duration: .5s !important; }
+/* the first two frames: the parts go out of sight at once (with the Loading off they were already painted) */
+html[data-w05].w05-op.w05-op0 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) { transition: none !important; }
