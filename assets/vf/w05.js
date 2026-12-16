@@ -494,6 +494,13 @@
            projects behind View Projects), claiming no more. The opening is 2.65s longer (line out 9.95s -> 12.6s). */
         var me = el('span', 'w05-opme', line); me.textContent = 'I helped make some of them easier.'; /* owner's pick, 2026-12-16 (was "I\u2019m the designer behind a few of those days.") */
         at(ph ? 8900 : 3200, function () { me.classList.add('in'); });
+        /* A LOADING INDICATOR THAT GLOWS (owner, 2026-12-16: "introduce a loading indicator below the opening text and
+           make it glow"): a short line under the sentence fills, left to right, over the time the opening line holds,
+           so the wait reads as progress; the fill is the hero's orange with a soft glow. One transform transition
+           (scaleX), started once; it leaves with the line. Laid out from the start, so nothing moves. */
+        var bar = el('span', 'w05-opbar', line), fill = el('i', '', bar), hold = (ph ? 12600 : 6900) - 50;
+        fill.style.transitionDuration = hold + 'ms';
+        at(50, function () { fill.classList.add('go'); });
         at(ph ? 12600 : 6900, function () { H.classList.remove('w05-op1'); });
         d = ph ? 13100 : 7400;
       }

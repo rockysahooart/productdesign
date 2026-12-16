@@ -881,6 +881,16 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
    space), white like the rest of the line, fading in after the last group (the pause in time) */
 .w05-opl .w05-opme { display: block; margin-top: .8em; color: #F2EDE7; opacity: 0; transition: opacity .7s cubic-bezier(0,0,.2,1); }
 .w05-opl .w05-opme.in { opacity: 1; }
+/* the loading indicator under the opening (owner, 2026-12-16; w05.js opening()): a 120 x 2px track, the fill in the
+   hero's orange (#EE9350) glowing (two soft shadows, and a slow breath of its brightness), filling over the hold.
+   Transform and opacity only. The opening never runs under reduced motion, so neither does this. */
+.w05-opl .w05-opbar { display: block; position: relative; width: 120px; height: 3px; margin: 1.6em auto 0; border-radius: 2px;
+  background: rgba(242,237,231,.12); overflow: visible; }
+.w05-opl .w05-opbar > i { position: absolute; inset: 0; border-radius: inherit; background: #EE9350; transform: scaleX(0); transform-origin: 0 50%;
+  box-shadow: 0 0 8px 2px rgba(238,147,80,.9), 0 0 26px 7px rgba(238,147,80,.45); transition-property: transform; transition-timing-function: linear;
+  animation: w05-opglow 1.8s ease-in-out infinite alternate; }
+.w05-opl .w05-opbar > i.go { transform: scaleX(1); }
+@keyframes w05-opglow { from { opacity: .7; } to { opacity: 1; } }
 html.w05-op1 .w05-opl { opacity: 1; }
 html[data-w05].w05-op :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) {
   opacity: 0 !important; translate: 0 10px !important; transition: opacity .6s cubic-bezier(.2,.7,.2,1), translate .6s cubic-bezier(.2,.7,.2,1) !important; }
