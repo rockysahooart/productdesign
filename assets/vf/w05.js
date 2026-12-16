@@ -611,6 +611,9 @@
   function buildGrid() {
     var rows = [].filter.call(root.querySelectorAll('#work a.row[data-n]'), function (r) { return !r.hidden; });
     if (!rows.length) return;
+    /* TexCivic first, as in the Scenes (owner, 2026-12-16: "Yes, Grid too"); the list and the phone keep the
+       consumer-first order (ninth()) */
+    rows = rows.filter(function (r) { return r.getAttribute('data-n') === '11'; }).concat(rows.filter(function (r) { return r.getAttribute('data-n') !== '11'; }));
     grid = el('section', 'w05-grid', document.body); grid.setAttribute('aria-labelledby', 'w05-gh'); grid.setAttribute('inert', '');
     var gin = el('div', 'w05-gin', grid), hd = el('div', 'w05-ghd', gin);
     var h = el('h2', '', hd); h.id = 'w05-gh'; h.textContent = 'All projects';
