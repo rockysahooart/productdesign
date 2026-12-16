@@ -436,14 +436,14 @@
          byline (the header carries the name) */
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
       P.h.style.maxWidth = (W - 2 * x) + 'px'; /* the lines wrap inside the column (w05.css) */
-      /* ITS SIZE (owner, 2026-12-16, two sizes; replaces sizing the whole headline until the marquee sat at the middle,
-         which wrapped it raggedly): the signature line, "I'm [portrait] Rocky,", as large as the column holds on one line
-         (never above 80 x k); the other two lines at half that (w05.css). Then the headline moves so the logo marks'
+      /* ITS SIZE (owner, 2026-12-16: "make it uniform", after two sizes for the signature line were tried and dropped;
+         the one-size rule of 2026-12-02 holds): one size for all three lines, the largest at which each stands on one
+         line in the column (never above 80 x k), so nothing wraps raggedly. Then the headline moves so the logo marks'
          middle sits at half the screen's height, never under the header (top 104 at least) */
-      var l1 = P.h.querySelector('.ln'), cw0 = W - 2 * x;
-      P.h.style.setProperty('--w05-h', '100px'); l1.style.whiteSpace = 'nowrap'; l1.style.width = 'max-content';
-      var w1 = l1.getBoundingClientRect().width; l1.style.width = '';
-      fs = Math.min(80 * k, 100 * cw0 / (w1 || cw0)); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
+      var cw0 = W - 2 * x, wmax = 0;
+      P.h.style.setProperty('--w05-h', '100px');
+      [].forEach.call(P.h.querySelectorAll('.ln'), function (l) { l.style.whiteSpace = 'nowrap'; l.style.width = 'max-content'; wmax = Math.max(wmax, l.getBoundingClientRect().width); l.style.whiteSpace = ''; l.style.width = ''; });
+      fs = Math.min(80 * k, 100 * cw0 / (wmax || cw0)); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
       P.h.style.top = Math.round(Math.max(104 * Math.min(1, H / 844), H / 2 - mc - P.h.offsetHeight)) + 'px';
       var yy = P.h.offsetTop + P.h.offsetHeight + 20;
