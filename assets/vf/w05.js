@@ -266,13 +266,13 @@
       /* matched on the raw style attribute: WebKit serialises a custom property's value with CSS escapes
          (url(assets\/vf\/logos\/pnc\.png)), so reading --m back found nothing on Safari and the phones' marquee was empty */
       var pick = function (k) { for (var j = 0; j < lis.length; j++) if ((lis[j].getAttribute('style') || '').indexOf('/' + k + '.png') > -1) return lis[j]; return null; };
-      /* STILL (owner, 2026-12-15, the same Figma page: "logos below the header text and then the view projects cta"): the
-         five marks stand in one row under the headline, no longer a marquee; one list, no decorative copy, nothing to
-         pause, so the row is not a Tab stop (w05.css .w05-lgstill) */
-      row = el('div', 'w05-lgrow w05-lgstill', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Trusted by');
+      /* THE MARQUEE AGAIN (owner, 2026-12-16: "make sure the logo marquee is on"), still under the headline and above View
+         Projects as the Figma page placed it. It replaced the still row of 2026-12-15 (one list, class w05-lgstill, whose
+         rules stay in w05.css unused): two lists again, the copy decorative, and the row a Tab stop so it can be paused */
+      row = el('div', 'w05-lgrow', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-label', 'Trusted by'); row.tabIndex = 0;
       if (sub) hero.insertBefore(row, sub); /* reading order follows the page: headline, marquee, supporting line */
       var trk = el('div', 'w05-lgt', row);
-      [false].forEach(function (copy) {
+      [false, true].forEach(function (copy) {
         var ul = el('ul', '', trk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
         ['natera', 'pnc', 'cognizant', 'fub', 'cvs'].forEach(function (k) {
           var src = pick(k); if (!src) return;
@@ -474,15 +474,16 @@
         else line.textContent = openTxt;
         at(50, function () { H.classList.add('w05-op1'); });
         /* THE PHRASE TURNS (owner, 2026-12-16: the rotating phrase, "enough time for true legibility, show all the
-           phrases"): the first group 2.6s while the whole sentence is read, each of the other four 1.7s, a 200ms
-           cross-fade between them; the line holds about 9.6s once in (was 1.6s with the first group only). Any key,
-           click, scroll or touch still ends the opening at once (end()) */
-        if (ph) ROT.slice(1).forEach(function (txt, k) {
+           phrases"; then "only one cycle, no need for repeats"): the first three groups only, which name every role
+           once (the fourth and fifth repeat them). The first 2.6s while the whole sentence is read, the next two 1.7s
+           each, a 200ms cross-fade between them; the line holds about 6.2s once in (was 1.6s with the first group only,
+           then 9.6s with all five). Any key, click, scroll or touch still ends the opening at once (end()) */
+        if (ph) ROT.slice(1, 3).forEach(function (txt, k) {
           at(3050 + k * 1700, function () { ph.classList.add('out'); });
           at(3250 + k * 1700, function () { ph.textContent = txt; ph.classList.remove('out'); });
         });
-        at(ph ? 10050 : 4450, function () { H.classList.remove('w05-op1'); });
-        d = ph ? 10550 : 4950;
+        at(ph ? 6650 : 4450, function () { H.classList.remove('w05-op1'); });
+        d = ph ? 7150 : 4950;
       }
       at(d, function () { H.classList.add('w05-op3'); });
       at(d + 500, function () { H.classList.add('w05-op4'); });
