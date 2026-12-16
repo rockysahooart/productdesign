@@ -502,7 +502,7 @@
      and an 10px rise only, classes on <html> (w05.css THE OPENING), nothing laid out again. Only after the Loading, on
      the Landing: deep links, reduced motion, the site's pause and a skipped Loading show the Landing at once, and any
      key, click, wheel or touch during it finishes it at once (so Tab never lands on something not yet shown). */
-  function opening() {
+  function opening(short) { /* short: the headline steps alone, no centred line (a landing that is not a tab's first visit) */
     var H = H5(), vf = document.getElementById('vf'), t = [], line = null, over = false, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
     H.classList.add('w05-op', 'w05-op0'); /* hidden at once (w05-op0: no transition), never faded out from the finished page */
     requestAnimationFrame(function () { requestAnimationFrame(function () { H.classList.remove('w05-op0'); }); });
@@ -517,7 +517,7 @@
       if (!vf || (ld && !vf.classList.contains('vf-stage')) || RM || H.classList.contains('vf-still') || mode !== 'landing') return end(); /* the Loading was skipped, or no motion */
       EV.forEach(function (e) { addEventListener(e, end, true); });
       var at = function (ms, f) { t.push(setTimeout(f, ms)); }, d = 0;
-      if (openTxt) {
+      if (openTxt && !short) {
         line = el('p', 'w05-opl', document.body); line.setAttribute('aria-hidden', 'true');
         var i = openTxt.indexOf(ROT[0]);
         var ph = null;
@@ -550,9 +550,13 @@
         at(ph ? 12600 : 6900, function () { H.classList.remove('w05-op1'); });
         d = ph ? 13100 : 7400;
       }
+      /* "I'm [portrait] Rocky," alone, then everything else (owner, 2026-12-16: "sequence it out. I'm Rocky first (with
+         pfp), then the rest of the content"): the first line fades in (.5s) and stands alone 1.1s before the rest comes
+         (it was 0.5s after, too soon to read as a step) */
+      if (short) d = 150; /* after the parts are out of sight (w05-op0, two frames) */
       at(d, function () { H.classList.add('w05-op3'); });
-      at(d + 500, function () { H.classList.add('w05-op4'); });
-      at(d + 1200, end);
+      at(d + 1600, function () { H.classList.add('w05-op4'); });
+      at(d + 2300, end);
     }
     if (!ld) { requestAnimationFrame(start); return; } /* the Loading is off (app.js LOADER): from the first frame */
     var mo = new MutationObserver(function () { if (!document.getElementById('vf-loading')) { mo.disconnect(); start(); } });
@@ -1158,6 +1162,7 @@
     var relayout = function () { if (travelling) return; layoutHero(); lcLift(); if (isD || mode !== 'projects' || innerWidth !== mW || !cur) rest(); /* phones: a toolbar show / hide never moves the camera */ galleryPlinths(); if (mode === 'landing') trafficView(); };
     relayout();
     if (mode === 'landing' && (document.getElementById('vf-loading') || window.VF_OPEN)) opening(); /* THE OPENING: a tab's first visit, after the Loading or, with it off (app.js LOADER), at once */
+    else if (mode === 'landing') opening(true); /* every other Landing: the headline's two steps only (owner, 2026-12-16); none under reduced motion or the pause (start() ends at once) */
     window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); });
     /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
     var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}
