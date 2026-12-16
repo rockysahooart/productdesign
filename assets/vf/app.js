@@ -2947,7 +2947,14 @@
     var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
     var R = function (e) { return (Element.prototype.__vfRect || Element.prototype.getBoundingClientRect).call(e); };
     var mk = function (t, c, p) { var e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
-    var lis = function () { return [].filter.call(host.querySelectorAll('.lc .idx > li'), function (l) { return !l.hidden && SC[l.dataset.n]; }); };
+    /* TEXCIVIC FIRST IN THE SCENES (owner, 2026-12-16: "make the texcivic project to first to appear in scene view"): the
+       Scenes read the list with TexCivic moved to the front, and open on it until the visitor picks a project in this tab
+       (then they return to their pick, as before). Only the Scenes: the Grid, the list and the phone keep the
+       consumer-first order (ninth(), 2026-12-15). */
+    var lis = function () { var a = [].filter.call(host.querySelectorAll('.lc .idx > li'), function (l) { return !l.hidden && SC[l.dataset.n]; });
+      var t = a.filter(function (l) { return l.dataset.n === '11'; }); return t.concat(a.filter(function (l) { return l.dataset.n !== '11'; })); };
+    var picked = function () { try { return sessionStorage.getItem('pscn-pick') === '1'; } catch (e) { return false; } };
+    var open0 = function () { var f = lis()[0] && lis()[0].dataset.n; return picked() ? (curN() || f) : f; };
     var curN = function () { var l = host.querySelector('.lc .idx > li .ix[aria-current]'); l = l && l.closest('li'); return l && l.dataset.n; };
     var L = mk('section', '', document.body); L.id = 'pscn'; L.setAttribute('aria-label', 'Project');
     /* the page's heading (review, 2026-12-09: Projects had no h1 while the scenes are up, and the journey's focus went to
@@ -3249,7 +3256,7 @@
     function railSync(n) { var L2 = lis(); rail.innerHTML = '';
       L2.forEach(function (l, k) { var li = mk('li', '', rail), b = mk('button', '', li), nm = (l.querySelector('.ix') || l).textContent.replace(/\s+/g, ' ').trim().replace(/^\d+\s*/, '');
         b.type = 'button'; b.textContent = (k < 9 ? '0' : '') + (k + 1); b.setAttribute('aria-label', nm); b.title = nm; if (l.dataset.n === n) b.setAttribute('aria-current', 'true');
-        b.addEventListener('click', function () { var x = l.querySelector('.ix'); if (x) x.click(); }); });
+        b.addEventListener('click', function () { go(l); }); });
       var i = L2.map(function (l) { return l.dataset.n; }).indexOf(n); pv.disabled = i <= 0; nx.disabled = i < 0 || i >= L2.length - 1; }
     function show(n) { if (!n || !SC[n] || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur, L2 = lis().map(function (l) { return l.dataset.n; });
       var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G) { head(n); guard(sc); }
@@ -3270,7 +3277,11 @@
       var a = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(' + (dir > 0 ? 1.045 : 0.955) + ')' }], { duration: 320, easing: E, fill: 'forwards' });
       hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: E });
       a.onfinish = function () { a.cancel(); done(); }; }
-    function step(d) { var L2 = lis(), i = L2.map(function (l) { return l.dataset.n; }).indexOf(cur && cur.dataset.n), j = i + d; if (i < 0 || j < 0 || j >= L2.length) return; var x = L2[j].querySelector('.ix'); if (x) x.click(); }
+    function step(d) { var L2 = lis(), i = L2.map(function (l) { return l.dataset.n; }).indexOf(cur && cur.dataset.n), j = i + d; if (i < 0 || j < 0 || j >= L2.length) return; go(L2[j]); }
+    /* a pick from the rail or the arrows: remembered for the tab (open0), and shown even when the list already marks it
+       current (the Scenes can open on TexCivic while the list still marks its own first) */
+    function go(l) { try { sessionStorage.setItem('pscn-pick', '1'); } catch (e) {} var x = l.querySelector('.ix');
+      if (curN() === l.dataset.n) show(l.dataset.n); else if (x) x.click(); }
     function active() { return H.getAttribute('data-w05') === 'projects' && H.getAttribute('data-w05-view') !== 'grid' && W05.range() === 'd'; }
     /* THE JOURNEY LANDS ON THE SCENE (owner, 2026-12-09: "when view projects is selected ... it lags and fragments
        everything and then transitions into the projects page"). Measured: from 400 ms the journey faded in the project
@@ -3283,9 +3294,9 @@
     function travelling() { return H.getAttribute('data-w05') === 'travel' && W05.range() === 'd' && H.getAttribute('data-w05-view') !== 'grid'; }
     function sync() { var on = active(), was = H.classList.contains('pscn-on');
       if (travelling()) { var fwd = /^\/projects/.test(location.pathname), t = ++trip;
-        if (fwd) { var n0 = curN() || (lis()[0] && lis()[0].dataset.n); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
+        if (fwd) { var n0 = open0(); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
           if (!was) setTimeout(function () { if (t !== trip || !travelling()) return; H.classList.add('pscn-on'); G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); });
-            var k0 = cur; show(curN() || (lis()[0] && lis()[0].dataset.n)); if (cur) { head(cur.dataset.n); guard(cur); if (cur === k0) seq(cur, 1); }
+            var k0 = cur; show(open0()); if (cur) { head(cur.dataset.n); guard(cur); if (cur === k0) seq(cur, 1); }
             if (!RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' }); }, RM.matches ? 0 : 500); }
         else if (was) { if (!RM.matches && L.animate) L.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = function (e) { if (t === trip) H.classList.remove('pscn-on'); e.target.cancel(); }; else H.classList.remove('pscn-on'); }
         return; }
@@ -3293,7 +3304,7 @@
       /* the view switch names what it shows now: Scenes, not the Orbit it replaced (desktop only; the switch exists there) */
       if (W05.range() === 'd') [].forEach.call(document.querySelectorAll('.w05-seg button[data-v="orbit"]'), function (b) { if (/orbit/i.test(b.textContent)) b.textContent = 'Scenes'; });
       if (on) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); if (cur) { head(cur.dataset.n); guard(cur); }
-        var k1 = cur; show(curN() || (lis()[0] && lis()[0].dataset.n)); if (!was && cur && cur === k1) seq(cur, 1);
+        var k1 = cur; show(open0()); if (!was && cur && cur === k1) seq(cur, 1);
         if (!was && !RM.matches && L.animate) L.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); } }
     pv.addEventListener('click', function () { step(-1); }); nx.addEventListener('click', function () { step(1); });
     all.addEventListener('click', function () { var b = document.querySelector('.w05-ptitle .w05-seg button[data-v="grid"]'); if (b) b.click(); });
