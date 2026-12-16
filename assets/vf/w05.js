@@ -436,14 +436,16 @@
          byline (the header carries the name) */
       P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.setProperty('line-height', '1.108', 'important'); P.h.style.left = x + 'px'; P.h.style.top = Math.round(150 * Math.min(1, H / 844)) + 'px';
       P.h.style.maxWidth = (W - 2 * x) + 'px'; /* the lines wrap inside the column (w05.css) */
-      /* ITS SIZE: the largest at which the logo marquee's middle sits at half the screen's height (owner, 2026-12-16: "this
-         is too big, it should be big enough so that the logo marquee is halfway on the y axis of screen"; twice the 37 x k
-         was too big). Searched, since wrapping changes the line count; never above 74 x k */
+      /* ITS SIZE (owner, 2026-12-16, two sizes; replaces sizing the whole headline until the marquee sat at the middle,
+         which wrapped it raggedly): the signature line, "I'm [portrait] Rocky,", as large as the column holds on one line
+         (never above 80 x k); the other two lines at half that (w05.css). Then the headline moves so the logo marks'
+         middle sits at half the screen's height, never under the header (top 104 at least) */
+      var l1 = P.h.querySelector('.ln'), cw0 = W - 2 * x;
+      P.h.style.setProperty('--w05-h', '100px'); l1.style.whiteSpace = 'nowrap'; l1.style.width = 'max-content';
+      var w1 = l1.getBoundingClientRect().width; l1.style.width = '';
+      fs = Math.min(80 * k, 100 * cw0 / (w1 || cw0)); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
-      var room = H / 2 - mc - P.h.offsetTop, lo = fs * 0.3, hi = fs;
-      for (var fi = 0; fi < 9; fi++) { var mid = (lo + hi) / 2; P.h.style.setProperty('--w05-h', mid.toFixed(1) + 'px'); if (P.h.offsetHeight <= room) lo = mid; else hi = mid; }
-      fs = lo; P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
-      P.h.style.top = Math.round(P.h.offsetTop + Math.max(0, room - P.h.offsetHeight)) + 'px'; /* what a line break leaves over: the headline moves down, so the marks land on the middle */
+      P.h.style.top = Math.round(Math.max(104 * Math.min(1, H / 844), H / 2 - mc - P.h.offsetHeight)) + 'px';
       var yy = P.h.offsetTop + P.h.offsetHeight + 20;
       if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = (W - 2 * x) + 'px'; /* the column's width, as the marquee (was min(300k, the column) for the earlier sentence; the rotating line needs the room for its groups on one line) */ if (P.sub.__fit) P.sub.__fit(); P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }

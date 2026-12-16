@@ -142,6 +142,10 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 /* phones: at twice the size (owner, 2026-12-16) the three lines no longer fit the column, so each wraps inside it (the
    column's width is set in w05.js layoutHero); they were one unbroken line each */
 @media (max-width: 599px) { .w05-hero h1.w05-h1 .ln { white-space: normal !important; width: auto; } }
+/* TWO SIZES ON PHONES (owner, 2026-12-16: "feels signature and designer, while also emphasizing scales", choosing two
+   sizes over the one-size rule of 2026-12-02 for this headline): "I'm [portrait] Rocky," is the signature line; "a
+   Product Designer / based in Austin, TX." stand under it at half its size, sized in w05.js layoutHero */
+@media (max-width: 599px) { .w05-hero h1.w05-h1 .ln:not(:first-child) { font-size: .5em; } .w05-hero h1.w05-h1 .ln:first-child { margin-bottom: .06em; } }
 .w05-h1 .cn { color: #BFA08E; }
 /* hero words: one flat orange, the handoff gradient's own middle stop (owner, 2026-12-11, no gradient text; was
    #DA622A 0, #EE9350 55%, #F7C9A0 100% clipped to each word's letters). The rest of the line stays #BFA08E, so the
