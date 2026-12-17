@@ -240,9 +240,8 @@
          the site under 30 seconds): "I'm Rocky, a Product Designer based in Austin, TX", the portrait still before
          Rocky; was "a product designer and creative technologist." */
       h.innerHTML = '<span class="ln"><span class="cn">I’m</span>' + fimg + '<em class="vf-rk w">Rocky</em><span class="cn">,</span></span>' +
-        ' <span class="ln"><span class="w05-rw"><span class="w05-rw0"><span class="cn">a</span> <span class="vf-gt w">Product</span></span></span></span>' +
-        ' <span class="ln"><span class="vf-gt w">Designer</span></span>' +
-        ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* owner, 2026-12-16 ("use "an" when appropriate and fix alignment, reduce hero size to match if needed"): line 2 ends with the turning role and "Designer" stands on its own line, so nothing moves when the role changes and "based in Austin, TX." stays the widest line, which keeps the headline's size (was "a Product Designer" / "based in Austin, TX."; "Designer based in Austin, TX." on one line cut it from 92px to 63 on desktop, 42 to 29 on phones) */ /* the spaces between lines keep the words apart for anything that reads the text */
+        ' <span class="ln"><span class="w05-rw"><span class="w05-rw0"><span class="cn">a</span> <span class="vf-gt w">Product</span></span></span> <span class="vf-gt w">Designer</span></span>' +
+        ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     /* THE ROLE WORD TURNS (owner, 2026-12-16: "make product in product designer rotate between "interface" "experience"
@@ -258,10 +257,12 @@
       [['Interface', '#8FB4FF'], ['Experience', '#C3A6FF'], ['Interaction', '#6FD3B0']].forEach(function (r) {
         var a = el('span', 'w05-rwa', rw); a.setAttribute('aria-hidden', 'true');
         a.innerHTML = '<span class="cn">an</span> <span class="w05-rwr"></span>'; a.lastChild.textContent = r[0]; a.lastChild.style.color = r[1]; });
-      var ri = 0;
+      /* the phrase box takes the shown phrase's width (w05.css eases it), so "Designer" glides; layoutHero calls this
+         again after every resize, as the type size changes */
+      var ri = 0, fit = h.__rwFit = function () { var e = ri ? rw.children[ri] : rw.firstChild; rw.style.width = (e.offsetWidth || e.getBoundingClientRect().width) + 'px'; };
       setInterval(function () {
-        if (RM || document.documentElement.classList.contains('vf-still') || document.hidden) { if (ri) { ri = 0; rw.removeAttribute('data-i'); } return; }
-        ri = (ri + 1) % 4; if (ri) rw.setAttribute('data-i', ri); else rw.removeAttribute('data-i');
+        if (RM || document.documentElement.classList.contains('vf-still') || document.hidden) { if (ri) { ri = 0; rw.removeAttribute('data-i'); fit(); } return; }
+        ri = (ri + 1) % 4; if (ri) rw.setAttribute('data-i', ri); else rw.removeAttribute('data-i'); fit();
       }, 2600);
     }
     /* THE OPENING (owner, 2026-12-15, Figma "Landing · Invitation direction", prototype A; replaces the rotating
@@ -419,17 +420,21 @@
       if (mq.addEventListener) mq.addEventListener('change', ch); else mq.addListener(ch); } catch (e) {}
     sync();
   }
-  /* the headline's widest line at 100px, counting each turning role phrase as line 2 (they stand at the line's start) */
+  /* the headline's widest line at 100px, counting row 2 with each turning role phrase in place */
   function hlWidest(h) {
     var keep = h.style.getPropertyValue('--w05-h'), w = 0; h.style.setProperty('--w05-h', '100px');
-    [].forEach.call(h.querySelectorAll('.ln'), function (l) { l.style.whiteSpace = 'nowrap'; l.style.width = 'max-content'; w = Math.max(w, l.getBoundingClientRect().width); l.style.whiteSpace = ''; l.style.width = ''; });
-    [].forEach.call(h.querySelectorAll('.w05-rwa'), function (a) { w = Math.max(w, a.getBoundingClientRect().width); });
+    var rw = h.querySelector('.w05-rw'), rww = rw ? rw.style.width : ''; if (rw) rw.style.width = '';
+    [].forEach.call(h.querySelectorAll('.ln'), function (l) { l.style.whiteSpace = 'nowrap'; l.style.width = 'max-content'; var lw = l.getBoundingClientRect().width; w = Math.max(w, lw);
+      if (rw && l.contains(rw)) { var p0 = rw.firstChild.getBoundingClientRect().width; [].forEach.call(rw.querySelectorAll('.w05-rwa'), function (a) { w = Math.max(w, lw - p0 + a.getBoundingClientRect().width); }); } /* row 2 with each phrase in Product's place */
+      l.style.whiteSpace = ''; l.style.width = ''; });
+    if (rw) rw.style.width = rww;
     h.style.setProperty('--w05-h', keep); return w || 1;
   }
   function layoutHero() {
     var W = window.innerWidth, H = window.innerHeight, P = heroParts, c = camLanding();
     if (!P.h) return;
     /* the phone values below are inline; every other range starts from the shared rules (a rotation or resize) */
+    if (P.h.__rwFit) setTimeout(P.h.__rwFit, 0); /* the phrase box, at the new type size */
     if (!phone) { P.h.style.removeProperty('line-height'); if (P.sub) { P.sub.style.lineHeight = ''; P.sub.style.color = ''; } }
     if (!narrow) {
       var su = Math.min(W / 1440, H / 900), sh = su * (W < 1300 ? 0.95 : 1), sb = Math.max(1, su), tv = W >= 1900 && H <= 1100;
@@ -441,7 +446,7 @@
       var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
       /* the size: as before, but never wider than the column the old composition used (its widest line ended at 59% of
          the width), now that line 3 opens with "Designer" (owner, 2026-12-16: "reduce hero size to match if needed") */
-      var fd = Math.min(uk ? 160 * uk : 92 * sh, 100 * (0.59 * W - mx) / hlWidest(P.h));
+      var fd = Math.min(uk ? 160 * uk : 92 * sh, 100 * (0.62 * W - mx) / hlWidest(P.h)); /* 62% since the three fuller rows (was 59%) */
       P.h.style.setProperty('--w05-h', fd.toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
       /* the tools marquee above the headline, 28 above it, as wide and as scaled as the clients' row (owner, 2026-12-16) */
       if (P.tools) { P.tools.style.width = '520px'; P.tools.style.left = mx + 'px'; P.tools.style.transform = 'scale(' + sb + ')'; P.tools.style.transformOrigin = '0 0'; P.tools.style.top = Math.round(y - (P.tools.offsetHeight + 28) * sb) + 'px'; }
