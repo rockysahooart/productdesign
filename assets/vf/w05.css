@@ -991,7 +991,11 @@ html.w05-gnow .w05-map { transition: none !important; }
 .w05-map[data-hot] .w05-mlinks g circle { fill-opacity: .3; }
 .w05-map[data-hot] .w05-mlinks g.on line { stroke-opacity: 1; stroke-width: 1.8; }
 .w05-map[data-hot] .w05-mlinks g.on circle { fill-opacity: 1; }
-.w05-mcards { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0; width: 0; height: 0; }
+/* the cards always in front (owner, 2026-12-16: "cards should always be at the front"): the places' cut-outs are added to
+   the stage after this list and drew over its cards (the capitol over TexCivic's edge, a building over a grown card);
+   the list now stands above them. The title and Previous / Next sit outside the stage, so a grown card keeps clear of
+   them instead (w05.js mapCard) */
+.w05-mcards { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; }
 .w05-mcards li { position: absolute; left: 0; top: 0; }
 .w05-mcards li.on { z-index: 2; }
 /* the grid card as it is (w05-card), on a panel so it reads over the city; it grows from .55 to 1 */

@@ -797,8 +797,9 @@
      city ... move one or two cards to the inner swath"; the lighting unchanged): SBL below its bank, Craigslist up into
      the left of centre (were 712 / 86 and 330 / 656, on the edges with the rest); the Cryptograph card closer to its
      garage, a short connector (owner: "no reason why the connector should be that long"; was 24 / 650); Carry nearer its clinic,
-     clear of the music teacher's house below it and the office tower to its right (owner, 2026-12-16; was 24 / 150) */
-  var MAPCARD = { '11': ['tex', 1248, 300], '02': ['carry', 160, 140], '08': ['sbl', 800, 432], '04': ['opti', 944, 86], '01': ['cl', 440, 470],
+     clear of the music teacher's house below it and the office tower to its right (owner, 2026-12-16; was 24 / 150), then 10px lower, clear of the title at 1440 x 760, where the title does not scale
+     with the stage (was 160 / 140) */
+  var MAPCARD = { '11': ['tex', 1248, 300], '02': ['carry', 160, 150], '08': ['sbl', 800, 432], '04': ['opti', 944, 86], '01': ['cl', 440, 470],
     '03': ['crypto', 84, 650], '05': ['spec', 1248, 590], '10': ['music', 16, 436], '06': ['audit', 480, 88] };
   var MAP_REST = 0.55;
   function curView() { return view === 'grid' && mapOn ? 'map' : view; }
@@ -855,6 +856,7 @@
     mapHot(null);
   }
   /* the stage fitted to the viewport (contain on 1440 x 900; the city runs on past its edges), cards and connectors */
+  var mapObs = [];
   function mapLayout() {
     if (!map) return;
     /* contain on 1440 x 900, but never so small that the city stops short of the sides (it spans design x -202 to 1734:
@@ -862,6 +864,10 @@
     var s = Math.max(Math.min(innerWidth / 1440, innerHeight / 900), innerWidth / 1843), st = map.querySelector('.w05-mstage');
     st.style.transform = 'translate(' + Math.round((innerWidth - 1440 * s) / 2) + 'px,' + Math.round((innerHeight - 900 * s) / 2) + 'px) scale(' + s + ')';
     map.style.setProperty('--ms', s);
+    /* the title and Previous / Next, in the stage's design px: a grown card keeps clear of them (mapCard) */
+    var tx = (innerWidth - 1440 * s) / 2, ty = (innerHeight - 900 * s) / 2;
+    mapObs = [].slice.call(map.querySelectorAll('.w05-mhd, .w05-mbar')).map(function (e) { var r = e.getBoundingClientRect();
+      return [(r.left - tx) / s - 6, (r.top - ty) / s - 6, (r.right - tx) / s + 6, (r.bottom - ty) / s + 6]; });
     mapItems.forEach(function (it) { it.h = it.a.offsetHeight; it.w = it.a.offsetWidth; mapCard(it); });
   }
   /* one card at rest or hot: its box on the stage and its connector (the anchor on the place's roof to the nearest
@@ -876,6 +882,14 @@
       x = it.anchor[0] > it.rest[0] + rw / 2 ? it.rest[0] + rw - w : it.rest[0];
       y = it.anchor[1] > it.rest[1] + rh / 2 ? it.rest[1] + rh - h : it.rest[1];
       x = Math.max(16, Math.min(1424 - w, x)); y = Math.max(76, Math.min(884 - h, y));
+      /* never under the title or Previous / Next (they stand above the stage): the shortest move off each, within the
+         stage (owner, 2026-12-16: "cards should always be at the front") */
+      mapObs.forEach(function (o) {
+        if (x >= o[2] || x + w <= o[0] || y >= o[3] || y + h <= o[1]) return;
+        var c = [[x, o[3]], [x, o[1] - h], [o[2], y], [o[0] - w, y]].filter(function (p) { return p[0] >= 16 && p[0] + w <= 1424 && p[1] >= 0 && p[1] + h <= 900; });
+        c.sort(function (p, q) { return Math.abs(p[0] - x) + Math.abs(p[1] - y) - Math.abs(q[0] - x) - Math.abs(q[1] - y); });
+        if (c.length) { x = c[0][0]; y = c[0][1]; }
+      });
     }
     it.a.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
     var ax = it.anchor[0], ay = it.anchor[1], cx = Math.max(x, Math.min(ax, x + w)), cy = Math.max(y, Math.min(ay, y + h));
