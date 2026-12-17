@@ -3731,39 +3731,46 @@
     var m = document.createElement('span'); m.className = 'vf-tm'; m.textContent = t;
     h.appendChild(d); h.appendChild(m); /* one is display: none at each width, so the heading is read once */
   }
-  /* LISTENING NOW (owner, 2026-12-17; brief-listening-card.md). A read-only card under About's Off the clock links: what
-     I am playing on Spotify, or the last track I played. It plays nothing. Its data comes from one Cloudflare Worker
+  /* LISTENING NOW (owner, 2026-12-17; brief-listening-card.md). A read-only card on the Landing: what I am playing on
+     Spotify, or the last track I played. It plays nothing. Its place (owner, 2026-12-17: "completely legible, at a
+     generous but conservative size ... in the middle of the bottom logo marquee and the view projects cta, and on desktop
+     ... below the view projects cta"; it was first under About's Off the clock links): the hero's slot, .w05-now, placed
+     by w05.js layoutHero; this fills it. Its data comes from one Cloudflare Worker
      (worker/listening/, the owner's own deploy), the one runtime request the site makes off its own domain, with the
      cover from Spotify's image host (i.scdn.co): the owner's exception to "no external runtime requests", 2026-12-17.
      - Spotify's display rules: the cover is shown as it is (no crop, tint or filter; the corners only), and the Spotify
        icon links to the track on Spotify.
      - Every Spotify value is set with textContent or validated into an attribute, never as HTML. The cover must be on
        i.scdn.co and the link on open.spotify.com, or nothing is shown.
-     - Fetched once on About, then every 60s only while the tab is visible; on a hidden tab nothing runs.
+     - Fetched once on the Landing, then every 60s only while the tab is visible and the Landing is showing.
      - If the Worker is not set, fails, or has nothing to show, the card stays hidden; nothing else on the page moves.
      - Reduced motion: the live dot holds still.
      NOW_SRC is the Worker's workers.dev address, filled in by the owner once it is deployed (SETUP.md); empty, the card
      never asks. On localhost only, ?now=<url> points it at a test response. */
-  var NOW_SRC = '';
-  function nowCard(host) {
+  var NOW_SRC = 'https://rocky-listening.rockysahoo.workers.dev/';
+  function nowCard(slot) {
     var src = NOW_SRC, q = /[?&]now=([^&#]+)/.exec(location.search);
     if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) src = decodeURIComponent(q[1]);
-    var anchor = host.querySelector('.root .ml'); if (!src || !anchor || !window.fetch) return;
+    if (!src || !slot || !window.fetch) return;
     if (!document.getElementById('vf-now-css')) {
       var st = document.createElement('style'); st.id = 'vf-now-css';
-      st.textContent = '.vf-now{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;align-items:center;gap:0 16px;' +
-        'max-width:440px;margin-top:30px;padding:12px 8px 12px 12px;background:#121214;box-shadow:inset 0 0 0 1px #232321;border-radius:6px}' +
+      /* a dark plate over the city, the CTA's width class: the cover 72 (64 on phones), the song 17, the rest 14, all in
+         the site's light greys on near-black, so every line holds at least 7:1 */
+      st.textContent = '.vf-now{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;align-items:center;gap:0 16px;box-sizing:border-box;' +
+        'width:100%;padding:12px 8px 12px 12px;background:rgba(14,14,16,.94);box-shadow:inset 0 0 0 1px rgba(242,240,236,.12),0 18px 40px -22px rgba(0,0,0,.8);' +
+        'border-radius:14px;color:#F2F0EC;font-family:Geist,system-ui,sans-serif;text-align:left}' +
         '.vf-now[hidden]{display:none!important}' +
-        '.vf-now__cv{display:block;width:72px;height:72px;border-radius:3px}' +
+        '.vf-now__cv{display:block;width:72px;height:72px;border-radius:6px}' +
         '.vf-now__tx{min-width:0;line-height:1.4}' +
         '.vf-now__tx p{margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}' +
-        '.vf-now__st{display:flex;align-items:center;gap:8px;font-size:13px;color:#A3A099}' +
-        '.vf-now__dt{flex:none;width:7px;height:7px;border-radius:50%;background:#F2F0EC;animation:vf-now-p 2.4s ease-in-out infinite}' +
+        '.vf-now__st{display:flex;align-items:center;gap:8px;font-size:14px;color:#C9C6C0}' +
+        '.vf-now__dt{flex:none;width:8px;height:8px;border-radius:50%;background:#F2F0EC;animation:vf-now-p 2.4s ease-in-out infinite}' +
         '.vf-now__st:not(.on) .vf-now__dt{display:none}' +
-        '.vf-now__sg{margin-top:2px!important;font-size:17px;color:#F2F0EC}' +
-        '.vf-now__al{font-size:14px;color:#A3A099}' +
-        '.vf-now__sp{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#FFFFFF;opacity:.86}' +
-        '.vf-now__sp:hover{opacity:1}.vf-now__sp svg{display:block;width:21px;height:21px}' +
+        '.vf-now__sg{margin-top:3px!important;font-size:17px;font-weight:500;color:#F2F0EC}' +
+        '.vf-now__al{margin-top:1px!important;font-size:14px;color:#C9C6C0}' +
+        '.vf-now__sp{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#FFFFFF;opacity:.9;border-radius:22px}' +
+        '.vf-now__sp:hover{opacity:1}.vf-now__sp:focus-visible{outline:2px solid #F7C9A0;outline-offset:0}.vf-now__sp svg{display:block;width:24px;height:24px}' +
+        '@media (max-width:599px){.vf-now{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 14px;padding:10px 6px 10px 10px}.vf-now__cv{width:64px;height:64px}.vf-now__sg{font-size:16px}}' +
         '@keyframes vf-now-p{0%,100%{opacity:1}50%{opacity:.25}}' +
         '@media (prefers-reduced-motion: reduce){.vf-now__dt{animation:none}}';
       document.head.appendChild(st);
@@ -3782,7 +3789,7 @@
     /* Spotify's icon, unaltered, in white (one of the colours its guidelines allow) */
     sp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';
     card.appendChild(img); card.appendChild(tx); card.appendChild(sp);
-    anchor.parentNode.insertBefore(card, anchor.nextSibling);
+    slot.appendChild(card);
 
     var last = null, timer = 0, at = 0, seq = 0;
     function ago(t) {
@@ -3792,7 +3799,8 @@
       if (s < 86400) return Math.floor(s / 3600) + ' h ago';
       return Math.floor(s / 86400) + ' d ago';
     }
-    function hide() { card.hidden = true; last = null; }
+    function vis(on) { card.hidden = !on; slot.classList.toggle('on', on); }
+    function hide() { vis(false); last = null; }
     function show(d) {
       var t = d.played_at ? Date.parse(d.played_at) : NaN;
       stl.className = 'vf-now__st' + (d.playing ? ' on' : '');
@@ -3801,9 +3809,9 @@
       al.textContent = d.album + (d.year ? ' · ' + d.year : '');
       img.alt = 'Cover of ' + d.album;
       sp.href = d.url; sp.setAttribute('aria-label', d.song + ' on Spotify (opens in a new tab)');
-      if (last && last.cover === d.cover) { card.hidden = false; last = d; return; }
+      if (last && last.cover === d.cover) { vis(true); last = d; return; }
       last = d; var n = ++seq;
-      img.onload = function () { if (n === seq) card.hidden = false; };
+      img.onload = function () { if (n === seq) vis(true); };
       img.onerror = function () { if (n === seq) hide(); };
       img.src = d.cover;
     }
@@ -3827,6 +3835,7 @@
     function plan() {
       clearTimeout(timer); timer = 0;
       if (document.visibilityState === 'hidden') return;
+      if ((document.documentElement.getAttribute('data-w05') || 'landing') !== 'landing') { timer = setTimeout(plan, 5000); return; } /* the Projects view: wait, ask nothing */
       var wait = Math.max(0, 60000 - (Date.now() - at));
       timer = setTimeout(function () { get(); plan(); }, wait);
     }
@@ -3881,7 +3890,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); cuModes(cur.el); opener(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el); if (R.k === 'about') nowCard(cur.el);
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); cuModes(cur.el); opener(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el); if (w05 && R.k === 'landing' && window.W05.nowSlot) nowCard(window.W05.nowSlot());
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */

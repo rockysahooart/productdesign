@@ -21,6 +21,7 @@
 (function () {
   'use strict';
   var W05 = window.W05 = { on: false };
+  W05.nowSlot = function () { return heroParts.now || null; }; /* the Landing's Listening card slot (app.js nowCard) */
   var BASE = 'assets/vf/w05/';
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
@@ -366,6 +367,10 @@
     var cta = el('a', 'w05-cta', hero); /* before the logos in reading order (both are placed, not flowed) */
     cta.href = '/projects'; cta.innerHTML = 'View Projects <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.5 8h12M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     cta.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go('projects', true); });
+    /* LISTENING NOW (owner, 2026-12-17): the slot for the Spotify card, after View Projects in reading order. app.js
+       nowCard fills it and marks it .on while a card is shown; layoutHero places it (phones: in the middle of the room
+       between the logo marquee's block and View Projects; wider: under View Projects). Empty, it is not drawn. */
+    var now = el('div', 'w05-now', hero);
     var pill = null, nav = !narrow && root.querySelector('header.hd nav');
     if (nav) {
       pill = el('nav', 'w05-pill', hero); pill.setAttribute('aria-label', 'Primary');
@@ -378,7 +383,7 @@
         if (/^projects$/i.test(b.textContent)) projectsLink(b);
       });
     }
-    heroParts = { h: h, sub: sub, row: row, tools: tools, cta: cta, pill: pill };
+    heroParts = { h: h, sub: sub, row: row, tools: tools, cta: cta, pill: pill, now: now };
     /* READING ORDER (stability pass 2026-12-01: keyboard focus went Trusted by -> View Projects -> the pill -> the name ->
        pause -> theme, the header last). The hero is fixed and z-indexed, so where it sits in the DOM changes nothing on
        screen; after the board, the header (name, pause, theme) comes first, then View Projects, Trusted by, the pill. */
@@ -507,13 +512,18 @@
         P.cta.style.right = 'auto'; P.cta.style.left = mx + 'px';
       }
       if (P.cta.style.left !== 'auto') P.cta.style.top = Math.round(y) + 'px'; /* in the column: under the logo group, left of the pill */
+      /* the Listening card under View Projects, in the column, as scaled as the CTA (owner, 2026-12-17) */
+      if (P.now) { P.now.style.width = '400px'; P.now.style.left = mx + 'px'; P.now.style.transform = 'scale(' + sb + ')'; P.now.style.transformOrigin = '0 0';
+        P.now.style.top = Math.round(parseFloat(P.cta.style.top) + (P.cta.offsetHeight + 24) * sb) + 'px'; }
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
       /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
-         rises together (never above 120px, clear of the header) instead of the two overlapping */
-      var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.tools, P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
+         rises together (never above 120px, clear of the header) instead of the two overlapping;
+         the Listening card's place counts as the column's foot whether or not it holds a card, so the column never jumps
+         when one arrives (owner, 2026-12-17) */
+      var low = P.now || P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.tools, P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null, P.now];
       if (P.pill && low) {
-        var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
+        var over = low === P.now ? parseFloat(P.now.style.top) + 96 * sb - (H - parseFloat(P.pill.style.bottom) - P.pill.offsetHeight * sb - 20) /* the card's foot from its place and height (96), drawn or not, against the pill's resting top (the opening holds it 10px low while it fades in) */ : rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
         /* the downward settle of 2026-12-11 (with the identity block gone, the column dropped up to 56 x scale toward the pill)
            is retired (owner, 2026-12-15: "the title should move upwards ... the subtitle is too low"); the three-line
            rotating subtitle fills that room, and the headline is back on its frame's anchor (200 of 900) */
@@ -547,6 +557,11 @@
          it stood under the logos from 2026-12-15). innerHeight, so it follows the device and its toolbars */
       var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
       /* the light band in the open city: from 24 below the logos to 24 above View Projects (w05.css THE CITY BRIGHTER) */
+      /* the Listening card in the middle of the room between the copy (marquee, supporting line) and View Projects, the
+         column's width (owner, 2026-12-17); where that room is shorter than the card and 16 above and below, it is not shown */
+      if (P.now) { var nt = (P.sub || P.row) ? (P.sub || P.row).offsetTop + (P.sub || P.row).offsetHeight : 0, nb = H - 34 - 52, nh = 84;
+        P.now.style.width = cw + 'px'; P.now.style.left = x + 'px'; P.now.style.transform = '';
+        P.now.style.top = Math.round(nt + (nb - nt - nh) / 2) + 'px'; P.now.classList.toggle('w05-nofit', nb - nt < nh + 32); }
       var lift = document.querySelector('.w05-lift'); if (lift && P.row) { var lt = P.row.offsetTop + P.row.offsetHeight + 24; lift.style.top = lt + 'px'; lift.style.height = Math.max(0, H - 34 - 52 - 24 - lt) + 'px'; }
     } else {
       var kt = W / 820, x2 = Math.round(48 * kt), f2 = Math.min(74 * Math.min(kt, 1.2), 100 * (W - 2 * x2) / hlWidest(P.h)); /* never wider than the column (hlWidest) */
@@ -560,6 +575,7 @@
       if (P.row) { P.row.style.width = Math.min(520, W - 2 * x2) + 'px'; P.row.style.left = x2 + 'px'; P.row.style.top = y2 + 'px'; P.row.style.transform = ''; y2 += P.row.offsetHeight + 28; } /* the marquee under the headline (owner, 2026-12-12) */
       if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 34; }
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
+      if (P.now) { P.now.style.width = Math.min(440, W - 2 * x2) + 'px'; P.now.style.left = x2 + 'px'; P.now.style.transform = ''; P.now.style.top = (y2 + P.cta.offsetHeight + 24) + 'px'; } /* the Listening card under View Projects */
     }
   }
 
@@ -1240,7 +1256,7 @@
     WH.el.classList.add('w05-landing'); WH.el.parentNode.classList.remove('w05-turning');
     WH.hold = setTimeout(function () { WH.el.classList.remove('w05-landing'); }, 240);
   }
-  function heroList() { return [heroParts.h, heroParts.sub, heroParts.tools, heroParts.row, heroParts.cta, heroParts.pill].filter(Boolean); }
+  function heroList() { return [heroParts.h, heroParts.sub, heroParts.tools, heroParts.row, heroParts.cta, heroParts.pill, heroParts.now].filter(Boolean); }
   function uiList() { return [].slice.call(root.querySelectorAll('.pns, .lc, .w05-ptitle, header.hd nav > a, header.hd .w05-book')).concat([].slice.call(document.querySelectorAll('.w05-intro'))); }
   function jBuild() {
     /* measured in the Landing layout, then the destination's (the header is one element in two places) */

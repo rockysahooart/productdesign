@@ -99,13 +99,9 @@ short JSON answer with `"playing":true`. With nothing ever played, it answers wi
 
 ## 9. Point the site at the Worker
 
-In `assets/vf/app.js`, set `NOW_SRC` to the Worker's address, for example:
-
-```js
-var NOW_SRC = 'https://rocky-listening.<your-subdomain>.workers.dev/';
-```
-
-Until then the card stays hidden, and the site makes no request to the Worker.
+Done on 2026-12-17: `NOW_SRC` in `assets/vf/app.js` is `https://rocky-listening.rockysahoo.workers.dev/`. The card
+sits on the Landing: on phones in the middle of the room between the logo marquee and View Projects, on wider screens
+under View Projects. If `NOW_SRC` is emptied, the card stays hidden and the site makes no request to the Worker.
 
 ## Later
 

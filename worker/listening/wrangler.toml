@@ -3,6 +3,7 @@ name = "rocky-listening"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+preview_urls = false
 
 [vars]
 # "on" only while authorising once (SETUP.md steps 6-8); "off" the rest of the time.
@@ -11,4 +12,4 @@ LOGIN = "off"
 [[kv_namespaces]]
 binding = "NOW_KV"
 # Paste the id that `npx wrangler kv namespace create NOW_KV` prints (SETUP.md step 4). An id is not a secret.
-id = "PASTE_KV_NAMESPACE_ID"
+id = "847415367c9040b4b03c0fbe7695d1a1"
