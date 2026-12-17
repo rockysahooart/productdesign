@@ -496,12 +496,13 @@ html:is([data-w05="projects"], [data-w05="travel"]) { overscroll-behavior-y: con
 
 /* ---------------------------------------------------------------- phone header (Figma 792:12228, Mobile 01 / 03)
    owner, 2026-12-01 urgent addendum: the static frames are the reference. The wordmark is Geist Medium 12 / +12%,
-   capitals, #F2F0EC, its row centred 66px down; the Odia name 13px beside it; the menu a 40px circle, transparent, 1px
+   capitals, #F2F0EC, its row centred 66px down; the Odia name 13px beside it (both 6px larger since 2026-12-17, the
+   Odia orange: see THE NAME, ONE SIZE UP); the menu a 40px circle, transparent, 1px
    white at 20%. The board's own header markup, links and menu are unchanged - only how it is set. */
 @media (max-width: 1023px) {
-  html[data-w05] #vf .root header.top .sgn { font: 500 12px/16px Geist, system-ui, sans-serif !important; letter-spacing: .12em !important;
+  html[data-w05] #vf .root header.top .sgn { font: 500 18px/22px Geist, system-ui, sans-serif !important; letter-spacing: .12em !important;
     text-transform: uppercase !important; color: #F2F0EC !important; }
-  html[data-w05] #vf .root header.top .or.sig { font-size: 13px !important; color: #F2F0EC !important; }
+  html[data-w05] #vf .root header.top .or.sig { font-size: 19px !important; color: #EE9350 !important; }
   html[data-w05] #mnb { background: transparent !important; box-shadow: none !important; border: 1px solid rgba(255,255,255,.2) !important;
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
@@ -509,8 +510,8 @@ html:is([data-w05="projects"], [data-w05="travel"]) { overscroll-behavior-y: con
    92px down - in proportion to the width from 600 to 1023 */
 @media (min-width: 600px) and (max-width: 1023px) {
   html[data-w05] #vf .root header.top .tr { translate: 0 min(43px, 5.24vw); }
-  html[data-w05] #vf .root header.top .sgn { font-size: min(16.8px, 2.05vw) !important; line-height: 1.3 !important; }
-  html[data-w05] #vf .root header.top .or.sig { font-size: min(18.2px, 2.22vw) !important; }
+  html[data-w05] #vf .root header.top .sgn { font-size: calc(min(16.8px, 2.05vw) + 6px) !important; line-height: 1.3 !important; }
+  html[data-w05] #vf .root header.top .or.sig { font-size: calc(min(18.2px, 2.22vw) + 6px) !important; }
   html[data-w05] #mnb { width: min(56px, 6.83vw) !important; height: min(56px, 6.83vw) !important; border-radius: 50% !important; translate: 0 min(40px, 4.88vw); }
 }
 @media (max-width: 599px) {
@@ -523,9 +524,9 @@ html:is([data-w05="projects"], [data-w05="travel"]) { overscroll-behavior-y: con
      that gap, but the 05W header sets them on one row (Figma Mobile 01), so at 320-374 they touched (0px). The row's
      12px, as at 375 and up. */
   html[data-w05] #vf .root header.top a.w05-home { column-gap: 12px; }
-  html[data-w05] #vf .root header.top .sgn { font: 500 12px/16px Geist, system-ui, sans-serif !important; letter-spacing: .12em !important;
+  html[data-w05] #vf .root header.top .sgn { font: 500 18px/22px Geist, system-ui, sans-serif !important; letter-spacing: .12em !important;
     text-transform: uppercase !important; color: #F2F0EC !important; }
-  html[data-w05] #vf .root header.top .or.sig { font-size: 13px !important; color: #F2F0EC !important; }
+  html[data-w05] #vf .root header.top .or.sig { font-size: 19px !important; color: #EE9350 !important; }
   html[data-w05] #mnb { width: 40px !important; height: 40px !important; margin: 2px; translate: -8px 20px; background: transparent !important;
     box-shadow: none !important; border: 1px solid rgba(255,255,255,.2) !important; border-radius: 20px !important;
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -557,9 +558,34 @@ html[data-w05][data-w05-d] #vf .root header.hd { box-sizing: content-box !import
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd { padding-bottom: calc(48 * var(--F)) !important; }
 html[data-w05][data-w05-d] #vf .root header.hd > * { pointer-events: auto; }
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd > div:first-child { gap: calc(18 * var(--F)) !important; align-items: center !important; }
-html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd .idn { font: 500 calc(13 * var(--F)) / calc(17 * var(--F)) Geist, system-ui, sans-serif !important;
+html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd .idn { font: 500 calc(19 * var(--F)) / calc(23 * var(--F)) Geist, system-ui, sans-serif !important;
   letter-spacing: .18em !important; text-transform: uppercase; color: #F2F0EC !important; padding: 0 !important; }
-html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd .or[lang="or"] { font-size: calc(15 * var(--F)) !important; line-height: calc(25 * var(--F)) !important; color: #E6E4DF !important; }
+html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd .or[lang="or"] { font-size: calc(21 * var(--F)) !important; line-height: calc(25 * var(--F)) !important; color: #EE9350 !important; }
+/* THE NAME, ONE SIZE UP (owner, 2026-12-17: "there should be a limited amount of font sizes ... the only exception should
+   just be my name in the header, sarthak sahoo, and the Odia that's next to it ... increase in size just by a little bit
+   ... 4 extra px", then "increase it by 2 px ... 6 px total"; then "Put my Odia name in orange"): every header name is
+   6px larger than it was (desktop Projects 13 to 19, its Odia 15 to 21; the Landing's 13 to 19 and 13.9 to 19.9, in the
+   board's --F; the case studies' 13 to 19 and 15 to 21; phones 12 to 18 and 13 to 19; iPad 16.8 to 22.8 and 18.2 to
+   24.2), and
+   the Odia name is the headline's orange, #EE9350, everywhere it sits beside the name. */
+html[data-w05="landing"][data-w05-d] #vf .root header.hd .idn { font-size: calc(19 * var(--F)) !important; }
+html[data-w05="landing"][data-w05-d] #vf .root header.hd .or[lang="or"] { font-size: calc(19.9 * var(--F)) !important; color: #EE9350 !important; }
+/* the case studies' shared header (header.vf-dh, its sizes in index.html): 13 to 19 and 15 to 21 on a desktop, the
+   iPad's 2.05vw / 2.22vw plus 6px, phones 12 to 18 and 13 to 19 */
+#vf header.vf-dh .sgn { font-size: 19px !important; line-height: 23px !important; }
+#vf header.vf-dh .or { font-size: 21px !important; color: #EE9350 !important; }
+@media (max-width: 1023px) { #vf header.vf-dh .sgn { font-size: calc(min(16.8px, 2.05vw) + 6px) !important; line-height: 1.3 !important; }
+  #vf header.vf-dh .or { font-size: calc(min(18.2px, 2.22vw) + 6px) !important; } }
+@media (max-width: 599px) { #vf header.vf-dh .sgn { font-size: 18px !important; line-height: 22px !important; } #vf header.vf-dh .or { font-size: 19px !important; } }
+/* the case studies' phone header (header.vf-mh, index.html: 12 and 13): 18 and 19, the Odia orange */
+html.vf-mh #vf header.vf-mh .sgn { font-size: 18px !important; line-height: 22px !important; }
+html.vf-mh #vf header.vf-mh .or.sig { font-size: 19px !important; line-height: 22px !important; color: #EE9350 !important; }
+/* below 430 the larger name and its Odia no longer fit on one row beside the 40px menu (at 320 they ran 33 to 58px into
+   it): there the Odia sits under the name, both at full size, left-aligned */
+@media (max-width: 429px) {
+  html[data-w05] #vf .root header.top a.w05-home, html.vf-mh #vf header.vf-mh a.w05-home { display: inline-flex !important; flex-direction: column !important;
+    align-items: flex-start !important; row-gap: 2px !important; }
+}
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd > nav { left: calc(477 * var(--F)) !important; top: calc(7 * var(--F)) !important; transform: none !important; gap: calc(30 * var(--F)) !important; letter-spacing: 0 !important; height: auto !important; }
 html[data-w05][data-w05-d]:not([data-w05="landing"]) #vf .root header.hd > nav a { font: 400 calc(14 * var(--F)) / calc(18 * var(--F)) Geist, system-ui, sans-serif !important; letter-spacing: 0 !important;
   padding: 0 0 calc(7 * var(--F)) !important; color: #A3A099 !important; box-shadow: none !important; }
