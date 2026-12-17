@@ -36,7 +36,13 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
    on the city layer (1.06; on phones baked into the raster, tools/w05_build.py). The drawing is as it was that morning:
    a first pass that also raised the street-light pools, lamp halos and tower (with the city at .46 and contrast 1.12)
    read as a flat warm wash over the city on phones and was reverted the same day. */
-.w05-cam .w05-dusk { filter: contrast(1.06); }
+.w05-cam .w05-dusk { filter: contrast(1.14); }
+/* HIGHER CONTRAST, THE LIGHTS LEAD (owner, 2026-12-16: "make the contrast higher and focus on making the lights
+   brighter"): the city's contrast 1.06 -> 1.14 (phones: baked 1.10 -> 1.18 in the raster), and its light sources drawn
+   again on top at .92 (w05.js world-lights.svg: lamp heads, tower cab and beacon, airfield lights; no halos), the cars
+   .68 -> .95 so their head and tail lights read; nothing added between the lights */
+.w05-cam .w05-lights { position: absolute; pointer-events: none; opacity: .92; }
+html[data-w05="projects"] .w05-cam .w05-lights { opacity: 0; }
 /* once decoded, the night city sits at an invisible .001 so its layer is rasterised while the Landing idles, not on
    the first frame of a journey (the first-journey spike: 66-133ms) */
 .w05-cam .w05-night.w05-ready { opacity: .001; }
@@ -48,13 +54,13 @@ html[data-w05] #vf .root, html[data-w05] #vf .root main { background: transparen
    lift rendered wrong on phones as a CSS filter over the large city image; the phone raster now carries it baked in
    (tools/w05_build.py phone_raster), and the tablet's vector city goes without it */
 .w05-narrow .w05-cam .w05-dusk { filter: none; }
-.w05-narrow .w05-cam .w05-traffic svg { opacity: .82; }
+.w05-narrow .w05-cam .w05-traffic svg { opacity: 1; } /* .82 before the lights led (2026-12-16) */
 html[data-w05="projects"] .w05-cam .w05-dusk { opacity: .30; }
 /* logical traffic (w05.js trafficStart, tools/w05_traffic.py): in the dusk city, dimmed with it (its own opacity is the
    journey's fade, 1 -> 0); the cars are moved by one script loop on the Landing only (the CSS-animated cars it replaced,
    154 of them, are retired) */
 .w05-cam .w05-traffic { position: absolute; pointer-events: none; }
-.w05-cam .w05-traffic svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .68; } /* .55 at the city's .34 (2026-12-11); .65 at .40 (2026-12-15) */ /* .68 at the city's .42; held in proportion at .34 */
+.w05-cam .w05-traffic svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .95; } /* .68 before the lights led (2026-12-16) */ /* .55 at the city's .34 (2026-12-11); .65 at .40 (2026-12-15) */ /* .68 at the city's .42; held in proportion at .34 */
 html[data-w05="projects"] .w05-cam .w05-traffic { display: none; }
 /* FIGMA LIGHT (owner, 2026-12-01 urgent addendum; replaces LIGHT FROM DARKNESS, the recovery pass's brightness /
    saturate / contrast filters on the city, the .w05-dim darkness mask and the washes cut to a trace). The approved

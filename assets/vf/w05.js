@@ -25,7 +25,7 @@
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
   var M = null, host = null, root = null, isD = false, narrow = false, phone = false, mode = 'landing';
-  var NVS = 0.40, PSN = 0.72, DUSK = 0.43, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, hero, wash, shade, floorG, haze, grade, veil = null;
+  var NVS = 0.40, PSN = 0.72, DUSK = 0.43, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, lights = null, hero, wash, shade, floorG, haze, grade, veil = null;
   var cur = null, ver = '', travelling = null;
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function still() { return RM || document.documentElement.classList.contains('vf-still'); }
@@ -91,6 +91,13 @@
        and Projects are the same city, dimmed further on Projects (w05.css) */
     if (phone) { var pd = M.phone_dusk; dusk = img(BASE + 'world-phone-dusk.webp' + q, 'w05-dusk', [pd.x, pd.y, pd.w, pd.h], cam); }
     else dusk = img(BASE + 'world-dusk.svg' + q, 'w05-dusk', [0, 0, M.W, M.H], cam);
+    /* THE CITY'S LIGHTS LEAD (owner, 2026-12-16: "make the contrast higher and focus on making the lights brighter, like
+       the airport tower, car lights, and street lights"): world-lights.svg is the city drawing's own light sources, cut
+       from world-dusk.svg in place (the lit faces and cap of each street-lamp head, the tower's lit cab and beacon, the
+       airfield lights; lamps hidden behind a building left out), shown at w05.css .w05-lights over the city at .43, so
+       the lit things are about twice as bright and nothing else is. No halos, pools or blend: the lights pass that
+       raised those read as a wash (2026-12-16). Gone on Projects. */
+    lights = img(BASE + 'world-lights.svg' + q, 'w05-lights', [0, 0, M.W, M.H], cam);
     /* LOGICAL TRAFFIC (owner, 2026-12-01 addendum: "lightweight, logical city traffic"; tools/w05_traffic.py, which
        replaced 154 CSS-animated cars on every visible lane): 8 of the generator's own low-poly vehicles (6 on a phone or
        a modest device) circle four blocks near the sculpture on fixed routes, right-hand, turning at the corners; the
@@ -1020,6 +1027,7 @@
     o(cam, [{ transform: L.cam }, { transform: P.cam }], 100, 900); /* first: the timeline's clock */
     o(dusk, [{ opacity: narrow ? 0.52 : DUSK }, { opacity: DUSK_P }], 100, 900); /* mobile: from its 30% brighter city (w05.css MOBILE CITY) */ o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 900); o(dGrade, [{ opacity: 0 }, { opacity: 1 }], 100, 900);
     if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 400);
+    if (lights) o(lights, [{ opacity: +getComputedStyle(lights).opacity || 0.9 }, { opacity: 0 }], 100, 900);
     heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 250, 'ease-in'); });
     if (hd && Math.abs(hdy) > 0.5) o(hd, [{ translate: '0 ' + hdy.toFixed(1) + 'px' }, { translate: '0 0' }], 900, 250, EO);
     o(root.querySelector('.stage'), [{ opacity: 0 }, { opacity: 1 }], 850, 250, EO);
@@ -1052,7 +1060,7 @@
   }
   function camPm() { var c = camLanding(); return { C: c.C, s: c.s, f: [c.f[0], c.f[1] + mDy] }; }
   function mBuild(force) {
-    var mode0 = H5().getAttribute('data-w05'), parts = [dusk, wash, haze, shade, floorG, dGrade].filter(Boolean), lv, pv;
+    var mode0 = H5().getAttribute('data-w05'), parts = [dusk, lights, wash, haze, shade, floorG, dGrade].filter(Boolean), lv, pv;
     var ops = function () { return parts.map(function (x) { return +getComputedStyle(x).opacity; }); };
     H5().setAttribute('data-w05', 'landing'); lv = ops(); var L = camX(camLanding());
     H5().setAttribute('data-w05', 'projects'); pv = ops();
