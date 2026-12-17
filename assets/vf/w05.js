@@ -113,7 +113,7 @@
        (tools/w05/airport.py). Nothing in it moves (owner, 2026-12-11: "No airplane movements or moving airplanes"): a
        taxiing aircraft was built and removed; the parked ones are part of the still city and the cars stay its only motion. */
     wash = el('div', 'w05-wash', world);
-    shade = el('div', 'w05-shade', world); floorG = el('div', 'w05-floor', world); haze = el('div', 'w05-haze', world);
+    shade = el('div', 'w05-shade', world); floorG = el('div', 'w05-floor', world); haze = el('div', 'w05-haze', world); el('div', 'w05-lift', world); /* the phone Landing's light below the copy (w05.css THE CITY BRIGHTER) */
     dGrade = el('div', 'w05-dgrade', world); grade = el('div', 'w05-grade', world);
     document.body.insertBefore(world, document.body.firstChild);
   }
@@ -502,6 +502,8 @@
          view projects cta at the bottom of the screen ... where it was. The CTA should go back to its old configuration";
          it stood under the logos from 2026-12-15). innerHeight, so it follows the device and its toolbars */
       var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
+      /* the light band in the open city: from 24 below the logos to 24 above View Projects (w05.css THE CITY BRIGHTER) */
+      var lift = document.querySelector('.w05-lift'); if (lift && P.row) { var lt = P.row.offsetTop + P.row.offsetHeight + 24; lift.style.top = lt + 'px'; lift.style.height = Math.max(0, H - 34 - 52 - 24 - lt) + 'px'; }
     } else {
       var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
       /* iPad portrait 01 Landing (Figma 792:65881, 820x1180): the headline's text from 173 (frame 158), the supporting line 42 below
