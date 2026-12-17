@@ -669,7 +669,10 @@
     var line = el('p', 'w05-opl', document.body); line.setAttribute('aria-hidden', 'true');
     var i = openTxt.indexOf(ROT[0]);
     var ph = null;
-    if (i > -1) { line.appendChild(document.createTextNode(openTxt.slice(0, i))); ph = el('span', '', line); ph.textContent = ROT[0]; line.appendChild(document.createTextNode(openTxt.slice(i + ROT[0].length))); }
+    if (i > -1) { line.appendChild(document.createTextNode(openTxt.slice(0, i))); ph = el('span', '', line); ph.textContent = ROT[0]; (function (rest) { /* "easier day" in blue-green (owner, 2026-12-17: "make \"easier day\" blue green") */
+      var j = rest.indexOf('easier day'); if (j < 0) { line.appendChild(document.createTextNode(rest)); return; }
+      line.appendChild(document.createTextNode(rest.slice(0, j))); var ez = el('em', 'w05-ez', line); ez.textContent = 'easier day';
+      line.appendChild(document.createTextNode(rest.slice(j + 10))); })(openTxt.slice(i + ROT[0].length)); }
     else line.textContent = openTxt;
     at(50, function () { H.classList.add('w05-op1'); });
     /* THE PHRASE TURNS (owner, 2026-12-16: the rotating phrase, "enough time for true legibility, show all the
