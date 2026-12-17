@@ -625,6 +625,142 @@ body{margin:0;background:var(--bg)}
 .root .cs5 .ar-cap,.root .cs5 .ar-cap *{font:400 var(--vf-fs-cap)/1.55 'Geist',sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--v-mute)!important}
 .root .cs5 .ar-note{border-color:var(--v-acc)!important}
 .root .cs5 a:focus-visible,.root .cs5 button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* THE PLAYER'S MISSING STATES (2026-12-17, owner: "fix the animated playthrough of the before and after"). This board's
+   styles were captured from vf/site.html while the player sat at its first frame, so every rule for a state not on
+   screen then was dropped: the overflow menu (its items fell loose at the table's left), the record panel, the whole
+   'after' look (the table came up unstyled and blurred, the flow empty), the steps' done marks and the pause button.
+   These are those rules, copied unchanged from vf/site.html and scoped as the rest of this board (.cs5); nothing
+   else in the player is touched. */
+.cs5 #audit .ap__stage.is-cut { animation: ap-cut 460ms ease both; }
+.cs5 #audit .ap__st[data-t="review"] { color: #5B4AD4; }
+.cs5 #audit button.ap__a { cursor: pointer; }
+.cs5 #audit .ap__a[aria-disabled="true"] { color: var(--ap-ink-2); }
+.cs5 #audit .ap[data-mode="after"] .ap__tbl { min-width: 780px; }
+.cs5 #audit .ap[data-mode="after"] .ap__tbl th, .cs5 #audit .ap[data-mode="after"] .ap__tbl td { border-inline: 0;
+  border-block-start: 0;
+  padding-inline: 10px; }
+.cs5 #audit .ap[data-mode="after"] .ap__st { padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px; }
+.cs5 #audit .ap[data-mode="after"] .ap__st[data-t="provider"] { background: #FBF0DE; }
+.cs5 #audit .ap[data-mode="after"] .ap__st[data-t="review"] { background: #EDEAFC; }
+.cs5 #audit .ap[data-mode="after"] .ap__st[data-t="error"] { background: #FAE6E4; }
+.cs5 #audit .ap[data-mode="after"] .ap__st[data-t="lab"] { background: #E3EFF7; }
+.cs5 #audit .ap[data-mode="after"] .ap__a[data-k="provider"], .cs5 #audit .ap[data-mode="after"] .ap__a[data-k="review"], .cs5 #audit .ap[data-mode="after"] .ap__a[data-k="recovery"], .cs5 #audit .ap[data-mode="after"] .ap__a[data-k="complete"], .cs5 #audit .ap[data-mode="after"] .ap__a[data-k="info"], .cs5 #audit .ap[data-mode="after"] .ap__a[data-k="ghost"] { padding: 4px 11px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #FFF; }
+.cs5 #audit .ap[data-mode="after"] .ap__a[data-k="provider"] { background: #1B5FA8; }
+.cs5 #audit .ap[data-mode="after"] .ap__a[data-k="review"] { background: #5B3D90; }
+.cs5 #audit .ap[data-mode="after"] .ap__a[data-k="recovery"] { background: #B91C1C; }
+.cs5 #audit .ap[data-mode="after"] .ap__a[data-k="complete"] { background: #1A7A45; }
+.cs5 #audit .ap[data-mode="after"] .ap__a[data-k="info"], .cs5 #audit .ap[data-mode="after"] .ap__a[data-k="ghost"] { background: var(--ap-paper);
+  border-color: #A9B2BC;
+  color: var(--ap-ink); }
+.cs5 #audit .ap__menu { margin: -1px 14px 14px auto;
+  max-width: 176px;
+  border: 1px solid #A9B2BC;
+  background: var(--ap-paper);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
+.cs5 #audit .ap__menu ul { list-style: none; margin: 0; padding: 0; }
+.cs5 #audit .ap__menu li { margin: 0; }
+.cs5 #audit .ap__mi { display: block;
+  width: 100%;
+  padding: 6px 11px;
+  border: 0;
+  background: none;
+  color: var(--ap-ink);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer; }
+.cs5 #audit .ap__mi:hover { background: #E8EDF2; }
+.cs5 #audit .ap__panel { display: grid; }
+.cs5 #audit .ap__p-h { display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  border-block-end: 1px solid var(--ap-line);
+  background: var(--ap-head); }
+.cs5 #audit .ap__p-t { margin: 0; font-size: 12.5px; font-weight: 700; }
+.cs5 #audit .ap__x { border: 0; background: none; color: var(--ap-ink-2);
+  font: inherit; font-size: 16px; line-height: 1; padding: 0 4px; cursor: pointer; }
+.cs5 #audit .ap__p-b { display: grid; gap: 8px; padding: 14px; }
+.cs5 #audit .ap__p-s { margin: 0; }
+.cs5 #audit .ap__p-c { margin: 0; font-size: 13px; font-weight: 700; color: #A8322A; }
+.cs5 #audit .ap__p-m { margin: 0; font-size: 12.5px; color: var(--ap-ink-2); }
+.cs5 #audit .ap__p-l { margin: 6px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ap-ink-2); }
+.cs5 #audit .ap__fs { display: grid; border: 1px solid var(--ap-line-2); }
+.cs5 #audit .ap__f + .ap__f { border-block-start: 1px solid var(--ap-line-2); }
+.cs5 #audit .ap__f span { color: var(--ap-ink-2); }
+.cs5 #audit .ap__f b { font-weight: 600; }
+.cs5 #audit .ap[data-mode="before"] .ap__f[data-empty] { cursor: pointer; }
+.cs5 #audit .ap[data-mode="before"] .ap__f[data-empty] b { color: var(--ap-ink-2); font-weight: 400; }
+.cs5 #audit .ap[data-mode="before"] .ap__f[data-empty]:hover { background: #F2F5F8; }
+.cs5 #audit .ap__f[data-need] { background: #FDF0F0; }
+.cs5 #audit .ap__f[data-need] span { color: #A8322A; }
+.cs5 #audit .ap__f[data-need] i { font-style: normal;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase; }
+.cs5 #audit .ap__p-f { display: flex;
+  gap: 10px;
+  padding: 11px 14px;
+  border-block-start: 1px solid var(--ap-line);
+  background: #F7F9FB; }
+.cs5 #audit .ap__note { margin: 0;
+  padding: 8px 14px;
+  border-block-end: 1px solid var(--ap-line);
+  background: #E6F8EE;
+  color: #1A7A45;
+  font-size: 12.5px;
+  font-weight: 600; }
+.cs5 #audit .ap__foot { margin: 0;
+  padding: 10px 16px;
+  border-block-start: 1px solid var(--border);
+  min-height: 1.2em;
+  font-size: 13px;
+  color: var(--ink-muted); }
+.cs5 #audit .ap [role="button"]:focus-visible { outline: 2px solid var(--ap-link);
+  outline-offset: 1px; }
+.cs5 #audit .ap[data-card="0"] .ap__card { visibility: hidden; }
+.cs5 #audit .ap[data-mode="after"] .ap__fl[data-flow="after"] { opacity: 1; }
+.cs5 #audit .ap__fl-n[data-s="done"] { opacity: 0.8;
+  border-color: var(--border-strong);
+  color: var(--ink-secondary); }
+.cs5 #audit .ap__fl-l[data-s="done"] { color: var(--border-strong); opacity: 1; }
+.cs5 #audit .ap[data-playing="1"] .ap__pp-play { display: none; }
+.cs5 #audit .ap[data-playing="1"] .ap__pp-pause { display: block; }
+.cs5 #audit .ap__seek::-moz-range-track { height: 3px;
+  border-radius: 2px;
+  background: var(--border-strong); }
+.cs5 #audit .ap__seek::-moz-range-thumb { width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink); }
+.cs5 #audit .ap__tbl tr[data-hov] td { background: #F1F5F9; }
+.cs5 #audit .ap__tbl tr[data-sel] td { background: #E6EEF6; }
+.cs5 #audit .ap[data-mode="before"] .ap__tbl tr[data-sel] td { background: #E8EDF2; }
+.cs5 #audit .ap__a[data-hot] { filter: brightness(0.95); }
+.cs5 #audit .ap[data-mode="before"] .ap__a[data-hot][data-k="menu"] { border-color: #6D7885; }
+.cs5 #audit .ap__mi[data-hot] { background: #E8EDF2; }
+.cs5 #audit .ap__app .ap__mi, .cs5 #audit .ap__app .ap__x { cursor: default; user-select: none; }
+.cs5 #optiflow) .ape__card.is-zoom .ape__ex { opacity: 1; }
+.cs5 #audit .ap__f { display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 11px;
+  font-size: 12.5px; }
 </style></helmet>
 <div class="root t-dark"><header class="nav"><a class="id" href="./"><span class="ser bn">Sarthak Sahoo</span><span class="bsep" aria-hidden="true">|</span><span class="brl">Product Designer</span><span lang="or" class="or bor">ସାର୍ଥକ ସାହୁ</span></a><nav aria-label="Primary"><a href="./">Projects</a></nav></header><div class="flow"><a class="back" href="./#/projects">← All projects</a></div><div class="cs5" data-theme="dark" data-route="audit" data-landing="work" data-stage="5"><div class="cs5b"><main class="page case ar" id="audit" data-view="audit" aria-labelledby="au-title">
 
