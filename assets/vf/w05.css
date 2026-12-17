@@ -1143,3 +1143,15 @@ html[data-w05-mi]:is([data-w05="projects"], [data-w05="travel"]) #vf .root heade
 /* the camera between Home and the Map (w05.js jBuild, owner 2026-12-16): while it travels the Map's layer is laid out
    and shown by the journey itself (its opacity is a Web Animation), so its city takes over as the camera settles */
 html[data-w05="travel"][data-w05-map] .w05-map { visibility: visible; transition: none; }
+
+/* THE HEADER'S OWN BOX ON A PHONE (owner, 2026-12-17: "Make the header obviously separate ... give it its own box
+   unstroked, and make it a little bit more gray, like a dark gray, closer to black"): a band the screen's width behind
+   the name, the Odia name, Back and the menu, #161518, no stroke, from the top edge to 18 below the menu (104; 110 where
+   the Odia stacks under the name, below 375). At the page's top, so on a case study it scrolls away with the header
+   (the Landing and Projects do not scroll); at z 3: over the city, the hero and the phone project scenes (z 2),
+   under the header itself (z 3, later in the page; the case studies' at 4) and the menu (z 58). Phones only. */
+@media (max-width: 599px) {
+  body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 104px; z-index: 3; background: #161518; pointer-events: none; }
+  html.vf-mh #vf header.vf-mh { z-index: 4 !important; } /* the case studies' header stood at z 2, under the band */
+}
+@media (max-width: 374px) { body::before { height: 110px; } }
