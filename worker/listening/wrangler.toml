@@ -1,0 +1,14 @@
+# The Listening card's Worker (worker.js). No secrets here: they are set with `wrangler secret put` (SETUP.md).
+name = "rocky-listening"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# "on" only while authorising once (SETUP.md steps 6-8); "off" the rest of the time.
+LOGIN = "off"
+
+[[kv_namespaces]]
+binding = "NOW_KV"
+# Paste the id that `npx wrangler kv namespace create NOW_KV` prints (SETUP.md step 4). An id is not a secret.
+id = "PASTE_KV_NAMESPACE_ID"
