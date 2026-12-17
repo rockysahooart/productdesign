@@ -89,9 +89,11 @@ html[data-w05="travel"] :is(.w05-wash, .w05-shade, .w05-floor, .w05-haze, .w05-n
    city ... like the light is coming from the bottom right edge"): the same ink and ramp shape, laid across the whole
    screen at 120deg instead of a 60%-wide band at 90deg. The dark side now holds the whole left edge, top to bottom, and
    reaches further right at the top than at the bottom, so the city opens from the bottom-right corner. At 1440 x 900 it
-   is clear from ~84% across the top, ~66% across the middle and ~48% along the bottom (it was 60% everywhere) */
+   is clear from ~84% across the top, ~66% across the middle and ~48% along the bottom (it was 60% everywhere).
+   The same day ("I don't want complete black ... offset the black a little bit so it looks cinematic ... just by a
+   little bit"): the dark side eased from .97/.95 to .88/.86 (and .72 to .66), so the city shows faintly through it */
 .w05-shade { position: absolute; inset: 0;
-  background: linear-gradient(120deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.95) 26%, rgba(10,10,11,.72) 38%, rgba(10,10,11,.40) 48%, rgba(10,10,11,.12) 56%, rgba(10,10,11,0) 62%); }
+  background: linear-gradient(120deg, rgba(10,10,11,.88) 0%, rgba(10,10,11,.86) 26%, rgba(10,10,11,.66) 38%, rgba(10,10,11,.40) 48%, rgba(10,10,11,.12) 56%, rgba(10,10,11,0) 62%); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
   background: linear-gradient(180deg, rgba(10,10,11,0), rgba(10,10,11,.90)); }
 .w05-haze { position: absolute; left: 0; right: 0; top: 0; height: 64%; display: none;
