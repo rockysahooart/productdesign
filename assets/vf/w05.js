@@ -371,6 +371,12 @@
        nowCard fills it and marks it .on while a card is shown; layoutHero places it (phones: in the middle of the room
        32 under the logo marquee's block; wider: the bottom-right corner, above the pill). Empty, it is not drawn. */
     var now = el('div', 'w05-now', hero);
+    /* BOOK A CALL ON A PHONE (owner, 2026-12-17: "on mobile, the book me link is missing ... just as like a underline CTA
+       with a diagonal arrow ... small underneath the Spotify card"): the header's Book a call link (Calendly, as at the
+       right of the desktop header), small and underlined with a diagonal arrow, under the Listening card. Phones only. */
+    var book = null;
+    if (narrow) { book = el('a', 'w05-book', hero); book.href = 'https://calendly.com/rockysahooart/30min'; book.target = '_blank'; book.rel = 'noopener';
+      book.innerHTML = 'Book a call<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 8 8 2M3.5 2H8v4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
     var pill = null, nav = !narrow && root.querySelector('header.hd nav');
     if (nav) {
       pill = el('nav', 'w05-pill', hero); pill.setAttribute('aria-label', 'Primary');
@@ -383,7 +389,7 @@
         if (/^projects$/i.test(b.textContent)) projectsLink(b);
       });
     }
-    heroParts = { h: h, sub: sub, row: row, tools: tools, cta: cta, pill: pill, now: now };
+    heroParts = { h: h, sub: sub, row: row, tools: tools, cta: cta, pill: pill, now: now, book: book };
     /* READING ORDER (stability pass 2026-12-01: keyboard focus went Trusted by -> View Projects -> the pill -> the name ->
        pause -> theme, the header last). The hero is fixed and z-indexed, so where it sits in the DOM changes nothing on
        screen; after the board, the header (name, pause, theme) comes first, then View Projects, Trusted by, the pill. */
@@ -567,10 +573,12 @@
          includes the Spotify card"): the tools row, the headline, the clients row and the Listening card move down
          together so the block's middle is the screen's middle (it stood with the logo marks at 42%), never under the
          header (top 104) and never within 16 of View Projects. The card's own placement (32 under the logos) is kept. */
-      var bl = [P.tools, P.h, P.row, P.sub, P.now].filter(function (n) { return n && n.offsetHeight && !(n === P.now && n.classList.contains('w05-nofit')); });
+      if (P.book) { var ba = (P.now && P.now.offsetHeight && !P.now.classList.contains('w05-nofit')) ? P.now : (P.sub || P.row);
+        P.book.style.left = x + 'px'; P.book.style.top = Math.round((ba ? ba.offsetTop + ba.offsetHeight : 0) + 16) + 'px'; } /* 16 under the card (or the logos when there is no card) */
+      var bl = [P.tools, P.h, P.row, P.sub, P.now, P.book].filter(function (n) { return n && n.offsetHeight && !(n === P.now && n.classList.contains('w05-nofit')); });
       if (bl.length) { var bt = Math.min.apply(null, bl.map(function (n) { return n.offsetTop; })), bb = Math.max.apply(null, bl.map(function (n) { return n.offsetTop + n.offsetHeight; }));
         var sh = Math.min(Math.round((H - (bb - bt)) / 2) - bt, H - 34 - 52 - 16 - bb); sh = Math.max(sh, 104 - bt, 0);
-        if (sh) [P.tools, P.h, P.row, P.sub, P.now].forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top || n.offsetTop) + sh) + 'px'; }); }
+        if (sh) [P.tools, P.h, P.row, P.sub, P.now, P.book].forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top || n.offsetTop) + sh) + 'px'; }); }
       var lift = document.querySelector('.w05-lift'); if (lift && P.row) { var lt = P.row.offsetTop + P.row.offsetHeight + 24; lift.style.top = lt + 'px'; lift.style.height = Math.max(0, H - 34 - 52 - 24 - lt) + 'px'; }
     } else {
       var kt = W / 820, x2 = Math.round(48 * kt), f2 = Math.min(74 * Math.min(kt, 1.2), 100 * (W - 2 * x2) / hlWidest(P.h)); /* never wider than the column (hlWidest) */
