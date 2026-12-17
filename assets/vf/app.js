@@ -3655,7 +3655,7 @@
     all.forEach(function (e) { e.classList.add('vf-rv'); io.observe(e); });
     root.addEventListener('focusin', function (e) { var b = e.target.closest && e.target.closest('.vf-rv'); if (b) b.classList.add('is-in'); });
   }
-  var CV = '/Sarthak-Sahoo-Product-Designer.pdf';
+  var CV = '/Sarthak-Sahoo-Product-Designer.pdf?v=f4b26207'; /* the owner's current resume (replaced 2026-12-17); ?v= so a browser fetches the new file, change it with the file */
   function resume(host) {
     if (!document.getElementById('vf-cv-css')) { var st = document.createElement('style'); st.id = 'vf-cv-css';
       st.textContent = '#vf .vf-cv{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:#F2EDE7;color:#0A0A0B!important;text-decoration:none;font:500 14px/1 Geist,system-ui,sans-serif;white-space:nowrap}' +
