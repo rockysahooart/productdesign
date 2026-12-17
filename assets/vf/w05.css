@@ -1017,3 +1017,9 @@ html.w05-gnow .w05-map { transition: none !important; }
 @media (min-width: 1440px) and (min-height: 760px) and (max-aspect-ratio: 41/20) { html[data-w05-d] .w05-seg button[data-v="map"] { display: inline-flex; } }
 @media (prefers-reduced-motion: reduce) { .w05-mcard.w05-card, .w05-mcity, .w05-mplace, .w05-mlinks line, .w05-mlinks circle, .w05-map { transition: none !important; } }
 html.vf-still .w05-mcard.w05-card, html.vf-still .w05-mcity, html.vf-still .w05-mplace { transition: none !important; }
+/* THE MAP'S ARRIVAL (w05.js mapIntro; owner, 2026-12-16): while the centred line plays over the dim city, everything
+   else of the Map waits, hidden (and out of Tab order); then it fades in together, 0.7s. The city's image (with the
+   nine places in it, at the city's own dimness) stays. Opacity only. */
+html[data-w05-mi] .w05-map :is(.w05-mcards, .w05-mlinks, .w05-mplace, .w05-mhd, .w05-mbar),
+html[data-w05-mi][data-w05="projects"] #vf .root header.hd { opacity: 0 !important; visibility: hidden; transition: none !important; }
+.w05-map :is(.w05-mcards, .w05-mlinks, .w05-mhd, .w05-mbar) { transition: opacity .7s cubic-bezier(.2,.7,.2,1); }

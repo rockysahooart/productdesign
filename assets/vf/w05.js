@@ -557,6 +557,48 @@
      and an 10px rise only, classes on <html> (w05.css THE OPENING), nothing laid out again. Only after the Loading, on
      the Landing: deep links, reduced motion, the site's pause and a skipped Loading show the Landing at once, and any
      key, click, wheel or touch during it finishes it at once (so Tab never lands on something not yet shown). */
+  /* THE CENTRED LINE (the opening's first step, now the Map's arrival; owner, 2026-12-16: "move the loading subtitle
+     sequence ... when someone clicks view projects ... show a dim city really quick and then play the subtitle sequence
+     ... in the center of the city ... once that's finished ... show everything"). Builds the line over the page and
+     schedules its steps on at(); returns it, with its length in .__d (the line shown by w05-op1 on <html>) */
+  function opLine(at, H) {
+    var line = el('p', 'w05-opl', document.body); line.setAttribute('aria-hidden', 'true');
+    var i = openTxt.indexOf(ROT[0]);
+    var ph = null;
+    if (i > -1) { line.appendChild(document.createTextNode(openTxt.slice(0, i))); ph = el('span', '', line); ph.textContent = ROT[0]; line.appendChild(document.createTextNode(openTxt.slice(i + ROT[0].length))); }
+    else line.textContent = openTxt;
+    at(50, function () { H.classList.add('w05-op1'); });
+    /* THE PHRASE TURNS (owner, 2026-12-16: the rotating phrase, "enough time for true legibility, show all the
+       phrases"; then "only one cycle, no need for repeats"): the first three groups only, which name every role
+       once (the fourth and fifth repeat them). The first 3.5s while the whole sentence is read, the next two 2.8s
+       each ("more time on that intro", 2026-12-16; it was 2.6s and 1.7s), a 200ms cross-fade between them; the line
+       holds about 9.5s once in (was 1.6s with the first group only, 9.6s with all five, then 6.2s). Any key, click, scroll or touch still ends the opening at once (end()) */
+    if (ph) ROT.slice(1, 3).forEach(function (txt, k) {
+      /* about 10% quicker (owner, 2026-12-16: "speed up the intro subtitle slightly", then "not too much, should still
+         have enough time to read"; 15% was tried first): first group 3.5s -> 3.15s, the next two 2.8s -> 2.5s, the
+         closing sentence after a 1.6s beat, held 3.4s; every step about x0.9 */
+      at(3650 + k * 2700, function () { ph.classList.add('out'); });
+      at(3850 + k * 2700, function () { ph.textContent = txt; ph.classList.remove('out'); });
+    });
+    /* THE LINE COMES BACK TO ME (owner, 2026-12-16: "for the opening subtitle, add another sentence with appropriate
+       pause, connecting it back to me"): after the last group has been read (a 1.75s beat), the sentence below
+       fades in on its own line, in the line's own colour, and the two hold together 3.7s before the opening goes on.
+       Laid out from the start, transparent, so the centred line never moves when it arrives. True of the work (the
+       projects behind View Projects), claiming no more. The opening is 2.65s longer (line out 9.95s -> 12.6s). */
+    var me = el('span', 'w05-opme', line); me.textContent = 'I helped make some of them easier.'; /* owner's pick, 2026-12-16 (was "I\u2019m the designer behind a few of those days.") */
+    at(ph ? 8100 : 2900, function () { me.classList.add('in'); });
+    /* A LOADING INDICATOR THAT GLOWS (owner, 2026-12-16: "introduce a loading indicator below the opening text and
+       make it glow"): a short line under the sentence fills, left to right, over the time the opening line holds,
+       so the wait reads as progress; the fill is the hero's orange with a soft glow. One transform transition
+       (scaleX), started once; it leaves with the line. Laid out from the start, so nothing moves. */
+    var bar = el('span', 'w05-opbar', line), fill = el('i', '', bar), hold = (ph ? 11500 : 6300) - 50;
+    fill.style.transitionDuration = hold + 'ms';
+    at(50, function () { fill.classList.add('go'); });
+    at(ph ? 11500 : 6300, function () { H.classList.remove('w05-op1'); });
+    line.__d = ph ? 12000 : 6800;
+    return line;
+  }
+
   function opening(short) { /* short: the headline steps alone, no centred line (a landing that is not a tab's first visit) */
     var H = H5(), vf = document.getElementById('vf'), t = [], line = null, over = false, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
     H.classList.add('w05-op', 'w05-op0'); /* hidden at once (w05-op0: no transition), never faded out from the finished page */
@@ -564,7 +606,8 @@
     function end() {
       if (over) return; over = true; t.forEach(clearTimeout);
       EV.forEach(function (e) { removeEventListener(e, end, true); });
-      H.classList.remove('w05-op', 'w05-op0', 'w05-op1', 'w05-op3', 'w05-op4');
+      H.classList.remove('w05-op', 'w05-op0', 'w05-op3', 'w05-op4');
+      if (!H.hasAttribute('data-w05-mi')) H.classList.remove('w05-op1'); /* the Map's arrival may be showing the line now (mapIntro) */
       if (line) setTimeout(function () { if (line) line.remove(); }, 450);
     }
     var ld = !!document.getElementById('vf-loading'); window.VF_OPEN = 0;
@@ -572,42 +615,7 @@
       if (!vf || (ld && !vf.classList.contains('vf-stage')) || RM || H.classList.contains('vf-still') || mode !== 'landing') return end(); /* the Loading was skipped, or no motion */
       EV.forEach(function (e) { addEventListener(e, end, true); });
       var at = function (ms, f) { t.push(setTimeout(f, ms)); }, d = 0;
-      if (openTxt && !short) {
-        line = el('p', 'w05-opl', document.body); line.setAttribute('aria-hidden', 'true');
-        var i = openTxt.indexOf(ROT[0]);
-        var ph = null;
-        if (i > -1) { line.appendChild(document.createTextNode(openTxt.slice(0, i))); ph = el('span', '', line); ph.textContent = ROT[0]; line.appendChild(document.createTextNode(openTxt.slice(i + ROT[0].length))); }
-        else line.textContent = openTxt;
-        at(50, function () { H.classList.add('w05-op1'); });
-        /* THE PHRASE TURNS (owner, 2026-12-16: the rotating phrase, "enough time for true legibility, show all the
-           phrases"; then "only one cycle, no need for repeats"): the first three groups only, which name every role
-           once (the fourth and fifth repeat them). The first 3.5s while the whole sentence is read, the next two 2.8s
-           each ("more time on that intro", 2026-12-16; it was 2.6s and 1.7s), a 200ms cross-fade between them; the line
-           holds about 9.5s once in (was 1.6s with the first group only, 9.6s with all five, then 6.2s). Any key, click, scroll or touch still ends the opening at once (end()) */
-        if (ph) ROT.slice(1, 3).forEach(function (txt, k) {
-          /* about 10% quicker (owner, 2026-12-16: "speed up the intro subtitle slightly", then "not too much, should still
-             have enough time to read"; 15% was tried first): first group 3.5s -> 3.15s, the next two 2.8s -> 2.5s, the
-             closing sentence after a 1.6s beat, held 3.4s; every step about x0.9 */
-          at(3650 + k * 2700, function () { ph.classList.add('out'); });
-          at(3850 + k * 2700, function () { ph.textContent = txt; ph.classList.remove('out'); });
-        });
-        /* THE LINE COMES BACK TO ME (owner, 2026-12-16: "for the opening subtitle, add another sentence with appropriate
-           pause, connecting it back to me"): after the last group has been read (a 1.75s beat), the sentence below
-           fades in on its own line, in the line's own colour, and the two hold together 3.7s before the opening goes on.
-           Laid out from the start, transparent, so the centred line never moves when it arrives. True of the work (the
-           projects behind View Projects), claiming no more. The opening is 2.65s longer (line out 9.95s -> 12.6s). */
-        var me = el('span', 'w05-opme', line); me.textContent = 'I helped make some of them easier.'; /* owner's pick, 2026-12-16 (was "I\u2019m the designer behind a few of those days.") */
-        at(ph ? 8100 : 2900, function () { me.classList.add('in'); });
-        /* A LOADING INDICATOR THAT GLOWS (owner, 2026-12-16: "introduce a loading indicator below the opening text and
-           make it glow"): a short line under the sentence fills, left to right, over the time the opening line holds,
-           so the wait reads as progress; the fill is the hero's orange with a soft glow. One transform transition
-           (scaleX), started once; it leaves with the line. Laid out from the start, so nothing moves. */
-        var bar = el('span', 'w05-opbar', line), fill = el('i', '', bar), hold = (ph ? 11500 : 6300) - 50;
-        fill.style.transitionDuration = hold + 'ms';
-        at(50, function () { fill.classList.add('go'); });
-        at(ph ? 11500 : 6300, function () { H.classList.remove('w05-op1'); });
-        d = ph ? 12000 : 6800;
-      }
+      if (openTxt && !short) { line = opLine(at, H); d = line.__d; }
       /* "I'm [portrait] Rocky," alone, then everything else (owner, 2026-12-16: "sequence it out. I'm Rocky first (with
          pfp), then the rest of the content"): the first line fades in (.5s) and stands alone 1.1s before the rest comes
          (it was 0.5s after, too soon to read as a step) */
@@ -860,15 +868,14 @@
      point of the card's edge) */
   function mapCard(it) {
     var hot = mapI >= 0 && mapItems[mapI] === it, sc = hot ? 1 : MAP_REST, w = (it.w || 306) * sc, h = (it.h || 380) * sc, x = it.rest[0], y = it.rest[1];
-    if (hot) { /* full size, kept on the stage and never over its own place (review 2026-12-16: the bank's card grew over
-      the bank): of the boxes grown from a corner of its resting box or set beside the place, the nearest that clears it */
-      var rw = (it.w || 306) * MAP_REST, rh = (it.h || 380) * MAP_REST, B = it.box, best = null;
-      var xs = [it.rest[0], it.rest[0] + rw - w, B[2] + 24, B[0] - 24 - w], ys = [it.rest[1], it.rest[1] + rh - h, B[1] + (B[3] - B[1]) / 2 - h / 2];
-      xs.forEach(function (cx) { ys.forEach(function (cy) {
-        cx = Math.max(16, Math.min(1424 - w, cx)); cy = Math.max(76, Math.min(824 - h, cy));
-        var hit = cx < B[2] && B[0] < cx + w && cy < B[3] && B[1] < cy + h, d = Math.abs(cx - it.rest[0]) + Math.abs(cy - it.rest[1]) + (hit ? 1e6 : 0);
-        if (!best || d < best[2]) best = [cx, cy, d]; }); });
-      x = best[0]; y = best[1];
+    if (hot) { /* full size, grown from its resting box, away from its own place: the corner of the resting box nearest
+      the place stays put, so the card grows away from it, and the resting box (where the pointer is) stays inside the
+      grown card. It used to jump beside the place when growing in place would cover it (review, 2026-12-16: the card
+      left the pointer, could not be clicked, and the card under the pointer then took over, a flicker) */
+      var rw = (it.w || 306) * MAP_REST, rh = (it.h || 380) * MAP_REST;
+      x = it.anchor[0] > it.rest[0] + rw / 2 ? it.rest[0] + rw - w : it.rest[0];
+      y = it.anchor[1] > it.rest[1] + rh / 2 ? it.rest[1] + rh - h : it.rest[1];
+      x = Math.max(16, Math.min(1424 - w, x)); y = Math.max(76, Math.min(884 - h, y));
     }
     it.a.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
     var ax = it.anchor[0], ay = it.anchor[1], cx = Math.max(x, Math.min(ax, x + w)), cy = Math.max(y, Math.min(ay, y + h));
@@ -882,6 +889,29 @@
     mapItems.forEach(function (x) { var on = x === it; x.li.classList.toggle('on', on); x.place.classList.toggle('on', on); x.line.classList.toggle('on', on); mapCard(x); });
     var lab = map.__lab; if (lab) lab.textContent = it ? (('0' + (mapI + 1)).slice(-2) + ' / ' + ('0' + mapItems.length).slice(-2) + ' · ' + it.name) : mapItems.length + ' projects · hover a place, or use ← →';
     if (it && focus && document.activeElement !== it.a) try { it.a.focus({ preventScroll: true }); } catch (e) { it.a.focus(); }
+  }
+  /* THE MAP'S ARRIVAL (owner, 2026-12-16: "when someone clicks view projects ... the city should just show a dim city
+     really quick and then play the subtitle sequence ... in the center of the city ... once that's finished ... then
+     show everything ... all the cards and the connectors and just about everything on the all projects map view").
+     From the Landing's View Projects (or Projects in its navigation), a tab's first time: the dim city alone 0.4s, the
+     centred line with its glowing bar (opLine, the Landing's former opening), then the cards, connectors, places,
+     title, header and Previous / Next fade in (data-w05-mi, w05.css). Any key, click, scroll or touch shows everything
+     at once; reduced motion, the site's pause and a deep link to /projects open on the finished Map. */
+  function mapIntro() {
+    var H = H5(); if (!map || !mapOn || RM || H.classList.contains('vf-still') || !openTxt) return;
+    try { if (sessionStorage.getItem('w05-mi')) return; sessionStorage.setItem('w05-mi', '1'); } catch (e) {}
+    var t = [], over = false, line = null, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
+    var at = function (ms, f) { t.push(setTimeout(f, ms + 400)); }; /* the dim city alone first */
+    H.setAttribute('data-w05-mi', '');
+    function end() {
+      if (over) return; over = true; t.forEach(clearTimeout);
+      EV.forEach(function (e) { removeEventListener(e, end, true); });
+      H.classList.remove('w05-op1'); H.removeAttribute('data-w05-mi');
+      if (line) setTimeout(function () { if (line) line.remove(); }, 450);
+      focusHeading();
+    }
+    t.push(setTimeout(function () { EV.forEach(function (e) { addEventListener(e, end, true); }); }, 50));
+    line = opLine(at, H); at(line.__d, end);
   }
   /* a case study opened from the Scenes returns to the Scenes (M-16), now that the Grid is the default */
   document.addEventListener('click', function (e) { var c = e.target && e.target.closest && e.target.closest('#pscn .pscn-cta');
@@ -1223,13 +1253,14 @@
       requestAnimationFrame(function () { document.addEventListener('keydown', onKey, true); });
       return;
     }
+    if (end && mode === 'landing' && isD && still()) setView('map'); /* reduced motion and the pause open on the Map too (no arrival sequence) */
     if (!isD || still()) { /* reduced motion, the site's pause, and phones deep in the gallery: the 200 ms crossfade */
       if (to === mode && !J) return;
       if (!pop) history.pushState({ w05: to }, '', end ? '/projects' : '/');
       lock(true); crossfade(to, function () { lock(false); arrived = performance.now(); focusHeading(); }); return;
     }
     if (J && J.running && J.end === end) return;
-    if (end && mode === 'landing') setView('map'); /* View Projects lands on the Map first (owner, 2026-12-16: "I want map view opened first"; was the Grid), the Grid where the Map does not fit; Scenes from its toggle */
+    if (end && mode === 'landing') { setView('map'); mapIntro(); } /* View Projects lands on the Map first (owner, 2026-12-16: "I want map view opened first"; was the Grid), the Grid where the Map does not fit; Scenes from its toggle */
     /* TO OR FROM THE GRID, NO JOURNEY (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that"):
        the journey ends on the Scenes' orbit, which showed for its 1.15s before the Grid faded in over it. Between the
        Landing and the Grid it is now the 200ms crossfade, the Grid at full strength under the grade (w05-gnow, no fade) */
@@ -1347,8 +1378,9 @@
     setMode(mode);
     var relayout = function () { if (travelling) return; layoutHero(); lcLift(); if (isD || mode !== 'projects' || innerWidth !== mW || !cur) rest(); /* phones: a toolbar show / hide never moves the camera */ galleryPlinths(); if (mode === 'landing') trafficView(); };
     relayout();
-    if (mode === 'landing' && (document.getElementById('vf-loading') || window.VF_OPEN)) opening(); /* THE OPENING: a tab's first visit, after the Loading or, with it off (app.js LOADER), at once */
-    else if (mode === 'landing') opening(true); /* every other Landing: the headline's two steps only (owner, 2026-12-16); none under reduced motion or the pause (start() ends at once) */
+    /* the Landing at once, on a tab's first visit too (owner, 2026-12-16: "I want immediately the landing page to appear
+       when someone opens my portfolio"): its centred line now plays on the way to the Map (mapIntro); was opening() */
+    if (mode === 'landing') opening(true); /* every other Landing: the headline's two steps only (owner, 2026-12-16); none under reduced motion or the pause (start() ends at once) */
     window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); clearTimeout(mapLayout.t); mapLayout.t = setTimeout(function () { if (mapOn && !mapOK()) setView('grid'); else if (mapOn) mapLayout(); segSync(); }, 120); });
     /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
     var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}
