@@ -3434,7 +3434,7 @@
     function geo() { var W = innerWidth, Hh = innerHeight, top = 64;
       /* below everything the header draws (its name is moved down by a translate, so the header's own box is not enough) */
       [].forEach.call(document.querySelectorAll('header.top .tr, header.top .sigw, .vf-mm-btn, header.top button'), function (e) { var r = e.getBoundingClientRect(); if (r.height && r.top < 160) top = Math.max(top, r.bottom); });
-      return { W: W, H: Hh, top: top, bar: bar.getBoundingClientRect().top || Hh - 110 }; }
+      return { W: W, H: Hh, top: top, dn: Math.round(Math.max(18, Math.min(28, Hh * 0.03))), bar: bar.getBoundingClientRect().top || Hh - 110 }; }
     /* THE ILLUSTRATION IS THE PHONE'S WHOLE BACKGROUND (owner, 2026-12-09: "the illustration is the environmental backdrop
        for the whole viewport. It should not appear as a contained panel", then "CRITICAL FIX | Full-Viewport Scene
        Cropping", then "MAJOR MOBILE DESIGN STEER | Illustration-Only Projects"). Figma 949:345, section 'Mobile v2 ·
@@ -3466,17 +3466,22 @@
        less, then never smaller than the window in either direction: the bleed always covers it, so no edge, band or
        mask is drawn. */
     function lay(sc) { if (!G) return; var n = sc.dataset.n, hd = sc.querySelector('.mscn-hd'), bd = sc.querySelector('.mscn-bd');
-      var side = Math.max(16, (G.W - 560) / 2); hd.style.left = hd.style.right = side + 'px'; hd.style.top = G.top + 6 + 'px';
-      var hb = G.top + 14 + hd.offsetHeight, bot = G.bar - 8, sh = MSC[n], k = Math.min(G.W / 1080, (bot - hb - 16) / sh);
+      var side = Math.max(16, (G.W - 560) / 2); hd.style.left = hd.style.right = side + 'px'; hd.style.top = G.top + 6 + G.dn + 'px';
+      /* the words sit lower (owner, 2026-12-17: "lower the title, subtitle, text below the subtitle and view experience
+         cta"): G.dn, 3% of the window's height between 18 and 28px, below where they were, "only lower it enough so it doesnt look
+         visually grouped with sarthak sahoo (header)"; the room follows them down */
+      var hb = G.top + 14 + G.dn + hd.offsetHeight, bot = G.bar - 8, sh = MSC[n], k = Math.min(G.W / 1080, (bot - hb - 16) / sh);
       k = Math.max(k, G.W / 1800, G.H / 3800);
       var by = hb + Math.max(8, (bot - hb - sh * k) / 2), ew = 1800 * k, eh = 3800 * k, ex = (G.W - ew) / 2, ey = by - 1600 * k;
       ey = Math.min(0, Math.max(G.H - eh, ey)); by = ey + 1600 * k;
       bd.style.left = ex + 'px'; bd.style.top = ey + 'px'; bd.style.width = ew + 'px'; bd.style.height = eh + 'px';
-      bd.style.webkitMaskImage = bd.style.maskImage = 'none'; bd.__safe = [ex + 360 * k, by, ex + 1440 * k, by + sh * k]; }
+      bd.style.webkitMaskImage = bd.style.maskImage = 'none'; bd.__safe = [ex + 360 * k, by, ex + 1440 * k, by + sh * k];
+      var vl = sc.querySelector('.mscn-vl'); if (vl) vl.style.height = Math.round(hb + 140) + 'px'; } /* the veil reaches just past the words (w05.css THE WORDS OVER A SOFTER SCENE) */
     function build(n) { if (built[n]) return built[n]; var w = words(n);
       var sc = mk('div', 'mscn-sc', stage); sc.dataset.n = n; sc.setAttribute('role', 'group'); sc.setAttribute('aria-roledescription', 'slide');
       sc.setAttribute('aria-label', w.num + ' of ' + ('0' + order.length).slice(-2) + ': ' + w.name);
       var bd = mk('div', 'mscn-bd', sc); bd.setAttribute('role', 'img'); bd.setAttribute('aria-label', (SET3[n] || w.name)); bd.style.backgroundImage = 'url(assets/vf/pcv3/mfv-' + n + '.svg' + (VER ? '?v=' + VER : '') + ')';
+      var vl = mk('div', 'mscn-vl', sc); vl.setAttribute('aria-hidden', 'true'); vl.innerHTML = '<i></i><i></i><i></i><i></i>';
       var hd = mk('div', 'mscn-hd', sc), t = mk('h2', 'mscn-t', hd), l = mk('p', 'mscn-s', hd), e = mk('p', 'mscn-eye', hd); /* kind under the line, no number: the counter has it (2026-12-11) */
       /* HALF THE WORDS ON THE PHONE (owner, 2026-12-16: "on mobile, the subtitles and titles for the projects when i click
          view projects, there is just too much to read. Rewrite them so that the amount of characters is cut in half"): each

@@ -932,6 +932,24 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
    on architecture rather than a dark band. A soft shadow under them carries the falloff drawn into the art, and the art
    takes no touches, so every tap and swipe reaches the words, the buttons or the stage behind it. */
 .mscn-bd { pointer-events: none; }
+/* THE WORDS OVER A SOFTER SCENE (owner, 2026-12-17: "the project text (project title/subtitle) interacts with their
+   backgrounds too much visually on mobile. fade and blur the illustration when it approaches the view case study,
+   subtitle, and title. It should be blurriest when it reaches the top of the phone screen."): a veil from the top of the
+   screen to 140px past View case study (its height set in app.js lay()), over the illustration and under the words.
+   Gradual, never a line (owner, the same day: "do NOT make the transition abrupt or sudden, it should be gradual and
+   darker as it approaches the top"): the fade eases in over nine stops from nothing at its foot to near the page colour
+   at the top, and the blurs' masks overlap so no band shows.
+   Four stacked blurs (2, 5, 10, 18px), each masked to start higher up, so the blur grows toward the top; and a fade to
+   the page colour, strongest at the top. The phone scenes are illustration only (no product screens), so no PCV is
+   blurred. Nothing moves, so reduced motion is the same. */
+.mscn-vl { position: absolute; left: 0; right: 0; top: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(21,18,15,.94) 0%, rgba(21,18,15,.86) 14%, rgba(21,18,15,.74) 28%, rgba(21,18,15,.58) 42%,
+    rgba(21,18,15,.42) 55%, rgba(21,18,15,.27) 67%, rgba(21,18,15,.15) 78%, rgba(21,18,15,.06) 89%, rgba(21,18,15,0) 100%); }
+.mscn-vl > i { position: absolute; inset: 0; }
+.mscn-vl > i:nth-child(1) { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 40%); mask-image: linear-gradient(to top, transparent 0%, #000 40%); }
+.mscn-vl > i:nth-child(2) { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(to top, transparent 20%, #000 60%); mask-image: linear-gradient(to top, transparent 20%, #000 60%); }
+.mscn-vl > i:nth-child(3) { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(to top, transparent 40%, #000 80%); mask-image: linear-gradient(to top, transparent 40%, #000 80%); }
+.mscn-vl > i:nth-child(4) { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); -webkit-mask-image: linear-gradient(to top, transparent 60%, #000 100%); mask-image: linear-gradient(to top, transparent 60%, #000 100%); }
 .mscn-hd :is(.mscn-eye, .mscn-t, .mscn-s) { text-shadow: 0 1px 2px rgba(16, 13, 11, 0.6), 0 0 18px rgba(16, 13, 11, 0.55); }
 @media (max-height: 740px) { /* short phones (iPhone SE, 667): the words tighten so the screen keeps its size */
   .mscn-t { font-size: 21px; } .mscn-s { margin-top: 4px; font-size: 12.5px; line-height: 1.4; } .mscn-eye { margin-top: 4px; font-size: 12.5px; }
