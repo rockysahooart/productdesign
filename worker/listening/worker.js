@@ -3,7 +3,7 @@
    answers the site with six plain fields. No secret is in this file: every key is set by the owner (SETUP.md).
 
    GET /          {playing, song, album, year, cover, url, played_at}, or 204 when there is nothing to show
-                  (nothing played, a podcast episode, a filtered track (THE FILTER), a private session, or Spotify unreachable)
+                  (nothing played, a podcast episode, a private session, or Spotify unreachable)
    GET /login     one-time authorisation, only while the LOGIN variable is "on" (404 otherwise)
    GET /callback  Spotify's redirect: checks the state, checks the account is the owner's, stores the refresh token in KV
 
@@ -64,25 +64,7 @@ async function now(env) {
   return it && it.track ? shape(it.track, false, it.played_at) : null;
 }
 
-/* THE FILTER (owner, 2026-12-17): a track Spotify marks explicit, or whose song, album or artist names carry one of
-   20 English words, is never shown; the card then hides (204), as for a podcast. One regex, built once. Names are
-   lower-cased and undisguised (f*ck, sh!t, $ex); whole words, so "Sussex" or "classic" pass; ANY stems also match
-   inside longer words (motherfucker, bullshit). */
-const ANY = ['fuck', 'shit', 'bitch', 'cunt', 'pussy', 'porn', 'nigg', 'whore'];
-const WORD = ['sex', 'ass', 'dick', 'cock', 'um', 'cum', 'naked', 'kill', 'murder', 'gun', 'shoot', 'blood'];
-const mask = w => w[0] + w.slice(1).split('').map(c => '[' + c + '*]').join(''); /* f*ck */
-const BAD = new RegExp('(?:' + ANY.map(mask).join('|') + ')|(?:^|[^a-z*])(?:' + WORD.map(mask).join('|') +
-  ')(?:s|es|ed|er|ers|ing|in|y)?(?![a-z*])');
-const LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '@': 'a', '$': 's', '!': 'i' };
-function blocked(tr) {
-  if (tr.explicit === true) return true;
-  let s = (tr.name || '') + ' | ' + ((tr.album && tr.album.name) || '');
-  for (const a of tr.artists || []) if (a && a.name) s += ' | ' + a.name;
-  return BAD.test(s.toLowerCase().replace(/[013457@$!]/g, c => LEET[c] || c));
-}
-
 function shape(tr, playing, playedAt) {
-  if (blocked(tr)) return null;
   const al = tr.album || {}, imgs = (al.images || []).slice().sort((a, b) => (a.width || 0) - (b.width || 0));
   /* the smallest cover at least 160 px wide (the card shows 72 px, sharp at 2x), else the largest there is */
   const img = imgs.find(i => (i.width || 0) >= 160) || imgs[imgs.length - 1];
