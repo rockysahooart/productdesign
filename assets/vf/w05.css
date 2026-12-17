@@ -167,7 +167,10 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-hero h1.w05-h1 .w05-rw > .w05-rwa { position: absolute; left: 0; top: 0; display: block !important; white-space: nowrap; opacity: 0; }
 .w05-rwr { -webkit-text-fill-color: currentColor; }
 .w05-rw[data-i] > .w05-rw0 { opacity: 0; }
-.w05-hero h1.w05-h1 .w05-rw[data-i="1"] > .w05-rwa:nth-of-type(2), .w05-hero h1.w05-h1 .w05-rw[data-i="2"] > .w05-rwa:nth-of-type(3), .w05-hero h1.w05-h1 .w05-rw[data-i="3"] > .w05-rwa:nth-of-type(4) { opacity: 1; }
+.w05-hero h1.w05-h1 .w05-rw[data-i="1"] > .w05-rwa:nth-of-type(2), .w05-hero h1.w05-h1 .w05-rw[data-i="2"] > .w05-rwa:nth-of-type(3), .w05-hero h1.w05-h1 .w05-rw[data-i="3"] > .w05-rwa:nth-of-type(4), .w05-hero h1.w05-h1 .w05-rw[data-i="4"] > .w05-rwa:nth-of-type(5), .w05-hero h1.w05-h1 .w05-rw[data-i="5"] > .w05-rwa:nth-of-type(6) { opacity: 1; }
+/* "an Illustrator" and "a Musician" stand alone: Designer fades while they show (owner, 2026-12-16) */
+.w05-hero h1.w05-h1 .w05-rw + .vf-gt { transition: opacity .35s ease; }
+.w05-hero h1.w05-h1 .w05-rw + .vf-gt.w05-rwoff { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .w05-rw > .w05-rw0, .w05-rw > .w05-rwa { transition: none; } }
 /* THE PORTRAIT, FRAMED AS FIGMA (owner, 2026-12-01: the chin was cut off). Figma's "Portrait · window in the title" is
    a 3:2 pill - 132x88 at the 92px headline (0.957em), 42x28 at the phone's 37px (0.757em) - showing the original photo

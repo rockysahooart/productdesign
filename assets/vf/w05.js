@@ -254,15 +254,20 @@
        motion and the site's pause: a Product alone */
     var rw = h.querySelector('.w05-rw');
     if (rw) {
-      [['Interface', '#8FB4FF'], ['Experience', '#C3A6FF'], ['Interaction', '#6FD3B0']].forEach(function (r) {
+      /* owner, 2026-12-16: "to that second row, add illustrator and musician and adjust the a/an when needed": the two
+         roles the site's Illustration and Music pages show. They stand alone, so "Designer" fades while they show */
+      var RW = [['an', 'Interface', '#8FB4FF'], ['an', 'Experience', '#C3A6FF'], ['an', 'Interaction', '#6FD3B0'], ['an', 'Illustrator', '#F2C27A', 1], ['a', 'Musician', '#F49AB8', 1]];
+      RW.forEach(function (r) {
         var a = el('span', 'w05-rwa', rw); a.setAttribute('aria-hidden', 'true');
-        a.innerHTML = '<span class="cn">an</span> <span class="w05-rwr"></span>'; a.lastChild.textContent = r[0]; a.lastChild.style.color = r[1]; });
+        a.innerHTML = '<span class="cn"></span> <span class="w05-rwr"></span>'; a.firstChild.textContent = r[0]; a.lastChild.textContent = r[1]; a.lastChild.style.color = r[2]; });
+      var dz = rw.nextElementSibling;
       /* the phrase box takes the shown phrase's width (w05.css eases it), so "Designer" glides; layoutHero calls this
          again after every resize, as the type size changes */
-      var ri = 0, fit = h.__rwFit = function () { var e = ri ? rw.children[ri] : rw.firstChild; rw.style.width = (e.offsetWidth || e.getBoundingClientRect().width) + 'px'; };
+      var ri = 0, fit = h.__rwFit = function () { var e = ri ? rw.children[ri] : rw.firstChild; rw.style.width = (e.offsetWidth || e.getBoundingClientRect().width) + 'px';
+        if (dz) dz.classList.toggle('w05-rwoff', !!(ri && RW[ri - 1][3])); };
       setInterval(function () {
         if (RM || document.documentElement.classList.contains('vf-still') || document.hidden) { if (ri) { ri = 0; rw.removeAttribute('data-i'); fit(); } return; }
-        ri = (ri + 1) % 4; if (ri) rw.setAttribute('data-i', ri); else rw.removeAttribute('data-i'); fit();
+        ri = (ri + 1) % (RW.length + 1); if (ri) rw.setAttribute('data-i', ri); else rw.removeAttribute('data-i'); fit();
       }, 2600);
     }
     /* THE OPENING (owner, 2026-12-15, Figma "Landing · Invitation direction", prototype A; replaces the rotating
