@@ -240,26 +240,24 @@
          the site under 30 seconds): "I'm Rocky, a Product Designer based in Austin, TX", the portrait still before
          Rocky; was "a product designer and creative technologist." */
       h.innerHTML = '<span class="ln"><span class="cn">I’m</span>' + fimg + '<em class="vf-rk w">Rocky</em><span class="cn">,</span></span>' +
-        ' <span class="ln"><span class="cn">a</span> <span class="vf-gt w">Product</span> <span class="vf-gt w">Designer</span></span>' +
-        ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* the spaces between lines keep the words apart for anything that reads the text */
+        ' <span class="ln"><span class="w05-rw"><span class="w05-rw0"><span class="cn">a</span> <span class="vf-gt w">Product</span></span></span></span>' +
+        ' <span class="ln"><span class="vf-gt w">Designer</span></span>' +
+        ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* owner, 2026-12-16 ("use "an" when appropriate and fix alignment, reduce hero size to match if needed"): line 2 ends with the turning role and "Designer" stands on its own line, so nothing moves when the role changes and "based in Austin, TX." stays the widest line, which keeps the headline's size (was "a Product Designer" / "based in Austin, TX."; "Designer based in Austin, TX." on one line cut it from 92px to 63 on desktop, 42 to 29 on phones) */ /* the spaces between lines keep the words apart for anything that reads the text */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     /* THE ROLE WORD TURNS (owner, 2026-12-16: "make product in product designer rotate between "interface" "experience"
-       "interaction" and give each one different colors, size them accordingly so none of the other text moves"):
-       Product, Interface, Experience, Interaction, each in its own colour, 2.6s each with a .35s cross-fade. "Product"
-       stays in the line and holds its width; the others stand over it, each scaled (transform, about its baseline) to
-       exactly that width, so "Designer" and the rest never move. The h1 is read by its aria-label, so the turning words
-       are decoration. Still under reduced motion and the site's pause: Product alone */
-    var rw = h.querySelector('.ln:nth-child(2) .vf-gt');
-    if (rw && rw.textContent === 'Product') {
-      rw.classList.add('w05-rw'); rw.innerHTML = '<span class="w05-rw0">Product</span>';
-      var RW = [['Interface', '#8FB4FF'], ['Experience', '#C3A6FF'], ['Interaction', '#6FD3B0']], alts = RW.map(function (r) {
-        var a = el('span', 'w05-rwa', rw); a.textContent = r[0]; a.style.color = r[1]; a.setAttribute('aria-hidden', 'true'); return a; });
-      var bl = el('span', 'w05-rwb', rw);
-      h.__rw = function () { /* fit each word to Product's width, about the baseline (after every layout: the size changes) */
-        var w0 = rw.firstChild.getBoundingClientRect().width, z = rw.offsetWidth ? rw.getBoundingClientRect().width / rw.offsetWidth : 1, by = bl.offsetTop;
-        alts.forEach(function (a) { a.style.transform = ''; var k = w0 / (a.getBoundingClientRect().width || w0); a.style.transformOrigin = '0 ' + by + 'px'; a.style.transform = 'scale(' + k.toFixed(4) + ')'; });
-      };
+       "interaction" and give each one different colors, size them accordingly so none of the other text moves"; then
+       "use "an" when appropriate and fix alignment, reduce hero size to match if needed"): a Product, an Interface, an
+       Experience, an Interaction, each role in its own colour, 2.6s each with a .35s cross-fade. Every phrase is the
+       headline's own size (they were scaled to Product's width, which set them small and off the line); line 2 ends with
+       the phrase, so a longer one only uses more of the line's end, and the headline is sized for the longest
+       (layoutHero, hlWidest). The h1 is read by its aria-label; the turning phrases are decoration. Still under reduced
+       motion and the site's pause: a Product alone */
+    var rw = h.querySelector('.w05-rw');
+    if (rw) {
+      [['Interface', '#8FB4FF'], ['Experience', '#C3A6FF'], ['Interaction', '#6FD3B0']].forEach(function (r) {
+        var a = el('span', 'w05-rwa', rw); a.setAttribute('aria-hidden', 'true');
+        a.innerHTML = '<span class="cn">an</span> <span class="w05-rwr"></span>'; a.lastChild.textContent = r[0]; a.lastChild.style.color = r[1]; });
       var ri = 0;
       setInterval(function () {
         if (RM || document.documentElement.classList.contains('vf-still') || document.hidden) { if (ri) { ri = 0; rw.removeAttribute('data-i'); } return; }
@@ -421,6 +419,13 @@
       if (mq.addEventListener) mq.addEventListener('change', ch); else mq.addListener(ch); } catch (e) {}
     sync();
   }
+  /* the headline's widest line at 100px, counting each turning role phrase as line 2 (they stand at the line's start) */
+  function hlWidest(h) {
+    var keep = h.style.getPropertyValue('--w05-h'), w = 0; h.style.setProperty('--w05-h', '100px');
+    [].forEach.call(h.querySelectorAll('.ln'), function (l) { l.style.whiteSpace = 'nowrap'; l.style.width = 'max-content'; w = Math.max(w, l.getBoundingClientRect().width); l.style.whiteSpace = ''; l.style.width = ''; });
+    [].forEach.call(h.querySelectorAll('.w05-rwa'), function (a) { w = Math.max(w, a.getBoundingClientRect().width); });
+    h.style.setProperty('--w05-h', keep); return w || 1;
+  }
   function layoutHero() {
     var W = window.innerWidth, H = window.innerHeight, P = heroParts, c = camLanding();
     if (!P.h) return;
@@ -434,7 +439,10 @@
          supporting line 33 below it, the identity 76 below that, the logos 28 below (all x H/1440) */
       var uk = W >= 2400 ? H / 1440 : 0;
       var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
-      P.h.style.setProperty('--w05-h', (uk ? 160 * uk : 92 * sh).toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
+      /* the size: as before, but never wider than the column the old composition used (its widest line ended at 59% of
+         the width), now that line 3 opens with "Designer" (owner, 2026-12-16: "reduce hero size to match if needed") */
+      var fd = Math.min(uk ? 160 * uk : 92 * sh, 100 * (0.59 * W - mx) / hlWidest(P.h));
+      P.h.style.setProperty('--w05-h', fd.toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
       /* the tools marquee above the headline, 28 above it, as wide and as scaled as the clients' row (owner, 2026-12-16) */
       if (P.tools) { P.tools.style.width = '520px'; P.tools.style.left = mx + 'px'; P.tools.style.transform = 'scale(' + sb + ')'; P.tools.style.transformOrigin = '0 0'; P.tools.style.top = Math.round(y - (P.tools.offsetHeight + 28) * sb) + 'px'; }
       y += P.h.offsetHeight + (uk ? 33 * uk : 25 * sb);
@@ -486,10 +494,8 @@
          the one-size rule of 2026-12-02 holds): one size for all three lines, the largest at which each stands on one
          line in the column (never above 80 x k), so nothing wraps raggedly. Then the headline moves so the logo marks'
          middle sits at 42% of the screen's height (was half), never under the header (top 104 at least) */
-      var cw0 = W - 2 * x, wmax = 0;
-      P.h.style.setProperty('--w05-h', '100px');
-      [].forEach.call(P.h.querySelectorAll('.ln'), function (l) { l.style.whiteSpace = 'nowrap'; l.style.width = 'max-content'; wmax = Math.max(wmax, l.getBoundingClientRect().width); l.style.whiteSpace = ''; l.style.width = ''; });
-      fs = Math.min(80 * k, 100 * cw0 / (wmax || cw0)); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
+      var cw0 = W - 2 * x;
+      fs = Math.min(80 * k, 100 * cw0 / hlWidest(P.h)); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
       if (P.tools) { P.tools.style.width = cw0 + 'px'; P.tools.style.left = x + 'px'; P.tools.style.transform = ''; }
       var th = P.tools ? P.tools.offsetHeight + 18 : 0; /* the tools marquee stands 18 above the headline */
@@ -505,7 +511,7 @@
       /* the light band in the open city: from 24 below the logos to 24 above View Projects (w05.css THE CITY BRIGHTER) */
       var lift = document.querySelector('.w05-lift'); if (lift && P.row) { var lt = P.row.offsetTop + P.row.offsetHeight + 24; lift.style.top = lt + 'px'; lift.style.height = Math.max(0, H - 34 - 52 - 24 - lt) + 'px'; }
     } else {
-      var kt = W / 820, f2 = 74 * Math.min(kt, 1.2), x2 = Math.round(48 * kt);
+      var kt = W / 820, x2 = Math.round(48 * kt), f2 = Math.min(74 * Math.min(kt, 1.2), 100 * (W - 2 * x2) / hlWidest(P.h)); /* never wider than the column (hlWidest) */
       /* iPad portrait 01 Landing (Figma 792:65881, 820x1180): the headline's text from 173 (frame 158), the supporting line 42 below
          it, the identity 28 below that, the CTA 34 below the Odia name (measured 2026-12-01; it stood 25-40px high) */
       P.h.style.setProperty('--w05-h', f2.toFixed(1) + 'px'); P.h.style.left = x2 + 'px'; P.h.style.top = Math.round(158 * H / 1180) + 'px'; /* the frame at 158: its first line holds the portrait */
@@ -517,7 +523,6 @@
       if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 34; }
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
     }
-    if (P.h.__rw) P.h.__rw(); /* the turning role word, fitted to the new size */
   }
 
   /* THE OPENING (owner, 2026-12-15: "keep the current loading animation ... and then after this this sequence starts";

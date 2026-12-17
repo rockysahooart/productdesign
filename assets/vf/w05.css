@@ -157,13 +157,14 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
    hierarchy is still colour, italic and the portrait. */
 .w05-h1 .w { background: none !important; color: #EE9350 !important; -webkit-text-fill-color: currentColor !important; }
 .w05-h1 em.w { font-style: italic; }
-/* THE TURNING ROLE WORD (owner, 2026-12-16; w05.js buildHero): "Product" keeps its place and width; Interface,
-   Experience and Interaction stand over it at its left and baseline, scaled to its width, each in its own colour */
-.w05-hero h1.w05-h1 .w05-rw { position: relative; display: inline-block !important; }
+/* THE TURNING ROLE PHRASE (owner, 2026-12-16; w05.js buildHero): "a Product" keeps its place at the start of line 2;
+   "an Interface", "an Experience" and "an Interaction" stand over it at the line's start, at the headline's own size,
+   each role in its own colour. Line 2 ends with the phrase, so nothing follows it to move */
+.w05-hero h1.w05-h1 .w05-rw { position: relative; display: inline-block !important; white-space: nowrap; }
+.w05-hero h1.w05-h1 .w05-rw span { display: inline !important; }
 .w05-rw > .w05-rw0, .w05-rw > .w05-rwa { transition: opacity .35s ease; }
-.w05-hero h1.w05-h1 .w05-rw > .w05-rwa { position: absolute; left: 0; top: 0; display: block !important; white-space: nowrap; opacity: 0; -webkit-text-fill-color: currentColor; }
-.w05-hero h1.w05-h1 .w05-rw > .w05-rw0 { display: inline !important; } /* the phone rules block the headline's spans, which put the marker below on a line of its own */
-.w05-hero h1.w05-h1 .w05-rw > .w05-rwb { display: inline-block !important; width: 0; height: 0; } /* marks the baseline for the fit */
+.w05-hero h1.w05-h1 .w05-rw > .w05-rwa { position: absolute; left: 0; top: 0; display: block !important; white-space: nowrap; opacity: 0; }
+.w05-rwr { -webkit-text-fill-color: currentColor; }
 .w05-rw[data-i] > .w05-rw0 { opacity: 0; }
 .w05-hero h1.w05-h1 .w05-rw[data-i="1"] > .w05-rwa:nth-of-type(2), .w05-hero h1.w05-h1 .w05-rw[data-i="2"] > .w05-rwa:nth-of-type(3), .w05-hero h1.w05-h1 .w05-rw[data-i="3"] > .w05-rwa:nth-of-type(4) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .w05-rw > .w05-rw0, .w05-rw > .w05-rwa { transition: none; } }
