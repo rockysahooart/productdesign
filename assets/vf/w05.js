@@ -832,13 +832,28 @@
         anchor: [(pl.anchor[0] - MAPCAM.x0) * k, (pl.anchor[1] - MAPCAM.y0) * k],
         box: [(pl.box[0] - MAPCAM.x0) * k, (pl.box[1] - MAPCAM.y0) * k, (pl.box[0] + pl.box[2] - MAPCAM.x0) * k, (pl.box[1] + pl.box[3] - MAPCAM.y0) * k] };
       mapItems.push(it);
-      a.addEventListener('pointerenter', function () { mapHot(it); });
-      pi.addEventListener('pointerenter', function () { mapHot(it); }); /* the place too: hovering the hospital is hovering OptiFlow */
+      /* hover intent: with a card in the centre, another takes over only after the pointer rests on it 160ms, so the
+         way from a resting box to the centred card can cross other cards (owner, 2026-12-16) */
+      var hit = el('span', 'w05-mhit', li); hit.setAttribute('aria-hidden', 'true'); li.insertBefore(hit, a); it.hit = hit;
+      hit.addEventListener('click', function () { a.click(); });
+      [a, hit].forEach(function (e) {
+        e.addEventListener('pointerenter', function () { mapIntent(it); });
+        e.addEventListener('pointerleave', function () { if (mapI < 0 || mapItems[mapI] !== it) clearTimeout(mapT); });
+      });
+      /* the place too: hovering the hospital is hovering OptiFlow, with the same intent as the cards (a pointer on its
+         way to a centred card may cross a building) */
+      pi.addEventListener('pointerenter', function () { mapIntent(it); });
+      pi.addEventListener('pointerleave', function () { if (mapI < 0 || mapItems[mapI] !== it) clearTimeout(mapT); });
       pi.addEventListener('click', function () { a.click(); });
       a.addEventListener('focus', function () { mapHot(it); });
     });
     stage.insertBefore(links, ul);
-    ul.addEventListener('pointerleave', function () { if (!ul.contains(document.activeElement)) mapHot(null); });
+    /* off every card: the centred card goes back after 600ms, time to reach it from its resting box */
+    ul.addEventListener('pointerleave', function () { clearTimeout(mapT); mapT = setTimeout(function () { if (!ul.contains(document.activeElement) && !ul.matches(':hover')) mapHot(null); }, 600); });
+    ul.addEventListener('pointerenter', function () { if (mapI >= 0) clearTimeout(mapT); });
+    map.addEventListener('pointermove', function (e) { if (mapI < 0) return; var r = mapItems[mapI].a.getBoundingClientRect();
+      var d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
+      if (d !== mapMv.d) { mapMv.dd = d - mapMv.d; mapMv.d = d; mapMv.t = performance.now(); } });
     map.addEventListener('focusout', function () { setTimeout(function () { if (!map.contains(document.activeElement)) mapHot(null); }, 0); });
     /* Previous / Next: the projects in the Grid's order, each card focused in turn (the bar names its place) */
     var bar = el('div', 'w05-mbar', map); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Projects on the map');
@@ -857,7 +872,7 @@
     mapHot(null);
   }
   /* the stage fitted to the viewport (contain on 1440 x 900; the city runs on past its edges), cards and connectors */
-  var mapObs = [];
+  var mapObs = [], mapT = 0;
   function mapLayout() {
     if (!map) return;
     /* contain on 1440 x 900, but never so small that the city stops short of the sides (it spans design x -202 to 1734:
@@ -874,28 +889,43 @@
   /* one card at rest or hot: its box on the stage and its connector (the anchor on the place's roof to the nearest
      point of the card's edge) */
   function mapCard(it) {
-    var hot = mapI >= 0 && mapItems[mapI] === it, sc = hot ? 1 : MAP_REST, w = (it.w || 306) * sc, h = (it.h || 380) * sc, x = it.rest[0], y = it.rest[1];
-    if (hot) { /* full size, grown from its resting box, away from its own place: the corner of the resting box nearest
-      the place stays put, so the card grows away from it, and the resting box (where the pointer is) stays inside the
-      grown card. It used to jump beside the place when growing in place would cover it (review, 2026-12-16: the card
-      left the pointer, could not be clicked, and the card under the pointer then took over, a flicker) */
-      var rw = (it.w || 306) * MAP_REST, rh = (it.h || 380) * MAP_REST;
-      x = it.anchor[0] > it.rest[0] + rw / 2 ? it.rest[0] + rw - w : it.rest[0];
-      y = it.anchor[1] > it.rest[1] + rh / 2 ? it.rest[1] + rh - h : it.rest[1];
-      x = Math.max(16, Math.min(1424 - w, x)); y = Math.max(76, Math.min(884 - h, y));
-      /* never under the title or Previous / Next (they stand above the stage): the shortest move off each, within the
-         stage (owner, 2026-12-16: "cards should always be at the front") */
-      mapObs.forEach(function (o) {
-        if (x >= o[2] || x + w <= o[0] || y >= o[3] || y + h <= o[1]) return;
-        var c = [[x, o[3]], [x, o[1] - h], [o[2], y], [o[0] - w, y]].filter(function (p) { return p[0] >= 16 && p[0] + w <= 1424 && p[1] >= 0 && p[1] + h <= 900; });
-        c.sort(function (p, q) { return Math.abs(p[0] - x) + Math.abs(p[1] - y) - Math.abs(q[0] - x) - Math.abs(q[1] - y); });
-        if (c.length) { x = c[0][0]; y = c[0][1]; }
-      });
+    var hot = mapI >= 0 && mapItems[mapI] === it, sc = MAP_REST, w = (it.w || 306) * sc, h = (it.h || 380) * sc, x = it.rest[0], y = it.rest[1];
+    if (hot) { /* THE CARD COMES TO THE CENTRE (owner, 2026-12-16: "on hover, the card and its connector should adjust and
+      move so that the card moves and enlarges in the center revealing the visual, title, subtitle and cta. Just an
+      enlarged card"; it grew in place from its resting box before, and a separate preview was tried and dropped): the
+      same card, scaled to 680px tall at most (760 wide), centred between the title and Previous / Next, moved the least
+      that keeps its own building in view (16px clear) and clears the title and the bar; the connector follows it. Its
+      resting box stays live (.w05-mhit), so the pointer that hovered it keeps it there. */
+      /* where no place at that size keeps the building in view (SBL at 1440 x 760), a little smaller, 8% a step */
+      var P = it.place, k = Math.min(760 / (it.w || 306), 680 / (it.h || 380)), best = null, cx, cy;
+      var avoid = [[P.offsetLeft - 16, P.offsetTop - 16, P.offsetLeft + P.offsetWidth + 16, P.offsetTop + P.offsetHeight + 16]].concat(mapObs);
+      for (; !best && k > 1; k *= 0.92) {
+        w = (it.w || 306) * k; h = (it.h || 380) * k; cx = (1440 - w) / 2; cy = 130 + (690 - h) / 2;
+        var xs = [cx], ys = [cy];
+        avoid.forEach(function (r) { xs.push(r[2], r[0] - w); ys.push(r[3], r[1] - h); });
+        xs.forEach(function (px) { ys.forEach(function (py) {
+          if (px < 16 || px + w > 1424 || py < 0 || py + h > 900) return;
+          if (avoid.some(function (r) { return px < r[2] && px + w > r[0] && py < r[3] && py + h > r[1]; })) return;
+          var d = Math.abs(px - cx) + Math.abs(py - cy); if (!best || d < best[2]) best = [px, py, d, k]; }); });
+      }
+      if (best) { x = best[0]; y = best[1]; sc = best[3]; } else { x = cx; y = cy; sc = k / 0.92; }
+      w = (it.w || 306) * sc; h = (it.h || 380) * sc;
     }
+    if (it.hit) it.hit.style.cssText = 'left:' + it.rest[0] + 'px;top:' + it.rest[1] + 'px;width:' + (it.w || 306) * MAP_REST + 'px;height:' + (it.h || 380) * MAP_REST + 'px';
     it.a.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
     var ax = it.anchor[0], ay = it.anchor[1], cx = Math.max(x, Math.min(ax, x + w)), cy = Math.max(y, Math.min(ay, y + h));
     var l = it.line.children; l[0].setAttribute('x1', ax); l[0].setAttribute('y1', ay); l[0].setAttribute('x2', cx); l[0].setAttribute('y2', cy);
     l[1].setAttribute('cx', ax); l[1].setAttribute('cy', ay); l[2].setAttribute('cx', cx); l[2].setAttribute('cy', cy);
+  }
+  /* HOVER INTENT (owner, 2026-12-16, the card that comes to the centre): with a card in the centre, another card or
+     building takes over only once the pointer has rested on it 160ms and is not heading for the centred card (the way
+     from a resting box to the centre crosses other cards and buildings; while the pointer is closing on the centred
+     card, the switch waits) */
+  var mapMv = { d: 0, dd: 0, t: 0 };
+  function mapIntent(it) {
+    clearTimeout(mapT); if (mapI < 0 || mapItems[mapI] === it) return mapHot(it);
+    var go = function () { if (mapI >= 0 && mapMv.dd < 0 && performance.now() - mapMv.t < 120) mapT = setTimeout(go, 100); else mapHot(it); };
+    mapT = setTimeout(go, 160);
   }
   function mapHot(it, focus) {
     if (!map) return;
