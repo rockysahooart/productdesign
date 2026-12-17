@@ -3787,6 +3787,7 @@
         '.vf-now__tx{min-width:0;line-height:1.4}' +
         '.vf-now__tx p{margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}' +
         '.vf-now__st{display:flex;align-items:center;gap:8px;font-size:14px;color:#C9C6C0}' +
+        '.vf-now__st > span:last-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}' + /* a label too long for a phone ends in an ellipsis (owner, 2026-12-17) */
         '.vf-now__dt{flex:none;width:8px;height:8px;border-radius:50%;background:#F2F0EC;animation:vf-now-p 2.4s ease-in-out infinite}' +
         '.vf-now__st:not(.on) .vf-now__dt{display:none}' +
         '.vf-now__sg{margin-top:3px!important;font-size:17px;font-weight:500;color:#F2F0EC}' +
@@ -3827,11 +3828,12 @@
     function show(d) {
       var t = d.played_at ? Date.parse(d.played_at) : NaN;
       stl.className = 'vf-now__st' + (d.playing ? ' on' : '');
-      stt.textContent = d.playing ? 'Listening now' : 'Last played · ' + ago(t);
+      stt.textContent = d.playing ? 'Rocky is currently listening to:' : 'Rocky last listened to · ' + ago(t); /* owner, 2026-12-17 */
       sg.textContent = d.song;
-      al.textContent = d.album + (d.year ? ' · ' + d.year : '');
+      var by = typeof d.artist === 'string' ? d.artist : ''; /* the artist leads the second line (owner, 2026-12-17) */
+      al.textContent = (by ? by + ' · ' : '') + d.album + (d.year ? ' · ' + d.year : '');
       img.alt = 'Cover of ' + d.album;
-      sp.href = d.url; sp.setAttribute('aria-label', d.song + ' on Spotify (opens in a new tab)');
+      sp.href = d.url; sp.setAttribute('aria-label', d.song + (by ? ' by ' + by : '') + ' on Spotify (opens in a new tab)');
       if (last && last.cover === d.cover) { vis(true); last = d; return; }
       last = d; var n = ++seq;
       img.onload = function () { if (n === seq) vis(true); };

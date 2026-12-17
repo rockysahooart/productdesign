@@ -73,6 +73,7 @@ function shape(tr, playing, playedAt) {
   return {
     playing,
     song: tr.name,
+    artist: (tr.artists || []).map(a => a && a.name).filter(Boolean).join(', '),
     album: al.name || '',
     year: (al.release_date || '').slice(0, 4),
     cover: img.url,
