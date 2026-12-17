@@ -1150,14 +1150,18 @@ html[data-w05="travel"][data-w05-map] .w05-map { visibility: visible; transition
    the menu, #161518, no stroke, 12 in from each side, from the screen's top edge to 14 below the menu (100; 108 where the
    Odia stacks under the name, below 375), its lower corners 20px round (owner: "the bottom padding between the text and
    the hamburger menu, that should stay there, but ... the gray inside of the box should extend all the way to the top
-   of the phone screen"; it was a card from 32 to 100, and before that a full-width band to 104). At the page's top, so on a case study it scrolls away with the header
+   of the phone screen"; it was a card from 32 to 100, and before that a full-width band to 104). On an iPhone Safari draws
+   its own status bar above the page, so the card stopped under it (owner's screenshot, 2026-12-17): the card is now the
+   screen's full width, and the pages' theme-color is #161518 below 600 (index.html, projects/index.html), so the status
+   bar and the card are one grey. At the page's top, so on a case study it scrolls away with the header
    (the Landing and Projects do not scroll); at z 3: over the city, the hero and the phone project scenes (z 2),
    under the header itself (z 3, later in the page; the case studies' at 4) and the menu (z 58). Phones only. */
 @media (max-width: 599px) {
-  body::before { content: ''; position: absolute; left: 12px; right: 12px; top: 0; height: 100px; border-radius: 0 0 20px 20px; z-index: 3; background: #161518; pointer-events: none; }
+  body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 100px; border-radius: 0 0 20px 20px; z-index: 3; background: #161518; pointer-events: none; }
   html.vf-mh #vf header.vf-mh { z-index: 4 !important; } /* the case studies' header stood at z 2, under the band */
 }
 @media (max-width: 374px) { body::before { height: 108px; } }
+@media (max-width: 599px) { html[data-w05] body::before { position: fixed; } } /* the Landing and Projects do not scroll: fixed, so Safari reads it as the page's top colour */
 /* the name and its Odia on the card's middle line (owner, the same day: "Center the text within the box for the
    header"), level with the menu's middle (66): measured, the Landing's letters sat 2 above it, Projects' 2 below and the
    case studies' 1 below */
