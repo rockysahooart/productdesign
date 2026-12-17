@@ -1208,3 +1208,11 @@ html[data-w05="travel"][data-w05-map] .w05-map { visibility: visible; transition
   html[data-w05="landing"] .w05-world.w05-narrow > * { visibility: hidden !important; }
   html[data-w05="landing"] .w05-lift { display: none !important; }
 }
+
+/* NOTHING AT THE HEADER'S RIGHT BUT THE CONTROLS (owner, 2026-12-17: "I don't want book a call to be in the header
+   anymore. The new instructions are to add it as a pill next to view projects"; "queue up removing the resume CTA in
+   the corner"): the header's Book a call link (w05.js ORBIT HEADER; the case studies' header in app.js) and the Resume
+   pill (app.js RESUME FIRST, 2026-12-15) are not shown in any header. Book a call is the pill beside View Projects on
+   the Landing; the phone menu keeps Resume and Book a call. Repeated classes outrank app.js's !important rules. */
+html body #vf .w05-hr .w05-book.w05-book.w05-book, html body #vf .vf-dhr .w05-book.w05-book.w05-book,
+html body #vf .w05-hr .vf-cv.vf-cv.vf-cv, html body #vf .vf-dhr .vf-cv.vf-cv.vf-cv { display: none !important; }
