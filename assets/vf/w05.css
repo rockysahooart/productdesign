@@ -1028,11 +1028,27 @@ html.w05-gnow .w05-map { transition: none !important; }
 /* the switch offers the Map only where it fits (w05.js mapOK: 1440 x 760 and up, no wider than 2.05 : 1) */
 .w05-seg button[data-v="map"] { display: none; }
 @media (min-width: 1440px) and (min-height: 760px) and (max-aspect-ratio: 41/20) { html[data-w05-d] .w05-seg button[data-v="map"] { display: inline-flex; } }
+/* THE SWITCH IS A LINK (owner, 2026-12-16: "On large screens the view switch becomes a small 'List view' link, not an
+   equal Map | Scenes | Grid switch"; "Drop Scenes from the desktop switch"): the Scenes' button is never shown (their
+   code stays, unused); where the Map fits, only the other view is offered, as a small underlined link (List view on the
+   Map, Map view on the List); below that the List is the only view and there is no switch */
+html[data-w05-d] .w05-seg button[data-v="orbit"] { display: none !important; }
+html[data-w05-d] .w05-grid .w05-seg { display: none; }
+@media (min-width: 1440px) and (min-height: 760px) and (max-aspect-ratio: 41/20) {
+  html[data-w05-d] :is(.w05-grid, .w05-map) .w05-seg { display: inline-flex; height: auto; padding: 0; margin-top: 0; border: 0; background: none; }
+  html[data-w05-d] :is(.w05-grid, .w05-map) .w05-seg button[aria-checked="true"] { display: none !important; }
+  html[data-w05-d] :is(.w05-grid, .w05-map) .w05-seg button { height: auto; padding: 4px 0; background: none; color: #C9C6C0; border-radius: 0;
+    font: 400 14px/1.2 Geist, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(242,240,236,.35); }
+  html[data-w05-d] :is(.w05-grid, .w05-map) .w05-seg button:hover { color: #F2F0EC; text-decoration-color: #F2F0EC; }
+}
 @media (prefers-reduced-motion: reduce) { .w05-mcard.w05-card, .w05-mcity, .w05-mplace, .w05-mlinks line, .w05-mlinks circle, .w05-map { transition: none !important; } }
 html.vf-still .w05-mcard.w05-card, html.vf-still .w05-mcity, html.vf-still .w05-mplace { transition: none !important; }
 /* THE MAP'S ARRIVAL (w05.js mapIntro; owner, 2026-12-16): while the centred line plays over the dim city, everything
    else of the Map waits, hidden (and out of Tab order); then it fades in together, 0.7s. The city's image (with the
    nine places in it, at the city's own dimness) stays. Opacity only. */
 html[data-w05-mi] .w05-map :is(.w05-mcards, .w05-mlinks, .w05-mplace, .w05-mhd, .w05-mbar),
-html[data-w05-mi][data-w05="projects"] #vf .root header.hd { opacity: 0 !important; visibility: hidden; transition: none !important; }
+html[data-w05-mi]:is([data-w05="projects"], [data-w05="travel"]) #vf .root header.hd { opacity: 0 !important; visibility: hidden; transition: none !important; }
 .w05-map :is(.w05-mcards, .w05-mlinks, .w05-mhd, .w05-mbar) { transition: opacity .7s cubic-bezier(.2,.7,.2,1); }
+/* the camera between Home and the Map (w05.js jBuild, owner 2026-12-16): while it travels the Map's layer is laid out
+   and shown by the journey itself (its opacity is a Web Animation), so its city takes over as the camera settles */
+html[data-w05="travel"][data-w05-map] .w05-map { visibility: visible; transition: none; }

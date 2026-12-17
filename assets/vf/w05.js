@@ -673,7 +673,7 @@
   var view = 'orbit', grid = null, rail = null;
   /* MAP | SCENES | GRID (owner, 2026-12-16: "map view opened first"): Map leads on desktop from 1440 x 760, up to 2.05 : 1 (mapOK), where
      the nine cards stand on the city at a readable size; narrower desktops keep Scenes | Grid and open on the Grid */
-  var SEG = '<span class="w05-seg" role="radiogroup" aria-label="View"><button type="button" role="radio" data-v="map" aria-checked="false" tabindex="-1">Map</button><button type="button" role="radio" data-v="orbit" aria-checked="true">Orbit</button><button type="button" role="radio" data-v="grid" aria-checked="false" tabindex="-1">Grid</button></span>';
+  var SEG = '<span class="w05-seg" role="radiogroup" aria-label="View"><button type="button" role="radio" data-v="map" aria-checked="false" tabindex="-1">Map view</button><button type="button" role="radio" data-v="orbit" aria-checked="true">Orbit</button><button type="button" role="radio" data-v="grid" aria-checked="false" tabindex="-1">List view</button></span>';
   function segWire(s) {
     if (!s) return;
     s.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b) setView(b.dataset.v, true); });
@@ -912,11 +912,11 @@
      centred line with its glowing bar (opLine, the Landing's former opening), then the cards, connectors, places,
      title, header and Previous / Next fade in (data-w05-mi, w05.css). Any key, click, scroll or touch shows everything
      at once; reduced motion, the site's pause and a deep link to /projects open on the finished Map. */
-  function mapIntro() {
+  function mapIntro(lead) {
     var H = H5(); if (!map || !mapOn || RM || H.classList.contains('vf-still') || !openTxt) return;
     try { if (sessionStorage.getItem('w05-mi')) return; sessionStorage.setItem('w05-mi', '1'); } catch (e) {}
     var t = [], over = false, line = null, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
-    var at = function (ms, f) { t.push(setTimeout(f, ms + 280)); }; /* the dim city alone first */
+    var at = function (ms, f) { t.push(setTimeout(f, ms + 280 + (lead || 0))); }; /* the dim city alone first (after the camera, lead) */
     H.setAttribute('data-w05-mi', '');
     function end() {
       if (over) return; over = true; t.forEach(clearTimeout);
@@ -1015,7 +1015,11 @@
     root.style.setProperty('--w05-lcdy', (206 * 2560 / 1440 - off).toFixed(1) + 'px');
   }
   function lock(on) {
-    if (on && !veil) { veil = el('div', 'w05-veil', document.body); veil.addEventListener('click', skip); veil.addEventListener('touchstart', skip, { passive: true }); }
+    if (on && !veil) { veil = el('div', 'w05-veil', document.body);
+      /* a click mid-move finishes it; on a card of the Map, it opens that card's case study (owner, 2026-12-16) */
+      veil.addEventListener('click', function (e) { var c = null;
+        if (mapOn && map) { veil.style.pointerEvents = 'none'; var u = document.elementFromPoint(e.clientX, e.clientY); veil.style.pointerEvents = ''; c = u && u.closest && u.closest('.w05-mcards a.w05-card, .w05-mhit'); }
+        skip(); if (c) setTimeout(function () { c.click(); }, 60); }); veil.addEventListener('touchstart', skip, { passive: true }); }
     if (!on && veil) { veil.remove(); veil = null; }
     if (host) { if (on) host.setAttribute('inert', ''); else host.removeAttribute('inert'); }
   }
@@ -1034,7 +1038,10 @@
   /* reduced motion / skip: a 200ms crossfade to the destination at rest, no camera, no morph */
   function crossfade(to, done) {
     grade.style.transition = 'opacity .1s linear'; grade.style.opacity = '1';
-    setTimeout(function () { setMode(to); window.scrollTo(0, 0); rest(); grade.style.opacity = '0'; setTimeout(function () { grade.style.transition = ''; if (done) done(); }, 110); }, 100);
+    /* reaching the Landing lets the held journey go (Projects at rest is that journey held at its end, which keeps the
+       Landing's headline and copy faded out): the reduced-motion Back from the Map left the headline at 0, as the List's
+       crossfade did before cb2f4b7 (review, 2026-12-17) */
+    setTimeout(function () { setMode(to); window.scrollTo(0, 0); if (to === 'landing' && J && !J.running) { J.anims.forEach(function (a) { a.cancel(); }); J = null; } rest(); grade.style.opacity = '0'; setTimeout(function () { grade.style.transition = ''; if (done) done(); }, 110); }, 100);
   }
   /* ================================================================ THE JOURNEY: one sculpture, one base, one horizontal move
      (owner, 2026-12-01 final direction; the approved design is Figma 873:207617, sections 02-05; replaces the diagonal
@@ -1057,6 +1064,15 @@
      Since THE AIRPORT (2026-12-11) there is no base, slab or wheel to animate: the camera, light, copy, artifact, header
      and UI keep these times; the airport is part of the city and travels with it. */
   var DUR = 1150, J = null, arrived = 0, DUSK_P = 0.30;
+  /* ONE CITY, ONE CAMERA (owner, 2026-12-16, "yes start this": Home, Projects and About are camera positions over one
+     city). The Map's view of the city (mapLayout's stage, MAPCAM) as a transform of the city's own camera, .w05-cam:
+     world px to the screen exactly as the Map draws world-map.svg, so the Landing's city can travel to it */
+  function camMap() {
+    var s = Math.max(Math.min(innerWidth / 1440, innerHeight / 900), innerWidth / 1843), sk = s * MAPCAM.k;
+    var tx = Math.round((innerWidth - 1440 * s) / 2) - sk * MAPCAM.x0, ty = Math.round((innerHeight - 900 * s) / 2) - sk * MAPCAM.y0;
+    return 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + sk.toFixed(5) + ')';
+  }
+  var DUR_M = 1000;
   function camP() { var c = camLanding(); if (narrow) return c; var X = camX(c); return { C: c.C, s: c.s, f: [c.f[0] - (X.bx - innerWidth / 2), c.f[1]] }; }
   /* the featured artifact stands at the wheel's front (THE WHEEL; it stood on the base until 2026-12-08): the board's own
      .art (its live frames are never moved out of the board), placed by four CSS variables - box 360 x 420 px at 1440
@@ -1192,7 +1208,34 @@
     H5().setAttribute('data-w05', 'travel'); placeArt();
     var hdy = hd ? (h0 - gy()) / (rect(root).width / root.offsetWidth || 1) : 0; H5().setAttribute('data-w05', mode0); /* the wordmark's own glyphs, Landing -> Projects, in board px: the header is one element, moved by translate */
     var L = camX(camLanding()), P = camX(camP()), E = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.2,.7,.2,1)';
-    var list = [], o = function (el, kf, delay, dur, ease) { if (!el) return; var a = el.animate(kf, { delay: delay, duration: dur, endDelay: DUR - delay - dur, easing: ease || E, fill: 'both' }); a.__w05 = 1; a.pause(); list.push(a); return a; };
+    var D = mapOn && map ? DUR_M : DUR;
+    var list = [], o = function (el, kf, delay, dur, ease) { if (!el) return; var a = el.animate(kf, { delay: delay, duration: dur, endDelay: D - delay - dur, easing: ease || E, fill: 'both' }); a.__w05 = 1; a.pause(); list.push(a); return a; };
+    list.D = D;
+    if (D === DUR_M) {
+      /* HOME -> PROJECTS, THE CAMERA PULLS BACK (owner, 2026-12-16; about 1s, the content last). The Landing copy steps aside
+         (0-250); the city's camera pulls back from the airport framing to the Map's view (100-850, easing out), the city
+         dimming from the Landing's .43 to the Map's .2 on the way, so brightness reads as distance (its own opacity, no
+         overlay or glow); its lights and cars go. As the camera settles the Map takes over the same view (780-950: its
+         city, world-map.svg, lies exactly where the moving one stops), then the places, connectors, cards, title and
+         Previous / Next arrive (850-1000), with the header. Back is this same timeline reversed. The Map's parts (__map)
+         are only those its hover rules never set, so they stay held at rest like the rest of the timeline. */
+      var EM = 'cubic-bezier(.3,0,.15,1)', mo = function (el, kf, d0, d1, ease) { var a = o(el, kf, d0, d1, ease); if (a) a.__map = 1; };
+      o(cam, [{ transform: L.cam }, { transform: camMap() }], 100, 750, EM); /* first: the timeline's clock */
+      o(dusk, [{ opacity: DUSK }, { opacity: 0.2 }], 100, 750, EM); o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 750);
+      /* the Scenes' grade, stage and controls belong to the Scenes: held out of sight under the Map's move */
+      o(dGrade, [{ opacity: 0 }, { opacity: 0 }], 0, D); o(root.querySelector('.stage'), [{ opacity: 0 }, { opacity: 0 }], 0, D);
+      if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 400);
+      if (lights) o(lights, [{ opacity: +getComputedStyle(lights).opacity || 0.9 }, { opacity: 0 }], 100, 600);
+      heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 250, 'ease-in'); });
+      if (hd && Math.abs(hdy) > 0.5) o(hd, [{ translate: '0 ' + hdy.toFixed(1) + 'px' }, { translate: '0 0' }], 750, 250, EO);
+      mo(map, [{ opacity: 0 }, { opacity: 1 }], 780, 170, 'linear');
+      /* only parts the Map's hover rules never set (the layer, the connectors' and cards' lists, the bar): held at rest
+         they leave its dimming alone, so Projects at rest is this timeline held at its end, as for the Scenes; the places
+         and title come with the layer */
+      [].forEach.call(map.querySelectorAll('.w05-mlinks, .w05-mcards, .w05-mbar'), function (x) { mo(x, [{ opacity: 0 }, { opacity: 1 }], 850, 150, EO); });
+      uiList().forEach(function (u) { var nav = u.matches('header.hd nav > a, header.hd .w05-book'); o(u, [{ opacity: 0 }, { opacity: nav ? 1 : 0 }], nav ? 750 : 0, nav ? 250 : D, EO); });
+      return list;
+    }
     o(cam, [{ transform: L.cam }, { transform: P.cam }], 100, 900); /* first: the timeline's clock */
     o(dusk, [{ opacity: narrow ? 0.52 : DUSK }, { opacity: DUSK_P }], 100, 900); /* mobile: from its 30% brighter city (w05.css MOBILE CITY) */ o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 900); o(dGrade, [{ opacity: 0 }, { opacity: 1 }], 100, 900);
     if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 400);
@@ -1256,7 +1299,7 @@
     if (user) focusHeading();
   }
   /* settle Projects at rest (direct visit, resize): the journey's animations, built and held at their end */
-  function jRest() { if (J && J.running) return; if (J) J.anims.forEach(function (a) { a.cancel(); }); J = { anims: jBuild(), end: 1, running: false }; J.anims.forEach(function (a) { a.currentTime = DUR; }); J.anims[0].onfinish = jDone; placeArt(); }
+  function jRest() { if (J && J.running) return; if (J) J.anims.forEach(function (a) { a.cancel(); }); J = { anims: jBuild(), end: 1, running: false }; J.anims.forEach(function (a) { a.currentTime = J.anims.D || DUR; }); J.anims[0].onfinish = jDone; placeArt(); }
   function jGo(end, pop) {
     var to = end ? 'projects' : 'landing';
     var mob = !isD && !still() && ((J && J.m) || (end ? mode === 'landing' : mode === 'projects' && window.scrollY < 40));
@@ -1277,11 +1320,11 @@
       lock(true); crossfade(to, function () { lock(false); arrived = performance.now(); focusHeading(); }); return;
     }
     if (J && J.running && J.end === end) return;
-    if (end && mode === 'landing') { setView('map'); mapIntro(); } /* View Projects lands on the Map first (owner, 2026-12-16: "I want map view opened first"; was the Grid), the Grid where the Map does not fit; Scenes from its toggle */
+    if (end && mode === 'landing') { setView('map'); mapIntro(mapOn ? DUR_M : 0); } /* the centred line once the camera has settled */ /* View Projects lands on the Map first (owner, 2026-12-16: "I want map view opened first"; was the Grid), the Grid where the Map does not fit; Scenes from its toggle */
     /* TO OR FROM THE GRID, NO JOURNEY (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that"):
        the journey ends on the Scenes' orbit, which showed for its 1.15s before the Grid faded in over it. Between the
        Landing and the Grid it is now the 200ms crossfade, the Grid at full strength under the grade (w05-gnow, no fade) */
-    if (grid && view === 'grid' && !(J && J.running) && to !== mode) {
+    if (grid && view === 'grid' && !mapOn && !(J && J.running) && to !== mode) { /* the List only: the Map is reached by the camera (owner, 2026-12-16) */
       if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
       var Hx = H5(); Hx.classList.add('w05-gnow'); lock(true);
       /* home from the Grid (owner, 2026-12-16: "when i click back to home it shows a blank screen"): Projects at rest is
@@ -1377,10 +1420,10 @@
   /* ---------------------------------------------------------------- mount */
   W05.active = function (theme, k) { return theme === 'dark' && k === 'landing'; };
   W05.range = function () { return (window.innerWidth < 1170 || window.innerHeight < 731) ? 'm' : 'd'; };
-  W05.progress = function () { return J ? +(J.anims[0].currentTime / DUR).toFixed(3) : (mode === 'projects' ? 1 : 0); }; /* read-only, for tests and tooling */
+  W05.progress = function () { return J ? +(J.anims[0].currentTime / (J.anims.D || DUR)).toFixed(3) : (mode === 'projects' ? 1 : 0); }; /* read-only, for tests and tooling */
   /* tooling: hold the journey at progress p (0-1) for frame-by-frame inspection; any input or intent resumes it */
   W05.poseAt = function (p) { if (!W05.on || still() || !isD) return false; if (!J) { J = { anims: jBuild(), end: 1, running: false }; J.anims[0].onfinish = jDone; }
-    H5().setAttribute('data-w05', 'travel'); placeArt(); J.anims.forEach(function (a) { a.pause(); a.currentTime = p * DUR; }); return true; };
+    H5().setAttribute('data-w05', 'travel'); placeArt(); J.anims.forEach(function (a) { a.pause(); a.currentTime = p * (J.anims.D || DUR); }); return true; };
   W05.isProjects = function () { return /\/projects\/?$/.test(location.pathname); };
   W05.mount = function (c, opt) {
     host = c.el; root = host.querySelector('.root'); if (!root) return;
@@ -1420,9 +1463,9 @@
     /* the view: the Grid first (owner, 2026-12-16: "show grid view first before showing the scene version"; replaced
        the Scenes default), the Scenes only for ?view=scenes or a visitor coming back to the Scenes they left for a case
        study; and the Grid the visitor left, at its scroll (handoff M-16: back to the origin view) */
-    if (mode === 'projects' && grid) { var gv = !/[?&]view=scenes\b/.test(location.search), gr = null;
+    if (mode === 'projects' && grid) { var gv = true, gr = null; /* the Scenes are dropped from the desktop (owner, 2026-12-16): their code stays, unused; ?view=scenes and a return to them open the Map (was !/[?&]view=scenes\b/) */
       var gm = !/[?&]view=grid\b/.test(location.search);   /* the Map first, unless the address asks for the Grid */
-      try { if (sessionStorage.getItem('w05-gret') === '1') { var sv = sessionStorage.getItem('w05-view'); if (sv === 'grid') { gr = +sessionStorage.getItem('w05-gy') || 0; gm = false; } else if (sv !== 'map') gv = false; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
+      try { if (sessionStorage.getItem('w05-gret') === '1') { var sv = sessionStorage.getItem('w05-view'); if (sv === 'grid') { gr = +sessionStorage.getItem('w05-gy') || 0; gm = false; } else if (sv !== 'map') gv = true; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
       /* the first Grid at full strength at once (w05-gnow, no fade): its .24s fade let the Scenes' orbit show through for
          a split second on every arrival (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that") */
       if (gv) { var Hg = H5(); Hg.classList.add('w05-gnow'); setView(gm ? 'map' : 'grid'); requestAnimationFrame(function () { requestAnimationFrame(function () { Hg.classList.remove('w05-gnow'); }); }); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
