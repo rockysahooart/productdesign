@@ -244,6 +244,28 @@
         ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* the spaces between lines keep the words apart for anything that reads the text */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
+    /* THE ROLE WORD TURNS (owner, 2026-12-16: "make product in product designer rotate between "interface" "experience"
+       "interaction" and give each one different colors, size them accordingly so none of the other text moves"):
+       Product, Interface, Experience, Interaction, each in its own colour, 2.6s each with a .35s cross-fade. "Product"
+       stays in the line and holds its width; the others stand over it, each scaled (transform, about its baseline) to
+       exactly that width, so "Designer" and the rest never move. The h1 is read by its aria-label, so the turning words
+       are decoration. Still under reduced motion and the site's pause: Product alone */
+    var rw = h.querySelector('.ln:nth-child(2) .vf-gt');
+    if (rw && rw.textContent === 'Product') {
+      rw.classList.add('w05-rw'); rw.innerHTML = '<span class="w05-rw0">Product</span>';
+      var RW = [['Interface', '#8FB4FF'], ['Experience', '#C3A6FF'], ['Interaction', '#6FD3B0']], alts = RW.map(function (r) {
+        var a = el('span', 'w05-rwa', rw); a.textContent = r[0]; a.style.color = r[1]; a.setAttribute('aria-hidden', 'true'); return a; });
+      var bl = el('span', 'w05-rwb', rw);
+      h.__rw = function () { /* fit each word to Product's width, about the baseline (after every layout: the size changes) */
+        var w0 = rw.firstChild.getBoundingClientRect().width, z = rw.offsetWidth ? rw.getBoundingClientRect().width / rw.offsetWidth : 1, by = bl.offsetTop;
+        alts.forEach(function (a) { a.style.transform = ''; var k = w0 / (a.getBoundingClientRect().width || w0); a.style.transformOrigin = '0 ' + by + 'px'; a.style.transform = 'scale(' + k.toFixed(4) + ')'; });
+      };
+      var ri = 0;
+      setInterval(function () {
+        if (RM || document.documentElement.classList.contains('vf-still') || document.hidden) { if (ri) { ri = 0; rw.removeAttribute('data-i'); } return; }
+        ri = (ri + 1) % 4; if (ri) rw.setAttribute('data-i', ri); else rw.removeAttribute('data-i');
+      }, 2600);
+    }
     /* THE OPENING (owner, 2026-12-15, Figma "Landing · Invitation direction", prototype A; replaces the rotating
        supporting line of earlier the same day): the supporting sentence is the opening's first beat, alone and centred
        over the city once the Loading lifts (opening() below), and is not part of the Landing after it, which reads
@@ -493,6 +515,7 @@
       if (P.sub) { if (P.sub.__fit) P.sub.__fit(); P.sub.style.left = x2 + 'px'; P.sub.style.top = y2 + 'px'; P.sub.style.transform = ''; y2 += P.sub.offsetHeight + 34; }
       P.cta.style.left = x2 + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = 'auto'; P.cta.style.top = y2 + 'px'; P.cta.style.transform = '';
     }
+    if (P.h.__rw) P.h.__rw(); /* the turning role word, fitted to the new size */
   }
 
   /* THE OPENING (owner, 2026-12-15: "keep the current loading animation ... and then after this this sequence starts";
