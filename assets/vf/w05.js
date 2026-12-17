@@ -1257,12 +1257,23 @@
       }
       if (a.__w05home) return; a.__w05home = true;
       a.setAttribute('href', '/'); if (!a.classList.contains('vf-home')) a.setAttribute('aria-label', 'Sarthak Sahoo, home');
-      a.addEventListener('click', function (ev) {
+      /* BACK TO HOME, LEFT OF THE NAME (owner, 2026-12-16: "there should be a back to home which takes the user back to
+         the landing page, it should be located to the left of my name. Also clicking on sarthak sahoo should take me back
+         to the landing"): every header name (not the phone menu's) gets a "Back to home" link just before it, going home
+         exactly as the name does (wire() below). Hidden on the Landing itself (w05.css), and an arrow alone on a narrow
+         phone, still named "Back to home" for screen readers. */
+      var lnk = [a];
+      if (a.closest('header') && !a.closest('#mnp') && /sarthak/i.test(a.textContent) && !(a.previousElementSibling && a.previousElementSibling.classList.contains('w05-back'))) {
+        var bk = document.createElement('a'); bk.className = 'w05-back'; bk.href = '/'; bk.setAttribute('aria-label', 'Back to home');
+        bk.innerHTML = '<span aria-hidden="true">\u2190</span><span class="w05-backt"> Back to home</span>';
+        a.parentNode.insertBefore(bk, a); lnk.push(bk);
+      }
+      lnk.forEach(function (a) { a.addEventListener('click', function (ev) {
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
         var mp = document.getElementById('mnp'), mx = document.getElementById('mnx'); if (mp && !mp.hidden && mx && a.closest('#mnp')) mx.click(); /* the menu's Home: the sheet closes first */
         if (W05.on && mode) { ev.preventDefault(); ev.stopImmediatePropagation(); if (mode !== 'landing') go('landing', true); else window.scrollTo(0, 0); return; }
         try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {}
-      }, true);
+      }, true); });
     });
   };
   /* PROJECTS FROM EVERY PAGE PLAYS THE JOURNEY (owner, 2026-12-01 follow-up: "clicking on projects still doesn't start

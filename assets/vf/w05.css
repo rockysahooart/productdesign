@@ -437,6 +437,13 @@ html[data-w05="projects"] #vf .root .lc .n9more { display: none !important; }
 /* the header name as a home link where a board set it as text: it looks exactly as before */
 a.w05-home { color: inherit; text-decoration: none; font: inherit; display: inherit; gap: inherit; align-items: inherit; flex-wrap: inherit; }
 a.w05-home:focus { outline: none; } a.w05-home:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 4px; }
+/* Back to home, left of the name (owner, 2026-12-16; w05.js W05.home): the header's own size and colour, a step quieter
+   than the name; not on the Landing; the arrow alone below 480px so the phone header keeps one row */
+a.w05-back { display: inline-flex; align-items: center; gap: .35em; margin-right: 18px; color: inherit; opacity: .72; text-decoration: none;
+  font-family: Geist, system-ui, sans-serif; font-size: 13px; letter-spacing: 0; text-transform: none; white-space: nowrap; flex: none; }
+a.w05-back:hover { opacity: 1; } a.w05-back:focus { outline: none; } a.w05-back:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 4px; opacity: 1; }
+html[data-w05="landing"] a.w05-back { display: none; }
+@media (max-width: 479px) { a.w05-back { margin-right: 12px; font-size: 16px; padding: 10px 0; } a.w05-back .w05-backt { display: none; } }
 /* a pull at the top of the phone gallery scrubs the journey back (w05.js); overscroll is contained there so it is
    never also the browser's pull-to-refresh or a rubber-band bounce */
 html:is([data-w05="projects"], [data-w05="travel"]) { overscroll-behavior-y: contain; }
