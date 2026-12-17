@@ -1062,7 +1062,32 @@
        dim city alone 0.28s (was 0.4s), the line about 8.4s (was 12s) */
     line = opLine(at, H, 0.7); at(line.__d, end);
   }
-  /* a case study opened from the Scenes returns to the Scenes (M-16), now that the Grid is the default */
+  /* THE LINE ON A PHONE (owner, 2026-12-17: "implement the loading sequence subtitle text to mobile as well, but not the
+     projects page. Because the city is hidden on mobile landing page, just fade out into the zoomed out city, play the
+     subtitle (speed it up a little bit) and then the way projects are currently displayed on mobile"). From a phone's or
+     upright iPad's View Projects, a tab's first time: the Landing fades into the city pulled back (world-phone-map.webp,
+     115 KB, rendered from world-map.svg), the centred line plays over it at x0.6 (desktop's Map arrival is x0.7), and the
+     city fades away on Projects as it is, its journey already run underneath. Any tap, scroll or key ends it at once;
+     reduced motion, the site's pause and a deep link go straight to Projects. */
+  function phoneIntro() {
+    var H = H5(); if (RM || H.classList.contains('vf-still') || !openTxt) return;
+    try { if (sessionStorage.getItem('w05-mi')) return; sessionStorage.setItem('w05-mi', '1'); } catch (e) {}
+    var t = [], over = false, line = null, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
+    var veil = el('div', 'w05-plead', document.body); veil.setAttribute('aria-hidden', 'true');
+    var ci = el('img', '', veil); ci.alt = ''; ci.decoding = 'async'; ci.src = BASE + 'world-phone-map.webp';
+    requestAnimationFrame(function () { requestAnimationFrame(function () { veil.classList.add('in'); }); });
+    var at = function (ms, f) { t.push(setTimeout(f, ms + 500)); }; /* the city alone first, as the Landing fades */
+    function end() {
+      if (over) return; over = true; t.forEach(clearTimeout);
+      EV.forEach(function (e) { removeEventListener(e, end, true); });
+      H.classList.remove('w05-op1'); veil.classList.remove('in');
+      setTimeout(function () { veil.remove(); if (line) line.remove(); }, 600);
+      focusHeading();
+    }
+    t.push(setTimeout(function () { EV.forEach(function (e) { addEventListener(e, end, true); }); }, 50));
+    line = opLine(at, H, 0.6); at(line.__d, end);
+  }
+
   document.addEventListener('click', function (e) { var c = e.target && e.target.closest && e.target.closest('#pscn .pscn-cta');
     if (c && view === 'orbit') try { sessionStorage.setItem('w05-gret', '1'); } catch (x) {} }, true);
   function setView(v, user) {
@@ -1438,6 +1463,7 @@
     if (mob) { /* phones and tablets: MOBILE, the y move */
       if (J && J.running && J.end === end) return;
       if (!J) { if (to === mode) return; J = { anims: mBuild(!!end), end: end, running: false, m: 1 }; J.anims[0].onfinish = jDone; if (!end) J.anims.forEach(function (a) { a.currentTime = MDUR; }); }
+      if (end && !pop && mode === 'landing') phoneIntro(); /* THE LINE ON A PHONE: over the journey, which runs underneath */
       if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
       J.end = end; J.pop = !!pop; J.user = true; J.running = true; travelling = J;
       travel(true);
