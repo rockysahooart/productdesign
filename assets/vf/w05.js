@@ -638,7 +638,7 @@
          1440-tall screens (0.70 -> 0.68 at 1920; review 2026-12-01) */
       var mn = root.querySelector(':scope > main'), stg = mn && mn.querySelector(':scope > .stage'), pns0 = mn && mn.querySelector(':scope > .pns'), lc0 = mn && mn.querySelector(':scope > .lc');
       if (stg && pns0 && lc0) { mn.insertBefore(lc0, stg); mn.insertBefore(pns0, stg); }
-      filterPrune(); ctaLabels(); buildRail(); buildGrid();
+      filterPrune(); ctaLabels(); buildRail(); buildGrid(); buildMap();
       /* ORBIT HEADER (handoff A · Desktop 03 Orbit): the five links centred, Projects current; at the right, Book a call
          (the site's own booking link, as on About) beside the pause and theme controls, which app.js puts in the nav
          after this runs, so they are moved into the right-hand group a tick later. Résumé ↗ is in the frame but has no
@@ -662,18 +662,22 @@
   }
   /* ---------------------------------------------------------------- Orbit | Grid (owner, 2026-12-01: frames 03 and 05) */
   var view = 'orbit', grid = null, rail = null;
-  var SEG = '<span class="w05-seg" role="radiogroup" aria-label="View"><button type="button" role="radio" data-v="orbit" aria-checked="true">Orbit</button><button type="button" role="radio" data-v="grid" aria-checked="false" tabindex="-1">Grid</button></span>';
+  /* MAP | SCENES | GRID (owner, 2026-12-16: "map view opened first"): Map leads on desktop from 1440 x 760, up to 2.05 : 1 (mapOK), where
+     the nine cards stand on the city at a readable size; narrower desktops keep Scenes | Grid and open on the Grid */
+  var SEG = '<span class="w05-seg" role="radiogroup" aria-label="View"><button type="button" role="radio" data-v="map" aria-checked="false" tabindex="-1">Map</button><button type="button" role="radio" data-v="orbit" aria-checked="true">Orbit</button><button type="button" role="radio" data-v="grid" aria-checked="false" tabindex="-1">Grid</button></span>';
   function segWire(s) {
     if (!s) return;
     s.addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b) setView(b.dataset.v, true); });
     s.addEventListener('keydown', function (e) {
       if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
-      e.preventDefault(); e.stopPropagation(); setView(view === 'orbit' ? 'grid' : 'orbit', true);
+      e.preventDefault(); e.stopPropagation();
+      var vs = [].filter.call(s.querySelectorAll('button[data-v]'), function (b) { return b.offsetParent !== null; }).map(function (b) { return b.dataset.v; });
+      var i = vs.indexOf(curView()), d = /Left|Up/.test(e.key) ? -1 : 1; setView(vs[(i + d + vs.length) % vs.length], true);
     });
   }
   function segSync() {
-    [].forEach.call(document.querySelectorAll('.w05-ptitle .w05-seg button, .w05-grid .w05-seg button'), function (b) {
-      var on = b.dataset.v === view; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    [].forEach.call(document.querySelectorAll('.w05-ptitle .w05-seg button, .w05-grid .w05-seg button, .w05-map .w05-seg button'), function (b) {
+      var on = b.dataset.v === curView(); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
   }
   /* the CTA is named for its destination, as the board's own list names it (View case study / View project / View
      experience; handoff M-07); the Orbit panel said "View project" for all */
@@ -767,24 +771,137 @@
     /* the persistent nav steps aside while the grid scrolls down and returns on the way up (handoff 806:195255) */
     var gy = 0; grid.addEventListener('scroll', function () { var y = grid.scrollTop; H5().classList.toggle('w05-navoff', y > 48 && y > gy); gy = y; }, { passive: true });
   }
+  /* ---------------------------------------------------------------- THE MAP (owner, 2026-12-16; Figma 1188:2, 1194:2)
+     "a map view where you create like the entire world zoomed out ... it shows a hospital, it shows the places where
+     like the users that I impacted were": the Landing's city pulled back (world-map.svg: the same generator and seeds,
+     tools/w05_build.py --map) with the nine places each project changed drawn into it (tools/w05/landmarks.py), and the
+     Grid's own cards, unchanged (visual, title, description, CTA), standing beside their places on a connector. At
+     rest the cards are the grid card at .55 and the places a step brighter than the city; hover or focus brings a card to
+     full size and dims the city through its own opacity, its place cut out (places/<key>.svg) at full strength over it.
+     Nothing is filtered, blurred or washed (city-brightness-no-wash); the cards' visuals are never dimmed. Previous /
+     Next and Tab walk the projects in the Grid's order; a card goes straight to its case study. Desktop from 1440 x 760
+     and up to 2.05 : 1 (mapOK); otherwise, and on phones, the Grid as before. */
+  var map = null, mapOn = false, mapItems = [], mapI = -1;
+  /* the camera: world px to the 1440 x 900 design stage (k .56, the world's left 360 px and a 60 px sky band outside) */
+  var MAPCAM = { k: 0.56, x0: 360, y0: -60 };
+  /* each card's place and its resting top-left on the stage (design px), by the board's project number */
+  var MAPCARD = { '11': ['tex', 1248, 300], '02': ['carry', 24, 150], '08': ['sbl', 712, 86], '04': ['opti', 944, 86], '01': ['cl', 330, 656],
+    '03': ['crypto', 24, 650], '05': ['spec', 1248, 590], '10': ['music', 16, 436], '06': ['audit', 480, 88] };
+  var MAP_REST = 0.55;
+  function curView() { return view === 'grid' && mapOn ? 'map' : view; }
+  /* and no wider than 2.05 : 1: the city spans design x -202 to 1734, so a 21:9 screen (2560 x 1080) could only be
+     covered by scaling the stage past its height, which took the cards off screen; there, the Grid */
+  function mapOK() { return !!(map && M && M.map && isD && innerWidth >= 1440 && innerHeight >= 760 && innerWidth <= innerHeight * 2.05); }
+  function buildMap() {
+    if (!grid || !M || !M.map || !grid.__cards) return;
+    var q = ver ? '?v=' + ver : '', k = MAPCAM.k, P = M.map.places;
+    map = el('section', 'w05-map', document.body); map.setAttribute('aria-labelledby', 'w05-mh'); map.setAttribute('inert', '');
+    var stage = el('div', 'w05-mstage', map);
+    var city = el('img', 'w05-mcity', stage); city.alt = ''; city.decoding = 'async'; city.src = BASE + 'world-map.svg' + q;
+    city.style.cssText = 'left:' + (-MAPCAM.x0 * k) + 'px;top:' + (-MAPCAM.y0 * k) + 'px;width:' + (M.W * k) + 'px;height:' + (M.H * k) + 'px';
+    var links = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); links.setAttribute('class', 'w05-mlinks'); links.setAttribute('aria-hidden', 'true');
+    links.setAttribute('viewBox', '0 0 1440 900'); links.setAttribute('width', '1440'); links.setAttribute('height', '900');
+    var hd = el('div', 'w05-mhd'), h = el('h2', '', hd); map.insertBefore(hd, stage); /* the title and switch first in Tab order */ h.id = 'w05-mh'; h.textContent = 'All projects';
+    hd.insertAdjacentHTML('beforeend', SEG); segWire(hd.querySelector('.w05-seg'));
+    var ul = el('ul', 'w05-mcards', stage); ul.setAttribute('role', 'list');
+    grid.__cards.forEach(function (c) {
+      var cfg = MAPCARD[c.n], pl = cfg && P[cfg[0]]; if (!pl) return;
+      var pi = el('img', 'w05-mplace', stage); pi.alt = ''; pi.decoding = 'async'; pi.src = BASE + 'places/' + cfg[0] + '.svg' + q;
+      pi.style.cssText = 'left:' + ((pl.box[0] - MAPCAM.x0) * k) + 'px;top:' + ((pl.box[1] - MAPCAM.y0) * k) + 'px;width:' + (pl.box[2] * k) + 'px;height:' + (pl.box[3] * k) + 'px';
+      var li = el('li', '', ul), a = c.li.querySelector('a.w05-card').cloneNode(true); li.appendChild(a); a.classList.add('w05-mcard');
+      var im = a.querySelector('img'); if (im) im.loading = 'eager';
+      a.addEventListener('click', function () { try { sessionStorage.setItem('w05-view', 'map'); sessionStorage.setItem('w05-gret', '1'); } catch (x) {} });
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'g'); links.appendChild(line);
+      line.innerHTML = '<line/><circle r="4"/><circle r="2.5"/>';
+      var it = { n: c.n, key: cfg[0], name: pl.name, a: a, li: li, place: pi, line: line, rest: [cfg[1], cfg[2]],
+        anchor: [(pl.anchor[0] - MAPCAM.x0) * k, (pl.anchor[1] - MAPCAM.y0) * k],
+        box: [(pl.box[0] - MAPCAM.x0) * k, (pl.box[1] - MAPCAM.y0) * k, (pl.box[0] + pl.box[2] - MAPCAM.x0) * k, (pl.box[1] + pl.box[3] - MAPCAM.y0) * k] };
+      mapItems.push(it);
+      a.addEventListener('pointerenter', function () { mapHot(it); });
+      pi.addEventListener('pointerenter', function () { mapHot(it); }); /* the place too: hovering the hospital is hovering OptiFlow */
+      pi.addEventListener('click', function () { a.click(); });
+      a.addEventListener('focus', function () { mapHot(it); });
+    });
+    stage.insertBefore(links, ul);
+    ul.addEventListener('pointerleave', function () { if (!ul.contains(document.activeElement)) mapHot(null); });
+    map.addEventListener('focusout', function () { setTimeout(function () { if (!map.contains(document.activeElement)) mapHot(null); }, 0); });
+    /* Previous / Next: the projects in the Grid's order, each card focused in turn (the bar names its place) */
+    var bar = el('div', 'w05-mbar', map); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Projects on the map');
+    var pv = el('button', '', bar), lab = el('span', 'w05-mlab', bar), nx = el('button', '', bar);
+    pv.type = nx.type = 'button'; pv.innerHTML = '<span aria-hidden="true">←</span>'; nx.innerHTML = '<span aria-hidden="true">→</span>';
+    pv.setAttribute('aria-label', 'Previous project'); nx.setAttribute('aria-label', 'Next project'); lab.setAttribute('aria-live', 'polite');
+    map.__lab = lab;
+    var step = function (d) { var n = mapItems.length, i = mapI < 0 ? (d > 0 ? 0 : n - 1) : (mapI + d + n) % n; mapHot(mapItems[i], true); };
+    pv.addEventListener('click', function () { step(-1); }); nx.addEventListener('click', function () { step(1); });
+    map.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mapI >= 0) { e.preventDefault(); var b = mapItems[mapI].a; mapHot(null); try { b.blur(); } catch (x) {} return; }
+      if (!e.target.closest || !e.target.closest('.w05-mcard')) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); mapItems[mapI].a.focus({ preventScroll: true }); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); step(-1); mapItems[mapI].a.focus({ preventScroll: true }); }
+    });
+    mapHot(null);
+  }
+  /* the stage fitted to the viewport (contain on 1440 x 900; the city runs on past its edges), cards and connectors */
+  function mapLayout() {
+    if (!map) return;
+    /* contain on 1440 x 900, but never so small that the city stops short of the sides (it spans design x -202 to 1734:
+       an ultrawide 2560 x 1080 showed the page's ground at its left edge) */
+    var s = Math.max(Math.min(innerWidth / 1440, innerHeight / 900), innerWidth / 1843), st = map.querySelector('.w05-mstage');
+    st.style.transform = 'translate(' + Math.round((innerWidth - 1440 * s) / 2) + 'px,' + Math.round((innerHeight - 900 * s) / 2) + 'px) scale(' + s + ')';
+    map.style.setProperty('--ms', s);
+    mapItems.forEach(function (it) { it.h = it.a.offsetHeight; it.w = it.a.offsetWidth; mapCard(it); });
+  }
+  /* one card at rest or hot: its box on the stage and its connector (the anchor on the place's roof to the nearest
+     point of the card's edge) */
+  function mapCard(it) {
+    var hot = mapI >= 0 && mapItems[mapI] === it, sc = hot ? 1 : MAP_REST, w = (it.w || 306) * sc, h = (it.h || 380) * sc, x = it.rest[0], y = it.rest[1];
+    if (hot) { /* full size, kept on the stage and never over its own place (review 2026-12-16: the bank's card grew over
+      the bank): of the boxes grown from a corner of its resting box or set beside the place, the nearest that clears it */
+      var rw = (it.w || 306) * MAP_REST, rh = (it.h || 380) * MAP_REST, B = it.box, best = null;
+      var xs = [it.rest[0], it.rest[0] + rw - w, B[2] + 24, B[0] - 24 - w], ys = [it.rest[1], it.rest[1] + rh - h, B[1] + (B[3] - B[1]) / 2 - h / 2];
+      xs.forEach(function (cx) { ys.forEach(function (cy) {
+        cx = Math.max(16, Math.min(1424 - w, cx)); cy = Math.max(76, Math.min(824 - h, cy));
+        var hit = cx < B[2] && B[0] < cx + w && cy < B[3] && B[1] < cy + h, d = Math.abs(cx - it.rest[0]) + Math.abs(cy - it.rest[1]) + (hit ? 1e6 : 0);
+        if (!best || d < best[2]) best = [cx, cy, d]; }); });
+      x = best[0]; y = best[1];
+    }
+    it.a.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
+    var ax = it.anchor[0], ay = it.anchor[1], cx = Math.max(x, Math.min(ax, x + w)), cy = Math.max(y, Math.min(ay, y + h));
+    var l = it.line.children; l[0].setAttribute('x1', ax); l[0].setAttribute('y1', ay); l[0].setAttribute('x2', cx); l[0].setAttribute('y2', cy);
+    l[1].setAttribute('cx', ax); l[1].setAttribute('cy', ay); l[2].setAttribute('cx', cx); l[2].setAttribute('cy', cy);
+  }
+  function mapHot(it, focus) {
+    if (!map) return;
+    mapI = it ? mapItems.indexOf(it) : -1;
+    if (it) map.setAttribute('data-hot', it.key); else map.removeAttribute('data-hot');
+    mapItems.forEach(function (x) { var on = x === it; x.li.classList.toggle('on', on); x.place.classList.toggle('on', on); x.line.classList.toggle('on', on); mapCard(x); });
+    var lab = map.__lab; if (lab) lab.textContent = it ? (('0' + (mapI + 1)).slice(-2) + ' / ' + ('0' + mapItems.length).slice(-2) + ' · ' + it.name) : mapItems.length + ' projects · hover a place, or use ← →';
+    if (it && focus && document.activeElement !== it.a) try { it.a.focus({ preventScroll: true }); } catch (e) { it.a.focus(); }
+  }
   /* a case study opened from the Scenes returns to the Scenes (M-16), now that the Grid is the default */
   document.addEventListener('click', function (e) { var c = e.target && e.target.closest && e.target.closest('#pscn .pscn-cta');
     if (c && view === 'orbit') try { sessionStorage.setItem('w05-gret', '1'); } catch (x) {} }, true);
   function setView(v, user) {
     if (!grid || !isD) return;
+    if (v === 'map' && !mapOK()) v = 'grid';
+    /* the Map is the Grid's place in the page (its arrival, crossfade and return from a case study) with the city
+       instead of the list: view stays 'grid', data-w05-map says which of the two is shown */
+    var wasMap = mapOn; mapOn = v === 'map'; if (mapOn) v = 'grid';
     var was = view; view = v === 'grid' ? 'grid' : 'orbit';
-    H5().setAttribute('data-w05-view', view); segSync();
-    if (view === 'grid') grid.removeAttribute('inert');
-    else { grid.setAttribute('inert', ''); H5().classList.remove('w05-navoff'); }
-    try { sessionStorage.setItem('w05-view', view); } catch (e) {}
-    if (was === view) return;
-    if (mode === 'projects' && W05.isProjects()) { try { history.replaceState(history.state, '', location.pathname + (view === 'grid' ? '?view=grid' : '')); } catch (e) {} }
+    H5().setAttribute('data-w05-view', view); if (mapOn) H5().setAttribute('data-w05-map', ''); else H5().removeAttribute('data-w05-map'); segSync();
+    if (view === 'grid' && !mapOn) grid.removeAttribute('inert'); else grid.setAttribute('inert', '');
+    if (map) { if (view === 'grid' && mapOn) { map.removeAttribute('inert'); mapLayout(); } else { map.setAttribute('inert', ''); mapHot(null); } }
+    if (view !== 'grid') H5().classList.remove('w05-navoff');
+    try { sessionStorage.setItem('w05-view', curView()); } catch (e) {}
+    if (was === view && wasMap === mapOn) return;
+    if (mode === 'projects' && W05.isProjects()) { try { history.replaceState(history.state, '', location.pathname + (view === 'grid' && !mapOn ? '?view=grid' : '')); } catch (e) {} }
+    if (was === view) { if (user) { var bm = document.querySelector((mapOn ? '.w05-map' : '.w05-grid') + ' .w05-seg button[aria-checked="true"]'); if (bm) try { bm.focus({ preventScroll: true }); } catch (e) { bm.focus(); } } return; }
     if (view === 'grid') {
       /* keeping the selected project in view */
       var o = orbitIdx(), n = o.i >= 0 && o.li[o.i] && o.li[o.i].dataset.n, k = n && grid.__cards.filter(function (x) { return x.n === n; })[0];
       grid.scrollTop = 0; if (k && o.i > 3) { var r = k.li.getBoundingClientRect(); grid.scrollTop = Math.max(0, r.top - innerHeight / 2 + r.height / 2); }
     }
-    if (user) { var b = document.querySelector((view === 'grid' ? '.w05-grid' : '.w05-ptitle') + ' .w05-seg button[aria-checked="true"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
+    if (user) { var b = document.querySelector((view === 'grid' ? (mapOn ? '.w05-map' : '.w05-grid') : '.w05-ptitle') + ' .w05-seg button[aria-checked="true"]'); if (b) try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } }
   }
   function projectsLink(a) {
     a.setAttribute('href', '/projects');
@@ -856,7 +973,7 @@
     /* while the scenes are up the board's title is hidden and cannot take focus: their own Projects heading does
        (review, 2026-12-09; focus used to fall to the body) */
     var sh = mode === 'projects' && (W05.range() === 'd' ? H5().getAttribute('data-w05-view') !== 'grid' && document.querySelector('#pscn > h1') : document.querySelector('#mscn > h1'));
-    var t = sh || (mode === 'projects' ? (root.querySelector('.w05-ptitle h2') || root.querySelector('.w05-gtitle h2') || root.querySelector('.vf-gal h3') || root.querySelector('h2, h3')) : heroParts.h);
+    var t = sh || (mode === 'projects' && mapOn && map ? map.querySelector('h2') : null) || (mode === 'projects' ? (root.querySelector('.w05-ptitle h2') || root.querySelector('.w05-gtitle h2') || root.querySelector('.vf-gal h3') || root.querySelector('h2, h3')) : heroParts.h);
     var fo = function () { if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } } };
     if (sh) requestAnimationFrame(fo); else fo(); /* the scenes view is shown by an observer of this same mode change: a frame later */
     var lr = document.getElementById('w05-live') || el('p', 'sr', document.body); lr.id = 'w05-live'; lr.setAttribute('aria-live', 'polite');
@@ -1107,7 +1224,7 @@
       lock(true); crossfade(to, function () { lock(false); arrived = performance.now(); focusHeading(); }); return;
     }
     if (J && J.running && J.end === end) return;
-    if (end && mode === 'landing') setView('grid'); /* View Projects lands on the Grid first (owner, 2026-12-16); Scenes from its toggle */
+    if (end && mode === 'landing') setView('map'); /* View Projects lands on the Map first (owner, 2026-12-16: "I want map view opened first"; was the Grid), the Grid where the Map does not fit; Scenes from its toggle */
     /* TO OR FROM THE GRID, NO JOURNEY (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that"):
        the journey ends on the Scenes' orbit, which showed for its 1.15s before the Grid faded in over it. Between the
        Landing and the Grid it is now the 200ms crossfade, the Grid at full strength under the grade (w05-gnow, no fade) */
@@ -1227,7 +1344,7 @@
     relayout();
     if (mode === 'landing' && (document.getElementById('vf-loading') || window.VF_OPEN)) opening(); /* THE OPENING: a tab's first visit, after the Loading or, with it off (app.js LOADER), at once */
     else if (mode === 'landing') opening(true); /* every other Landing: the headline's two steps only (owner, 2026-12-16); none under reduced motion or the pause (start() ends at once) */
-    window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); });
+    window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); clearTimeout(mapLayout.t); mapLayout.t = setTimeout(function () { if (mapOn && !mapOK()) setView('grid'); else if (mapOn) mapLayout(); segSync(); }, 120); });
     /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
     var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}
     if (goP === 'projects' && mode === 'landing') {
@@ -1250,10 +1367,11 @@
        the Scenes default), the Scenes only for ?view=scenes or a visitor coming back to the Scenes they left for a case
        study; and the Grid the visitor left, at its scroll (handoff M-16: back to the origin view) */
     if (mode === 'projects' && grid) { var gv = !/[?&]view=scenes\b/.test(location.search), gr = null;
-      try { if (sessionStorage.getItem('w05-gret') === '1') { if (sessionStorage.getItem('w05-view') === 'grid') gr = +sessionStorage.getItem('w05-gy') || 0; else gv = false; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
+      var gm = !/[?&]view=grid\b/.test(location.search);   /* the Map first, unless the address asks for the Grid */
+      try { if (sessionStorage.getItem('w05-gret') === '1') { var sv = sessionStorage.getItem('w05-view'); if (sv === 'grid') { gr = +sessionStorage.getItem('w05-gy') || 0; gm = false; } else if (sv !== 'map') gv = false; } sessionStorage.removeItem('w05-gret'); } catch (e) {}
       /* the first Grid at full strength at once (w05-gnow, no fade): its .24s fade let the Scenes' orbit show through for
          a split second on every arrival (owner, 2026-12-16: "for a split second, i see the projects in orbit. Kill that") */
-      if (gv) { var Hg = H5(); Hg.classList.add('w05-gnow'); setView('grid'); requestAnimationFrame(function () { requestAnimationFrame(function () { Hg.classList.remove('w05-gnow'); }); }); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
+      if (gv) { var Hg = H5(); Hg.classList.add('w05-gnow'); setView(gm ? 'map' : 'grid'); requestAnimationFrame(function () { requestAnimationFrame(function () { Hg.classList.remove('w05-gnow'); }); }); if (gr) setTimeout(function () { grid.scrollTop = gr; }, 60); } else setView('orbit'); }
     if (mode === 'projects') { try { var y = sessionStorage.getItem('w05-y'); if (y != null) { sessionStorage.removeItem('w05-y'); setTimeout(function () { window.scrollTo(0, +y); }, 60); } } catch (e) {} }
     /* leaving Projects for a case study: remember where the visitor was, so "← Projects" restores it */
     root.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#/"], a[href^="./#/"], a[href^="/texcivic/"]'); if (a && mode === 'projects') { try { sessionStorage.setItem('w05-y', String(window.scrollY)); sessionStorage.setItem('w05-ret', '1');

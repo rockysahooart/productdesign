@@ -963,3 +963,56 @@ html[data-w05].w05-op.w05-op4 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .
 html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child) { transition-duration: .5s !important; }
 /* the first two frames: the parts go out of sight at once (with the Loading off they were already painted) */
 html[data-w05].w05-op.w05-op0 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) { transition: none !important; }
+
+/* THE MAP (owner, 2026-12-16; w05.js buildMap, tools/w05/landmarks.py; Figma 1188:2 wireframes, 1194:2 high fidelity):
+   the Landing's city pulled back with the nine places, the Grid's cards on it. Shown in the Grid's place (data-w05-view
+   "grid") when data-w05-map is set; the stage is 1440 x 900 design px, scaled to fit (w05.js mapLayout). The city is
+   held well back so the cards read at high contrast over it (owner, 2026-12-16: "dim the city enough so there is high
+   contrast between the cards and the city"; was .62): the city at .3, and the nine places never dimmed at rest ("the
+   only things that shouldnt be dim are the buildings that apply to the cards"); a hot card dims the city to .16 and the
+   other places to .55, its own place at full strength. Opacity only: no filter, blur,
+   overlay or glow (city-brightness-no-wash). */
+.w05-map { position: fixed; inset: 0; z-index: 3; overflow: hidden; background: #0A0A0B; color: #F2F0EC; opacity: 0; visibility: hidden; transition: opacity .24s ease, visibility 0s .24s; }
+html[data-w05="projects"][data-w05-view="grid"][data-w05-map] .w05-map { opacity: 1; visibility: visible; transition: opacity .24s ease, visibility 0s; }
+html[data-w05-map] .w05-grid { opacity: 0 !important; visibility: hidden !important; }
+html.w05-gnow .w05-map { transition: none !important; }
+.w05-mstage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
+.w05-mcity, .w05-mplace { position: absolute; max-width: none; display: block; user-select: none; -webkit-user-drag: none; }
+.w05-mcity { opacity: .3; pointer-events: none; transition: opacity .28s ease; }
+.w05-mplace { opacity: 1; cursor: pointer; transition: opacity .28s ease; }
+.w05-map[data-hot] .w05-mcity { opacity: .16; }
+.w05-map[data-hot] .w05-mplace { opacity: .55; }
+.w05-map[data-hot] .w05-mplace.on { opacity: 1; }
+.w05-mlinks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.w05-mlinks line { stroke: #E9A96A; stroke-width: 1.4; stroke-opacity: .7; transition: stroke-opacity .2s ease; }
+.w05-mlinks circle { fill: #E9A96A; fill-opacity: .9; transition: fill-opacity .2s ease; }
+.w05-map[data-hot] .w05-mlinks g line { stroke-opacity: .22; }
+.w05-map[data-hot] .w05-mlinks g circle { fill-opacity: .3; }
+.w05-map[data-hot] .w05-mlinks g.on line { stroke-opacity: 1; stroke-width: 1.8; }
+.w05-map[data-hot] .w05-mlinks g.on circle { fill-opacity: 1; }
+.w05-mcards { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.w05-mcards li { position: absolute; left: 0; top: 0; }
+.w05-mcards li.on { z-index: 2; }
+/* the grid card as it is (w05-card), on a panel so it reads over the city; it grows from .55 to 1 */
+.w05-mcard.w05-card { position: absolute; left: 0; top: 0; width: 306px; box-sizing: border-box; padding: 0 0 18px; background: #111113; border: 1px solid rgba(242,240,236,.2);
+  transform-origin: 0 0; transition: transform .26s cubic-bezier(.2,.7,.2,1), border-color .2s ease, box-shadow .26s ease; will-change: transform; }
+.w05-mcard .w05-ct, .w05-mcard .w05-cs, .w05-mcard .w05-cc { margin-left: 16px; margin-right: 16px; }
+.w05-mcards li.on .w05-mcard { border-color: rgba(233,169,106,.75); box-shadow: 0 18px 48px rgba(0,0,0,.6); }
+.w05-mcard:focus { outline: none; } .w05-mcard:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 3px; }
+/* the title and the switch, and Previous / Next: in screen px, over the city */
+.w05-mhd { position: absolute; left: 40px; top: 84px; display: flex; align-items: center; gap: 20px; z-index: 3; }
+.w05-mhd h2 { margin: 0; font: 300 30px/1 Newsreader, serif; color: #F2F0EC; }
+.w05-mhd h2:focus { outline: none; }
+.w05-map .w05-seg { height: 37px; padding: 3px; gap: 3px; box-sizing: border-box; border-color: rgba(255,255,255,.18); align-items: center; background: rgba(10,10,11,.6); }
+.w05-map .w05-seg button { height: 29px; padding: 0 14px; font: 500 13px/1 Geist, system-ui, sans-serif; }
+.w05-mbar { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 6px;
+  border-radius: 999px; background: rgba(10,10,11,.78); border: 1px solid rgba(255,255,255,.14); font: 500 13px/1 Geist, system-ui, sans-serif; color: #E6E4DF; white-space: nowrap; }
+.w05-mbar button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: none; color: #F2F0EC; font: 500 16px/1 Geist, system-ui, sans-serif; cursor: pointer; }
+.w05-mbar button:hover { background: rgba(255,255,255,.08); }
+.w05-mbar button:focus { outline: none; } .w05-mbar button:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 2px; }
+.w05-mlab { min-width: 300px; text-align: center; font-variant-numeric: tabular-nums; }
+/* the switch offers the Map only where it fits (w05.js mapOK: 1440 x 760 and up, no wider than 2.05 : 1) */
+.w05-seg button[data-v="map"] { display: none; }
+@media (min-width: 1440px) and (min-height: 760px) and (max-aspect-ratio: 41/20) { html[data-w05-d] .w05-seg button[data-v="map"] { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) { .w05-mcard.w05-card, .w05-mcity, .w05-mplace, .w05-mlinks line, .w05-mlinks circle, .w05-map { transition: none !important; } }
+html.vf-still .w05-mcard.w05-card, html.vf-still .w05-mcity, html.vf-still .w05-mplace { transition: none !important; }
