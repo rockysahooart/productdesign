@@ -570,8 +570,10 @@
            each ("more time on that intro", 2026-12-16; it was 2.6s and 1.7s), a 200ms cross-fade between them; the line
            holds about 9.5s once in (was 1.6s with the first group only, 9.6s with all five, then 6.2s). Any key, click, scroll or touch still ends the opening at once (end()) */
         if (ph) ROT.slice(1, 3).forEach(function (txt, k) {
-          at(3950 + k * 3000, function () { ph.classList.add('out'); });
-          at(4150 + k * 3000, function () { ph.textContent = txt; ph.classList.remove('out'); });
+          /* about 15% quicker (owner, 2026-12-16: "speed up the intro subtitle slightly"): first group 3.5s -> 3.0s, the
+             next two 2.8s -> 2.35s, the closing sentence after a 1.5s beat, held 3.1s; every step x0.85 */
+          at(3350 + k * 2550, function () { ph.classList.add('out'); });
+          at(3550 + k * 2550, function () { ph.textContent = txt; ph.classList.remove('out'); });
         });
         /* THE LINE COMES BACK TO ME (owner, 2026-12-16: "for the opening subtitle, add another sentence with appropriate
            pause, connecting it back to me"): after the last group has been read (a 1.75s beat), the sentence below
@@ -579,16 +581,16 @@
            Laid out from the start, transparent, so the centred line never moves when it arrives. True of the work (the
            projects behind View Projects), claiming no more. The opening is 2.65s longer (line out 9.95s -> 12.6s). */
         var me = el('span', 'w05-opme', line); me.textContent = 'I helped make some of them easier.'; /* owner's pick, 2026-12-16 (was "I\u2019m the designer behind a few of those days.") */
-        at(ph ? 8900 : 3200, function () { me.classList.add('in'); });
+        at(ph ? 7600 : 2700, function () { me.classList.add('in'); });
         /* A LOADING INDICATOR THAT GLOWS (owner, 2026-12-16: "introduce a loading indicator below the opening text and
            make it glow"): a short line under the sentence fills, left to right, over the time the opening line holds,
            so the wait reads as progress; the fill is the hero's orange with a soft glow. One transform transition
            (scaleX), started once; it leaves with the line. Laid out from the start, so nothing moves. */
-        var bar = el('span', 'w05-opbar', line), fill = el('i', '', bar), hold = (ph ? 12600 : 6900) - 50;
+        var bar = el('span', 'w05-opbar', line), fill = el('i', '', bar), hold = (ph ? 10700 : 5900) - 50;
         fill.style.transitionDuration = hold + 'ms';
         at(50, function () { fill.classList.add('go'); });
-        at(ph ? 12600 : 6900, function () { H.classList.remove('w05-op1'); });
-        d = ph ? 13100 : 7400;
+        at(ph ? 10700 : 5900, function () { H.classList.remove('w05-op1'); });
+        d = ph ? 11200 : 6400;
       }
       /* "I'm [portrait] Rocky," alone, then everything else (owner, 2026-12-16: "sequence it out. I'm Rocky first (with
          pfp), then the rest of the content"): the first line fades in (.5s) and stands alone 1.1s before the rest comes
