@@ -369,7 +369,7 @@
     cta.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go('projects', true); });
     /* LISTENING NOW (owner, 2026-12-17): the slot for the Spotify card, after View Projects in reading order. app.js
        nowCard fills it and marks it .on while a card is shown; layoutHero places it (phones: in the middle of the room
-       between the logo marquee's block and View Projects; wider: under View Projects). Empty, it is not drawn. */
+       32 under the logo marquee's block; wider: the bottom-right corner, above the pill). Empty, it is not drawn. */
     var now = el('div', 'w05-now', hero);
     var pill = null, nav = !narrow && root.querySelector('header.hd nav');
     if (nav) {
@@ -512,23 +512,23 @@
         P.cta.style.right = 'auto'; P.cta.style.left = mx + 'px';
       }
       if (P.cta.style.left !== 'auto') P.cta.style.top = Math.round(y) + 'px'; /* in the column: under the logo group, left of the pill */
-      /* the Listening card under View Projects, in the column, as scaled as the CTA (owner, 2026-12-17) */
-      if (P.now) { P.now.style.width = '400px'; P.now.style.left = mx + 'px'; P.now.style.transform = 'scale(' + sb + ')'; P.now.style.transformOrigin = '0 0';
-        P.now.style.top = Math.round(parseFloat(P.cta.style.top) + (P.cta.offsetHeight + 24) * sb) + 'px'; }
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
       /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
-         rises together (never above 120px, clear of the header) instead of the two overlapping;
-         the Listening card's place counts as the column's foot whether or not it holds a card, so the column never jumps
-         when one arrives (owner, 2026-12-17) */
-      var low = P.now || P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.tools, P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null, P.now];
+         rises together (never above 120px, clear of the header) instead of the two overlapping */
+      var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.tools, P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
       if (P.pill && low) {
-        var over = low === P.now ? parseFloat(P.now.style.top) + 96 * sb - (H - parseFloat(P.pill.style.bottom) - P.pill.offsetHeight * sb - 20) /* the card's foot from its place and height (96), drawn or not, against the pill's resting top (the opening holds it 10px low while it fades in) */ : rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
+        var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
         /* the downward settle of 2026-12-11 (with the identity block gone, the column dropped up to 56 x scale toward the pill)
            is retired (owner, 2026-12-15: "the title should move upwards ... the subtitle is too low"); the three-line
            rotating subtitle fills that room, and the headline is back on its frame's anchor (200 of 900) */
         if (lift) col.forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top) - lift) + 'px'; });
       }
+      /* the Listening card in the bottom-right corner, 32 from the right edge and 32 above the pill's resting top (the
+         opening holds the pill 10px low), as scaled as the column (owner, Figma playground 1197:2, 2026-12-17) */
+      if (P.now) { var nf = P.pill ? H - parseFloat(P.pill.style.bottom) - P.pill.offsetHeight * sb : H;
+        P.now.style.width = '400px'; P.now.style.left = Math.round(W - 432 * sb) + 'px'; P.now.style.transform = 'scale(' + sb + ')'; P.now.style.transformOrigin = '0 0';
+        P.now.style.top = Math.round(nf - 128 * sb) + 'px'; }
     } else if (phone) {
       /* the headline and its portrait larger (owner, 2026-12-16: "double the size of the hero text (including the pfp) on
          mobile", then sized by the marquee, below; it was 37 x k, Figma 792:9355); the portrait is .72em, so it follows */
@@ -561,7 +561,7 @@
          column's width (owner, 2026-12-17); where that room is shorter than the card and 16 above and below, it is not shown */
       if (P.now) { var nt = (P.sub || P.row) ? (P.sub || P.row).offsetTop + (P.sub || P.row).offsetHeight : 0, nb = H - 34 - 52, nh = 84;
         P.now.style.width = cw + 'px'; P.now.style.left = x + 'px'; P.now.style.transform = '';
-        P.now.style.top = Math.round(nt + (nb - nt - nh) / 2) + 'px'; P.now.classList.toggle('w05-nofit', nb - nt < nh + 32); }
+        P.now.style.top = Math.round(nt + 32) + 'px'; P.now.classList.toggle('w05-nofit', nb - nt < nh + 48); } /* 32 under the logo row (owner, Figma playground 1197:2, 2026-12-17; it sat midway to View Projects) */
       var lift = document.querySelector('.w05-lift'); if (lift && P.row) { var lt = P.row.offsetTop + P.row.offsetHeight + 24; lift.style.top = lt + 'px'; lift.style.height = Math.max(0, H - 34 - 52 - 24 - lt) + 'px'; }
     } else {
       var kt = W / 820, x2 = Math.round(48 * kt), f2 = Math.min(74 * Math.min(kt, 1.2), 100 * (W - 2 * x2) / hlWidest(P.h)); /* never wider than the column (hlWidest) */
