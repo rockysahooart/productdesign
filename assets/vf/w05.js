@@ -785,7 +785,10 @@
   /* the camera: world px to the 1440 x 900 design stage (k .56, the world's left 360 px and a 60 px sky band outside) */
   var MAPCAM = { k: 0.56, x0: 360, y0: -60 };
   /* each card's place and its resting top-left on the stage (design px), by the board's project number */
-  var MAPCARD = { '11': ['tex', 1248, 300], '02': ['carry', 24, 150], '08': ['sbl', 712, 86], '04': ['opti', 944, 86], '01': ['cl', 330, 656],
+  /* two cards inside the city, off its centre (owner, 2026-12-16: "the middle area ... looks like one swath of just dark
+     city ... move one or two cards to the inner swath"; the lighting unchanged): SBL below its bank, Craigslist up into
+     the left of centre (were 712 / 86 and 330 / 656, on the edges with the rest) */
+  var MAPCARD = { '11': ['tex', 1248, 300], '02': ['carry', 24, 150], '08': ['sbl', 800, 432], '04': ['opti', 944, 86], '01': ['cl', 440, 470],
     '03': ['crypto', 24, 650], '05': ['spec', 1248, 590], '10': ['music', 16, 436], '06': ['audit', 480, 88] };
   var MAP_REST = 0.55;
   function curView() { return view === 'grid' && mapOn ? 'map' : view; }
