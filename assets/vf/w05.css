@@ -1036,9 +1036,3 @@ html.vf-still .w05-mcard.w05-card, html.vf-still .w05-mcity, html.vf-still .w05-
 html[data-w05-mi] .w05-map :is(.w05-mcards, .w05-mlinks, .w05-mplace, .w05-mhd, .w05-mbar),
 html[data-w05-mi][data-w05="projects"] #vf .root header.hd { opacity: 0 !important; visibility: hidden; transition: none !important; }
 .w05-map :is(.w05-mcards, .w05-mlinks, .w05-mhd, .w05-mbar) { transition: opacity .7s cubic-bezier(.2,.7,.2,1); }
-/* the centred card (w05.js mapCard; owner, 2026-12-16): its resting box stays live while it is away (.w05-mhit, only
-   for the card in view), the card re-rasterised at its new size (no will-change, so its words stay sharp), and the move
-   a little longer than the grow in place was (.26s) */
-.w05-mhit { position: absolute; pointer-events: none; cursor: pointer; }
-.w05-mcards li.on .w05-mhit { pointer-events: auto; }
-.w05-mcards li.on .w05-mcard.w05-card { will-change: auto; transition-duration: .36s, .2s, .28s, .36s; }
