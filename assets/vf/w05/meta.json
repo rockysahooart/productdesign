@@ -113,7 +113,7 @@
   "bytes": 59546
  },
  "map": {
-  "bytes": 4224552,
+  "bytes": 4238400,
   "counts": {
    "Buildings": 609,
    "Airport": 20,
@@ -125,6 +125,7 @@
    "Place \u00b7 Clinic (Carry)": 5,
    "Place \u00b7 Music teacher\u2019s home (music marketplace)": 4,
    "Place \u00b7 Developer\u2019s garage (Cryptograph)": 4,
+   "Place \u00b7 The designer\u2019s apartment (About)": 3,
    "Place \u00b7 Specimen lab, a factory (Specimen)": 4,
    "Place \u00b7 Used-car lot (Craigslist)": 15,
    "Place \u00b7 Corporate office (Audit)": 3,
@@ -204,7 +205,7 @@
      792.9,
      655.2
     ],
-    "bytes": 43673
+    "bytes": 56469
    },
    "crypto": {
     "name": "Developer\u2019s garage (Cryptograph)",
@@ -261,6 +262,20 @@
      220.3
     ],
     "bytes": 56448
+   },
+   "me": {
+    "name": "The designer\u2019s apartment (About)",
+    "box": [
+     550,
+     671,
+     171,
+     151
+    ],
+    "anchor": [
+     655.1,
+     701.6
+    ],
+    "bytes": 79419
    }
   }
  }

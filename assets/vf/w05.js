@@ -600,6 +600,25 @@
     return line;
   }
 
+  /* back from About (w05-abb): the Landing starts at the studio, the Map's city over its own (the studio is only in
+     that drawing), and glides back to the airport while its own city, lights and cars come up; the headline then plays
+     as on any Landing (opening) */
+  function abBack(v) {
+    var Hh = H5(), q = ver ? '?v=' + ver : '', D = 850, me = M.map.places.me.box;
+    Hh.classList.add('w05-op', 'w05-op0');
+    var ov = img(BASE + 'world-map.svg' + q, 'w05-abov', [0, 0, M.W, M.H], cam), mi = img(BASE + 'places/me.svg' + q, 'w05-abov', me, cam);
+    ov.style.opacity = v.op; world.style.visibility = 'hidden';
+    decoded([ov, mi], function () {
+      var to = cam.style.transform || getComputedStyle(cam).transform, dOp = getComputedStyle(dusk).opacity;
+      world.style.visibility = '';
+      cam.animate([{ transform: v.from }, { transform: to }], { duration: D, easing: AB_E });
+      ov.animate([{ opacity: v.op }, { opacity: 0 }], { duration: D, easing: 'ease-in', fill: 'forwards' });
+      mi.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * 0.6, easing: 'ease-in', fill: 'forwards' });
+      dusk.animate([{ opacity: 0 }, { opacity: dOp }], { duration: D, easing: 'ease-out' });
+      [lights, traffic].forEach(function (x) { if (x) x.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], { duration: D }); });
+      setTimeout(function () { ov.remove(); mi.remove(); opening(true); }, D);
+    });
+  }
   function opening(short) { /* short: the headline steps alone, no centred line (a landing that is not a tab's first visit) */
     var H = H5(), vf = document.getElementById('vf'), t = [], line = null, over = false, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
     H.classList.add('w05-op', 'w05-op0'); /* hidden at once (w05-op0: no transition), never faded out from the finished page */
@@ -793,6 +812,26 @@
   var map = null, mapOn = false, mapItems = [], mapI = -1;
   /* the camera: world px to the 1440 x 900 design stage (k .56, the world's left 360 px and a 60 px sky band outside) */
   var MAPCAM = { k: 0.56, x0: 360, y0: -60 };
+  /* ABOUT, A STOP ON THE SAME CAMERA (owner, 2026-12-17, "one city, one camera", option A). About is a building in the
+     same city: the designer's studio (tools/w05/landmarks.py 'me', lot (-15, 15), among the music teacher's home, the
+     developer's garage and the clinic), drawn into the Map's city (world-map.svg) and cut out alone (places/me.svg). On
+     desktop where the Map fits, the About page stands over that city held at the studio (the city at .3, the studio at
+     full strength left of the page, a connector to it), its content one column beside it like a card (W05.about). The
+     router loads About as its own page, so each side plays its half: leaving Home or the Map for About notes the camera
+     (w05-ab) and About glides from it to the studio; leaving About for Home notes the studio pose (w05-abb) and the
+     Landing glides from it back to the airport (abBack). Reduced motion, the pause, phones and smaller windows: the
+     About page as it was, no city. */
+  var ABCAM = { k: 1.45, ay: 0.56 }, AB_DIM = 0.3, AB_MS = 950, AB_E = 'cubic-bezier(.3,0,.15,1)';
+  function abFits() { var m = window.W05_META; return !!(m && m.map && m.map.places && m.map.places.me && W05.range() === 'd' && innerWidth >= 1440 && innerHeight >= 760 && innerWidth <= innerHeight * 2.05); }
+  /* the studio centred in the space left of the column (x: half the column's left edge), a little below the middle */
+  function camAb(left, o) { var m = window.W05_META, W = innerWidth, H = innerHeight, s = Math.max(Math.min(W / 1440, H / 900), W / 1843), k = s * ABCAM.k, a = m.map.places.me.anchor;
+    var tx = left / 2 - a[0] * k, ty = H * ABCAM.ay - a[1] * k;
+    if (o) { o.k = k; o.ax = tx + a[0] * k; o.ay = ty + a[1] * k; }
+    return 'translate(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px) scale(' + k.toFixed(5) + ')'; }
+  function abNote(key, from, op) { try { sessionStorage.setItem(key, JSON.stringify({ from: from, op: op, t: Date.now() })); } catch (e) {} }
+  function abTake(key) { var v = null; try { v = JSON.parse(sessionStorage.getItem(key) || 'null'); sessionStorage.removeItem(key); } catch (e) {} return v && v.from && Date.now() - v.t < 8000 ? v : null; }
+  function decoded(list, then) { var done = false, f = function () { if (!done) { done = true; then(); } };
+    try { Promise.all(list.map(function (i) { return i.decode(); })).then(f, f); } catch (e) { f(); } setTimeout(f, 1500); }
   /* each card's place and its resting top-left on the stage (design px), by the board's project number */
   /* two cards inside the city, off its centre (owner, 2026-12-16: "the middle area ... looks like one swath of just dark
      city ... move one or two cards to the inner swath"; the lighting unchanged): SBL below its bank, Craigslist up into
@@ -1440,9 +1479,16 @@
     relayout();
     /* the Landing at once, on a tab's first visit too (owner, 2026-12-16: "I want immediately the landing page to appear
        when someone opens my portfolio"): its centred line now plays on the way to the Map (mapIntro); was opening() */
+    var abB = mode === 'landing' && isD && !phone ? abTake('w05-abb') : null;
+    if (mode === 'landing' && abB && !still() && abFits() && M.map) abBack(abB); else
     if (mode === 'landing') opening(true); /* every other Landing: the headline's two steps only (owner, 2026-12-16); none under reduced motion or the pause (start() ends at once) */
     window.addEventListener('resize', function () { clearTimeout(relayout.t); relayout.t = setTimeout(relayout, 120); clearTimeout(mapLayout.t); mapLayout.t = setTimeout(function () { if (mapOn && !mapOK()) setView('grid'); else if (mapOn) mapLayout(); segSync(); }, 120); });
     /* Projects chosen on About or a case study (W05.projectsNav): the Landing paints, then the same journey plays */
+    /* About chosen here (desktop, where the About stop fits): note where the camera is, for About's glide */
+    if (isD) document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href$="#/about"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button || still() || !abFits()) return;
+      if (mapOn) abNote('w05-ab', camMap(), 0.2); else if (mode === 'landing') abNote('w05-ab', getComputedStyle(cam).transform, +getComputedStyle(dusk).opacity);
+    }, true);
     var goP = null; try { goP = sessionStorage.getItem('w05-go'); sessionStorage.removeItem('w05-go'); } catch (e) {}
     if (goP === 'projects' && mode === 'landing') {
       goVia = true;
@@ -1521,6 +1567,55 @@
      header and menu "Projects" on About and the case studies now goes home flagged (w05-go, consumed once by
      W05.mount), and the Landing, once painted, plays the same journey as View Projects. The case studies' back links
      ("All projects") still return straight to /projects, where the visitor left it. */
+  W05.about = function (c, opt) {
+    var hostA = c && c.el, rootA = hostA && hostA.querySelector('.root'), m = window.W05_META;
+    if (!rootA || !abFits() || rootA.querySelector('.w05-abp')) return;
+    var q = opt && opt.ver ? '?v=' + opt.ver : '', H = document.documentElement, NS = 'http://www.w3.org/2000/svg';
+    var lay = el('div', 'w05-ab'); lay.setAttribute('aria-hidden', 'true'); document.body.insertBefore(lay, document.body.firstChild);
+    var cm = el('div', 'w05-abcam', lay);
+    var city = img(BASE + 'world-map.svg' + q, 'w05-abcity', [0, 0, m.W, m.H], cm), me = img(BASE + 'places/me.svg' + q, 'w05-abme', m.map.places.me.box, cm);
+    var ln = document.createElementNS(NS, 'svg'); ln.setAttribute('class', 'w05-ablink'); lay.appendChild(ln);
+    ln.innerHTML = '<line/><circle r="4"/><circle r="2.5"/>';
+    /* the page's sections become one column, the card beside the studio; the header stays the page's width */
+    var pan = document.createElement('div'); pan.className = 'w05-abp';
+    var secs = [].filter.call(rootA.children, function (n) { return n.tagName === 'SECTION'; }); if (!secs.length) { lay.remove(); return; }
+    rootA.insertBefore(pan, secs[0]); secs.forEach(function (n) { pan.appendChild(n); });
+    H.setAttribute('data-w05-ab', '');
+    var left = 0;
+    function lay1() {
+      var r = rect(pan); left = r.left;
+      var o = {}; cm.style.transform = camAb(left, o);
+      var ax = o.ax, ay = o.ay, ex = left - 1;
+      ln.setAttribute('width', innerWidth); ln.setAttribute('height', innerHeight);
+      var l = ln.querySelector('line'), cs = ln.querySelectorAll('circle');
+      l.setAttribute('x1', ax); l.setAttribute('y1', ay); l.setAttribute('x2', ex); l.setAttribute('y2', ay);
+      cs[0].setAttribute('cx', ax); cs[0].setAttribute('cy', ay); cs[1].setAttribute('cx', ex); cs[1].setAttribute('cy', ay);
+    }
+    lay1();
+    addEventListener('resize', function () { clearTimeout(lay1.t); lay1.t = setTimeout(function () {
+      if (!abFits()) { try { sessionStorage.setItem('vf-internal', '1'); } catch (e) {} location.reload(); return; } lay1(); }, 120); });
+    try { document.fonts.ready.then(lay1); } catch (e) {} setTimeout(lay1, 450);
+    /* arriving from Home or the Map: the camera glides from where it was to the studio, the column comes in last */
+    var go = abTake('w05-ab');
+    if (go && !still()) {
+      H.classList.add('w05-abgo'); lay.style.visibility = 'hidden';
+      decoded([city, me], function () {
+        lay1(); lay.style.visibility = '';
+        cm.animate([{ transform: go.from }, { transform: cm.style.transform }], { duration: AB_MS, easing: AB_E });
+        city.animate([{ opacity: go.op }, { opacity: AB_DIM }], { duration: AB_MS, easing: AB_E });
+        me.animate([{ opacity: go.op }, { opacity: go.op, offset: 0.4 }, { opacity: 1 }], { duration: AB_MS, easing: 'ease-out' });
+        setTimeout(function () { H.classList.remove('w05-abgo'); }, AB_MS - 150);
+      });
+    }
+    /* leaving for Home (a link home, the name, Back to Home, the browser's Back): note the studio pose for the Landing */
+    function noteBack() { if (!still() && abFits()) abNote('w05-abb', cm.style.transform, AB_DIM); }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.origin === location.origin && u.pathname === '/' && !/^#\/./.test(u.hash) && u.hash !== '#work' && u.hash !== '#contact') noteBack();
+    }, true);
+    addEventListener('hashchange', function () { if (location.pathname === '/' && !/^#\/./.test(location.hash)) noteBack(); });
+  };
   W05.projectsNav = function (c) {
     var host = c && c.el; if (!host) return;
     [].forEach.call(host.querySelectorAll('header a, nav a, .mnav a, a.mni, a[href="./#projects"], a[href="#projects"], a[href="./#/projects"]'), function (a) {

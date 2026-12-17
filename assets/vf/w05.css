@@ -1052,3 +1052,29 @@ html[data-w05-mi]:is([data-w05="projects"], [data-w05="travel"]) #vf .root heade
 /* the camera between Home and the Map (w05.js jBuild, owner 2026-12-16): while it travels the Map's layer is laid out
    and shown by the journey itself (its opacity is a Web Animation), so its city takes over as the camera settles */
 html[data-w05="travel"][data-w05-map] .w05-map { visibility: visible; transition: none; }
+
+/* ABOUT, A STOP ON THE SAME CAMERA (owner, 2026-12-17, "one city, one camera", option A; w05.js W05.about): where it fits,
+   the About page stands over the city held at the designer's studio: the Map's city at .3 (its own opacity, no overlay),
+   the studio cut out at full strength, a connector from it to the page, and the page's sections one column on the right
+   (42% in, 3% from the edge: percentages, so the board's zoom fit scales them with it), a card on the dark ground */
+.w05-ab { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #0A0A0B; pointer-events: none; }
+.w05-abcam { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; will-change: transform; }
+.w05-abcam .w05-abcity, .w05-abcam .w05-abme { will-change: transform, opacity; } /* layers of their own, as the Landing's city (.w05-cam): the glide ran at 30fps repainting the vector city each frame */
+.w05-abcam img, .w05-cam img.w05-abov { position: absolute; display: block; max-width: none; pointer-events: none; }
+.w05-abcity { opacity: .3; }
+.w05-ablink { position: absolute; left: 0; top: 0; overflow: visible; transition: opacity .3s ease-out; }
+.w05-ablink line { stroke: #E9A96A; stroke-width: 1.4; stroke-opacity: .7; }
+.w05-ablink circle { fill: #E9A96A; fill-opacity: .9; }
+html[data-w05-ab] #vf { position: relative; z-index: 1; }
+html[data-w05-ab] #vf .root { background: transparent; height: auto !important; } /* the page fit writes the board's own height inline; the column is taller */
+.w05-abp { margin: 8px 3% 72px 42%; background: #0A0A0B; border: 1px solid rgba(242,240,236,.2); border-radius: 16px; overflow: hidden;
+  transition: opacity .32s ease-out, transform .32s cubic-bezier(.3,0,.15,1); }
+html.w05-abgo .w05-abp { opacity: 0; transform: translateX(16px); transition: none; }
+html.w05-abgo .w05-ablink { opacity: 0; transition: none; }
+/* in the column: the sections' side padding 56 (was the full page's 80 / 120, inline), and the opening's portrait column
+   300 (was 430 beside a 1fr headline, which a 720px column could not hold: the portrait was cut at the card's edge) */
+.w05-abp > section { padding-left: 56px !important; padding-right: 56px !important; }
+.w05-abp > section:first-child > div[style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) 300px !important; column-gap: 48px !important; }
+/* the portrait is a fixed 430px composition (its frame and plinth strip drawn past it): scaled whole to the column (zoom
+   keeps its own geometry), never cropped */
+.w05-abp > section:first-child > div[style*="grid-template-columns"] > div:last-child { zoom: .7; }
