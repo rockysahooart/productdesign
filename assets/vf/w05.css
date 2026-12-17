@@ -968,9 +968,10 @@ html[data-w05].w05-op.w05-op0 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .
    the Landing's city pulled back with the nine places, the Grid's cards on it. Shown in the Grid's place (data-w05-view
    "grid") when data-w05-map is set; the stage is 1440 x 900 design px, scaled to fit (w05.js mapLayout). The city is
    held well back so the cards read at high contrast over it (owner, 2026-12-16: "dim the city enough so there is high
-   contrast between the cards and the city"; was .62): the city at .3, and the nine places never dimmed at rest ("the
-   only things that shouldnt be dim are the buildings that apply to the cards"); a hot card dims the city to .16 and the
-   other places to .55, its own place at full strength. Opacity only: no filter, blur,
+   contrast between the cards and the city"; was .62), then darker still ("darken everything that isn't the buildings that
+   are connected to cards"; was .3): the city at .2, and the nine places never dimmed at rest ("the only things that
+   shouldnt be dim are the buildings that apply to the cards"); a hot card dims the city to .12 and the other places to
+   .55, its own place at full strength. Opacity only: no filter, blur,
    overlay or glow (city-brightness-no-wash). */
 .w05-map { position: fixed; inset: 0; z-index: 3; overflow: hidden; background: #0A0A0B; color: #F2F0EC; opacity: 0; visibility: hidden; transition: opacity .24s ease, visibility 0s .24s; }
 html[data-w05="projects"][data-w05-view="grid"][data-w05-map] .w05-map { opacity: 1; visibility: visible; transition: opacity .24s ease, visibility 0s; }
@@ -978,9 +979,9 @@ html[data-w05-map] .w05-grid { opacity: 0 !important; visibility: hidden !import
 html.w05-gnow .w05-map { transition: none !important; }
 .w05-mstage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
 .w05-mcity, .w05-mplace { position: absolute; max-width: none; display: block; user-select: none; -webkit-user-drag: none; }
-.w05-mcity { opacity: .3; pointer-events: none; transition: opacity .28s ease; }
+.w05-mcity { opacity: .2; pointer-events: none; transition: opacity .28s ease; }
 .w05-mplace { opacity: 1; cursor: pointer; transition: opacity .28s ease; }
-.w05-map[data-hot] .w05-mcity { opacity: .16; }
+.w05-map[data-hot] .w05-mcity { opacity: .12; }
 .w05-map[data-hot] .w05-mplace { opacity: .55; }
 .w05-map[data-hot] .w05-mplace.on { opacity: 1; }
 .w05-mlinks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }

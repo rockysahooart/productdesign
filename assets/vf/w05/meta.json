@@ -113,13 +113,13 @@
   "bytes": 59546
  },
  "map": {
-  "bytes": 4069460,
+  "bytes": 4224552,
   "counts": {
-   "Buildings": 599,
+   "Buildings": 609,
    "Airport": 20,
    "Airport lights": 3,
    "Airport vehicles": 7,
-   "Place \u00b7 Capitol (TexCivic)": 7,
+   "Place \u00b7 Capitol (TexCivic)": 3,
    "Place \u00b7 Bank (SBL)": 2,
    "Place \u00b7 Hospital and testing lab (OptiFlow)": 7,
    "Place \u00b7 Clinic (Carry)": 5,
@@ -128,10 +128,10 @@
    "Place \u00b7 Specimen lab, a factory (Specimen)": 4,
    "Place \u00b7 Used-car lot (Craigslist)": 15,
    "Place \u00b7 Corporate office (Audit)": 3,
-   "Traffic": 521,
-   "Parked cars": 354,
-   "Street lights": 163,
-   "Traffic signals": 47,
+   "Traffic": 538,
+   "Parked cars": 357,
+   "Street lights": 171,
+   "Traffic signals": 48,
    "Transit stops": 2,
    "Utility poles": 44
   },
@@ -139,16 +139,16 @@
    "tex": {
     "name": "Capitol (TexCivic)",
     "box": [
-     2229,
-     969,
-     343,
-     207
+     2285,
+     1044,
+     302,
+     198
     ],
     "anchor": [
-     2421.6,
-     980.8
+     2435.9,
+     1055.3
     ],
-    "bytes": 35418
+    "bytes": 79930
    },
    "sbl": {
     "name": "Bank (SBL)",
@@ -176,7 +176,7 @@
      2226.4,
      601.3
     ],
-    "bytes": 73772
+    "bytes": 119003
    },
    "carry": {
     "name": "Clinic (Carry)",
