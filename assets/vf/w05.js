@@ -546,10 +546,19 @@
       if (P.now) { var nf = P.pill ? H - parseFloat(P.pill.style.bottom) - P.pill.offsetHeight * sb : H;
         P.now.style.width = '400px'; P.now.style.left = Math.round(W - 432 * sb) + 'px'; P.now.style.transform = 'scale(' + sb + ')'; P.now.style.transformOrigin = '0 0';
         P.now.style.top = Math.round(nf - 128 * sb) + 'px'; }
-    } else if (phone) {
+    } else if (phone || narrow) {
+      /* AN iPAD IS THE PHONE, LARGER (owner, 2026-12-17: "optimize the landing page for iPad mini, iPad Pro, and all iPad
+         products ... It should just basically be an iPad version of the mobile"): every narrow screen 600 and wider (an
+         iPad, mini to 13-inch Pro, held upright) takes the phone's composition (tools, headline, clients, the Listening
+         card, the block in the middle of the screen, Book a call and View Projects at the foot) in a column 48 in from
+         each side, the header's margin (the Listening card at most 560 wide); the header card ends 14 under its Menu (w05.css AN iPAD IS THE PHONE). Held sideways an iPad is
+         1024 or wider and keeps the desktop Landing. The tablet layout of 2026-12-01 below is kept, unused. */
+      var tab = !phone, FB = tab ? 56 : 34, HT = 104;
+      if (tab) { var mbr = document.getElementById('mnb'); HT = Math.round((mbr ? mbr.getBoundingClientRect().bottom : 100) + 14 + 18);
+        document.documentElement.style.setProperty('--w05-card', (HT - 18) + 'px'); } /* the header card's foot, 18 above the block's top limit */
       /* the headline and its portrait larger (owner, 2026-12-16: "double the size of the hero text (including the pfp) on
          mobile", then sized by the marquee, below; it was 37 x k, Figma 792:9355); the portrait is .72em, so it follows */
-      var k = Math.min(W / 390, 1.15), fs = 74 * k, x = Math.round(20 * k);
+      var k = Math.min(W / 390, 1.15), fs = 74 * k, x = tab ? 48 : Math.round(20 * k); /* an iPad's column from the header's own margin, 48, as a phone's is from its 20 */
       /* Mobile 01 Landing (Figma 792:9355): the headline's three lines 41px apart at 37 (1.108; the shared 1.04 rule is
          !important, so this must be too), the supporting line and the byline in #A3A099, and no Odia line under the
          byline (the header carries the name) */
@@ -565,17 +574,18 @@
          don't have to ... get onto another row ... just slightly a little bit larger"): the headline (and the portrait,
          .72em) 1.5px over the size that fills the column; the widest line may reach 6 short of the screen's right edge
          (the column ends at x), never further, so each line stays one line */
-      fs = 100 * (W - 16 - x) / hw; P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.maxWidth = (W - x) + 'px';
+      var RL = tab ? W - x : W - 16; /* the widest line's right limit: 16 short of a phone's edge; on an iPad the column's own edge */
+      fs = 100 * (RL - x) / hw; P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.maxWidth = (W - x) + 'px';
       /* then "as much as you can ... I just don't want it to affect the way that the words are handled with the rows ...
          This is mobile only ... I don't want it touching the edges of the phone": measured as drawn, every role the middle
          line rotates through included, the widest line ends 16 short of the screen's right edge (measured 12, with the
          widest role a few px wider than at measuring) */
       var hr = 0; [].forEach.call(P.h.querySelectorAll('.ln'), function (l) { var rg = document.createRange(); rg.selectNodeContents(l); [].forEach.call(rg.getClientRects(), function (q) { if (q.width) hr = Math.max(hr, q.right); }); });
-      if (hr > x) { fs = fs * (W - 16 - x) / (hr - x); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); }
+      if (hr > x) { fs = fs * (RL - x) / (hr - x); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); }
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
       if (P.tools) { P.tools.style.width = cw0 + 'px'; P.tools.style.left = x + 'px'; P.tools.style.transform = ''; }
       var th = P.tools ? P.tools.offsetHeight + 18 : 0; /* the tools marquee stands 18 above the headline */
-      P.h.style.top = Math.round(Math.max(104 + th, H * 0.42 - mc - P.h.offsetHeight)) + 'px';
+      P.h.style.top = Math.round(Math.max(HT + th, H * 0.42 - mc - P.h.offsetHeight)) + 'px';
       if (P.tools) P.tools.style.top = (P.h.offsetTop - th) + 'px'; /* the marks at 42% of the height (owner, 2026-12-16: "a bit higher"; they sat at the middle) */
       var yy = P.h.offsetTop + P.h.offsetHeight + 20;
       if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
@@ -583,14 +593,14 @@
       /* View Projects back at the foot of the screen, full column width, 34 above the bottom edge (owner, 2026-12-16: "put the
          view projects cta at the bottom of the screen ... where it was. The CTA should go back to its old configuration";
          it stood under the logos from 2026-12-15). innerHeight, so it follows the device and its toolbars */
-      var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
+      var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - FB - 52) + 'px'; P.cta.style.transform = '';
       if (P.book) { var bw = Math.round((cw - 10) * 0.4); P.cta.style.width = (cw - 10 - bw) + 'px'; /* Book a call beside it, 10 apart: View Projects 60%, Book a call 40% */
         P.book.style.left = x + 'px'; P.cta.style.left = (x + bw + 10) + 'px'; P.book.style.top = P.cta.style.top; P.book.style.width = bw + 'px'; } /* Book a call on the left (owner: "Book a call should be to the left") */
       /* the light band in the open city: from 24 below the logos to 24 above View Projects (w05.css THE CITY BRIGHTER) */
       /* the Listening card in the middle of the room between the copy (marquee, supporting line) and View Projects, the
          column's width (owner, 2026-12-17); where that room is shorter than the card and 16 above and below, it is not shown */
-      if (P.now) { var nt = (P.sub || P.row) ? (P.sub || P.row).offsetTop + (P.sub || P.row).offsetHeight : 0, nb = H - 34 - 52, nh = 84;
-        P.now.style.width = cw + 'px'; P.now.style.left = x + 'px'; P.now.style.transform = '';
+      if (P.now) { var nt = (P.sub || P.row) ? (P.sub || P.row).offsetTop + (P.sub || P.row).offsetHeight : 0, nb = H - FB - 52, nh = 84;
+        P.now.style.width = (tab ? Math.min(cw, 560) : cw) + 'px'; P.now.style.left = x + 'px'; P.now.style.transform = '';
         P.now.style.top = Math.round(nt + 32) + 'px'; P.now.classList.toggle('w05-nofit', nb - nt < nh + 48); } /* 32 under the logo row (owner, Figma playground 1197:2, 2026-12-17; it sat midway to View Projects) */
       /* THE BLOCK IN THE MIDDLE (owner, 2026-12-17: "center all of this content on mobile ... just to move it downwards a
          little bit more. Don't change the x-axis, just change the y-axis ... It should be the middle of the y-axis. This
@@ -599,7 +609,7 @@
          header (top 104) and never within 16 of View Projects. The card's own placement (32 under the logos) is kept. */
       var bl = [P.tools, P.h, P.row, P.sub, P.now].filter(function (n) { return n && n.offsetHeight && !(n === P.now && n.classList.contains('w05-nofit')); });
       if (bl.length) { var bt = Math.min.apply(null, bl.map(function (n) { return n.offsetTop; })), bb = Math.max.apply(null, bl.map(function (n) { return n.offsetTop + n.offsetHeight; }));
-        var sh = Math.min(Math.round((H - (bb - bt)) / 2) - bt, H - 34 - 52 - 16 - bb); sh = Math.max(sh, 104 - bt, 0);
+        var sh = Math.min(Math.round((H - (bb - bt)) / 2) - bt, H - FB - 52 - 16 - bb); sh = Math.max(sh, HT - bt, 0);
         if (sh) [P.tools, P.h, P.row, P.sub, P.now].forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top || n.offsetTop) + sh) + 'px'; }); }
       var lift = document.querySelector('.w05-lift'); if (lift && P.row) { var lt = P.row.offsetTop + P.row.offsetHeight + 24; lift.style.top = lt + 'px'; lift.style.height = Math.max(0, H - 34 - 52 - 24 - lt) + 'px'; }
     } else {

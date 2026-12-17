@@ -1216,3 +1216,15 @@ html[data-w05="travel"][data-w05-map] .w05-map { visibility: visible; transition
    the Landing; the phone menu keeps Resume and Book a call. Repeated classes outrank app.js's !important rules. */
 html body #vf .w05-hr .w05-book.w05-book.w05-book, html body #vf .vf-dhr .w05-book.w05-book.w05-book,
 html body #vf .w05-hr .vf-cv.vf-cv.vf-cv, html body #vf .vf-dhr .vf-cv.vf-cv.vf-cv { display: none !important; }
+
+/* AN iPAD IS THE PHONE (w05.js AN iPAD IS THE PHONE, LARGER; owner, 2026-12-17: "It should just basically be an iPad
+   version of the mobile"): on an upright iPad's Landing (600 and wider, narrower than 1024 or held upright), as on a
+   phone: no city, the very dark grey gradient; the header in its own card, full width, from the top edge to 14 under the
+   Menu (--w05-card, set by the layout); the page's own colour the card's, so Safari's status bar matches it. */
+@media (min-width: 600px) and (max-width: 1023px), (min-width: 600px) and (orientation: portrait) {
+  html[data-w05="landing"] body::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: var(--w05-card, 130px); border-radius: 0 0 24px 24px; z-index: 3; background: #161518; }
+  html[data-w05="landing"], html[data-w05="landing"] body { background: #161518 !important; }
+  html[data-w05="landing"] .w05-world.w05-narrow { background: linear-gradient(180deg, #0F0E11 0%, #141316 50%, #1C1B1F 100%) !important; }
+  html[data-w05="landing"] .w05-world.w05-narrow > * { visibility: hidden !important; }
+  html[data-w05="landing"] .w05-lift { display: none !important; }
+}
