@@ -26,6 +26,23 @@
   var KX = 0.70711, KY = 0.40825, CELL = 54;
   var A = [7, 7], B = [27, -5];
   var M = null, host = null, root = null, isD = false, narrow = false, phone = false, mode = 'landing';
+  /* FRESH PAGES (owner, 2026-12-17: "Fix caching glitches and just glitches in general. This should be absolutely 100%
+     smooth for anyone opening it"). GitHub Pages lets a browser keep the page and its files for 10 minutes, so a visit
+     soon after a deploy could pair a stale page with new scripts, or bring back a page frozen mid-animation from the
+     back/forward cache. (1) The page's own build (the ?v= on this script) is checked against /build.txt (written by
+     tools/bust.py with the same hash), past every cache; a page from an older build refreshes its copy and loads itself
+     again, once per build. (2) A page brought back whole from the back/forward cache loads itself again. */
+  (function () {
+    try {
+      var me = document.querySelector('script[src*="w05.js?v="]'), have = me ? (me.getAttribute('src').split('v=')[1] || '') : '';
+      if (have && window.fetch) fetch('/build.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        t = (t || '').trim(); if (!/^[0-9a-f]{10}$/.test(t) || t === have) return;
+        var k = 'vf-fresh-' + t; try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { return; }
+        fetch(location.href, { cache: 'reload' }).then(function () { location.reload(); }, function () { location.reload(); });
+      }, function () {});
+    } catch (e) {}
+    window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  })();
   var NVS = 0.40, PSN = 0.72, DUSK = 0.43, /* the city on the Landing (Projects: DUSK_P), as w05.css */ dGrade = null, traffic = null, goVia = false, world, cam, dusk, lights = null, hero, wash, shade, floorG, haze, grade, veil = null;
   var cur = null, ver = '', travelling = null;
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
