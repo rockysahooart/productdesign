@@ -96,10 +96,11 @@ html[data-w05="travel"] :is(.w05-wash, .w05-shade, .w05-floor, .w05-haze, .w05-n
    shouldnt be anything visible from the city under the text and logos", then "increase the offset"): the dark side holds
    .95/.94 out to 50% of the gradient, which at 1280 to 2560 passes the headline's right end (56% across) and both logo
    rows, then eases out over nine stops to clear at 83% (was .88 to 26% and clear at 62%). The colour is offset from
-   black to a dark grey, #1E1D20 (was #0A0A0B; owner: "that means instead of black black, its offset to a dark grey"). */
+   black to a dark grey, #111012 (was #0A0A0B; owner: "that means instead of black black, its offset to a dark grey";
+   #1E1D20 first, then "not THAT grey, way darker"). */
 .w05-shade { position: absolute; inset: 0;
-  background: linear-gradient(120deg, rgba(30,29,32,.95) 0%, rgba(30,29,32,.94) 50%, rgba(30,29,32,.80) 56%, rgba(30,29,32,.58) 62%,
-    rgba(30,29,32,.34) 68%, rgba(30,29,32,.14) 74%, rgba(30,29,32,.04) 79%, rgba(30,29,32,0) 83%); }
+  background: linear-gradient(120deg, rgba(17,16,18,.95) 0%, rgba(17,16,18,.94) 50%, rgba(17,16,18,.80) 56%, rgba(17,16,18,.58) 62%,
+    rgba(17,16,18,.34) 68%, rgba(17,16,18,.14) 74%, rgba(17,16,18,.04) 79%, rgba(17,16,18,0) 83%); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
   background: linear-gradient(180deg, rgba(10,10,11,0), rgba(10,10,11,.90)); }
 .w05-haze { position: absolute; left: 0; right: 0; top: 0; height: 64%; display: none;
