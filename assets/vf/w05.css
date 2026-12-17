@@ -973,11 +973,15 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
 @keyframes w05-opglow { from { opacity: .7; } to { opacity: 1; } }
 html.w05-op1 .w05-opl { opacity: 1; }
 html[data-w05].w05-op :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) {
-  opacity: 0 !important; translate: 0 10px !important; transition: opacity .6s cubic-bezier(.2,.7,.2,1), translate .6s cubic-bezier(.2,.7,.2,1) !important; }
+  opacity: 0 !important; translate: 0 10px !important; filter: blur(18px) !important;
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1), filter 1.5s cubic-bezier(.4,0,.2,1) !important; }
+/* BLUR INTO FOCUS (owner, 2026-12-17: "start off blurry and then fade into clarity"): each part of the Landing comes in
+   from an 18px blur to sharp over 1.5s (an even ease, so the blur is seen) as it fades up (was a fade and a 10px rise over .6s). Only while the opening
+   steps run, so the finished page carries no filter; under reduced motion the opening never runs, so nothing blurs */
 html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child),
 html[data-w05].w05-op.w05-op4 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) {
-  opacity: 1 !important; translate: none !important; }
-html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child) { transition-duration: .5s !important; }
+  opacity: 1 !important; translate: none !important; filter: blur(0) !important; }
+html[data-w05].w05-op.w05-op3 :is(#vf .w05-hero h1.w05-h1 .ln:first-child) { transition-duration: .8s, .8s, 1.4s !important; }
 /* the first two frames: the parts go out of sight at once (with the Loading off they were already painted) */
 html[data-w05].w05-op.w05-op0 :is(#vf .w05-hero h1.w05-h1 .ln, #vf .w05-hero > .w05-lgrow, #vf .w05-hero > .w05-cta, #vf .w05-hero > .w05-pill, #vf .root header.hd, #vf .root header.top, #vf .root > [id="mnb"], #vf .root .mnav) { transition: none !important; }
 

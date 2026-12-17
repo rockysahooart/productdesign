@@ -636,7 +636,7 @@
       if (short) d = 150; /* after the parts are out of sight (w05-op0, two frames) */
       at(d, function () { H.classList.add('w05-op3'); });
       at(d + 1600, function () { H.classList.add('w05-op4'); });
-      at(d + 2300, end);
+      at(d + 3200, end); /* after the last parts have come into focus (1.5s blur, w05.css BLUR INTO FOCUS; was +2300 for a .6s fade) */
     }
     if (!ld) { requestAnimationFrame(start); return; } /* the Loading is off (app.js LOADER): from the first frame */
     var mo = new MutationObserver(function () { if (!document.getElementById('vf-loading')) { mo.disconnect(); start(); } });
