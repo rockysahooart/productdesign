@@ -265,10 +265,18 @@
          again after every resize, as the type size changes */
       var ri = 0, fit = h.__rwFit = function () { var e = ri ? rw.children[ri] : rw.firstChild; rw.style.width = (e.offsetWidth || e.getBoundingClientRect().width) + 'px';
         if (dz) dz.classList.toggle('w05-rwoff', !!(ri && RW[ri - 1][3])); };
-      setInterval(function () {
-        if (RM || document.documentElement.classList.contains('vf-still') || document.hidden) { if (ri) { ri = 0; rw.removeAttribute('data-i'); fit(); } return; }
+      /* PRODUCT FIRST, HELD LONGER (owner, 2026-12-16: "make sure product designer is the first that appears and holds a
+         slightly longer duration than the rest", "hold \"product\" longer"): a Product holds 4.2s, every other role
+         2.1s (was 2.6s; "the others should be slightly faster"); while the opening still covers the headline (.w05-op) the turn waits on a Product, so the
+         headline always arrives on it and its first hold starts when it is seen (was one 2.6s interval from load) */
+      var held = 0, step = function () {
+        if (RM || document.documentElement.classList.contains('vf-still') || document.hidden || document.querySelector('.w05-op')) {
+          if (ri) { ri = 0; rw.removeAttribute('data-i'); fit(); } held = 1; setTimeout(step, 400); return; }
+        if (held) { held = 0; setTimeout(step, 4200); return; } /* seen again: a Product's full hold first */
         ri = (ri + 1) % (RW.length + 1); if (ri) rw.setAttribute('data-i', ri); else rw.removeAttribute('data-i'); fit();
-      }, 2600);
+        setTimeout(step, ri ? 2100 : 4200);
+      };
+      held = 1; setTimeout(step, 400);
     }
     /* THE OPENING (owner, 2026-12-15, Figma "Landing · Invitation direction", prototype A; replaces the rotating
        supporting line of earlier the same day): the supporting sentence is the opening's first beat, alone and centred
