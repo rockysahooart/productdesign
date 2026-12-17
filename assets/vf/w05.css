@@ -984,12 +984,12 @@ html.w05-gnow .w05-map { transition: none !important; }
 /* a hovered card: everything dims but the card and its building (owner, 2026-12-16: "dim EVERYTHING other than the
    card in view and the object / building its connected to"; was city .12, other places .55, other connectors .22 / .3,
    other cards and the title undimmed): the city .06, the other places .14, the other connectors .1, the other cards'
-   frame and words .2, the title and switch .3. The other cards' visuals keep full brightness (PCVs are never dimmed,
-   owner 2026-12-02). Previous / Next stays, naming the card in view, and so does the site's navigation. */
+   frame and words .2, the title and switch .3. The other cards' visuals dim with them, .2 (owner, 2026-12-16: "Dim them
+   too", an exception to PCVs never dimmed, 2026-12-02, for this hover only; the card in view stays full). Previous / Next stays, naming the card in view, and so does the site's navigation. */
 .w05-map[data-hot] .w05-mcity { opacity: .06; }
 .w05-map[data-hot] .w05-mplace { opacity: .14; }
-.w05-mcards li .w05-mcard :is(.w05-ct, .w05-cs, .w05-cc), .w05-mhd { transition: opacity .28s ease; }
-.w05-map[data-hot] .w05-mcards li:not(.on) .w05-mcard :is(.w05-ct, .w05-cs, .w05-cc) { opacity: .2; }
+.w05-mcards li .w05-mcard :is(.w05-cv, .w05-ct, .w05-cs, .w05-cc), .w05-mhd { transition: opacity .28s ease; }
+.w05-map[data-hot] .w05-mcards li:not(.on) .w05-mcard :is(.w05-cv, .w05-ct, .w05-cs, .w05-cc) { opacity: .2; }
 .w05-map[data-hot] .w05-mcards li:not(.on) .w05-mcard.w05-card { border-color: rgba(242,240,236,.05); background-color: rgba(17,17,19,.35); }
 .w05-map[data-hot] .w05-mhd { opacity: .3; }
 .w05-map[data-hot] .w05-mplace.on { opacity: 1; }
