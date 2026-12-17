@@ -813,8 +813,15 @@
      garage, a short connector (owner: "no reason why the connector should be that long"; was 24 / 650); Carry nearer its clinic,
      clear of the music teacher's house below it and the office tower to its right (owner, 2026-12-16; was 24 / 150), then 10px lower, clear of the title at 1440 x 760, where the title does not scale
      with the stage (was 160 / 140) */
-  var MAPCARD = { '11': ['tex', 1248, 300], '02': ['carry', 160, 150], '08': ['sbl', 800, 432], '04': ['opti', 944, 86], '01': ['cl', 440, 470],
-    '03': ['crypto', 84, 650], '05': ['spec', 1248, 590], '10': ['music', 16, 436], '06': ['audit', 480, 88] };
+  /* the polish pass (owner, 2026-12-17, "a design cleanup"): the same places and sides, on shared lines and margins. The
+     cards stand 22 px from both sides (the Capitol's east end, at 1243, sets the right column at 1250; the left mirrors
+     it), on five tops: 84 (the title's own), 140, 396, 444, 641; each connector runs straight out from its place where it
+     can (audit, carry, music, Capitol and specimen across, OptiFlow, SBL and Craigslist up or down). The cards grew with
+     their type (map card sizes in w05.css), so the left side is now carry above music above Cryptograph, 16 px apart
+     (were tex 1248 / 300, carry 160 / 150, sbl 800 / 432, opti 944 / 86, cl 440 / 470, crypto 84 / 650, spec 1248 / 590,
+     music 16 / 436, audit 480 / 88) */
+  var MAPCARD = { '11': ['tex', 1250, 396], '02': ['carry', 160, 140], '08': ['sbl', 760, 444], '04': ['opti', 960, 84], '01': ['cl', 440, 444],
+    '03': ['crypto', 22, 641], '05': ['spec', 1250, 641], '10': ['music', 22, 396], '06': ['audit', 480, 84] };
   var MAP_REST = 0.55;
   function curView() { return view === 'grid' && mapOn ? 'map' : view; }
   /* and no wider than 2.05 : 1: the city spans design x -202 to 1734, so a 21:9 screen (2560 x 1080) could only be
@@ -892,17 +899,20 @@
        an ultrawide 2560 x 1080 showed the page's ground at its left edge) */
     var s = Math.max(Math.min(innerWidth / 1440, innerHeight / 900), innerWidth / 1843), st = map.querySelector('.w05-mstage');
     st.style.transform = 'translate(' + Math.round((innerWidth - 1440 * s) / 2) + 'px,' + Math.round((innerHeight - 900 * s) / 2) + 'px) scale(' + s + ')';
-    map.style.setProperty('--ms', s);
+    map.style.setProperty('--ms', s); map.style.setProperty('--mu', Math.max(1, s));
+    map.style.setProperty('--mtx', Math.round((innerWidth - 1440 * s) / 2) + 'px'); map.style.setProperty('--mty', Math.round((innerHeight - 900 * s) / 2) + 'px');
     /* the title and Previous / Next, in the stage's design px: a grown card keeps clear of them (mapCard) */
     var tx = (innerWidth - 1440 * s) / 2, ty = (innerHeight - 900 * s) / 2;
     mapObs = [].slice.call(map.querySelectorAll('.w05-mhd, .w05-mbar')).map(function (e) { var r = e.getBoundingClientRect();
       return [(r.left - tx) / s - 6, (r.top - ty) / s - 6, (r.right - tx) / s + 6, (r.bottom - ty) / s + 6]; });
-    mapItems.forEach(function (it) { it.h = it.a.offsetHeight; it.w = it.a.offsetWidth; mapCard(it); });
+    /* a hot card shows its whole description (w05.css, the polish pass), so it is measured both ways: it.h at rest, it.H hot */
+    mapItems.forEach(function (it) { var on = it.li.classList.contains('on'); it.li.classList.remove('on'); it.h = it.a.offsetHeight; it.w = it.a.offsetWidth;
+      it.li.classList.add('on'); it.H = it.a.offsetHeight; if (!on) it.li.classList.remove('on'); mapCard(it); });
   }
   /* one card at rest or hot: its box on the stage and its connector (the anchor on the place's roof to the nearest
      point of the card's edge) */
   function mapCard(it) {
-    var hot = mapI >= 0 && mapItems[mapI] === it, sc = hot ? 1 : MAP_REST, w = (it.w || 306) * sc, h = (it.h || 380) * sc, x = it.rest[0], y = it.rest[1];
+    var hot = mapI >= 0 && mapItems[mapI] === it, sc = hot ? 1 : MAP_REST, w = (it.w || 306) * sc, h = ((hot && it.H) || it.h || 380) * sc, x = it.rest[0], y = it.rest[1];
     if (hot) { /* full size, grown from its resting box, away from its own place: the corner of the resting box nearest
       the place stays put, so the card grows away from it, and the resting box (where the pointer is) stays inside the
       grown card. It used to jump beside the place when growing in place would cover it (review, 2026-12-16: the card
@@ -922,6 +932,10 @@
     }
     it.a.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
     var ax = it.anchor[0], ay = it.anchor[1], cx = Math.max(x, Math.min(ax, x + w)), cy = Math.max(y, Math.min(ay, y + h));
+    /* never into or beside a corner (the polish pass: Cryptograph's and the music teacher's lines met their cards at a
+       corner): off the edge facing the place, at least 16 card px in from its ends */
+    var ins = 16 * sc, side = (cx === x || cx === x + w) && (!(cy === y || cy === y + h) || Math.abs(ax - cx) >= Math.abs(ay - cy));
+    if (side) cy = Math.max(y + ins, Math.min(cy, y + h - ins)); else cx = Math.max(x + ins, Math.min(cx, x + w - ins));
     var l = it.line.children; l[0].setAttribute('x1', ax); l[0].setAttribute('y1', ay); l[0].setAttribute('x2', cx); l[0].setAttribute('y2', cy);
     l[1].setAttribute('cx', ax); l[1].setAttribute('cy', ay); l[2].setAttribute('cx', cx); l[2].setAttribute('cy', cy);
   }
