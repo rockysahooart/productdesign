@@ -376,9 +376,13 @@
        a pill, except ... there's no fill. The pill is basically outlined and the text is in white ... view projects
        should ultimately be wider"): the header's Book a call (Calendly, as at the right of the desktop header) as an
        outlined pill left of View Projects, which keeps 60% of the row. Phones only. */
-    var book = null;
-    if (narrow) { book = el('a', 'w05-book', hero); hero.insertBefore(book, cta); /* first in reading order, as it stands first in the row */ book.href = 'https://calendly.com/rockysahooart/30min'; book.target = '_blank'; book.rel = 'noopener';
-      book.textContent = 'Book a call'; }
+    /* and on a wider screen (owner, the same day: "what happened to the book me on desktop? ... it also deserves its own
+       pill that just like mobile is rendered to the left of view projects ... match the height and the width ...
+       stroked white ... the text is white and it doesn't have a fill"; "It should say book a call with me"). Its class
+       is w05-bcta: w05-book is the header's link (w05.js ORBIT HEADER), which a phone-only rule on this pill had hidden. */
+    var book = el('a', 'w05-bcta', hero); hero.insertBefore(book, cta); /* first in reading order, as it stands first in the row */
+    book.href = 'https://calendly.com/rockysahooart/30min'; book.target = '_blank'; book.rel = 'noopener';
+    book.textContent = narrow ? 'Book a call' : 'Book a call with me';
     var pill = null, nav = !narrow && root.querySelector('header.hd nav');
     if (nav) {
       pill = el('nav', 'w05-pill', hero); pill.setAttribute('aria-label', 'Primary');
@@ -520,11 +524,16 @@
         P.cta.style.right = 'auto'; P.cta.style.left = mx + 'px';
       }
       if (P.cta.style.left !== 'auto') P.cta.style.top = Math.round(y) + 'px'; /* in the column: under the logo group, left of the pill */
+      if (P.book) { if (P.cta.style.left !== 'auto') { /* Book a call with me first in the row, View Projects 12 after it, the two one width and height */
+          P.book.style.display = ''; P.book.style.transform = P.cta.style.transform; P.book.style.transformOrigin = '0 0'; P.book.style.width = 'auto';
+          var bw2 = Math.max(P.book.offsetWidth, P.cta.offsetWidth); P.book.style.width = P.cta.style.width = bw2 + 'px';
+          P.book.style.left = mx + 'px'; P.book.style.top = P.cta.style.top; P.cta.style.left = Math.round(mx + (bw2 + 12) * sb) + 'px';
+        } else P.book.style.display = 'none'; }
       if (P.pill) { P.pill.style.transform = 'translateX(-50%) scale(' + sb + ')'; P.pill.style.transformOrigin = '50% 100%'; P.pill.style.left = '50%';
         P.pill.style.top = 'auto'; P.pill.style.bottom = Math.round(tv ? 54 : (900 - 817 - 47) * sb) + 'px'; } /* Figma: the 47px pill at 817 of 900 (36 below); it stood 20px higher */
       /* short landscape screens (e.g. 1280x800): when the copy column would run into the pill nav, the whole column
          rises together (never above 120px, clear of the header) instead of the two overlapping */
-      var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.tools, P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null];
+      var low = P.sub || (P.cta.style.left !== 'auto' ? P.cta : null), col = [P.tools, P.h, P.sub, P.row, P.cta.style.left !== 'auto' || uk ? P.cta : null, P.book && P.book.style.display !== 'none' ? P.book : null];
       if (P.pill && low) {
         var over = rect(low).bottom - (rect(P.pill).top - 20), lift = Math.min(Math.max(over, 0), Math.round(200 * H / 900) - 120);
         /* the downward settle of 2026-12-11 (with the identity block gone, the column dropped up to 56 x scale toward the pill)
@@ -556,7 +565,13 @@
          don't have to ... get onto another row ... just slightly a little bit larger"): the headline (and the portrait,
          .72em) 1.5px over the size that fills the column; the widest line may reach 6 short of the screen's right edge
          (the column ends at x), never further, so each line stays one line */
-      fs = Math.min(fs + 1.5, 100 * (W - x - 6) / hw); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.maxWidth = Math.ceil(hw * fs / 100 + 1) + 'px';
+      fs = 100 * (W - 16 - x) / hw; P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.maxWidth = (W - x) + 'px';
+      /* then "as much as you can ... I just don't want it to affect the way that the words are handled with the rows ...
+         This is mobile only ... I don't want it touching the edges of the phone": measured as drawn, every role the middle
+         line rotates through included, the widest line ends 16 short of the screen's right edge (measured 12, with the
+         widest role a few px wider than at measuring) */
+      var hr = 0; [].forEach.call(P.h.querySelectorAll('.ln'), function (l) { var rg = document.createRange(); rg.selectNodeContents(l); [].forEach.call(rg.getClientRects(), function (q) { if (q.width) hr = Math.max(hr, q.right); }); });
+      if (hr > x) { fs = fs * (W - 16 - x) / (hr - x); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); }
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
       if (P.tools) { P.tools.style.width = cw0 + 'px'; P.tools.style.left = x + 'px'; P.tools.style.transform = ''; }
       var th = P.tools ? P.tools.offsetHeight + 18 : 0; /* the tools marquee stands 18 above the headline */
