@@ -1114,7 +1114,12 @@
     if (grid && view === 'grid' && !(J && J.running) && to !== mode) {
       if (!pop) { if (end) { history[goVia ? 'replaceState' : 'pushState']({ w05: 'projects' }, '', '/projects'); goVia = false; } else if (location.pathname !== '/') history.pushState({ w05: 'landing' }, '', '/'); }
       var Hx = H5(); Hx.classList.add('w05-gnow'); lock(true);
-      crossfade(to, function () { Hx.classList.remove('w05-gnow'); lock(false); arrived = performance.now(); focusHeading(); }); return;
+      /* home from the Grid (owner, 2026-12-16: "when i click back to home it shows a blank screen"): Projects at rest is
+         the journey held at its end (jRest), which keeps the Landing copy faded out; the crossfade left it held, so the
+         Landing came back as the city alone. Reaching the Landing now releases it, as jDone does */
+      crossfade(to, function () { Hx.classList.remove('w05-gnow');
+        if (!end && J && !J.running) { J.anims.forEach(function (a) { a.cancel(); }); J = null; rest(); trafficRun(); }
+        lock(false); arrived = performance.now(); focusHeading(); }); return;
     }
     if (!J) { if (to === mode) return; J = { anims: jBuild(), end: end, running: false }; J.anims[0].onfinish = jDone; }
     else if (!J.running && to === mode) return;
