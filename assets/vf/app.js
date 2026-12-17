@@ -3731,7 +3731,6 @@
       if (R.k === 'case' && window.W05) window.W05.caseNav(cur);
       backCtl(cur.el); if (RG === 'm' || MOB) menuHome(cur.el);
       if ((R.k === 'case' || R.k === 'about') && window.W05 && window.W05.projectsNav && window.W05.active(theme, 'landing')) window.W05.projectsNav(cur);
-      if (R.k === 'about' && window.W05 && window.W05.about && window.W05.active(theme, 'landing')) window.W05.about(cur, { ver: VER }); /* About as a stop on the city's camera, where it fits (w05.js ABOUT, owner 2026-12-17) */
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
