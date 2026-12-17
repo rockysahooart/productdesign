@@ -210,19 +210,21 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
    a soft white gloss cap over the top-left (the cap of the hat, clear of the face), a small hard glint inside it, a
    bright rim round the top, a darker curve under the bottom edge and a warm amber refraction there, and a short drop
    shadow. One layer over the image (the img cannot hold one), screen-blended so it only adds light; no blur, no
-   backdrop filter. The gloss eases up a little under the pointer, not under reduced motion. Same size and place */
+   backdrop filter. The gloss eases up a little under the pointer, not under reduced motion. Same size and place.
+   Toned down the same day (owner: "the reflection is too bright"): the gloss layer .95 -> .55 (.65 under the pointer),
+   the glint .95 -> .5 */
 .w05-h1 .w05-glass { box-shadow: 0 .07em .18em -.05em rgba(0,0,0,.6), 0 0 0 .5px rgba(255,240,225,.16); }
 .w05-h1 .w05-face { box-shadow: none; }
 .w05-h1 .w05-glass::before, .w05-h1 .w05-glass::after { content: ''; position: absolute; border-radius: inherit; pointer-events: none; }
-.w05-h1 .w05-glass::after { inset: 0; mix-blend-mode: screen; opacity: .95;
+.w05-h1 .w05-glass::after { inset: 0; mix-blend-mode: screen; opacity: .55;
   background: radial-gradient(46% 34% at 30% 20%, rgba(255,255,255,.62), rgba(255,255,255,.22) 48%, rgba(255,255,255,0) 74%),
     radial-gradient(70% 60% at 50% 118%, rgba(238,147,80,.34), rgba(238,147,80,0) 70%),
     linear-gradient(180deg, rgba(255,250,244,.20), rgba(255,250,244,0) 38%);
   box-shadow: inset 0 .05em .03em rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,246,236,.22), inset 0 -.09em .16em -.03em rgba(0,0,0,.45);
   transition: opacity .4s ease; }
 .w05-h1 .w05-glass::before { z-index: 1; left: 17%; top: 11%; width: 15%; height: 15%; border-radius: 50%; mix-blend-mode: screen;
-  background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0)); }
-.w05-h1 .w05-glass:hover::after { opacity: 1; }
+  background: radial-gradient(closest-side, rgba(255,255,255,.5), rgba(255,255,255,0)); }
+.w05-h1 .w05-glass:hover::after { opacity: .65; }
 @media (prefers-reduced-motion: reduce) { .w05-h1 .w05-glass::after { transition: none; } }
 .w05-sub { position: absolute; margin: 0; font-family: Geist, system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: rgba(242,237,231,.82); max-width: 430px; }
 /* the rotating supporting line (owner, 2026-12-15; w05.js rotSub): three lines, the middle one the group, in the hero
