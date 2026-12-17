@@ -660,11 +660,14 @@ html.w05-gnow .w05-grid { transition: none !important; } /* the first Grid of a 
 .w05-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
 .w05-cv { position: relative; display: block; aspect-ratio: 306 / 196; background: #121214; transition: background-color .2s ease; }
 .w05-cv img { position: absolute; left: 14px; top: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; }
+/* the corner brackets over the card image are off (owner, 2026-12-17: "remove corner brackets on the project cards");
+   the rule stays for the record, drawn nowhere */
 .w05-cv::after { content: ''; position: absolute; inset: 0; pointer-events: none; --m: rgba(255,255,255,.35);
   background: linear-gradient(var(--m), var(--m)) left top / 10px 1px no-repeat, linear-gradient(var(--m), var(--m)) left top / 1px 10px no-repeat,
     linear-gradient(var(--m), var(--m)) right top / 10px 1px no-repeat, linear-gradient(var(--m), var(--m)) right top / 1px 10px no-repeat,
     linear-gradient(var(--m), var(--m)) left bottom / 10px 1px no-repeat, linear-gradient(var(--m), var(--m)) left bottom / 1px 10px no-repeat,
     linear-gradient(var(--m), var(--m)) right bottom / 10px 1px no-repeat, linear-gradient(var(--m), var(--m)) right bottom / 1px 10px no-repeat; }
+.w05-cv::after { display: none; }
 .w05-ct { display: block; margin-top: 26px; font: 300 21px/1.18 Newsreader, serif; color: #F2F0EC; }
 .w05-cs { display: block; margin-top: 10px; font: 400 13.5px/1.45 Geist, system-ui, sans-serif; color: #A3A099; }
 .w05-cc { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font: 500 13px/17px Geist, system-ui, sans-serif; color: #F2F0EC; }
