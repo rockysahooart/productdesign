@@ -3828,7 +3828,7 @@
     function show(d) {
       var t = d.played_at ? Date.parse(d.played_at) : NaN;
       stl.className = 'vf-now__st' + (d.playing ? ' on' : '');
-      stt.textContent = d.playing ? 'Rocky is currently listening to:' : 'Rocky last listened to · ' + ago(t); /* owner, 2026-12-17 */
+      stt.textContent = d.playing ? 'I am currently listening to:' : 'I last listened to · ' + ago(t); /* owner, 2026-12-17 */
       sg.textContent = d.song;
       var by = typeof d.artist === 'string' ? d.artist : ''; /* the artist leads the second line (owner, 2026-12-17) */
       al.textContent = (by ? by + ' · ' : '') + d.album + (d.year ? ' · ' + d.year : '');
