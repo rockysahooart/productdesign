@@ -268,7 +268,7 @@
       RW.forEach(function (r) {
         var a = el('span', 'w05-rwa', rw); a.setAttribute('aria-hidden', 'true');
         a.innerHTML = '<span class="cn"></span> <span class="w05-rwr"></span>'; a.firstChild.textContent = r[0]; a.lastChild.textContent = r[1]; a.lastChild.style.color = r[2]; });
-      var dz = rw.nextElementSibling;
+      var dz = rw.nextElementSibling; h.__rw = RW; /* layoutHero sizes the phone headline for every role (AS LARGE AS FITS) */
       /* the phrase box takes the shown phrase's width (w05.css eases it), so "Designer" glides; layoutHero calls this
          again after every resize, as the type size changes */
       var ri = 0, fit = h.__rwFit = function () { var e = ri ? rw.children[ri] : rw.firstChild; rw.style.width = (e.offsetWidth || e.getBoundingClientRect().width) + 'px';
@@ -580,7 +580,15 @@
          This is mobile only ... I don't want it touching the edges of the phone": measured as drawn, every role the middle
          line rotates through included, the widest line ends 16 short of the screen's right edge (measured 12, with the
          widest role a few px wider than at measuring) */
-      var hr = 0; [].forEach.call(P.h.querySelectorAll('.ln'), function (l) { var rg = document.createRange(); rg.selectNodeContents(l); [].forEach.call(rg.getClientRects(), function (q) { if (q.width) hr = Math.max(hr, q.right); }); });
+      /* every line as drawn; the role line for each role in turn: "Designer" glides right by the role's extra width, and
+         stands down for Illustrator and Musician (measured with a Product showing, "an Interaction Designer" ran 30px
+         past and wrapped onto a second row, over the clients row; owner's screenshot, 2026-12-17) */
+      var hr = 0, rwl = P.h.querySelector('.w05-rw'); [].forEach.call(P.h.querySelectorAll('.ln'), function (l) {
+        if (rwl && l.contains(rwl)) { var rr = rwl.getBoundingClientRect(), p0w = rwl.firstChild.getBoundingClientRect().width, dzl = rwl.nextElementSibling, dzr = dzl ? dzl.getBoundingClientRect() : null, gap = dzr ? dzr.left - rr.right : 0, dzw = dzr ? dzr.width : 0;
+          hr = Math.max(hr, rr.left + p0w + gap + dzw);
+          [].forEach.call(rwl.querySelectorAll('.w05-rwa'), function (al, i) { var aw = al.getBoundingClientRect().width, solo = P.h.__rw && P.h.__rw[i] && P.h.__rw[i][3]; hr = Math.max(hr, rr.left + aw + (solo ? 0 : gap + dzw)); });
+          return; }
+        var rg = document.createRange(); rg.selectNodeContents(l); [].forEach.call(rg.getClientRects(), function (q) { if (q.width) hr = Math.max(hr, q.right); }); });
       if (hr > x) { fs = fs * (RL - x) / (hr - x); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); }
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
       if (P.tools) { P.tools.style.width = cw0 + 'px'; P.tools.style.left = x + 'px'; P.tools.style.transform = ''; }
