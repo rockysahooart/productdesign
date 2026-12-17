@@ -830,8 +830,24 @@
       var it = { n: c.n, key: cfg[0], name: pl.name, a: a, li: li, place: pi, line: line, rest: [cfg[1], cfg[2]],
         anchor: [(pl.anchor[0] - MAPCAM.x0) * k, (pl.anchor[1] - MAPCAM.y0) * k],
         box: [(pl.box[0] - MAPCAM.x0) * k, (pl.box[1] - MAPCAM.y0) * k, (pl.box[0] + pl.box[2] - MAPCAM.x0) * k, (pl.box[1] + pl.box[3] - MAPCAM.y0) * k] };
+      /* the hot card's resting box stays live (owner, 2026-12-16: "fix glitches"): a hot card grows to a box clear of
+         its place, which on some cards (OptiFlow, Cryptograph, the music marketplace) no longer lies under the
+         pointer, so the list saw the pointer leave, the card went back to rest under it, and the two states flickered
+         about ten times a second. This hit area keeps the resting box under the pointer while the card is hot */
+      it.hit = document.createElement('span'); it.hit.className = 'w05-mhit'; it.hit.setAttribute('aria-hidden', 'true'); li.insertBefore(it.hit, a);
+      it.hit.addEventListener('click', function () { a.click(); });
       mapItems.push(it);
-      a.addEventListener('pointerenter', function () { mapHot(it); });
+      /* and a card becomes hot only where it rests: a card shrinking back (or growing) sweeps under a still pointer,
+         which re-entered it and set the flicker going again just outside the resting box */
+      a.addEventListener('pointerenter', function (e) {
+        if (mapI >= 0 && mapItems[mapI] === it) return;
+        var R = stage.getBoundingClientRect(), f = R.width / 1440, rw = (it.w || 306) * MAP_REST * f, rh = (it.h || 380) * MAP_REST * f,
+          x0 = R.left + it.rest[0] * f, y0 = R.top + it.rest[1] * f;
+        if (e.clientX >= x0 && e.clientX <= x0 + rw && e.clientY >= y0 && e.clientY <= y0 + rh) mapHot(it);
+      });
+      a.addEventListener('pointermove', function (e) { if (!(mapI >= 0 && mapItems[mapI] === it)) { var R = stage.getBoundingClientRect(), f = R.width / 1440,
+        x0 = R.left + it.rest[0] * f, y0 = R.top + it.rest[1] * f;
+        if (e.clientX >= x0 && e.clientX <= x0 + (it.w || 306) * MAP_REST * f && e.clientY >= y0 && e.clientY <= y0 + (it.h || 380) * MAP_REST * f) mapHot(it); } });
       pi.addEventListener('pointerenter', function () { mapHot(it); }); /* the place too: hovering the hospital is hovering OptiFlow */
       pi.addEventListener('click', function () { a.click(); });
       a.addEventListener('focus', function () { mapHot(it); });
@@ -892,6 +908,7 @@
       });
     }
     it.a.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ')';
+    if (it.hit) it.hit.style.cssText = 'transform:translate(' + it.rest[0] + 'px,' + it.rest[1] + 'px);width:' + (it.w || 306) * MAP_REST + 'px;height:' + (it.h || 380) * MAP_REST + 'px';
     var ax = it.anchor[0], ay = it.anchor[1], cx = Math.max(x, Math.min(ax, x + w)), cy = Math.max(y, Math.min(ay, y + h));
     var l = it.line.children; l[0].setAttribute('x1', ax); l[0].setAttribute('y1', ay); l[0].setAttribute('x2', cx); l[0].setAttribute('y2', cy);
     l[1].setAttribute('cx', ax); l[1].setAttribute('cy', ay); l[2].setAttribute('cx', cx); l[2].setAttribute('cy', cy);

@@ -998,6 +998,9 @@ html.w05-gnow .w05-map { transition: none !important; }
 .w05-mcards { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 2; }
 .w05-mcards li { position: absolute; left: 0; top: 0; }
 .w05-mcards li.on { z-index: 2; }
+/* the hot card's resting box, kept under the pointer (w05.js mapCard): no flicker when the card grows away from it */
+.w05-mhit { position: absolute; left: 0; top: 0; display: none; cursor: pointer; }
+.w05-mcards li.on .w05-mhit { display: block; }
 /* the grid card as it is (w05-card), on a panel so it reads over the city; it grows from .55 to 1 */
 .w05-mcard.w05-card { position: absolute; left: 0; top: 0; width: 306px; box-sizing: border-box; padding: 0 0 18px; background: #111113; border: 1px solid rgba(242,240,236,.2);
   transform-origin: 0 0; transition: transform .26s cubic-bezier(.2,.7,.2,1), border-color .2s ease, box-shadow .26s ease; will-change: transform; }
