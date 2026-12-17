@@ -981,14 +981,23 @@ html.w05-gnow .w05-map { transition: none !important; }
 .w05-mcity, .w05-mplace { position: absolute; max-width: none; display: block; user-select: none; -webkit-user-drag: none; }
 .w05-mcity { opacity: .2; pointer-events: none; transition: opacity .28s ease; }
 .w05-mplace { opacity: 1; cursor: pointer; transition: opacity .28s ease; }
-.w05-map[data-hot] .w05-mcity { opacity: .12; }
-.w05-map[data-hot] .w05-mplace { opacity: .55; }
+/* a hovered card: everything dims but the card and its building (owner, 2026-12-16: "dim EVERYTHING other than the
+   card in view and the object / building its connected to"; was city .12, other places .55, other connectors .22 / .3,
+   other cards and the title undimmed): the city .06, the other places .14, the other connectors .1, the other cards'
+   frame and words .2, the title and switch .3. The other cards' visuals keep full brightness (PCVs are never dimmed,
+   owner 2026-12-02). Previous / Next stays, naming the card in view, and so does the site's navigation. */
+.w05-map[data-hot] .w05-mcity { opacity: .06; }
+.w05-map[data-hot] .w05-mplace { opacity: .14; }
+.w05-mcards li .w05-mcard :is(.w05-ct, .w05-cs, .w05-cc), .w05-mhd { transition: opacity .28s ease; }
+.w05-map[data-hot] .w05-mcards li:not(.on) .w05-mcard :is(.w05-ct, .w05-cs, .w05-cc) { opacity: .2; }
+.w05-map[data-hot] .w05-mcards li:not(.on) .w05-mcard.w05-card { border-color: rgba(242,240,236,.05); background-color: rgba(17,17,19,.35); }
+.w05-map[data-hot] .w05-mhd { opacity: .3; }
 .w05-map[data-hot] .w05-mplace.on { opacity: 1; }
 .w05-mlinks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .w05-mlinks line { stroke: #E9A96A; stroke-width: 1.4; stroke-opacity: .7; transition: stroke-opacity .2s ease; }
 .w05-mlinks circle { fill: #E9A96A; fill-opacity: .9; transition: fill-opacity .2s ease; }
-.w05-map[data-hot] .w05-mlinks g line { stroke-opacity: .22; }
-.w05-map[data-hot] .w05-mlinks g circle { fill-opacity: .3; }
+.w05-map[data-hot] .w05-mlinks g line { stroke-opacity: .1; }
+.w05-map[data-hot] .w05-mlinks g circle { fill-opacity: .12; }
 .w05-map[data-hot] .w05-mlinks g.on line { stroke-opacity: 1; stroke-width: 1.8; }
 .w05-map[data-hot] .w05-mlinks g.on circle { fill-opacity: 1; }
 /* the cards always in front (owner, 2026-12-16: "cards should always be at the front"): the places' cut-outs are added to
@@ -1000,7 +1009,7 @@ html.w05-gnow .w05-map { transition: none !important; }
 .w05-mcards li.on { z-index: 2; }
 /* the grid card as it is (w05-card), on a panel so it reads over the city; it grows from .55 to 1 */
 .w05-mcard.w05-card { position: absolute; left: 0; top: 0; width: 306px; box-sizing: border-box; padding: 0 0 18px; background: #111113; border: 1px solid rgba(242,240,236,.2);
-  transform-origin: 0 0; transition: transform .26s cubic-bezier(.2,.7,.2,1), border-color .2s ease, box-shadow .26s ease; will-change: transform; }
+  transform-origin: 0 0; transition: transform .26s cubic-bezier(.2,.7,.2,1), border-color .2s ease, background-color .28s ease, box-shadow .26s ease; will-change: transform; }
 .w05-mcard .w05-ct, .w05-mcard .w05-cs, .w05-mcard .w05-cc { margin-left: 16px; margin-right: 16px; }
 .w05-mcards li.on .w05-mcard { border-color: rgba(233,169,106,.75); box-shadow: 0 18px 48px rgba(0,0,0,.6); }
 .w05-mcard:focus { outline: none; } .w05-mcard:focus-visible { outline: 2px solid #F7C9A0; outline-offset: 3px; }
