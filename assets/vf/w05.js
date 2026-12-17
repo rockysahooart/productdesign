@@ -375,9 +375,9 @@
        under the Listening card, then "Change the book a call a CTA. Move it within the same row as view projects ... like
        a pill, except ... there's no fill. The pill is basically outlined and the text is in white ... view projects
        should ultimately be wider"): the header's Book a call (Calendly, as at the right of the desktop header) as an
-       outlined pill beside View Projects, which keeps 60% of the row. Phones only. */
+       outlined pill left of View Projects, which keeps 60% of the row. Phones only. */
     var book = null;
-    if (narrow) { book = el('a', 'w05-book', hero); book.href = 'https://calendly.com/rockysahooart/30min'; book.target = '_blank'; book.rel = 'noopener';
+    if (narrow) { book = el('a', 'w05-book', hero); hero.insertBefore(book, cta); /* first in reading order, as it stands first in the row */ book.href = 'https://calendly.com/rockysahooart/30min'; book.target = '_blank'; book.rel = 'noopener';
       book.textContent = 'Book a call'; }
     var pill = null, nav = !narrow && root.querySelector('header.hd nav');
     if (nav) {
@@ -551,7 +551,12 @@
          line in the column (never above 80 x k), so nothing wraps raggedly. Then the headline moves so the logo marks'
          middle sits at 42% of the screen's height (was half), never under the header (top 104 at least) */
       var cw0 = W - 2 * x;
-      fs = Math.min(80 * k, 100 * cw0 / hlWidest(P.h)); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px');
+      var hw = hlWidest(P.h); fs = Math.min(80 * k, 100 * cw0 / hw);
+      /* 1.5px LARGER (owner, 2026-12-17: "Increase the header text and the profile picture by 1.5 px ... Make sure ... words
+         don't have to ... get onto another row ... just slightly a little bit larger"): the headline (and the portrait,
+         .72em) 1.5px over the size that fills the column; the widest line may reach 6 short of the screen's right edge
+         (the column ends at x), never further, so each line stays one line */
+      fs = Math.min(fs + 1.5, 100 * (W - x - 6) / hw); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); P.h.style.maxWidth = Math.ceil(hw * fs / 100 + 1) + 'px';
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
       if (P.tools) { P.tools.style.width = cw0 + 'px'; P.tools.style.left = x + 'px'; P.tools.style.transform = ''; }
       var th = P.tools ? P.tools.offsetHeight + 18 : 0; /* the tools marquee stands 18 above the headline */
@@ -565,7 +570,7 @@
          it stood under the logos from 2026-12-15). innerHeight, so it follows the device and its toolbars */
       var cw = W - 2 * x; P.cta.style.left = x + 'px'; P.cta.style.right = 'auto'; P.cta.style.width = cw + 'px'; P.cta.style.top = Math.round(H - 34 - 52) + 'px'; P.cta.style.transform = '';
       if (P.book) { var bw = Math.round((cw - 10) * 0.4); P.cta.style.width = (cw - 10 - bw) + 'px'; /* Book a call beside it, 10 apart: View Projects 60%, Book a call 40% */
-        P.book.style.left = (x + cw - bw) + 'px'; P.book.style.top = P.cta.style.top; P.book.style.width = bw + 'px'; }
+        P.book.style.left = x + 'px'; P.cta.style.left = (x + bw + 10) + 'px'; P.book.style.top = P.cta.style.top; P.book.style.width = bw + 'px'; } /* Book a call on the left (owner: "Book a call should be to the left") */
       /* the light band in the open city: from 24 below the logos to 24 above View Projects (w05.css THE CITY BRIGHTER) */
       /* the Listening card in the middle of the room between the copy (marquee, supporting line) and View Projects, the
          column's width (owner, 2026-12-17); where that room is shorter than the card and 16 above and below, it is not shown */
