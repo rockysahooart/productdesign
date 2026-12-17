@@ -1164,11 +1164,19 @@ html[data-w05="travel"][data-w05-map] .w05-map { visibility: visible; transition
    (the Landing and Projects do not scroll); at z 3: over the city, the hero and the phone project scenes (z 2),
    under the header itself (z 3, later in the page; the case studies' at 4) and the menu (z 58). Phones only. */
 @media (max-width: 599px) {
-  body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 100px; border-radius: 0 0 20px 20px; z-index: 3; background: #161518; pointer-events: none; }
+  body::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 100px; border-radius: 0 0 20px 20px; z-index: 3; background: #161518; }
   html.vf-mh #vf header.vf-mh { z-index: 4 !important; } /* the case studies' header stood at z 2, under the band */
 }
 @media (max-width: 374px) { body::before { height: 108px; } }
-@media (max-width: 599px) { html[data-w05] body::before { position: fixed; } } /* the Landing and Projects do not scroll: fixed, so Safari reads it as the page's top colour */
+@media (max-width: 599px) { html[data-w05] body::before { position: fixed; } }
+/* THE STATUS BAR IN THE CARD'S GREY (owner's screenshots, 2026-12-17: "its still not fixed"; "make it fade to the color
+   that exists under the iphone components" if not): iOS 26 Safari no longer reads theme-color; it paints the status bar
+   in the page's own colour (it was #0A0A0B) or a fixed layer's at the top edge that takes taps (the card had
+   pointer-events: none, so it was passed over). On a phone's Landing and Projects, where the city and the scenes cover
+   the whole page, the page's colour is the card's #161518, and the card takes taps (nothing lies under it). */
+@media (max-width: 599px) {
+  html[data-w05="landing"], html[data-w05="landing"] body, html[data-w05="projects"], html[data-w05="projects"] body { background: #161518 !important; }
+} /* the Landing and Projects do not scroll: fixed, so Safari reads it as the page's top colour */
 /* the name and its Odia on the card's middle line (owner, the same day: "Center the text within the box for the
    header"), level with the menu's middle (66): measured, the Landing's letters sat 2 above it, Projects' 2 below and the
    case studies' 1 below */
