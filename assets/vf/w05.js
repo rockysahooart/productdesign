@@ -1010,7 +1010,7 @@
     var L = camX(camLanding()), P = camX(camP()), E = 'cubic-bezier(.65,0,.35,1)', EO = 'cubic-bezier(.2,.7,.2,1)';
     var list = [], o = function (el, kf, delay, dur, ease) { if (!el) return; var a = el.animate(kf, { delay: delay, duration: dur, endDelay: DUR - delay - dur, easing: ease || E, fill: 'both' }); a.__w05 = 1; a.pause(); list.push(a); return a; };
     o(cam, [{ transform: L.cam }, { transform: P.cam }], 100, 900); /* first: the timeline's clock */
-    o(dusk, [{ opacity: narrow ? 0.47 : DUSK }, { opacity: DUSK_P }], 100, 900); /* mobile: from its 30% brighter city (w05.css MOBILE CITY) */ o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 900); o(dGrade, [{ opacity: 0 }, { opacity: 1 }], 100, 900);
+    o(dusk, [{ opacity: narrow ? 0.52 : DUSK }, { opacity: DUSK_P }], 100, 900); /* mobile: from its 30% brighter city (w05.css MOBILE CITY) */ o(shade, [{ opacity: 1 }, { opacity: 0 }], 100, 900); o(dGrade, [{ opacity: 0 }, { opacity: 1 }], 100, 900);
     if (traffic) o(traffic, [{ opacity: 1 }, { opacity: 0 }], 0, 400);
     heroList().forEach(function (h) { o(h, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 -8px' }], 0, 250, 'ease-in'); });
     if (hd && Math.abs(hdy) > 0.5) o(hd, [{ translate: '0 ' + hdy.toFixed(1) + 'px' }, { translate: '0 0' }], 900, 250, EO);
