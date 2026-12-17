@@ -562,6 +562,15 @@
       if (P.now) { var nt = (P.sub || P.row) ? (P.sub || P.row).offsetTop + (P.sub || P.row).offsetHeight : 0, nb = H - 34 - 52, nh = 84;
         P.now.style.width = cw + 'px'; P.now.style.left = x + 'px'; P.now.style.transform = '';
         P.now.style.top = Math.round(nt + 32) + 'px'; P.now.classList.toggle('w05-nofit', nb - nt < nh + 48); } /* 32 under the logo row (owner, Figma playground 1197:2, 2026-12-17; it sat midway to View Projects) */
+      /* THE BLOCK IN THE MIDDLE (owner, 2026-12-17: "center all of this content on mobile ... just to move it downwards a
+         little bit more. Don't change the x-axis, just change the y-axis ... It should be the middle of the y-axis. This
+         includes the Spotify card"): the tools row, the headline, the clients row and the Listening card move down
+         together so the block's middle is the screen's middle (it stood with the logo marks at 42%), never under the
+         header (top 104) and never within 16 of View Projects. The card's own placement (32 under the logos) is kept. */
+      var bl = [P.tools, P.h, P.row, P.sub, P.now].filter(function (n) { return n && n.offsetHeight && !(n === P.now && n.classList.contains('w05-nofit')); });
+      if (bl.length) { var bt = Math.min.apply(null, bl.map(function (n) { return n.offsetTop; })), bb = Math.max.apply(null, bl.map(function (n) { return n.offsetTop + n.offsetHeight; }));
+        var sh = Math.min(Math.round((H - (bb - bt)) / 2) - bt, H - 34 - 52 - 16 - bb); sh = Math.max(sh, 104 - bt, 0);
+        if (sh) [P.tools, P.h, P.row, P.sub, P.now].forEach(function (n) { if (n) n.style.top = Math.round(parseFloat(n.style.top || n.offsetTop) + sh) + 'px'; }); }
       var lift = document.querySelector('.w05-lift'); if (lift && P.row) { var lt = P.row.offsetTop + P.row.offsetHeight + 24; lift.style.top = lt + 'px'; lift.style.height = Math.max(0, H - 34 - 52 - 24 - lt) + 'px'; }
     } else {
       var kt = W / 820, x2 = Math.round(48 * kt), f2 = Math.min(74 * Math.min(kt, 1.2), 100 * (W - 2 * x2) / hlWidest(P.h)); /* never wider than the column (hlWidest) */
