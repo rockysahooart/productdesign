@@ -84,9 +84,14 @@ html[data-w05="travel"] :is(.w05-wash, .w05-shade, .w05-floor, .w05-haze, .w05-n
    Owner, 2026-12-15 ("make the city a little bit more visible by moving the black gradient ... closer to the left"):
    the same ramp, narrowed from 80% to 68% of the width, so the dense part ends near 42% and the city is clear from 68%.
    Owner, 2026-12-15, again ("a bit more left to reveal more of the city"): 68% -> 60%, the dense part to ~37%, the
-   city clear from 60%; the same ramp and stops */
-.w05-shade { position: absolute; left: 0; top: 0; bottom: 0; width: 60%;
-  background: linear-gradient(90deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.95) 62%, rgba(10,10,11,.72) 76%, rgba(10,10,11,.40) 87%, rgba(10,10,11,.12) 95%, rgba(10,10,11,0) 100%); }
+   city clear from 60%; the same ramp and stops.
+   Owner, 2026-12-17 ("at an angle ... the top left corner should be black ... the bottom right corner should reveal the
+   city ... like the light is coming from the bottom right edge"): the same ink and ramp shape, laid across the whole
+   screen at 120deg instead of a 60%-wide band at 90deg. The dark side now holds the whole left edge, top to bottom, and
+   reaches further right at the top than at the bottom, so the city opens from the bottom-right corner. At 1440 x 900 it
+   is clear from ~84% across the top, ~66% across the middle and ~48% along the bottom (it was 60% everywhere) */
+.w05-shade { position: absolute; inset: 0;
+  background: linear-gradient(120deg, rgba(10,10,11,.97) 0%, rgba(10,10,11,.95) 26%, rgba(10,10,11,.72) 38%, rgba(10,10,11,.40) 48%, rgba(10,10,11,.12) 56%, rgba(10,10,11,0) 62%); }
 .w05-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
   background: linear-gradient(180deg, rgba(10,10,11,0), rgba(10,10,11,.90)); }
 .w05-haze { position: absolute; left: 0; right: 0; top: 0; height: 64%; display: none;
@@ -261,6 +266,13 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-lglab { flex: none; margin: 0; font: 400 12px/1.4 Geist, system-ui, sans-serif; letter-spacing: .02em; color: #A3A099; white-space: nowrap; }
 .w05-lgv { flex: 1 1 260px; min-width: 0; overflow: hidden;
   -webkit-mask: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 10%, #000 90%, transparent 100%); }
+/* FEWER AT ONCE (owner, 2026-12-17: two clients, four tools at a time, "just increasing the fade in and out"): the window
+   is as wide as that many marks (--win, set by w05.js from their measured pitch) and fades over a quarter of its width at
+   each end (was a tenth), so marks come and go gently. Without --win (before the measure) it keeps the old window */
+.w05-lgrow .w05-lgv { flex: 0 1 var(--win, 260px); max-width: var(--win, none);
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 25%, #000 75%, transparent 100%); mask: linear-gradient(90deg, transparent 0, #000 25%, #000 75%, transparent 100%); }
+.w05-lgrow.w05-lgstill .w05-lgv { flex: 1 1 auto; max-width: none; }
+@media (prefers-reduced-motion: reduce) { .w05-lgrow .w05-lgv { flex: 1 1 auto; max-width: none; -webkit-mask: none; mask: none; } } /* still: every mark shown, as before */
 .w05-lgrow:focus-visible { outline: 1px solid #F7C9A0; outline-offset: 6px; }
 .w05-lgrow:focus-visible .w05-lgv { -webkit-mask: none; mask: none; }
 .w05-lgt { display: flex; width: max-content; animation: w05-lg 34s linear infinite; will-change: transform; }

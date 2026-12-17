@@ -316,7 +316,7 @@
          keeps its width, its Tab stop and its pause; it is named by the label (was aria-label "Trusted by") */
       row = el('div', 'w05-lgrow', hero); row.setAttribute('role', 'region'); row.setAttribute('aria-labelledby', 'w05-lglab'); row.tabIndex = 0;
       if (sub) hero.insertBefore(row, sub); /* reading order follows the page: headline, marquee, supporting line */
-      var lab = el('span', 'w05-lglab', row); lab.id = 'w05-lglab'; lab.textContent = 'Trusted clients';
+      var lab = el('span', 'w05-lglab', row); lab.id = 'w05-lglab'; lab.textContent = 'Trusted clients:'; /* the colon (owner, 2026-12-17) */
       var trk = el('div', 'w05-lgt', el('div', 'w05-lgv', row));
       [false, true].forEach(function (copy) {
         var ul = el('ul', '', trk); if (copy) ul.setAttribute('aria-hidden', 'true'); else ul.setAttribute('role', 'list');
@@ -338,9 +338,22 @@
     /* QUIET (owner, 2026-12-16: "too much going on", choosing quiet tools): no visible label and no coloured tiles; the
        glyphs in the clients' grey ink, small, so the two rows read as one quiet frame round the headline. The region is
        still named "Tools I use" for assistive tech (was a visible label, w05-tllab) */
-    var tools = el('div', 'w05-lgrow w05-tools', hero); tools.setAttribute('role', 'region'); tools.setAttribute('aria-label', 'Tools I use'); tools.tabIndex = 0;
+    var tools = el('div', 'w05-lgrow w05-tools', hero); tools.setAttribute('role', 'region'); tools.setAttribute('aria-labelledby', 'w05-tllab'); tools.tabIndex = 0;
+    /* THE LABEL BACK (owner, 2026-12-17: "add 'tools:' to the left of the top marquee"): the clients' label type, before
+       the window, so the row reads as the clients' does. It names the region (was aria-label "Tools I use") */
+    var tlab = el('span', 'w05-lglab', tools); tlab.id = 'w05-tllab'; tlab.textContent = 'Tools:';
     hero.insertBefore(tools, row || null); /* reading order: headline, tools, clients */
     var ttrk = el('div', 'w05-lgt', el('div', 'w05-lgv', tools));
+    /* FEWER AT ONCE (owner, 2026-12-17: "max of 2 logos at once for the trusted clients ... [tools] only 4 logos at a
+       time ... just increasing the fade in and out"): each window is as wide as that many of its marks (their average
+       pitch, mark plus gap, measured from the first list) and fades over a quarter of its width at each end (w05.css
+       .w05-lgv), so two clients and four tools are seen at a time. Re-measured on resize, since the marks scale. */
+    var winFit = function () { [[row, 2], [tools, 4]].forEach(function (r) { var R = r[0]; if (!R) return;
+      var v = R.querySelector('.w05-lgv'), ul = v && v.querySelector('ul'); if (!ul) return;
+      var lis = [].filter.call(ul.children, function (li) { return !li.hasAttribute('aria-hidden'); }), w = 0;
+      lis.forEach(function (li) { w += li.offsetWidth + (parseFloat(getComputedStyle(li).marginRight) || 0); });
+      if (lis.length && w) v.style.setProperty('--win', Math.round(w / lis.length * r[1]) + 'px'); }); };
+    requestAnimationFrame(winFit); window.addEventListener('resize', winFit);
     /* two lists for the loop, as the clients' row; six tiles are narrower than the window, so each list holds the set
        twice (the repeat, and the whole second list, hidden from assistive tech) */
     [false, true].forEach(function (copy) {
