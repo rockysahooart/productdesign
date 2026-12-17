@@ -812,7 +812,22 @@
     var q = ver ? '?v=' + ver : '', k = MAPCAM.k, P = M.map.places;
     map = el('section', 'w05-map', document.body); map.setAttribute('aria-labelledby', 'w05-mh'); map.setAttribute('inert', '');
     var stage = el('div', 'w05-mstage', map);
-    var city = el('img', 'w05-mcity', stage); city.alt = ''; city.decoding = 'async'; city.src = BASE + 'world-map.svg' + q;
+    var city = el('img', 'w05-mcity', stage); city.alt = ''; city.decoding = 'async';
+    /* SPEED (owner, 2026-12-17: "speed it up"): the Map's city (0.8 MB sent, 4.2 MB to decode) no longer loads with the
+       Landing. Opened on the Landing it waits until the page has loaded and gone quiet (2s after load), or until the
+       visitor reaches for View Projects or leaves the Landing, whichever is first, so it is in hand before the camera
+       pulls back to it. Opened on Projects (a deep link, a reload) it loads at once, as before. */
+    var citySrc = BASE + 'world-map.svg' + q, cityOn = function () { if (!city.getAttribute('src')) city.src = citySrc; };
+    var cityGo = function () { var m = H5().getAttribute('data-w05'); return m === 'travel' || m === 'projects'; };
+    if (/\/projects\/?$/.test(location.pathname) || cityGo()) cityOn();
+    else {
+      var cityIdle = function () { setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(cityOn, { timeout: 2000 }); }, 2000); };
+      if (document.readyState === 'complete') cityIdle(); else window.addEventListener('load', cityIdle);
+      ['pointerover', 'focusin', 'touchstart'].forEach(function (t) { document.addEventListener(t, function (e) {
+        if (e.target && e.target.closest && e.target.closest('.w05-cta, a[href$="projects"], a[href*="projects?"]')) cityOn(); }, { passive: true, capture: true }); });
+      if (window.MutationObserver) { var cmo = new MutationObserver(function () { if (cityGo()) { cityOn(); cmo.disconnect(); } });
+        cmo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-w05'] }); }
+    }
     city.style.cssText = 'left:' + (-MAPCAM.x0 * k) + 'px;top:' + (-MAPCAM.y0 * k) + 'px;width:' + (M.W * k) + 'px;height:' + (M.H * k) + 'px';
     var links = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); links.setAttribute('class', 'w05-mlinks'); links.setAttribute('aria-hidden', 'true');
     links.setAttribute('viewBox', '0 0 1440 900'); links.setAttribute('width', '1440'); links.setAttribute('height', '900');

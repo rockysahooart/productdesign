@@ -1292,7 +1292,7 @@
       S.forEach(function (s, i) { var ph = PH[s.k] || s.ph, body = ph ? E('i', 'pscn-phone', st) : null;
         var sp = E('span', 'pscn-slot' + (ph ? ' pscn-ph' : ''), st); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'pic' || s.k === 'sbl') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(' + s.src + V + ')'; }
-        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; }
+        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.webp)'; }
         slots.push({ s: s, sp: sp, body: body, at: at[i], atC: atC[i] }); });
     } else if (OVL[n]) {
       box = KIT; var k = E('div', 'vf-open__kit', st); k.setAttribute('role', 'img'); k.setAttribute('aria-label', (SET3[n] || '').split(';')[0] || 'The redesigned kit');
@@ -2514,9 +2514,12 @@
     '08': 'Securities-Based Lending, labelled: The banker console, modernized; Collateral account',
     '10': 'Scale, labelled: Discover a teacher; Pick a weekly time',
     '11': 'TexCivic: a public records reading room, labelled: Seven decades of filings; The official record; What applies to you?' };
-  var SCENE3 = { '05': [593, 48, 439, 624], '08': { src: 'assets/vf/pcv3/set3-08.jpg', ar: 16 / 9,
+  /* SPEED (owner, 2026-12-17: "speed it up"): the scene pictures are served as set3-NN.webp, re-encoded from the
+     set3-NN.jpg beside them (quality 88; 2.4 MB -> 0.7 MB for the nine, mean difference under 1/255, nothing filtered or
+     changed). The .jpg files stay: TexCivic's share image (og:image) points at set3-11.jpg. */
+  var SCENE3 = { '05': [593, 48, 439, 624], '08': { src: 'assets/vf/pcv3/set3-08.webp', ar: 16 / 9,
     alt: 'Securities-Based Lending: a banker and a client at the desk, labelled with the banker console, modernized, and a collateral account' },
-    '11': { src: 'assets/vf/pcv3/set3-11.jpg', ar: 16 / 9, alt: 'TexCivic: a public records reading room, its archive and filing cabinets, and TexCivic open on the reader\u2019s laptop' } };
+    '11': { src: 'assets/vf/pcv3/set3-11.webp', ar: 16 / 9, alt: 'TexCivic: a public records reading room, its archive and filing cabinets, and TexCivic open on the reader\u2019s laptop' } };
   /* THE NINTH PROJECT, TEXCIVIC (owner, 2026-12-09, "TEXCIVIC | PORTFOLIO INTEGRATION & NINTH PROJECT EXPERIENCE"). The
      boards are generated and never hand-edited, so TexCivic joins them here, on the parsed board before it mounts, the
      way scene3 recomposes its artwork: every element the board keys to a project (index row, panel, list row, artwork,
@@ -2567,7 +2570,7 @@
       else if (c.classList.contains('row')) { var sp = c.children; if (sp[0]) sp[0].textContent = X.num; put(c, '.t', X.nav); var k2 = q(c, '.t + .c'); if (k2) k2.textContent = X.tag; put(c, '.f', X.line); put(c, '.cta', 'View case study \u2192'); }
       else if (c.classList.contains('hx')) { put(c, '.tgt', X.tg); var h = q(c, 'h3.pt'); if (h) { h.textContent = X.title; h.id = 't' + X.n; } }
       else if (c.classList.contains('ld')) { put(c, '.pf', X.line); put(c, '.ptag', X.tag); var dd = q(c, '.dd'); if (dd) dd.id = 'd' + X.n; }
-      else if (c.classList.contains('orb')) { var im = q(c, 'img'); if (im) im.setAttribute('src', 'assets/vf/pcv3/set3-' + X.n + '.jpg'); }
+      else if (c.classList.contains('orb')) { var im = q(c, 'img'); if (im) im.setAttribute('src', 'assets/vf/pcv3/set3-' + X.n + '.webp'); }
       if (c.classList.contains('row') || c.tagName === 'A') { c.setAttribute('href', X.href); c.removeAttribute('target'); c.removeAttribute('rel'); }
       [].forEach.call(c.querySelectorAll('a.pc'), function (a) { a.setAttribute('href', X.href); a.removeAttribute('target'); a.removeAttribute('rel'); a.removeAttribute('download'); });
       [].forEach.call(c.querySelectorAll('[aria-controls], [aria-labelledby]'), function (e) { ['aria-controls', 'aria-labelledby'].forEach(function (k) { var v = e.getAttribute(k); if (v) e.setAttribute(k, v.replace(X.after, X.n)); }); });
@@ -2593,7 +2596,7 @@
   function scene3(doc) {
     if (!doc || !doc.querySelector) return;
     var jobs = [], swf = doc.querySelector('iframe.sw-live'); if (swf && !SW_SRC) SW_SRC = swf.getAttribute('srcdoc');
-    Object.keys(SET3).forEach(function (n) { [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"]'), function (a) { a.setAttribute('data-card', 'assets/vf/pcv3/set3-' + n + '.jpg'); }); });
+    Object.keys(SET3).forEach(function (n) { [].forEach.call(doc.querySelectorAll('.stage > .art[data-n="' + n + '"]'), function (a) { a.setAttribute('data-card', 'assets/vf/pcv3/set3-' + n + '.webp'); }); });
     Object.keys(SCENE3).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"], .arts > .art[data-n="' + n + '"]', n, SCENE3[n]]); });
     Object.keys(LIVE2).forEach(function (n) { jobs.push(['.stage > .art[data-n="' + n + '"]', n, { live: n, ar: 16 / 9 }]); });
     jobs.forEach(function (j) { var n = j[1];
@@ -2612,8 +2615,8 @@
         if (a.hasAttribute('data-w')) a.setAttribute('data-w', String(Math.round(W)));
         if (r.live) { var L2 = LIVE2[n], u2 = H / 1080;
           var bd = doc.createElement('span'); bd.className = 'pcv3-bg'; bd.setAttribute('aria-hidden', 'true');
-          bd.style.backgroundImage = 'url(assets/vf/pcv3/live-' + n + '.jpg)'; a.appendChild(bd);
-          var sh = doc.createElement('img'); sh.className = 'pcv3-full pcv3-sheet'; sh.src = 'assets/vf/pcv3/set3-' + n + '.jpg'; sh.alt = '';
+          bd.style.backgroundImage = 'url(assets/vf/pcv3/live-' + n + '.webp)'; a.appendChild(bd);
+          var sh = doc.createElement('img'); sh.className = 'pcv3-full pcv3-sheet'; sh.src = 'assets/vf/pcv3/set3-' + n + '.webp'; sh.alt = '';
           sh.width = 1920; sh.height = 1080; sh.decoding = 'async'; a.appendChild(sh); /* the wheel's sheet for this project when it is not in front */
           L2.slots.forEach(function (q, i) { var sp = doc.createElement('span'); sp.className = 'pcv3-slot pcv3-live';
             sp.setAttribute('data-live', n); sp.setAttribute('data-i', String(i));
@@ -3243,7 +3246,7 @@
          Island and home indicator, so only the body is added; the UI inside is untouched. Placed in place(). */
       SC[n].forEach(function (s, i) { if (PH[s.k] || s.ph) mk('i', 'pscn-phone', bd).setAttribute('data-i', String(i)); var sp = mk('span', 'pscn-slot' + (PH[s.k] || s.ph ? ' pscn-ph' : ''), bd); sp.setAttribute('data-i', String(i)); sp.setAttribute('data-k', s.k); sp.setAttribute('data-t', s.t); sp.setAttribute('data-at', String(s.at || 0));
         if (s.k === 'pic' || s.k === 'sbl') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(' + s.src + (VER ? '?v=' + VER : '') + ')'; }
-        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.jpg)'; } });
+        if (s.k === 'img') { sp.setAttribute('role', 'img'); sp.setAttribute('aria-label', s.t); sp.style.backgroundImage = 'url(assets/vf/pcv3/set3-' + n + '.webp)'; } });
       wire(n, bd); if (G) place(sc); return (built[n] = sc); }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var sp = e.target; sp.__on = e.isIntersecting;
       if (sp.__on && !sp.__b) setTimeout(function () { if (sp.__on) slotBuild(sp); }, 480); /* first build after the scene has settled, never during its move */
@@ -3756,6 +3759,23 @@
      from 67-83ms to 33ms, nodes from 25.5k to 7.9k when it waited. So while the Loading is up that one request is held,
      and released once the Landing's entrance has run; the slots show their posters meanwhile, then go live as before. */
   var siteGate = null;
+  /* SPEED (owner, 2026-12-17: "speed it up"): vf/site.html (0.9 MB sent, 2.6 MB) is held while the city pages (Landing,
+     Projects: html[data-w05]) are up. There the board's live previews it feeds sit under a hidden main
+     (visibility: hidden) and are never seen, yet the board's loader still built one at 1280 and up. It is released the
+     moment a case study opens (data-w05 gone, where the previews are seen) or the Scenes view is chosen; once released
+     it stays released. Nothing visible changes: the hidden previews simply stop downloading the old page. */
+  (function () {
+    if (!window.fetch || !window.MutationObserver) return;
+    var H = document.documentElement, f0 = window.fetch, open = false, waiting = [];
+    function city() { return H.hasAttribute('data-w05') && H.getAttribute('data-w05-view') !== 'scenes'; }
+    function release() { if (open) return; open = true; mo.disconnect(); waiting.splice(0).forEach(function (go) { go(); }); }
+    var mo = new MutationObserver(function () { if (!city()) release(); });
+    mo.observe(H, { attributes: true, attributeFilter: ['data-w05', 'data-w05-view'] });
+    window.fetch = function (u) { var a = arguments, self = this;
+      if (!open && /(^|\/)vf\/site\.html(\?|$)/.test(String(u && u.url || u)) && city())
+        return new Promise(function (res, rej) { waiting.push(function () { f0.apply(self, a).then(res, rej); }); });
+      return f0.apply(this, a); };
+  })();
   /* PHONES KEEP THE CRAIGSLIST CAPTURE (stability pass 2026-12-01) - RETIRED (owner, 2026-12-01: every PCV authentic and
      working on every device). Below 600px the previous site's page (vf/site.html, 2.6 MB) was never fetched, so the
      phone gallery's live prototypes showed captures. The phone Projects list is now an accordion: a live slot is built
