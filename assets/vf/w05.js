@@ -561,7 +561,8 @@
      sequence ... when someone clicks view projects ... show a dim city really quick and then play the subtitle sequence
      ... in the center of the city ... once that's finished ... show everything"). Builds the line over the page and
      schedules its steps on at(); returns it, with its length in .__d (the line shown by w05-op1 on <html>) */
-  function opLine(at, H) {
+  function opLine(at, H, K) {
+    K = K || 1; var at1 = at; at = function (ms, f) { at1(ms * K, f); }; /* K: its pace (mapIntro) */
     var line = el('p', 'w05-opl', document.body); line.setAttribute('aria-hidden', 'true');
     var i = openTxt.indexOf(ROT[0]);
     var ph = null;
@@ -592,10 +593,10 @@
        so the wait reads as progress; the fill is the hero's orange with a soft glow. One transform transition
        (scaleX), started once; it leaves with the line. Laid out from the start, so nothing moves. */
     var bar = el('span', 'w05-opbar', line), fill = el('i', '', bar), hold = (ph ? 11500 : 6300) - 50;
-    fill.style.transitionDuration = hold + 'ms';
+    fill.style.transitionDuration = hold * K + 'ms';
     at(50, function () { fill.classList.add('go'); });
     at(ph ? 11500 : 6300, function () { H.classList.remove('w05-op1'); });
-    line.__d = ph ? 12000 : 6800;
+    line.__d = (ph ? 12000 : 6800) * K;
     return line;
   }
 
@@ -915,7 +916,7 @@
     var H = H5(); if (!map || !mapOn || RM || H.classList.contains('vf-still') || !openTxt) return;
     try { if (sessionStorage.getItem('w05-mi')) return; sessionStorage.setItem('w05-mi', '1'); } catch (e) {}
     var t = [], over = false, line = null, EV = ['keydown', 'pointerdown', 'wheel', 'touchstart'];
-    var at = function (ms, f) { t.push(setTimeout(f, ms + 400)); }; /* the dim city alone first */
+    var at = function (ms, f) { t.push(setTimeout(f, ms + 280)); }; /* the dim city alone first */
     H.setAttribute('data-w05-mi', '');
     function end() {
       if (over) return; over = true; t.forEach(clearTimeout);
@@ -925,7 +926,9 @@
       focusHeading();
     }
     t.push(setTimeout(function () { EV.forEach(function (e) { addEventListener(e, end, true); }); }, 50));
-    line = opLine(at, H); at(line.__d, end);
+    /* 30% quicker (owner, 2026-12-16: "speed up the new opening sequence by 30%" on All projects): every step x0.7, the
+       dim city alone 0.28s (was 0.4s), the line about 8.4s (was 12s) */
+    line = opLine(at, H, 0.7); at(line.__d, end);
   }
   /* a case study opened from the Scenes returns to the Scenes (M-16), now that the Grid is the default */
   document.addEventListener('click', function (e) { var c = e.target && e.target.closest && e.target.closest('#pscn .pscn-cta');
