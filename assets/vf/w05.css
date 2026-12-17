@@ -159,6 +159,9 @@ html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 .w05-hero h1.w05-h1 em { font-family: 'Newsreader', serif !important; font-style: italic !important; font-weight: 300 !important; }
 .w05-hero h1.w05-h1 { width: max-content !important; }
 .w05-hero h1.w05-h1 .ln { display: block !important; white-space: nowrap !important; width: max-content; }
+/* a little air under row 2 (owner, 2026-12-16: "slightly adjust spacing so that the g doesnt come awkwardly close to
+   the x in tx"): Designer's descender hung just over the cap of TX; row 3 sits .08em lower, the rows above unchanged */
+.w05-hero h1.w05-h1 .ln:nth-child(3) { margin-top: .08em; }
 .w05-hero h1.w05-h1 .ln > * { display: inline !important; }
 .w05-hero h1.w05-h1 .ln > .w05-glass { display: inline-block !important; }
 /* phones: at twice the size (owner, 2026-12-16) the three lines no longer fit the column, so each wraps inside it (the
