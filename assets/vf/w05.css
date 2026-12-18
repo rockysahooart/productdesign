@@ -167,10 +167,10 @@ html[data-w05="landing"] #vf .root header.top > :not(.tr) { visibility: hidden !
 html[data-w05="landing"] #vf .root header.top { pointer-events: none; }
 html[data-w05="landing"] #vf .root header.top .tr { pointer-events: auto; }
 
-.w05-hero h1.w05-h1 { position: absolute; margin: 0 !important; padding: 0; font-family: 'Newsreader', serif !important; font-weight: 300 !important;
+.w05-hero h1.w05-h1 { position: absolute; margin: 0 !important; padding: 0; font-family: 'Zen Old Mincho', 'Newsreader', serif !important; font-weight: 400 !important;
   font-style: normal; font-optical-sizing: auto; line-height: 1.02 !important; letter-spacing: -.015em !important; /* Figma 789:8837: 92 / 102% / -1.5% (was 1.04 / -2%) */ color: #BFA08E; font-size: var(--w05-h) !important;
   max-width: none; text-transform: none; }
-.w05-hero h1.w05-h1 em { font-family: 'Newsreader', serif !important; font-style: italic !important; font-weight: 300 !important; }
+.w05-hero h1.w05-h1 em { font-family: 'Zen Old Mincho', 'Newsreader', serif !important; font-style: normal !important; font-weight: 400 !important; } /* "Rocky" upright in Zen Old Mincho, still orange (owner, 2026-12-18; was Newsreader Light Italic) */
 .w05-hero h1.w05-h1 { width: max-content !important; }
 .w05-hero h1.w05-h1 .ln { display: block !important; white-space: nowrap !important; width: max-content; }
 /* a little air under row 2 (owner, 2026-12-16: "slightly adjust spacing so that the g doesnt come awkwardly close to
@@ -386,7 +386,7 @@ html[data-w05] #vf .stage .scene .grd { filter: sepia(.55) saturate(1.2); opacit
 html[data-w05] #vf .stage .ringsv { filter: sepia(.6) saturate(1.4); }
 /* the page title and the Orbit | Grid view switch (desktop) */
 .w05-ptitle { position: absolute; display: flex; align-items: center; gap: 22px; z-index: 5; }
-.w05-ptitle h2 { margin: 0; font: 300 calc(56px * var(--vfz, 1) / .5625) / 1 Newsreader, serif; color: #F2EDE7; letter-spacing: -.01em; }
+.w05-ptitle h2 { margin: 0; font: 400 calc(56px * var(--vfz, 1) / .5625) / 1 'Zen Old Mincho', Newsreader, serif; color: #F2EDE7; letter-spacing: -.01em; }
 .w05-seg { display: inline-flex; border: 1px solid rgba(230,228,223,.28); border-radius: 999px; padding: 3px; }
 .w05-seg a { font: 500 13px/1 Geist, system-ui, sans-serif; padding: 9px 14px; border-radius: 999px; color: #E6E4DF; text-decoration: none; }
 .w05-seg a[aria-current] { background: #F1EEE9; color: #171412; }
@@ -399,7 +399,7 @@ html:not([data-w05="projects"]):not([data-w05="travel"]) .w05-ptitle { display: 
 /* the board's main already starts 132px down (header 68 + its own 64 gap), so the title adds no top padding of its
    own and rises 28px: it sits where the gallery frames put it (cap top ~110 on a 390 phone), not 112px lower */
 .w05-gtitle { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px 8px; margin: -28px auto 0; max-width: 760px; box-sizing: border-box; }
-.w05-gtitle h2 { margin: 0; font: 300 36px/1 'Newsreader', serif; color: #F2EDE7; letter-spacing: -.01em; }
+.w05-gtitle h2 { margin: 0; font: 400 36px/1 'Zen Old Mincho', Newsreader, serif; color: #F2EDE7; letter-spacing: -.01em; }
 html[data-w05="landing"] .w05-gtitle { visibility: hidden; }
 
 /* ---------------------------------------------------------------- phone / narrow Projects: the approved vertical gallery */
@@ -615,7 +615,7 @@ html[data-w05][data-w05-d] #vf .root .w05-book { height: calc(38 * var(--F)) !im
   font: 500 calc(14 * var(--F)) / 1 Geist, system-ui, sans-serif !important; color: #F2F0EC !important; box-sizing: border-box; }
 /* the page title and the view switch (Figma: "Projects" Newsreader Light 30 at 72 / 84; the switch 113 x 34 at 188 / 82) */
 html[data-w05][data-w05-d] #vf .root .w05-ptitle { left: calc(72 * var(--F)) !important; top: calc(82 * var(--F)) !important; height: calc(34 * var(--F)); gap: calc(20 * var(--F)); }
-html[data-w05][data-w05-d] #vf .root .w05-ptitle h2 { font: 300 calc(30 * var(--F)) / 1 Newsreader, serif; letter-spacing: 0; color: #F2F0EC; }
+html[data-w05][data-w05-d] #vf .root .w05-ptitle h2 { font: 400 calc(30 * var(--F)) / 1 'Zen Old Mincho', Newsreader, serif; letter-spacing: 0; color: #F2F0EC; }
 html[data-w05-d] #vf .root .w05-ptitle .w05-seg { padding: calc(3 * var(--F)); border-width: calc(1 * var(--F)); border-color: rgba(255,255,255,.18); gap: calc(4 * var(--F)); box-sizing: border-box; height: calc(34 * var(--F)); align-items: center; }
 html[data-w05-d] #vf .root .w05-ptitle .w05-seg :is(a, button) { font: 500 calc(12 * var(--F)) / 1 Geist, system-ui, sans-serif; height: calc(26 * var(--F)); padding: 0 calc(12 * var(--F)); box-sizing: border-box; }
 /* the project index (Figma 792:74894): "Filter ⌄" at 206, eight rows 33 apart from 232; the number 11 at 86, the name
@@ -645,7 +645,7 @@ html[data-w05][data-w05-d] #vf .root .pns .pn > .pnn { order: 0; margin: 0 !impo
 html[data-w05][data-w05-d] #vf .root .pns .pn > p.ptag { display: block !important; order: 1; margin: 0 !important; font: 400 calc(11 * var(--F)) / calc(14 * var(--F)) Geist, system-ui, sans-serif !important;
   letter-spacing: 0 !important; color: #A3A099 !important; text-transform: none !important; }
 html[data-w05][data-w05-d] #vf .root .pns .pn > p.ptag::before { content: '\00a0\00a0·\00a0\00a0'; }
-html[data-w05][data-w05-d] #vf .root .pns .pn > .pt { order: 2; flex: 0 0 100%; margin: calc(16 * var(--F)) 0 0 !important; font: 300 calc(28 * var(--F)) / 1.14 Newsreader, serif !important;
+html[data-w05][data-w05-d] #vf .root .pns .pn > .pt { order: 2; flex: 0 0 100%; margin: calc(16 * var(--F)) 0 0 !important; font: 400 calc(28 * var(--F)) / 1.14 'Zen Old Mincho', Newsreader, serif !important;
   letter-spacing: -.01em !important; color: #F2F0EC !important; text-wrap: wrap !important; max-width: calc(301 * var(--F)); }
 html[data-w05][data-w05-d] #vf .root .pns .pn > .pf { order: 3; flex: 0 0 100%; margin: calc(16 * var(--F)) 0 0 !important; font: 400 calc(15.5 * var(--F)) / 1.5 Geist, system-ui, sans-serif !important; color: rgba(230,228,223,.85) !important; }
 html[data-w05][data-w05-d] #vf .root .pns .pn > a.pc { order: 4; margin-top: calc(16 * var(--F)) !important; }
@@ -703,7 +703,7 @@ html[data-w05="projects"][data-w05-view="grid"].w05-navoff #vf .root header.hd:n
   background: radial-gradient(closest-side, rgba(184,104,58,.06), rgba(184,104,58,0)); }
 .w05-gin { position: relative; padding: 96px 72px 112px; max-width: 1680px; margin: 0 auto; }
 .w05-ghd { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-.w05-ghd h2 { margin: 0; font: 300 44px/44px Newsreader, serif; letter-spacing: 0; color: #F2F0EC; }
+.w05-ghd h2 { margin: 0; font: 400 44px/44px 'Zen Old Mincho', Newsreader, serif; letter-spacing: 0; color: #F2F0EC; }
 html.w05-gnow .w05-grid { transition: none !important; } /* the first Grid of a visit, no fade over the orbit (w05.js mount) */
 .w05-ghd h2:focus { outline: none; }
 .w05-grid .w05-seg { margin-top: 8px; height: 41px; padding: 4px; gap: 4px; box-sizing: border-box; border-color: rgba(255,255,255,.18); align-items: center; }
@@ -730,7 +730,7 @@ html.w05-gnow .w05-grid { transition: none !important; } /* the first Grid of a 
     linear-gradient(var(--m), var(--m)) left bottom / 10px 1px no-repeat, linear-gradient(var(--m), var(--m)) left bottom / 1px 10px no-repeat,
     linear-gradient(var(--m), var(--m)) right bottom / 10px 1px no-repeat, linear-gradient(var(--m), var(--m)) right bottom / 1px 10px no-repeat; }
 .w05-cv::after { display: none; }
-.w05-ct { display: block; margin-top: 26px; font: 300 21px/1.18 Newsreader, serif; color: #F2F0EC; }
+.w05-ct { display: block; margin-top: 26px; font: 400 21px/1.18 'Zen Old Mincho', Newsreader, serif; color: #F2F0EC; }
 .w05-cs { display: block; margin-top: 10px; font: 400 13.5px/1.45 Geist, system-ui, sans-serif; color: #A3A099; }
 .w05-cc { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; font: 500 13px/17px Geist, system-ui, sans-serif; color: #F2F0EC; }
 .w05-cc span { transition: transform .2s cubic-bezier(.2,.7,.2,1); }
@@ -859,7 +859,7 @@ html.pscn-on #vf .root :is(.lc, .pns, .w05-ptitle) { visibility: hidden !importa
 .pscn-slot > iframe { position: absolute; left: 50%; top: 50%; border: 0; display: block; background: transparent; transform: translate(-50%, -50%); }
 .pscn-hd { position: absolute; z-index: 2; font-family: Geist, system-ui, sans-serif; }
 .pscn-eye { margin: 10px 0 0; font-size: clamp(13px, calc(15px * var(--u)), 16px); line-height: 1.4; letter-spacing: 0; color: #A3A099; } /* the project's kind, under the summary as plain text (2026-12-11; was a 12px tracked line with its number above the title) */
-.pscn-t { margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(26px, calc(44px * var(--u)), 52px); line-height: 1.1; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
+.pscn-t { margin: 0; font-family: 'Zen Old Mincho', Newsreader, serif; font-weight: 400; font-size: clamp(26px, calc(44px * var(--u)), 52px); line-height: 1.1; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
 .pscn-s { margin: 10px 0 0; max-width: 40em; font-size: clamp(13px, calc(17px * var(--u)), 18px); line-height: 1.5; color: rgba(230, 228, 223, 0.85); }
 .pscn-cta { display: inline-flex; align-items: center; gap: 12.5px; margin-left: 15px; height: 55px; white-space: nowrap; padding: 0 27.5px 0 32.5px; border-radius: 999px; background: #F1EEE9; color: #171412; font-size: 18.75px; font-weight: 500; text-decoration: none; }
 .pscn-cta:hover { background: #fff; }
@@ -955,7 +955,7 @@ html.mscn-on:not([data-w05="travel"]) .mnav { visibility: hidden !important; }
 .mscn-bd { position: absolute; background: no-repeat 0 0 / 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
 .mscn-hd { position: absolute; z-index: 2; }
 .mscn-eye { margin: 6px 0 0; font-size: 13px; line-height: 1.35; letter-spacing: 0; color: #A3A099; } /* under the line, no number (2026-12-11; was above the title) */
-.mscn-t { margin: 0; font-family: Newsreader, serif; font-weight: 300; font-size: clamp(23px, 6.6vw, 30px); line-height: 1.12; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
+.mscn-t { margin: 0; font-family: 'Zen Old Mincho', Newsreader, serif; font-weight: 400; font-size: clamp(23px, 6.6vw, 30px); line-height: 1.12; letter-spacing: -0.01em; color: #F2F0EC; text-wrap: balance; }
 .mscn-s { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: rgba(230, 228, 223, 0.85); text-wrap: pretty; }
 .mscn-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); }
 .mscn-marks { display: flex; justify-content: center; gap: 5px; margin: 0 0 10px; padding: 0; list-style: none; }
@@ -1126,7 +1126,7 @@ html.w05-gnow .w05-map { transition: none !important; }
 /* the title and Previous / Next keep to the stage's margins and grow with it on large screens (polish pass: at 2560 they
    stood at the window's edge at 1440 size while the map grew 1.6x), never below their own size (--mu = max(1, scale)) */
 .w05-mhd { position: absolute; left: calc(var(--mtx, 0px) + 40px * var(--ms, 1)); top: calc(var(--mty, 0px) + 84px * var(--ms, 1)); transform: scale(var(--mu, 1)); transform-origin: 0 0; display: flex; align-items: center; gap: 20px; z-index: 3; }
-.w05-mhd h2 { margin: 0; font: 300 30px/1 Newsreader, serif; color: #F2F0EC; }
+.w05-mhd h2 { margin: 0; font: 400 30px/1 'Zen Old Mincho', Newsreader, serif; color: #F2F0EC; }
 .w05-mhd h2:focus { outline: none; }
 .w05-map .w05-seg { height: 37px; padding: 3px; gap: 3px; box-sizing: border-box; border-color: rgba(255,255,255,.18); align-items: center; background: rgba(10,10,11,.6); }
 .w05-map .w05-seg button { height: 29px; padding: 0 14px; font: 500 13px/1 Geist, system-ui, sans-serif; }

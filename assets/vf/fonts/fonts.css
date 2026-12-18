@@ -26,3 +26,9 @@
 /* Newsreader Italic (owner, 2026-11-24: the hero's "Rocky"): the same OFL family's italic master from google/fonts */
 @font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(Newsreader-Italic-opsz_wght.woff2) format('woff2'),url(Newsreader-Italic-opsz_wght.ttf) format('truetype')}
 @font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(Geist-wght.woff2) format('woff2'),url(Geist-wght.ttf) format('truetype')}
+
+/* ZEN OLD MINCHO (owner, 2026-12-18: "switch all the serif type ... the title on the landing page and then the titles for
+   each of the projects ... with this font called Zen old"): OFL, from google/fonts, Regular only (the family has no Light
+   and no Italic), cut to Latin, punctuation and arrows with fonttools (15.7 KB). Used by w05.css for the Landing headline
+   and every project title; Newsreader stays for the case studies. */
+@font-face{font-family:'Zen Old Mincho';font-style:normal;font-weight:400;font-display:swap;src:url(ZenOldMincho-Regular-latin.woff2) format('woff2')}
