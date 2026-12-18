@@ -3781,7 +3781,10 @@
          the site's light greys on near-black, so every line holds at least 7:1 */
       st.textContent = '.vf-now{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;align-items:center;gap:0 16px;box-sizing:border-box;' +
         'width:100%;padding:12px 8px 12px 12px;background:rgba(14,14,16,.94);box-shadow:inset 0 0 0 1px rgba(242,240,236,.12),0 18px 40px -22px rgba(0,0,0,.8);' +
-        'border-radius:14px;color:#F2F0EC;font-family:Geist,system-ui,sans-serif;text-align:left}' +
+        'position:relative;border-radius:14px;color:#F2F0EC;font-family:Geist,system-ui,sans-serif;text-align:left;transition:background-color .15s}' +
+        /* the whole card opens the song (owner, 2026-12-17): the Spotify link's hit area is stretched over the card; one link, one tab stop */
+        '.vf-now__sp::after{content:"";position:absolute;inset:0;border-radius:14px}.vf-now:hover{background:rgba(30,30,33,.96)}' +
+        '.vf-now:has(.vf-now__sp:focus-visible){outline:2px solid #F7C9A0;outline-offset:2px}' +
         '.vf-now[hidden]{display:none!important}' +
         '.vf-now__cv{display:block;width:72px;height:72px;border-radius:6px}' +
         '.vf-now__tx{min-width:0;line-height:1.4}' +
@@ -3793,7 +3796,7 @@
         '.vf-now__sg{margin-top:3px!important;font-size:17px;font-weight:500;color:#F2F0EC}' +
         '.vf-now__al{margin-top:1px!important;font-size:14px;color:#C9C6C0}' +
         '.vf-now__sp{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#FFFFFF;opacity:.9;border-radius:22px}' +
-        '.vf-now__sp:hover{opacity:1}.vf-now__sp:focus-visible{outline:2px solid #F7C9A0;outline-offset:0}.vf-now__sp svg{display:block;width:24px;height:24px}' +
+        '.vf-now:hover .vf-now__sp{opacity:1}.vf-now__sp:focus-visible{outline:none}.vf-now__sp svg{display:block;width:24px;height:24px}' +
         '@media (max-width:599px){.vf-now{grid-template-columns:64px minmax(0,1fr) 44px;gap:0 14px;padding:10px 6px 10px 10px}.vf-now__cv{width:64px;height:64px}.vf-now__sg{font-size:16px}}' +
         '@keyframes vf-now-p{0%,100%{opacity:1}50%{opacity:.25}}' +
         '@media (prefers-reduced-motion: reduce){.vf-now__dt{animation:none}}';
