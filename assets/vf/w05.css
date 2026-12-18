@@ -1250,7 +1250,8 @@ html[data-w05="landing"] .w05-world::after { content: ''; position: absolute; in
     linear-gradient(135deg, rgba(255,236,214,.045) 0%, rgba(255,236,214,.015) 45%, rgba(0,0,0,.06) 100%);
   background-size: 160px 160px, 100% 100%; mix-blend-mode: soft-light; opacity: .7; }
 
-/* THE NAME IN ODIA IN PLACE OF THE PORTRAIT (w05.js, owner 2026-12-18): ରକି between "I'm" and "Rocky", the header
-   name's orange, Noto Sans Oriya (the header's Odia face), a little smaller than the serif so its x-height sits with it. */
+/* THE NAME IN ODIA IN PLACE OF THE PORTRAIT (w05.js, owner 2026-12-18): ରକି between "I'm" and "Rocky", in a cool
+   slate (#A9B4C6; was the header name's orange, then owner 2026-12-18: "a different color ... complement the orange, but
+   ... doesn't look grouped together with the changing words": the roles are saturated pastels, this is a quiet grey-blue), Noto Sans Oriya (the header's Odia face), a little smaller than the serif so its x-height sits with it. */
 .w05-h1 .w05-odia { display: inline-block; font-family: 'Noto Sans Oriya', sans-serif; font-weight: 400; font-style: normal;
-  font-size: .78em; line-height: 1; color: #EE9350; margin: 0 .22em; vertical-align: .02em; letter-spacing: 0; }
+  font-size: .78em; line-height: 1; color: #A9B4C6; margin: 0 .22em; vertical-align: .02em; letter-spacing: 0; }
