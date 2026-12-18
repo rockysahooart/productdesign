@@ -1238,3 +1238,14 @@ html body #vf .w05-hr .vf-cv.vf-cv.vf-cv, html body #vf .vf-dhr .vf-cv.vf-cv.vf-
 
 /* "easier day" in the centred line, the headline's Interaction mint (owner, 2026-12-18: "switch that green out for another type of green that matches the rest of the portfolio"; was blue-green #4FC9C0) */
 .w05-opl .w05-ez { font-style: normal; color: #6FD3B0; }
+
+/* PAPER (owner, 2026-12-18: "add like a kind of a grainy texture to the background and add a gradient to the background
+   for the landing page. Make it very, very subtle. It should feel like paper"): over the Landing's background (the city,
+   or a phone's grey), under every word, logo and card: a faint warm light from the top left fading out by the far corner,
+   and a fine fixed grain (SVG fractal noise, 160px tile, soft-light at 7%). No transform, no animation; the Map, the
+   Projects and the case studies carry none of it. */
+html[data-w05="landing"] .w05-world::after { content: ''; position: absolute; inset: 0; z-index: 9; pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, rgba(255,236,214,.045) 0%, rgba(255,236,214,.015) 45%, rgba(0,0,0,.06) 100%);
+  background-size: 160px 160px, 100% 100%; mix-blend-mode: soft-light; opacity: .7; }
