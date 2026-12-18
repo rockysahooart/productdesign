@@ -264,7 +264,11 @@
          portrait carry the hierarchy; each role word keeps its own gradient. Owner, 2026-12-15 (for recruiters who give
          the site under 30 seconds): "I'm Rocky, a Product Designer based in Austin, TX", the portrait still before
          Rocky; was "a product designer and creative technologist." */
-      h.innerHTML = '<span class="ln"><span class="cn">I’m</span>' + fimg + '<em class="vf-rk w">Rocky</em><span class="cn">,</span></span>' +
+      /* THE NAME IN ODIA IN PLACE OF THE PORTRAIT (owner, 2026-12-18: "replace my image that's in line inside the header
+         with the Oriya version of my name"): ରକି (Rocky), orange, in Noto Sans Oriya; the portrait (fimg) is kept above,
+         unused, to bring back. Spelling not yet confirmed by a native speaker. */
+      var odia = '<span class="w05-odia" lang="or">ରକି</span>';
+      h.innerHTML = '<span class="ln"><span class="cn">I’m</span>' + odia + '<em class="vf-rk w">Rocky</em><span class="cn">,</span></span>' +
         ' <span class="ln"><span class="w05-rw"><span class="w05-rw0"><span class="cn">a</span> <span class="vf-gt w">Product</span></span></span> <span class="vf-gt w">Designer</span></span>' +
         ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */

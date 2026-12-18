@@ -1249,3 +1249,8 @@ html[data-w05="landing"] .w05-world::after { content: ''; position: absolute; in
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     linear-gradient(135deg, rgba(255,236,214,.045) 0%, rgba(255,236,214,.015) 45%, rgba(0,0,0,.06) 100%);
   background-size: 160px 160px, 100% 100%; mix-blend-mode: soft-light; opacity: .7; }
+
+/* THE NAME IN ODIA IN PLACE OF THE PORTRAIT (w05.js, owner 2026-12-18): ରକି between "I'm" and "Rocky", the header
+   name's orange, Noto Sans Oriya (the header's Odia face), a little smaller than the serif so its x-height sits with it. */
+.w05-h1 .w05-odia { display: inline-block; font-family: 'Noto Sans Oriya', sans-serif; font-weight: 400; font-style: normal;
+  font-size: .78em; line-height: 1; color: #EE9350; margin: 0 .22em; vertical-align: .02em; letter-spacing: 0; }
