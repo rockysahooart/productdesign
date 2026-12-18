@@ -1236,5 +1236,5 @@ html body #vf .w05-hr .vf-cv.vf-cv.vf-cv, html body #vf .vf-dhr .vf-cv.vf-cv.vf-
 .w05-plead img { position: absolute; left: 50%; top: 50%; width: 260vw; max-width: none; height: auto; translate: -50% -50%; opacity: .4;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
 
-/* "easier day" in the centred line, blue-green (owner, 2026-12-17) */
-.w05-opl .w05-ez { font-style: normal; color: #4FC9C0; }
+/* "easier day" in the centred line, the headline's Interaction mint (owner, 2026-12-18: "switch that green out for another type of green that matches the rest of the portfolio"; was blue-green #4FC9C0) */
+.w05-opl .w05-ez { font-style: normal; color: #6FD3B0; }
