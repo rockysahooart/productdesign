@@ -236,24 +236,33 @@
     var W = m.cv.width, Hh = m.cv.height, r = Math.max(0.8 * d, D.P * 0.38 * s), e = ease(m.t);
     c.clearRect(0, 0, W, Hh);
     /* dots are grouped by (from, to): nine paths at most, each one colour for this frame */
-    var paths = {}, k, x, y, key;
+    /* WHERE THE GRID ENDS (owner, 2026-12-20: "no cut off on the map… where the cutoff happens, thats a good indicator
+       of when the gradual fade to black and progressive blur should happen"). The grid stops in Canada along a straight
+       line (its first row) and in Mexico along its last, so the land there ended in a hard ruled edge. Dots near those
+       two lines now fade towards black and soften, a little more each step towards the line: five steps over the top
+       fifth of the land and the bottom eighth. */
+    var bx = m.lb || (m.lb = (function () { var b = [1e9, -1e9]; for (var q = 0; q < D.N; q++) { b[0] = Math.min(b[0], D.y[q]); b[1] = Math.max(b[1], D.y[q]); } return b; })());
+    var bT = (bx[1] - bx[0]) * 0.2, bB = (bx[1] - bx[0]) * 0.125, EA = [1, .72, .48, .28, .12], EB = [0, .5, 1, 1.8, 2.8];
+    var paths = {}, k, x, y, key, lv, u;
     for (k = 0; k < D.N; k++) {
       x = D.x[k] * s + ox; y = D.y[k] * s + oy;
       if (x < -r || y < -r || x > W + r || y > Hh + r) continue;
-      key = m.t >= 1 ? m.to[k] * 5 + m.to[k] : m.from[k] * 5 + m.to[k];
+      u = Math.min((D.y[k] - bx[0]) / bT, (bx[1] - D.y[k]) / bB); lv = u >= 1 ? 0 : 4 - Math.min(3, Math.floor(u * 4));
+      key = (m.t >= 1 ? m.to[k] * 5 + m.to[k] : m.from[k] * 5 + m.to[k]) + lv * 25;
       (paths[key] || (paths[key] = [])).push(x, y);
     }
     var keys = Object.keys(paths).sort(function (a, b) { return (a % 5 === 2) - (b % 5 === 2); }); /* yellow last, on top */
     keys.forEach(function (key) {
-      var a = COL[(key / 5) | 0], b = COL[key % 5], q = m.t >= 1 ? 1 : e, pts = paths[key];
-      var col = 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * q) + ',' + Math.round(a[1] + (b[1] - a[1]) * q) + ',' + Math.round(a[2] + (b[2] - a[2]) * q) + ',' + (a[3] + (b[3] - a[3]) * q).toFixed(3) + ')';
-      var glow = key % 5 === 2;
+      var L = (key / 25) | 0, k5 = key % 25, a = COL[(k5 / 5) | 0], b = COL[k5 % 5], q = m.t >= 1 ? 1 : e, pts = paths[key];
+      var col = 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * q) + ',' + Math.round(a[1] + (b[1] - a[1]) * q) + ',' + Math.round(a[2] + (b[2] - a[2]) * q) + ',' + ((a[3] + (b[3] - a[3]) * q) * EA[L]).toFixed(3) + ')';
+      var glow = k5 % 5 === 2 && !L;
       c.fillStyle = col; c.shadowBlur = glow ? 5 * d * q : 0; c.shadowColor = glow ? 'rgba(255,214,77,.75)' : 'transparent';
+      c.filter = L ? 'blur(' + (EB[L] * d).toFixed(1) + 'px)' : 'none';
       c.beginPath();
       for (var i = 0; i < pts.length; i += 2) { c.moveTo(pts[i] + r, pts[i + 1]); c.arc(pts[i], pts[i + 1], r, 0, 6.2832); }
       c.fill();
     });
-    c.shadowBlur = 0;
+    c.shadowBlur = 0; c.filter = 'none';
   };
   /* the frame that shows a box of map units [x0, y0, x1, y1] inside a rectangle of the window [l, t, w, h] */
   function fitBox(b, R, smin, smax) {
@@ -337,7 +346,7 @@
     header(root, 'Projects');
     var main = el('main', 'lw-copy', root);
     var h1 = el('h1', 'lw-title lw-serif', main);
-    h1.innerHTML = '<span class="lw-vh">I’ve made work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers and Texans.</span><span aria-hidden="true">I’ve made work <span class="lw-light">lighter</span> for <span class="lw-rot" style="color:#F7A56A"><span>bankers</span></span>.</span>';
+    h1.innerHTML = '<span class="lw-vh">I’ve made work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers and Texans.</span><span aria-hidden="true">I’ve made work <span class="lw-light">lighter</span> for <span class="lw-nw"><span class="lw-rot" style="color:#F7A56A"><span>bankers</span></span>.</span></span>';
     /* THE LOGO MARQUEE BACK, 15% LARGER (owner, 2026-12-20: "bring back the logo marquee below the title and enlarge it by
        15%"). The 05W row (w05.js THE LOGO MARQUEE, its classes and motion in w05.css): "Trusted clients:" and a window
        two marks wide, the five employers in the owner's order moving left to right, held by hover, focus, the site's
@@ -412,24 +421,24 @@
        260 beside a panel, none beside one below 1200 */
     function colW(open) { return narrow() ? 0 : !open ? Math.round(clamp(innerWidth * 0.55, 520, 1000)) : innerWidth < 1200 ? 0 : 260; }
     root.style.setProperty('--cw', colW(false) + 'px'); addEventListener('resize', function () { root.style.setProperty('--cw', colW(false) + 'px'); });
+    /* the land's own extent in map units, measured once per grid */
+    function landBox(D0) { if (!D0.box) { var bx = [1e9, 1e9, -1e9, -1e9]; for (var q = 0; q < D0.N; q++) { bx[0] = Math.min(bx[0], D0.x[q]); bx[1] = Math.min(bx[1], D0.y[q]); bx[2] = Math.max(bx[2], D0.x[q]); bx[3] = Math.max(bx[3], D0.y[q]); } D0.box = bx; } return D0.box; }
     function view() {
       var W = innerWidth, Hh = innerHeight, sh = LW.sheetTop ? LW.sheetTop() : null;
       if (narrow()) {
-        var s0 = 0.47 * W / 402;
-        if (S.proj && sh != null) { var b = litBox(S.proj), top = 96, R = [16, top, W - 32, Math.max(120, sh - top - 20)];
-          var base = fitBox([210, 120, 1110, 800], R); if (!b) return base;
-          /* the project's people all above the sheet: no floor at the base zoom (was base.s, which left Texas, Florida and
-             the Gulf under the sheet on a phone); still at most 3.2 times it for a small region */
-          var pad = 30; return fitBox([b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], R, null, base.s * 3.2); }
-        return { s: s0, x: W / 2 - 655 * s0, y: 75 + (Hh - 874) * 0.08 }; /* 30 lower than before, under the header card (ONE HEADER ON THE PHONE) */
+        /* NO CUT-OFF ON THE PHONE (owner, 2026-12-20: "no cut off on the map"): the whole land, as large as it goes,
+           between the header card (100) and the words (at rest) or the sheet (a project on), 16 in from each side.
+           Was: a crop 0.47 x the width wide at rest, and a project's people zoomed up to 3.2 times, both running the
+           coasts off the screen's edges. */
+        var Dn = mapData(true), bn = landBox(Dn), mn = 6, cp = root.querySelector('.lw-copy'), top = 112;
+        var foot = S.proj && sh != null ? sh - 16 : (cp ? cp.getBoundingClientRect().top - 16 : Hh * 0.6);
+        return fitBox([bn[0] - mn, bn[1] - mn, bn[2] + mn, bn[3] + mn], [16, top, W - 32, Math.max(120, foot - top)]);
       }
       /* a project on beside the panel: the whole map fitted to the space left of it, as large as it goes without
          cropping (owner, 2026-12-20: "zoom in on the map enough so it never gets cut off on any device… when a project
          is switched on"). Was: 0.9 x min(height / 900, width / 800) centred on x 650, which ran the east coast off the
          edge on wide windows. The box is the land's own extent; the margins clear the header band and the legend. */
-      var D0 = mapData(false);
-      if (!D0.box) { var bx = [1e9, 1e9, -1e9, -1e9]; for (var q = 0; q < D0.N; q++) { bx[0] = Math.min(bx[0], D0.x[q]); bx[1] = Math.min(bx[1], D0.y[q]); bx[2] = Math.max(bx[2], D0.x[q]); bx[3] = Math.max(bx[3], D0.y[q]); } D0.box = bx; }
-      var b1 = D0.box, m = 8, cw = colW(!!S.proj);
+      var b1 = landBox(mapData(false)), m = 8, cw = colW(!!S.proj);
       if (LW.panelW && S.proj) { var aw = W - LW.panelW() - cw;
         return fitBox([b1[0] - m, b1[1] - m, b1[2] + m, b1[3] + m], [cw + 24, 72, aw - 48, Hh - 72 - 40]); }
       /* at rest the whole land, as large as it goes, in the space right of the column (THE WORDS IN A COLUMN); was a
@@ -447,6 +456,8 @@
     }
     down.addEventListener('click', function () { S.down = !S.down; down.setAttribute('aria-checked', String(S.down)); map.set(map.cats(S.proj, S.down)); });
     map.set(map.cats(null, true), view(), true);
+    /* the phone fits the map above the words, measured: again once the fonts have set them */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (narrow() && !S.proj) map.set(map.to, view(), true); });
     var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (narrow() !== (map.D === mapData(true))) { location.reload(); return; } map.size(); map.set(map.to, view(), true); }, 60); });
     buildPanel(LW.landing);
     rotate(h1.querySelector('.lw-rot'));
@@ -532,6 +543,19 @@
       if (!window.PSCN) { if (tries++ < 60) setTimeout(function () { if (cur === p) host(p); }, 250); return; }
       tries = 0; scn.hidden = !PSCN.host(scn, p.n);
     }
+    /* NO SINGLE-WORD LINES (owner, 2026-12-20: "no orphan rows… meaning no single word rows"). The panel's paragraphs
+       hold their last two words together, and its title, two long words at most (Securities-Based Lending), steps down
+       from its size until it sits on one line (to 26 at the least), measured once the panel is laid out. */
+    function unorphan() {
+      [].forEach.call(pn.querySelectorAll('p'), function (e) {
+        var w = document.createTreeWalker(e, 4), n, last = null; while ((n = w.nextNode())) if (/\S\s+\S/.test(n.data)) last = n;
+        if (last) last.data = last.data.replace(/\s+(\S+\s*)$/, '\u00A0$1');
+      });
+      h2.style.fontSize = ''; h2.style.whiteSpace = 'nowrap';
+      var fs = parseFloat(getComputedStyle(h2).fontSize), room = h2.clientWidth + 1;
+      while (h2.scrollWidth > room && fs > 26) { fs -= 2; h2.style.fontSize = fs + 'px'; }
+      h2.style.whiteSpace = '';
+    }
     function fill(p) {
       h2.textContent = p.name;
       /* no dot icons beside Made for / Felt by (owner, 2026-12-20, "something about the components feels very ai slop"):
@@ -545,7 +569,7 @@
     LW.onChoose = function (p) {
       var was = cur; cur = p;
       if (p) {
-        fill(p); root.classList.add('lw-open');
+        fill(p); root.classList.add('lw-open'); unorphan();
         /* the downstream pill under the project's title (owner, 2026-12-20: "put this inside the panel below the title of
            each case study"), only for a project with a downstream layer; it goes back to its corner when the panel closes */
         if (p.d) { pb.insertBefore(dn, h2.nextSibling); dn.hidden = false; } else dn.hidden = true;
@@ -582,7 +606,7 @@
     grab.addEventListener('pointerup', drop); grab.addEventListener('pointercancel', drop);
     grab.addEventListener('click', function () { if (narrow() && cur) setDet(det === 'full' ? 'half' : 'full'); });
 
-    var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { root.style.setProperty('--pw', pw() + 'px'); if (cur && narrow()) setDet(det, true); if (window.PSCN) PSCN.fit(); }, 80); });
+    var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { root.style.setProperty('--pw', pw() + 'px'); if (cur) unorphan(); if (cur && narrow()) setDet(det, true); if (window.PSCN) PSCN.fit(); }, 80); });
   }
 
   /* ================================================================ ABOUT · WELCOME HOME

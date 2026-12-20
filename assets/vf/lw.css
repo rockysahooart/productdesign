@@ -619,3 +619,18 @@ html.lw #pscn { display: none !important; }
   #lw .lw-col .lw-title { font-size: clamp(64px, 6.4vw, 124px); line-height: 1.02; letter-spacing: -.018em; }
 }
 @media (min-width: 900px) and (max-height: 860px) { #lw .lw-col .lw-title { font-size: clamp(56px, 5.6vw, 96px); } }
+/* the role and its full stop never part at a line's end (was: "lighter for clinicians" then "." alone, at 1440 x 780) */
+.lw-nw { white-space: nowrap; }
+/* NO ORPHAN ROWS (owner, 2026-12-20): no line or row left holding a single word or item. Headings balance their lines,
+   paragraphs wrap so the last line is never one word; the project row, where six names do not fit in one line of the
+   column (below 1200), stands as two rows of three, and each key entry keeps to one line. */
+#lw :is(h1, h2, .lw-title) { text-wrap: balance; }
+#lw :is(p, .lw-sub, .lw-chain, .lw-legend span) { text-wrap: pretty; }
+@media (min-width: 900px) {
+  #lw .lw-col .lw-legend span { white-space: nowrap; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  #lw:not(.lw-open) .lw-col .lw-sws { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 26px; }
+  #lw:not(.lw-open) .lw-col > .lw-pick > .lw-legend.lw-legend { flex-direction: column; gap: 4px; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { #lw.lw-open .lw-col { visibility: hidden; } } /* stepped aside: nothing of it laid out at width 0 */
