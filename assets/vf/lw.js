@@ -356,6 +356,11 @@
     var ul = el('ul', 'lw-sws', main); ul.setAttribute('aria-labelledby', 'lw-eye');
     var hint = el('p', 'lw-hint', main, 'Turn a project on to see who it reached.');
     var down = el('button', 'lw-down', root, '<span class="lw-tg" aria-hidden="true"></span>Show people impacted downstream'); down.type = 'button'; down.setAttribute('role', 'switch'); down.setAttribute('aria-checked', 'true');
+    /* THE SWITCHES IN THE CORNER (owner, 2026-12-20: "on landing, add this in the same corner spot as when a project is
+       selected"): on desktop the label, the switches, the hint and the downstream pill stand in the top-left column
+       at rest too, where they sit with a panel open, so choosing a project no longer moves them; the copy keeps the
+       title, the marquee and the subtitle. The phone keeps its chips in the sheet. */
+    if (!narrow()) { var pick = el('div', 'lw-pick', root); [eye, ul, hint, down].forEach(function (n) { pick.appendChild(n); }); }
     el('div', 'lw-legend', root, '<span>Designed for: the people who used it</span><span>Reaches downstream: the people it touches</span>').setAttribute('aria-hidden', 'true');
 
     var S = { proj: null, down: true };
@@ -421,7 +426,7 @@
   var ARRX = '<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M3 10L10.5 2.5M4 2.5h6.5V9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function buildPanel(L) {
-    var root = L.root, ul = root.querySelector('.lw-sws'), main = root.querySelector('.lw-copy'), hint = root.querySelector('.lw-hint');
+    var root = L.root, ul = root.querySelector('.lw-sws'), main = root.querySelector('.lw-sws').parentNode /* its home: the copy, or the corner on desktop */, hint = root.querySelector('.lw-hint');
     el('div', 'lw-blur', root).setAttribute('aria-hidden', 'true');
     var pn = el('section', 'lw-panel', root); pn.id = 'lw-panel'; pn.setAttribute('aria-labelledby', 'lw-pt');
     var grab = el('div', 'lw-grab', pn); grab.setAttribute('aria-hidden', 'true');
@@ -429,6 +434,7 @@
     var x = el('button', 'lw-x', scn, '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#F2EBE0" stroke-width="1.4" stroke-linecap="round"/></svg>');
     x.type = 'button'; x.setAttribute('aria-label', 'Close the project');
     var pb = el('div', 'lw-pb', scroll), h2 = el('h2', 'lw-pt lw-serif', pb); h2.id = 'lw-pt'; h2.tabIndex = -1;
+    var dn = root.querySelector('.lw-down'), dnHome = dn.parentNode;
     var chain = el('ul', 'lw-chain', pb), sum = el('p', 'lw-sum', pb), note = el('p', 'lw-note', pb);
     var acts = el('div', 'lw-acts', pb), cta = el('a', 'lw-cta', acts);
     var more = el('button', 'lw-more2', acts, 'More <span aria-hidden="true">↑</span>'), next = el('button', 'lw-next', acts);
@@ -463,11 +469,15 @@
       var was = cur; cur = p;
       if (p) {
         fill(p); root.classList.add('lw-open');
+        /* the downstream pill under the project's title (owner, 2026-12-20: "put this inside the panel below the title of
+           each case study"), only for a project with a downstream layer; it goes back to its corner when the panel closes */
+        if (p.d) { pb.insertBefore(dn, h2.nextSibling); dn.hidden = false; } else dn.hidden = true;
         if (narrow()) { if (ul.parentNode !== pin) pin.appendChild(ul); if (!was) setDet('half', true); scroll.scrollTop = 0; }
         else pn.scrollTop = 0;
         host(p);
       } else {
         root.classList.remove('lw-open', 'lw-full'); if (ul.parentNode !== main) main.insertBefore(ul, hint);
+        if (dn.parentNode !== dnHome) dnHome.appendChild(dn); dn.hidden = false;
         if (window.PSCN) PSCN.leave();
       }
     };
@@ -693,7 +703,12 @@
         var k = n.getAttribute('data-n'); hot[k] = n;
         n.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !narrow() && !pinned) open(k); });
         n.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') soon(); });
-        n.addEventListener('click', function (e) { e.stopPropagation(); if (narrow()) openSheet(k, n); else if (pinned && cur === k) close(); else { pinned = false; open(k, true); } });
+        /* the keyboard is a link to the music (owner, 2026-12-20: "clicking on the keyboard on the about me should send me
+           to my music page… its hyperlinked to music on the nav"): a click, a tap or Enter opens the header's Music link
+           (SoundCloud, a new tab, as there); hover and focus still show its note */
+        if (k === 'kb') { n.setAttribute('role', 'link'); n.setAttribute('aria-label', 'The keyboard: open my music (new tab)');
+          n.addEventListener('click', function (e) { e.stopPropagation(); window.open(MUSIC, '_blank', 'noopener'); }); }
+        else n.addEventListener('click', function (e) { e.stopPropagation(); if (narrow()) openSheet(k, n); else if (pinned && cur === k) close(); else { pinned = false; open(k, true); } });
         n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); n.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
         n.addEventListener('focus', function () { if (!narrow() && !pinned) open(k); });
         n.addEventListener('blur', function () { setTimeout(function () { if (!pinned && !note.contains(document.activeElement)) close(); }, 0); });
@@ -707,72 +722,127 @@
 
   /* ================================================================ THE FLIGHT HOME
      (owner, 2026-12-20: "implement the plane flying transition from the figma"; Figma Concept 5 page, "About · the way
-     home", v5 K4 to K8, 1274:918 to 1274:1167, wired into the Light work prototype). About from the Landing is a flight:
-     the map dims and the plane (the Figma Aircraft, exported as assets/vf/lw/plane.svg) enters from the lower right on
-     a dotted trail, heading north-west: K4 take off "Heading home… / Austin, TX" (held 1.4 s), K5 crossing "Austin, TX ·
-     descending" (1.8 s), K6 final approach over today's landing city (assets/vf/lw/landing-city.webp, the Figma frame's
-     own render of it; 1.8 s), K7 touchdown "Welcome home." with the Home · Austin, TX marker (1.6 s), each step 0.9 s,
-     the prototype's own timings. The Landing and About are separate loads (the router reloads on the hash), so the
-     Landing flies K4 to K7 and About opens on K7 and dissolves into the room (0.9 s), as K7 to K8 does. A click, a key
-     or Skip lands at once; reduced motion and the site's pause go straight to the room. Positions are the frames' own
-     (1440 x 900), mapped to the viewport; the plane keeps its size from the frame's scale, never under half. */
+     home", v5 K4 to K8, 1274:918 to 1274:1167.) About from the Landing is a flight home, one movement with no stops
+     (owner, 2026-12-20: "smooth with no stops… the airplane follow landing physics, and speed it up overall by 15%"):
+     the plane (the Figma Aircraft, assets/vf/lw/plane.svg) comes in from the lower right on its heading, north-west
+     along the runway's own line, over the dimmed map; the city fades in under it as it descends; it flies a constant
+     glide down to the flare, where the sink rate eases to nothing and the nose lifts, touches down past the threshold
+     and rolls out under constant braking to a stop; its shadow on the ground closes in as it comes down, and the trail
+     is the path it flew. Then About is built in place under it (no reload, so no stop) and the flight dissolves into the
+     room. 8.7 s in all, 15% under the prototype's 10.2 (holds 1.4, 1.8, 1.8, 1.6 and four 0.9 s moves).
+     THE AIRPORT IS DRAWN, NOT A PICTURE (same note: "do not treat the airport as a image or screenshot, it should be
+     rendered into the page, the vector work is in figma"): the city is the Landing city's own vector scene,
+     assets/vf/w05/world-dusk.svg with its lights (the source of the Figma frames' "today's landing city" fill), fetched
+     when the flight starts and placed inline, cropped to the frames' view (Figma: 3600 x 1722 at -1100, -520 in a 1440 x 900
+     frame). assets/vf/lw/landing-city.webp, the frames' own render, shows only if the SVG has not arrived in time.
+     Geometry is the frames' (1440 x 900): the runway's centre line, read off its edge lights, runs y = 0.577 x + 378
+     (30 degrees, the drawing's isometric angle). The frame covers the window, centred on the runway on narrow screens.
+     A click, a key or Skip lands at once; reduced motion and the site's pause go straight to About. */
   var FLY = {
-    K: [{ x: 1095, y: 661, w: 170, c: 0 }, { x: 665, y: 387, w: 190, c: 0 }, { x: 850, y: 795, w: 160, c: 1 }, { x: 311, y: 524, w: 150, c: 1 }],
-    cap: [['Heading home…', 'Austin, TX'], ['Heading home…', 'Austin, TX  ·  descending'], ['Final approach', ''], ['Welcome home.', '']],
-    hold: [1400, 1800, 1800, 1600], move: 900
+    U: [-0.866, -0.5],                  /* the heading: up the runway, north-west */
+    TD: [760, 816.5],                   /* touchdown, past the lower-right threshold */
+    DA: 623, G: 0.45, DF: 150,          /* approach distance, glide (screen units of height per unit flown), flare length */
+    S: 300,                             /* rollout to the stop */
+    TA: 4450, TR: 4250, END: 750,       /* approach and rollout times (ms), then the dissolve into the room */
+    cap: [[0, 'Heading home…', 'Austin, TX'], [1900, 'Heading home…', 'Austin, TX  ·  descending'], [3300, 'Final approach', ''], [4450, 'Welcome home.', '']],
+    CROP: '1056.3 499.3 1382.7 864.2'
   };
   function asset(p) { var me = document.querySelector('script[src*="assets/vf/lw.js"]'), v = me ? (/\?v=(\w+)/.exec(me.getAttribute('src')) || [])[1] : ''; return p + (v ? '?v=' + v : ''); }
+  function flyFrame(gx) { /* the 1440 x 900 frame covering the window; on a narrow screen the view pans with the plane
+    (its ground x, a little ahead of it), so it is in sight from the first moment */
+    var W = innerWidth, Hh = innerHeight, k = Math.max(W / 1440, Hh / 900), ox = (W - 1440 * k) / 2, oy = (Hh - 900 * k) / 2;
+    if (W < 900) ox = clamp(W / 2 - (gx == null ? 600 : gx - 60) * k, W - 1440 * k, 0);
+    return { k: k, x: ox, y: oy };
+  }
+  /* where the plane is at t ms: ground point, height above it, speed, pitch (deg) */
+  function flyAt(t) {
+    var F = FLY, v = F.DA / F.TA, d, gx, gy, h, sp, pitch = 0;
+    if (t < F.TA) { d = F.DA - v * t; /* distance still to fly to touchdown */
+      var x = d / F.DF; h = F.G * F.DF * (x >= 1 ? x : x * x * (2 - x)); /* constant glide, then a flare to zero sink */
+      if (x < 1) pitch = -4 * (1 - x); sp = v; gx = F.TD[0] - F.U[0] * d; gy = F.TD[1] - F.U[1] * d; }
+    else { var tr = Math.min(t - F.TA, F.TR), a = v / F.TR, s = v * tr - a * tr * tr / 2; /* constant braking to a stop */
+      h = 0; sp = v - a * tr; pitch = -4 * Math.max(0, 1 - tr / 450); gx = F.TD[0] + F.U[0] * s; gy = F.TD[1] + F.U[1] * s; }
+    return { gx: gx, gy: gy, h: h, sp: sp, pitch: pitch };
+  }
   function flightLayer() {
-    var o = el('div', 'lw-fly', document.getElementById('lw') || document.body); /* inside #lw (z 900), under its header */ o.setAttribute('aria-hidden', 'true');
-    o.innerHTML = '<div class="lw-fly-city" style="background-image:url(' + asset('/assets/vf/lw/landing-city.webp') + ')"></div><div class="lw-fly-dim"></div>' +
-      '<svg class="lw-fly-trail"><line/></svg><img class="lw-fly-plane" alt="" src="' + asset('/assets/vf/lw/plane.svg') + '">' +
+    var o = el('div', 'lw-fly', document.getElementById('lw') || document.body); o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<div class="lw-fly-city"><div class="lw-fly-svg"></div></div><div class="lw-fly-dim"></div>' +
+      '<svg class="lw-fly-trail"><path/></svg><i class="lw-fly-shadow"></i><img class="lw-fly-plane" alt="" src="' + asset('/assets/vf/lw/plane.svg') + '">' +
       '<div class="lw-fly-mk"><i></i>Home  ·  Austin, TX</div><div class="lw-fly-cap"><b class="lw-serif"></b><span></span></div>';
     return o;
   }
-  function flyPlace(o, a, b, t) {
-    var W = innerWidth, Hh = innerHeight, k = Math.max(.5, Math.min(W / 1440, Hh / 900)), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    var x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, w = (a.w + (b.w - a.w) * e) * k;
-    var px = x / 1440 * W, py = y / 900 * Hh, pl = o.querySelector('.lw-fly-plane'), ln = o.querySelector('.lw-fly-trail line');
-    pl.style.cssText = 'left:' + px + 'px;top:' + py + 'px;width:' + w + 'px';
-    var tx = px + w * .86, ty = py + w * .5;
-    ln.setAttribute('x1', tx); ln.setAttribute('y1', ty); ln.setAttribute('x2', tx + 1.76 * 2000); ln.setAttribute('y2', ty + 2000);
-    o.querySelector('.lw-fly-city').style.opacity = a.c + (b.c - a.c) * e;
+  var CITY_SVG = null, CITY_EL = null;
+  /* on the Landing, in idle time: the city files are already in the cache (the board underneath loads them), so they
+     are read and parsed into a detached element now, and the flight only attaches it */
+  function cityPrep() {
+    var go = function () { citySvg(function (s) { if (CITY_EL) return; var d = document.createElement('div'); d.innerHTML = s;
+      CITY_EL = document.createDocumentFragment(); while (d.firstChild) CITY_EL.appendChild(d.firstChild); }); };
+    setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else go(); }, 1500);
   }
-  function flyCap(o, i) {
-    var c = o.querySelector('.lw-fly-cap'); c.classList.add('is-out');
-    setTimeout(function () { c.querySelector('b').textContent = FLY.cap[i][0]; c.querySelector('span').textContent = FLY.cap[i][1]; c.classList.remove('is-out'); }, i ? 250 : 0);
+  function citySvg(done) {
+    if (CITY_SVG) return done(CITY_SVG);
+    /* the city as it shipped on the Landing (w05.js ONE CITY LAYER, THE CITY'S LIGHTS LEAD): world-dusk.svg, and its own
+       light sources, world-lights.svg, over it at .92 (w05.css .w05-cam .w05-lights); world-night.svg is the retired night city */
+    var crop = function (s) { var i = s.indexOf('<svg'), j = s.indexOf('>', i); /* the root tag gets the frames' crop */
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + FLY.CROP + '" preserveAspectRatio="none" aria-hidden="true">' + s.slice(j + 1); };
+    var get = function (f) { return fetch('/assets/vf/w05/' + f).then(function (r) { if (!r.ok) throw 0; return r.text(); }); };
+    try { Promise.all([get('world-dusk.svg'), get('world-lights.svg')]).then(function (a) {
+      CITY_SVG = crop(a[0]) + '<div class="lw-fly-lt">' + crop(a[1]) + '</div>'; done(CITY_SVG); }, function () {}); } catch (e) {}
   }
-  /* the Landing: take off to touchdown, then About */
   function flyHome() {
-    var go = function () { try { sessionStorage.setItem('lw-flew', '1'); } catch (e) {} location.href = '/#/about'; };
     if (still()) { location.href = '/#/about'; return; }
-    var o = flightLayer(), K = FLY.K, start = { x: 1300, y: 790, w: 170, c: 0 }, seg = 0, t0 = 0, raf = 0, done = false;
+    var o = flightLayer(), F = FLY, t0 = 0, raf = 0, done = false, ci = -1, gone = false;
+    var city = o.querySelector('.lw-fly-city'), box = o.querySelector('.lw-fly-svg'), dim = o.querySelector('.lw-fly-dim'),
+      pl = o.querySelector('.lw-fly-plane'), sh = o.querySelector('.lw-fly-shadow'), tr = o.querySelector('.lw-fly-trail path'),
+      mk = o.querySelector('.lw-fly-mk'), cap = o.querySelector('.lw-fly-cap'), drawn = false, bk = 0;
+    /* the city parsed ahead, in the Landing's idle time (cityPrep), is attached now; otherwise it is parsed on arrival */
+    if (CITY_EL) { box.appendChild(CITY_EL); drawn = true; }
+    else citySvg(function (s) { if (!gone) { box.innerHTML = s; drawn = true; } });
     var skip = el('button', 'lw-fly-skip', o, 'Skip'); skip.type = 'button';
     o.removeAttribute('aria-hidden'); o.setAttribute('role', 'status'); o.setAttribute('aria-label', 'Flying home to Austin');
     H.classList.add('lw-flying');
-    function land() { if (done) return; done = true; cancelAnimationFrame(raf); go(); }
-    o.addEventListener('click', land); addEventListener('keydown', land, { once: true });
-    /* steps: [from, to, move ms, hold ms after, caption at start] */
-    var steps = [[start, K[0], FLY.move, FLY.hold[0], 0], [K[0], K[1], FLY.move, FLY.hold[1], 1], [K[1], K[2], FLY.move, FLY.hold[2], 2], [K[2], K[3], FLY.move, FLY.hold[3], 3]];
-    flyPlace(o, start, start, 0); flyCap(o, 0);
-    requestAnimationFrame(function () { o.classList.add('is-on'); });
-    function tick(now) {
-      if (!t0) t0 = now;
-      var st = steps[seg], el2 = now - t0;
-      if (el2 < st[2]) flyPlace(o, st[0], st[1], el2 / st[2]);
-      else { flyPlace(o, st[0], st[1], 1); if (seg === 3) o.classList.add('is-down'); }
-      if (el2 >= st[2] + st[3]) { seg++; t0 = now; if (seg >= steps.length) return land(); flyCap(o, steps[seg][4]); }
-      raf = requestAnimationFrame(tick);
+    roomScript(function () {}); /* the room's drawing, ready for the hand-over */
+    function caption(i) { cap.classList.add('is-out'); setTimeout(function () { cap.querySelector('b').textContent = F.cap[i][1]; cap.querySelector('span').textContent = F.cap[i][2]; cap.classList.remove('is-out'); }, i ? 220 : 0); }
+    var path = [];
+    function place(t) {
+      var p = flyAt(t), fr = flyFrame(p.gx), k = fr.k, w = 160 * k * (1 + p.h / 900);
+      var sx = fr.x + p.gx * k, sy = fr.y + (p.gy - p.h) * k; /* the plane: the ground point lifted by its height */
+      pl.style.cssText = 'width:' + w + 'px;transform:translate(' + (sx - w / 2) + 'px,' + (sy - w * 0.36) + 'px) rotate(' + p.pitch + 'deg)';
+      var lo = Math.max(0, 1 - p.h / 260); /* the shadow sharpens and darkens as the ground comes up */
+      sh.style.cssText = 'width:' + (w * 0.8) + 'px;height:' + (w * 0.26) + 'px;opacity:' + (0.12 + 0.4 * lo) + ';filter:blur(' + (2 + 10 * (1 - lo)) + 'px);' +
+        'transform:translate(' + (fr.x + p.gx * k - w * 0.4) + 'px,' + (fr.y + p.gy * k - w * 0.13) + 'px) rotate(30deg)';
+      if (!path.length || t - path[path.length - 1][2] > 60) path.push([p.gx, p.gy - p.h, t]);
+      tr.setAttribute('d', path.map(function (q, i) { return (i ? 'L' : 'M') + (fr.x + q[0] * k).toFixed(1) + ' ' + (fr.y + q[1] * k).toFixed(1); }).join('') + 'L' + sx.toFixed(1) + ' ' + sy.toFixed(1));
+      /* the city comes up under the plane between 1.2 and 3.0 s; the dim over it lifts by touchdown */
+      var c = clamp((t - 1200) / 1800, 0, 1); c = c * c * (3 - 2 * c); city.style.opacity = c;
+      dim.style.opacity = 1 - clamp((t - 2600) / 1850, 0, 1);
+      o.classList.toggle('is-down', t >= F.TA); o.classList.toggle('no-svg', !drawn);
+      var i = 0; while (i + 1 < F.cap.length && t >= F.cap[i + 1][0]) i++; if (i !== ci) { ci = i; caption(i); }
+      mk.style.transform = 'translate(' + (fr.x + 456 * k) + 'px,' + (fr.y + 511 * k) + 'px)';
+      if (k !== bk) { bk = k; box.style.width = 1440 * k + 'px'; box.style.height = 900 * k + 'px'; } /* moved, never re-laid out */
+      box.style.transform = 'translate(' + fr.x + 'px,' + fr.y + 'px)';
     }
-    raf = requestAnimationFrame(tick);
-  }
-  /* About after a flight: K7 over the room, then the room */
-  function flyArrive() {
-    var f = false; try { f = sessionStorage.getItem('lw-flew') === '1'; sessionStorage.removeItem('lw-flew'); } catch (e) {}
-    if (!f || still()) return;
-    var o = flightLayer(); o.classList.add('is-on', 'is-down', 'is-now'); H.classList.add('lw-flying');
-    flyPlace(o, FLY.K[3], FLY.K[3], 1); o.querySelector('.lw-fly-cap b').textContent = FLY.cap[3][0];
-    setTimeout(function () { o.classList.add('is-gone'); setTimeout(function () { o.remove(); H.classList.remove('lw-flying'); }, 950); }, 700);
+    function land() { if (done) return; done = true; cancelAnimationFrame(raf); toAbout(o); }
+    o.addEventListener('click', land); addEventListener('keydown', function kd() { removeEventListener('keydown', kd); land(); });
+    place(0);
+    /* the clock starts once the layer with the city attached has painted (two frames), so the one-time cost of drawing
+       the city falls before the plane moves, not in the middle of the flight */
+    requestAnimationFrame(function () { o.classList.add('is-on'); requestAnimationFrame(function () { raf = requestAnimationFrame(tick); }); });
+    function tick(now) { if (!t0) t0 = now; var t = now - t0; place(Math.min(t, F.TA + F.TR)); if (t >= F.TA + F.TR) return land(); raf = requestAnimationFrame(tick); }
+    /* the hand-over: About is built here, under the flight (the address becomes /#/about without a reload; Back
+       returns to the map through the router's own hashchange), then the flight dissolves into the room */
+    function toAbout(o) {
+      gone = true;
+      try { history.pushState(null, '', '/#/about'); } catch (e) { location.href = '/#/about'; return; }
+      /* Back: the router still holds the Landing (it never saw this address), so leaving /#/about reloads the map */
+      addEventListener('popstate', function () { if (!/^#\/about(\/|$)/.test(location.hash)) location.reload(); });
+      var old = document.getElementById('lw'); if (old) old.id = '';
+      LW.page = 'about'; H.classList.remove('lw-landing'); H.classList.add('lw-about');
+      LW.buildAbout(); var nr = document.getElementById('lw'); nr.appendChild(o);
+      if (old) old.remove();
+      document.title = 'About · Sarthak Sahoo, Product Designer';
+      setTimeout(function () { o.classList.add('is-gone'); setTimeout(function () { o.remove(); H.classList.remove('lw-flying'); }, F.END + 50); }, 120);
+    }
   }
 
   /* ================================================================ WHAT STAYS OUT OF THE WAY
@@ -785,7 +855,7 @@
   function start() {
     quietBoard();
     if (LW.page === 'landing') {
-      buildLanding();
+      buildLanding(); if (!still()) cityPrep();
       /* About, from anywhere on the Landing (header, phone menu), is the flight home */
       /* in the capture phase on window, ahead of the site router's own link handling (app.js), which would go at once */
       addEventListener('click', function (e) {
@@ -794,7 +864,7 @@
         e.preventDefault(); e.stopImmediatePropagation(); flyHome();
       }, true);
     }
-    if (LW.page === 'about' && LW.buildAbout) { LW.buildAbout(); flyArrive(); }
+    if (LW.page === 'about' && LW.buildAbout) LW.buildAbout();
     document.title = LW.page === 'about' ? 'About · Sarthak Sahoo, Product Designer' : 'Sarthak Sahoo, Product Designer';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

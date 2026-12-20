@@ -51,7 +51,9 @@ html.lw #pscn { display: none !important; }
    in near the type, so the blur grows rather than switching on. Was: .9 dark from 46% up, one 7px blur from 72% up.
    LATER AND SOFTER STILL (owner, 2026-12-20: "still… too early and too drastically"): with the serif line gone the
    words sit lower, so the fade now begins 50% of the way up (was 64%), is .6 at 38% and .8 only under the words, and
-   the blur is 2px then 5px (was 3 and 8), each reaching full strength lower down. */
+   the blur is 2px then 5px (was 3 and 8), each reaching full strength lower down. Then THE BLUR EARLIER, THE FADE
+   KEPT (owner, 2026-12-20: "keep the fade to black where it is, but make the progressive blurring earlier"): the 2px
+   layer begins 72% of the way up (was 50%) and is full by 46%, the 5px one begins at 56% (was 40%) and is full by 32%. */
 .lw-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, rgba(10, 10, 12, .92) 0, rgba(10, 10, 12, .55) 90px, rgba(10, 10, 12, 0) 160px),
     linear-gradient(to top, rgba(10, 10, 12, .94) 0, rgba(10, 10, 12, .86) 20%, rgba(10, 10, 12, .8) 30%, rgba(10, 10, 12, .6) 38%, rgba(10, 10, 12, .3) 44%, rgba(10, 10, 12, 0) 50%),
@@ -59,9 +61,9 @@ html.lw #pscn { display: none !important; }
 @media (min-width: 900px) {
   #lw:not(.lw-open) .lw-veil::before, #lw:not(.lw-open) .lw-veil::after { content: ''; position: absolute; inset: 0; }
   #lw:not(.lw-open) .lw-veil::before { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-    -webkit-mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 50%); mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 50%); }
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); }
   #lw:not(.lw-open) .lw-veil::after { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-    -webkit-mask-image: linear-gradient(to top, #000 0, #000 22%, transparent 40%); mask-image: linear-gradient(to top, #000 0, #000 22%, transparent 40%); }
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 32%, transparent 56%); mask-image: linear-gradient(to top, #000 0, #000 32%, transparent 56%); }
 }
 
 /* ---------------------------------------------------------------- the words */
@@ -340,25 +342,32 @@ html.lw #pscn { display: none !important; }
   .lw-room, .lw-o .lw-L, .lw-o .lw-D, .lw-note2, .lw-sheet2, .lw-skp, .lw-ski, .lw-sks { transition: none; }
 }
 
-/* ---------------------------------------------------------------- the flight home (see THE FLIGHT HOME in lw.js) */
-.lw-fly { position: fixed; inset: 0; z-index: 40; background: #0B0A0C; opacity: 0; transition: opacity .6s ease; overflow: hidden; cursor: pointer; }
+/* ---------------------------------------------------------------- the flight home (see THE FLIGHT HOME in lw.js)
+   one movement (2026-12-20): lw.js places the plane, its shadow, the trail and the marker in the frames' coordinates
+   every frame; the city is inline vector (world-night.svg) in a box laid over the frame; the image under it only shows
+   if the SVG has not arrived (.no-svg) */
+.lw-fly { position: fixed; inset: 0; z-index: 40; background: #0B0A0C; opacity: 0; transition: opacity .5s ease; overflow: hidden; cursor: pointer; }
 .lw-fly.is-on { opacity: 1; }
-.lw-fly.is-now { transition: none; }
-.lw-fly.is-gone { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.lw-fly.is-gone { opacity: 0; transition: opacity .75s ease; pointer-events: none; }
 .lw-flying .lw-hd { z-index: 41; }
-.lw-fly-city { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; }
-/* K6's veil over the city (dark at the top and a little at the bottom), gone at touchdown */
-.lw-fly-dim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11, 10, 12, .55), rgba(11, 10, 12, 0) 50%, rgba(11, 10, 12, .3)); transition: opacity .9s; }
-.lw-fly.is-down .lw-fly-dim, .lw-fly.is-down .lw-fly-trail { opacity: 0; }
-.lw-fly-trail { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .9s; }
-.lw-fly-trail line { stroke: #FAC76B; stroke-opacity: .6; stroke-width: 1.5; stroke-dasharray: 6 6; }
-.lw-fly-plane { position: absolute; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
-.lw-fly-mk { position: absolute; left: calc(456 / 1440 * 100%); top: calc(511 / 900 * 100%); display: flex; align-items: center; gap: 9px; height: 33px; padding: 0 16px 0 13px;
+.lw-fly-city { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.lw-fly-svg { position: absolute; left: 0; top: 0; will-change: transform; }
+.lw-fly-svg svg { display: block; width: 100%; height: 100%; }
+.lw-fly-lt { position: absolute; inset: 0; opacity: .92; } /* the city's own lights, as on the Landing (w05.css .w05-lights) */
+.lw-fly.no-svg .lw-fly-svg { background: url(lw/landing-city.webp) 0 0 / 100% 100% no-repeat; }
+/* the map, dimmed, until the city takes over (K4 to K6's veil) */
+.lw-fly-dim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11, 10, 12, .6), rgba(11, 10, 12, .25) 50%, rgba(11, 10, 12, .4)); pointer-events: none; }
+.lw-fly-trail { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .9s; pointer-events: none; }
+.lw-fly-trail path { fill: none; stroke: #FAC76B; stroke-opacity: .6; stroke-width: 1.5; stroke-dasharray: 6 6; }
+.lw-fly.is-down .lw-fly-trail { opacity: 0; }
+.lw-fly-plane { position: absolute; left: 0; top: 0; height: auto; display: block; transform-origin: 50% 36%; will-change: transform; }
+.lw-fly-shadow { position: absolute; left: 0; top: 0; border-radius: 50%; background: #000; transform-origin: 50% 50%; pointer-events: none; }
+.lw-fly-mk { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 9px; height: 33px; padding: 0 16px 0 13px;
   border-radius: 17px; background: rgba(19, 18, 20, .92); border: 1px solid rgba(238, 147, 80, .5); color: #F2EBE0; font: 500 13px/1 Geist, system-ui, sans-serif; white-space: pre;
-  opacity: 0; transform: translateY(6px); transition: opacity .6s .3s, transform .6s .3s; }
+  opacity: 0; transition: opacity .6s .3s; }
 .lw-fly-mk i { width: 8px; height: 8px; border-radius: 50%; background: #EE9350; }
-.lw-fly.is-down .lw-fly-mk { opacity: 1; transform: none; }
-.lw-fly-cap { position: absolute; left: 48px; bottom: 96px; color: #F5F0E5; transition: opacity .25s ease; }
+.lw-fly.is-down .lw-fly-mk { opacity: 1; }
+.lw-fly-cap { position: absolute; left: 48px; bottom: 96px; color: #F5F0E5; transition: opacity .22s ease; }
 .lw-fly-cap.is-out { opacity: 0; }
 .lw-fly-cap b { display: block; font-weight: 400; font-size: 40px; line-height: 1.2; }
 .lw-fly-cap span { display: block; margin-top: 4px; font-size: 16px; color: #A59F96; white-space: pre; }
@@ -369,7 +378,6 @@ html.lw #pscn { display: none !important; }
   .lw-fly-cap { left: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); }
   .lw-fly-cap b { font-size: 32px; }
   .lw-fly-skip { right: 20px; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); }
-  .lw-fly-mk { left: auto; right: 24px; top: 44%; }
 }
 
 /* ---------------------------------------------------------------- the header as its own surface (desktop only)
@@ -396,3 +404,17 @@ html.lw #pscn { display: none !important; }
 .lw-lg .w05-lglab { font-size: 14px; }
 .lw-open .lw-lg { display: none; }
 @media (max-width: 899px) { .lw-lg { margin: 16px 20px 0; } }
+/* the switches in the corner at rest (owner, 2026-12-20; lw.js THE SWITCHES IN THE CORNER): desktop only, the column a
+   panel shows (top 110, 48 in, one switch a row), the hint under it, then the downstream pill in the flow (was: a row
+   under the copy at the bottom, the pill at the bottom right, or top right between 900 and 1279) */
+@media (min-width: 900px) {
+  .lw-pick { position: absolute; z-index: 2; left: 48px; top: 110px; }
+  .lw-pick .lw-eye { margin-top: 0; }
+  .lw-pick .lw-sws { flex-direction: column; flex-wrap: nowrap; gap: 5px; margin-top: 12px; }
+  .lw-pick .lw-hint { margin-top: 16px; }
+  .lw-open .lw-pick .lw-hint { display: none; }
+  #lw .lw-pick .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; margin-top: 20px; }
+}
+/* the downstream pill in the panel, under the project's title (owner, 2026-12-20), on the phone's sheet too */
+#lw .lw-panel .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; display: inline-flex; margin: 16px 0 6px; opacity: 1; }
+#lw .lw-panel .lw-down.lw-down[hidden], #lw .lw-down[hidden] { display: none; }
