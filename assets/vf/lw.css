@@ -226,7 +226,7 @@ html.lw #pscn { display: none !important; }
   .lw-full .lw-scn { height: 50vw; max-height: 260px; opacity: 1; margin-top: 18px; }
   .lw-scn::after { display: none; }
   .lw-x { display: none; }
-  .lw-pb { padding: 18px 24px calc(env(safe-area-inset-bottom, 0px) + 40px); }
+  .lw-pb { padding: 18px 24px calc(env(safe-area-inset-bottom, 0px) + 40px + var(--lw-bar, 0px)); } /* clear of Safari's floating bar (lw.js CLEAR OF SAFARI'S BAR) */
   .lw-pt { font-size: 36px; }
   .lw-chain { margin-top: 20px; grid-template-columns: 102px 1fr; row-gap: 16px; }
   .lw-chain p { font-size: 19px; line-height: 1.32; }
@@ -431,7 +431,7 @@ html.lw #pscn { display: none !important; }
   #lw:not(.lw-open) .lw-sub { max-width: calc(100vw - 474px); } /* below 1440 the subtitle wraps short of the pill (48px clear) */
 }
 /* the downstream pill in the panel, under the project's title (owner, 2026-12-20), on the phone's sheet too */
-#lw .lw-panel .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; display: inline-flex; margin: 16px 0 6px; opacity: 1; }
+#lw .lw-panel .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; display: inline-flex; margin: 16px 0 6px; opacity: 1; white-space: nowrap; } /* one line, even at 375 */
 #lw .lw-panel .lw-down.lw-down[hidden], #lw .lw-down[hidden] { display: none; }
 /* the crossing happens over the map (lw.js THE CROSSING): the flight's dark is its own layer, faded up behind the plane
    in the crossing's second half (was: the whole layer dark from the start); the Landing's words step aside for it */

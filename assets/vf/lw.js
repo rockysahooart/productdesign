@@ -390,7 +390,9 @@
         var s0 = 0.47 * W / 402;
         if (S.proj && sh != null) { var b = litBox(S.proj), top = 96, R = [16, top, W - 32, Math.max(120, sh - top - 20)];
           var base = fitBox([210, 120, 1110, 800], R); if (!b) return base;
-          var pad = 50; return fitBox([b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], R, base.s, base.s * 3.2); }
+          /* the project's people all above the sheet: no floor at the base zoom (was base.s, which left Texas, Florida and
+             the Gulf under the sheet on a phone); still at most 3.2 times it for a small region */
+          var pad = 30; return fitBox([b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], R, null, base.s * 3.2); }
         return { s: s0, x: W / 2 - 655 * s0, y: 45 + (Hh - 874) * 0.08 };
       }
       /* a project on beside the panel: the whole map fitted to the space left of it, as large as it goes without
@@ -481,7 +483,15 @@
 
     /* the phone sheet's detents, as the sheet's top edge in the window: full leaves a strip of map under the header,
        half sits at the middle (Figma 1307:331), lowered keeps the grabber and the chips */
-    function top(d) { var Hh = innerHeight; return d === 'full' ? Math.max(170, Hh * 0.23) : d === 'low' ? Hh - 118 : Hh * 0.5; }
+    /* CLEAR OF SAFARI'S BAR (owner, 2026-12-20: "the panel for the projects are getting cutoff by safaris bottom search
+       bar"): iOS Safari's address bar floats over the page's foot, and the viewport does not opt into safe areas, so
+       env(safe-area-inset-bottom) is 0. On a touch screen the sheet keeps BAR (84px) clear: its last line scrolls above
+       the bar (lw.css .lw-pb, --lw-bar), the half stop stands high enough for "Read the case study" (measured, need()),
+       and the low stop sits above the bar. */
+    var BAR = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 84 : 0; root.style.setProperty('--lw-bar', BAR + 'px');
+    function top(d) { var Hh = innerHeight; return d === 'full' ? Math.max(170, Hh * 0.23) : d === 'low' ? Hh - 118 - BAR : Math.min(Hh * 0.5, Math.max(96, Hh - BAR - need())); } /* on a short phone it may rise to the header's foot */
+    /* how much of the sheet the half stop must show: down to the foot of "Read the case study", measured on the panel */
+    function need() { var c = pn.getBoundingClientRect(), b = cta && cta.getBoundingClientRect(); return b && b.height ? b.bottom - c.top + 16 : 420; }
     function setDet(d, quiet) { det = d; var ty = top(d) - 96; pn.style.setProperty('--sy', ty + 'px'); root.classList.toggle('lw-full', d === 'full');
       if (!quiet) refit(); if (d === 'full') setTimeout(function () { if (window.PSCN) PSCN.fit(); }, 430); }
     LW.sheetTop = function () { return narrow() && cur ? top(det) : null; };
@@ -506,7 +516,7 @@
         /* the downstream pill under the project's title (owner, 2026-12-20: "put this inside the panel below the title of
            each case study"), only for a project with a downstream layer; it goes back to its corner when the panel closes */
         if (p.d) { pb.insertBefore(dn, h2.nextSibling); dn.hidden = false; } else dn.hidden = true;
-        if (narrow()) { if (ul.parentNode !== pin) pin.appendChild(ul); if (!was) setDet('half', true); scroll.scrollTop = 0; }
+        if (narrow()) { if (ul.parentNode !== pin) pin.appendChild(ul); setDet(was ? det : 'half', true); /* re-measured for each project (need()) */ scroll.scrollTop = 0; }
         else pn.scrollTop = 0;
         host(p);
       } else {
