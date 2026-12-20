@@ -279,9 +279,100 @@
     down.addEventListener('click', function () { S.down = !S.down; down.setAttribute('aria-checked', String(S.down)); map.set(map.cats(S.proj, S.down)); });
     map.set(map.cats(null, true), view(), true);
     var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (narrow() !== (map.D === mapData(true))) { location.reload(); return; } map.size(); map.set(map.to, view(), true); }, 60); });
+    buildPanel(LW.landing);
     rotate(h1.querySelector('.lw-rot'));
     try { document.fonts.ready.then(function () { map.draw(); }); } catch (e) {}
     return root;
+  }
+
+  /* ================================================================ PROJECT PANELS (handoff 02)
+     Turning a project on opens its panel; the map keeps showing who it reached. The panel holds the project's scene
+     view (app.js scenes(), hosted through window.PSCN: everything of today's scene view except its title and subtitle,
+     which the panel sets), the chain "Made for ... / Felt by ..." (Winners 1305:12, the ripple: a few yellow dots, many
+     amber), one summary line, "Read the case study" and "Next". Desktop: the right side, its width the handoff's 640 of
+     1440. Phone: a bottom sheet with a grabber, half way (chips, chain, button), full (the scene) and lowered (chips);
+     the map refits to the space above it and a tap on the map lowers it. */
+  var MADE = '<svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true">' + [[3, 3], [12, 3], [3, 12], [12, 12], [21, 13]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="3" fill="#FFE020"/>'; }).join('') + '</svg>';
+  var FELT = (function () { var o = ''; for (var j = 0; j < 2; j++) for (var i = 0; i < 8; i++) o += '<circle cx="' + (2.6 + i * 9) + '" cy="' + (3 + j * 9) + '" r="2.6" fill="#E8A854"/>'; return '<svg width="70" height="18" viewBox="0 0 70 18" aria-hidden="true">' + o + '</svg>'; })();
+  var ARR = '<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M1 6.5h10.5M7 2l4.5 4.5L7 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARRX = '<svg viewBox="0 0 13 13" aria-hidden="true"><path d="M3 10L10.5 2.5M4 2.5h6.5V9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function buildPanel(L) {
+    var root = L.root, ul = root.querySelector('.lw-sws'), main = root.querySelector('.lw-copy'), hint = root.querySelector('.lw-hint');
+    el('div', 'lw-blur', root).setAttribute('aria-hidden', 'true');
+    var pn = el('section', 'lw-panel', root); pn.id = 'lw-panel'; pn.setAttribute('aria-labelledby', 'lw-pt');
+    var grab = el('div', 'lw-grab', pn); grab.setAttribute('aria-hidden', 'true');
+    var pin = el('div', 'lw-pin', pn), scroll = el('div', 'lw-pscroll', pn), scn = el('div', 'lw-scn', scroll);
+    var x = el('button', 'lw-x', scn, '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#F2EBE0" stroke-width="1.4" stroke-linecap="round"/></svg>');
+    x.type = 'button'; x.setAttribute('aria-label', 'Close the project');
+    var pb = el('div', 'lw-pb', scroll), h2 = el('h2', 'lw-pt lw-serif', pb); h2.id = 'lw-pt'; h2.tabIndex = -1;
+    var chain = el('ul', 'lw-chain', pb), sum = el('p', 'lw-sum', pb), note = el('p', 'lw-note', pb);
+    var acts = el('div', 'lw-acts', pb), cta = el('a', 'lw-cta', acts);
+    var more = el('button', 'lw-more2', acts, 'More <span aria-hidden="true">↑</span>'), next = el('button', 'lw-next', acts);
+    more.type = next.type = 'button';
+    var cur = null, det = 'half', tries = 0;
+
+    function pw() { return Math.round(clamp(innerWidth * 0.4445, 560, 760)); }
+    L.panelW = LW.panelW = function () { return narrow() ? 0 : pw(); };
+    root.style.setProperty('--pw', pw() + 'px');
+
+    /* the phone sheet's detents, as the sheet's top edge in the window: full leaves a strip of map under the header,
+       half sits at the middle (Figma 1307:331), lowered keeps the grabber and the chips */
+    function top(d) { var Hh = innerHeight; return d === 'full' ? Math.max(170, Hh * 0.23) : d === 'low' ? Hh - 118 : Hh * 0.5; }
+    function setDet(d, quiet) { det = d; var ty = top(d) - 96; pn.style.setProperty('--sy', ty + 'px'); root.classList.toggle('lw-full', d === 'full');
+      if (!quiet) refit(); if (d === 'full') setTimeout(function () { if (window.PSCN) PSCN.fit(); }, 430); }
+    LW.sheetTop = function () { return narrow() && cur ? top(det) : null; };
+    function refit() { L.map.set(L.map.to, L.view()); }
+
+    function host(p) {
+      if (!window.PSCN) { if (tries++ < 60) setTimeout(function () { if (cur === p) host(p); }, 250); return; }
+      tries = 0; scn.hidden = !PSCN.host(scn, p.n);
+    }
+    function fill(p) {
+      h2.textContent = p.name;
+      chain.innerHTML = '<li>' + MADE + '<p><b>Made for</b> ' + p.made + '</p></li>' + (p.felt ? '<li>' + FELT + '<p><b>Felt by</b> ' + p.felt + '</p></li>' : '');
+      sum.textContent = p.sum; note.textContent = p.note || ''; note.hidden = !p.note;
+      cta.href = p.href; cta.innerHTML = (p.cta || 'Read the case study') + ' ' + (p.ext ? ARRX : ARR);
+      if (p.ext) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
+      var nx = P[(P.indexOf(p) + 1) % P.length]; next.innerHTML = 'Next: ' + nx.sw + ' ' + ARR; next.__p = nx;
+    }
+    LW.onChoose = function (p) {
+      var was = cur; cur = p;
+      if (p) {
+        fill(p); root.classList.add('lw-open');
+        if (narrow()) { if (ul.parentNode !== pin) pin.appendChild(ul); if (!was) setDet('half', true); scroll.scrollTop = 0; }
+        else pn.scrollTop = 0;
+        host(p);
+      } else {
+        root.classList.remove('lw-open', 'lw-full'); if (ul.parentNode !== main) main.insertBefore(ul, hint);
+        if (window.PSCN) PSCN.leave();
+      }
+    };
+    x.addEventListener('click', function () { var b = root.querySelector('.lw-sw[aria-checked="true"]'); L.choose(null, true); if (b) b.focus(); });
+    next.addEventListener('click', function () { L.choose(next.__p, true); });
+    more.addEventListener('click', function () { setDet('full'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur && !root.classList.contains('lw-menu-on')) { var b = root.querySelector('.lw-sw[aria-checked="true"]'); L.choose(null, true); if (b) b.focus(); } });
+    L.map.onTap = function () { if (narrow() && cur && det !== 'low') setDet('low'); };
+
+    /* the grabber: drag the sheet; it settles on the nearest detent, or the way it was flicked; dragged well below the
+       lowered detent, it closes */
+    var dg = null;
+    grab.addEventListener('pointerdown', function (e) { if (!narrow() || !cur) return; dg = { y: e.clientY, t0: top(det), t: performance.now(), v: 0, ly: e.clientY, id: e.pointerId };
+      try { grab.setPointerCapture(e.pointerId); } catch (z) {} root.classList.add('lw-sheet-drag'); });
+    grab.addEventListener('pointermove', function (e) { if (!dg || e.pointerId !== dg.id) return; var now = performance.now();
+      dg.v = (e.clientY - dg.ly) / Math.max(1, now - dg.t); dg.ly = e.clientY; dg.t = now;
+      var y = clamp(dg.t0 + e.clientY - dg.y, top('full') - 20, innerHeight - 40); pn.style.setProperty('--sy', (y - 96) + 'px'); });
+    var drop = function (e) { if (!dg || e.pointerId !== dg.id) return; root.classList.remove('lw-sheet-drag');
+      var y = dg.t0 + e.clientY - dg.y, v = dg.v; dg = null;
+      if (y > top('low') + 40 || (v > 1.2 && det === 'low')) { L.choose(null, true); return; }
+      var ds = ['full', 'half', 'low'], best = det, bd = 1e9;
+      if (Math.abs(v) > 0.6) { var i = ds.indexOf(det) + (v > 0 ? 1 : -1); best = ds[clamp(i, 0, 2)]; }
+      else ds.forEach(function (d) { var k = Math.abs(top(d) - y); if (k < bd) { bd = k; best = d; } });
+      setDet(best); };
+    grab.addEventListener('pointerup', drop); grab.addEventListener('pointercancel', drop);
+    grab.addEventListener('click', function () { if (narrow() && cur) setDet(det === 'full' ? 'half' : 'full'); });
+
+    var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { root.style.setProperty('--pw', pw() + 'px'); if (cur && narrow()) setDet(det, true); if (window.PSCN) PSCN.fit(); }, 80); });
   }
 
   /* ================================================================ WHAT STAYS OUT OF THE WAY

@@ -3006,7 +3006,10 @@
            ['d', 'pop', 1450, [781, 920]], ['e', 'pop', 1650, [1350, 790]], ['f', 'pop', 1850, [933, 1090]]]
   };
   function scenes(host) {
-    if (scenes.on || !window.W05 || !host.querySelector('.lc .idx > li')) return; scenes.on = 1;
+    /* LIGHT WORK (2026-12-19): the Landing's project panel (assets/vf/lw.js) hosts these scenes too, at every width, so
+       on the Landing they are built even where the board has no project index (the phone board) */
+    var lwHost = !!(window.LW && window.LW.on && window.LW.page === 'landing');
+    if (scenes.on || !window.W05 || (!host.querySelector('.lc .idx > li') && !lwHost)) return; scenes.on = 1;
     var H = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)');
     var R = function (e) { return (Element.prototype.__vfRect || Element.prototype.getBoundingClientRect).call(e); };
     var mk = function (t, c, p) { var e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
@@ -3036,6 +3039,8 @@
     pv.type = nx.type = all.type = 'button'; pv.setAttribute('aria-label', 'Previous project'); nx.setAttribute('aria-label', 'Next project');
     pv.innerHTML = '<span aria-hidden="true">&larr;</span>'; nx.innerHTML = '<span aria-hidden="true">&rarr;</span>'; all.textContent = 'All projects';
     var built = {}, cur = null, G = null;
+    /* PANEL: the element hosting the stage on the Landing (window.PSCN below), or null on /projects */
+    var PANEL = null;
     /* SCENE BOUNDS (owner, 2026-12-09, "CRITICAL FIX | Full-Viewport Scene Cropping & Rendering Audit"). Measured cause of
        the cut-off scenes: geo() sized every scene to cover the window (u = max(W/1920, H/1080)) and pinned its right edge
        at x 1880, so on any window wider in proportion than 16:9 is tall (1440x900, 1512x982, 1280x800) the composition was
@@ -3225,6 +3230,7 @@
         var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', a[1]); sv.setAttribute('aria-hidden', 'true');
         sv.setAttribute('viewBox', '0 0 2880 1620'); sv.setAttribute('preserveAspectRatio', 'none'); sv.innerHTML = a[0]; bd.appendChild(sv); }); }
     function geo() {
+      if (PANEL) { var pr = PANEL.getBoundingClientRect(); return { top: 0, W: pr.width, H: pr.height, nb: 0, t: fit([16, 95, 1864, 1062], pr.width, pr.height, 0) }; }
       var W = innerWidth, Hh = innerHeight, h = host.querySelector('header.hd'), top = 80;
       /* mid-journey the header is still moving to its Projects place: measure it where it lands (its animations held at
          their end for the reading, then put back), so the scene that fades in does not shift when the journey ends */
@@ -3232,7 +3238,9 @@
         an.forEach(function (a) { a.currentTime = a.effect.getComputedTiming().endTime; }); top = R(h).bottom; an.forEach(function (a, i) { a.currentTime = ct[i]; }); }
       return { top: top, W: W, H: Hh, nb: 108, t: fit([16, 95, 1864, 1062], W, Hh, top) };
     }
-    function fit(b, W, Hh, top) { var nb = 108, /* the bar: 40px off the bottom, 55px tall, 13px clear */ aw = W - 64, ah = Hh - top - nb - 16, bw = b[2] - b[0], bh = b[3] - b[1];
+    function fit(b, W, Hh, top) { if (PANEL) { var pu = Math.min(W / (b[2] - b[0]), Hh / (b[3] - b[1])) * (PANEL.__zoom || 1); /* in a panel: the scene's box fills it, nothing reserved for a bar */
+        return { u: pu, ox: (W - (b[2] - b[0]) * pu) / 2 - b[0] * pu + (PANEL.__nx || 0) * W, oy: (Hh - (b[3] - b[1]) * pu) / 2 - b[1] * pu + (PANEL.__ny || 0) * Hh }; }
+      var nb = 108, /* the bar: 40px off the bottom, 55px tall, 13px clear */ aw = W - 64, ah = Hh - top - nb - 16, bw = b[2] - b[0], bh = b[3] - b[1];
       var u = Math.min(aw / bw, ah / bh, Math.max(W / 1920, Hh / 1080));
       return { u: u, ox: 32 + (aw - bw * u) / 2 - b[0] * u, oy: top + 8 + (ah - bh * u) / 2 - b[1] * u }; }
     function gs(n) { return fit(SB[n] || [0, 0, 1920, 1080], G.W, G.H, G.top); }
@@ -3322,7 +3330,7 @@
         b.addEventListener('click', function () { go(l); }); });
       var i = L2.map(function (l) { return l.dataset.n; }).indexOf(n); pv.disabled = i <= 0; nx.disabled = i < 0 || i >= L2.length - 1; }
     function show(n) { if (!n || !SC[n] || (cur && cur.dataset.n === n)) return; var sc = build(n), old = cur, L2 = lis().map(function (l) { return l.dataset.n; });
-      var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G) { head(n); guard(sc); }
+      var dir = old ? (L2.indexOf(n) > L2.indexOf(old.dataset.n) ? 1 : -1) : 0; cur = sc; text(n); railSync(n); if (G && !PANEL) { head(n); guard(sc); }
       [].forEach.call(stage.children, function (x) { if (x !== sc && x !== old) x.classList.remove('is-on'); });
       sc.classList.add('is-on'); liveOn(sc); stage.appendChild(old || sc); if (old) stage.insertBefore(sc, old);
       if (old) (old.__seq || []).forEach(function (a) { a.pause(); }); seq(sc, !old); /* held, not cancelled: a layer still waiting stays hidden while its scene leaves (cancelling showed it at full strength) */
@@ -3345,7 +3353,7 @@
        current (the Scenes can open on TexCivic while the list still marks its own first) */
     function go(l) { try { sessionStorage.setItem('pscn-pick', '1'); } catch (e) {} var x = l.querySelector('.ix');
       if (curN() === l.dataset.n) show(l.dataset.n); else if (x) x.click(); }
-    function active() { return H.getAttribute('data-w05') === 'projects' && H.getAttribute('data-w05-view') !== 'grid' && W05.range() === 'd'; }
+    function active() { return !!PANEL || H.getAttribute('data-w05') === 'projects' && H.getAttribute('data-w05-view') !== 'grid' && W05.range() === 'd'; }
     /* THE JOURNEY LANDS ON THE SCENE (owner, 2026-12-09: "when view projects is selected ... it lags and fragments
        everything and then transitions into the projects page"). Measured: from 400 ms the journey faded in the project
        board the scenes replace (the index, the carousel with its old capture, the Scenes/Grid switch), and only when it
@@ -3355,7 +3363,8 @@
        the scene out first. */
     var trip = 0;
     function travelling() { return H.getAttribute('data-w05') === 'travel' && W05.range() === 'd' && H.getAttribute('data-w05-view') !== 'grid'; }
-    function sync() { var on = active(), was = H.classList.contains('pscn-on');
+    function sync() { if (PANEL) { G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); }); return; }
+      var on = active(), was = H.classList.contains('pscn-on');
       if (travelling()) { var fwd = /^\/projects/.test(location.pathname), t = ++trip;
         if (fwd) { var n0 = open0(); if (n0) { var im = new Image(); im.src = 'assets/vf/pcv3/sbl-' + n0 + '.svg' + (VER ? '?v=' + VER : ''); if (im.decode) im.decode().catch(function () {}); }
           if (!was) setTimeout(function () { if (t !== trip || !travelling()) return; H.classList.add('pscn-on'); G = geo(); Object.keys(built).forEach(function (n) { place(built[n]); });
@@ -3379,8 +3388,18 @@
     var tx = null; stage.addEventListener('touchstart', function (e) { tx = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
     stage.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], dx = t.clientX - tx[0], dy = t.clientY - tx[1]; tx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); });
     new MutationObserver(sync).observe(H, { attributes: true, attributeFilter: ['data-w05', 'data-w05-view'] });
-    new MutationObserver(function () { if (active()) show(curN()); }).observe(host.querySelector('.lc .idx'), { subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
+    if (host.querySelector('.lc .idx')) /* absent on the phone board, where only the Landing's panel hosts the scenes */
+      new MutationObserver(function () { if (active()) show(curN()); }).observe(host.querySelector('.lc .idx'), { subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
     addEventListener('resize', function () { clearTimeout(sync.t); sync.t = setTimeout(sync, 80); });
+    /* THE LANDING'S PANEL (Light work, 2026-12-19; assets/vf/lw.js): the stage moves into the panel and shows one project
+       there, everything of the scene view except its title and subtitle (the panel sets its own); the live prototypes
+       are the same slots, aspect-locked as before. fit() is called when the panel changes size. */
+    window.PSCN = {
+      host: function (box, n) { if (!SC[n]) return false; PANEL = box; if (stage.parentNode !== box) box.appendChild(stage); H.classList.add('lw-live');
+        G = geo(); Object.keys(built).forEach(function (k) { place(built[k]); }); var was = cur; show(n); if (cur && cur === was) { place(cur); seq(cur, 1); } return true; },
+      fit: function () { if (!PANEL) return; G = geo(); Object.keys(built).forEach(function (k) { place(built[k]); }); },
+      leave: function () { if (cur) { (cur.__seq || []).forEach(function (a) { a.cancel(); }); cur.__lpT = 0; } }
+    };
     sync();
   }
   /* PROJECTS ON A PHONE: PORTRAIT SCENES, LEFT TO RIGHT (owner, 2026-12-09, "MAJOR DESIGN STEER ADDENDUM | Full-Viewport
@@ -3948,10 +3967,11 @@
   (function () {
     if (!window.fetch || !window.MutationObserver) return;
     var H = document.documentElement, f0 = window.fetch, open = false, waiting = [];
-    function city() { return H.hasAttribute('data-w05') && H.getAttribute('data-w05-view') !== 'scenes'; }
+    /* lw-live: the Landing's project panel shows a live prototype (Light work, 2026-12-19) */
+    function city() { return H.hasAttribute('data-w05') && H.getAttribute('data-w05-view') !== 'scenes' && !H.classList.contains('lw-live'); }
     function release() { if (open) return; open = true; mo.disconnect(); waiting.splice(0).forEach(function (go) { go(); }); }
     var mo = new MutationObserver(function () { if (!city()) release(); });
-    mo.observe(H, { attributes: true, attributeFilter: ['data-w05', 'data-w05-view'] });
+    mo.observe(H, { attributes: true, attributeFilter: ['data-w05', 'data-w05-view', 'class'] });
     window.fetch = function (u) { var a = arguments, self = this;
       if (!open && /(^|\/)vf\/site\.html(\?|$)/.test(String(u && u.url || u)) && city())
         return new Promise(function (res, rej) { waiting.push(function () { f0.apply(self, a).then(res, rej); }); });
