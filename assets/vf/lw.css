@@ -543,3 +543,79 @@ html.lw #pscn { display: none !important; }
   #lw .lw-pick > .lw-legend.lw-legend { margin-top: 6px; }
 }
 #lw .lw-pick > .lw-down.lw-down[hidden] { display: none; } /* a project with no downstream layer hides it (lw.js onChoose) */
+
+/* ================================================================ THE WORDS IN A COLUMN (lw.js; owner, 2026-12-20: "i
+   just feel like the layout and typography isnt working… visually", then "do A"). Desktop: one solid column at the left,
+   440 wide (260 beside a panel, none beside one below 1200: lw.js colW), holds the words, top down: the title, the
+   subtitle, the marquee, then at its foot the project list, the downstream line and the key. The map fills the rest,
+   undimmed and unblurred. Three sizes carry it: the title 40 serif, the list 19 serif and the subtitle 16 sans, the
+   labels 13 sans. Was: the words over the map (the list top left, the title bottom left), seven sizes, a veil and blur. */
+.lw-col { display: contents; }
+@media (min-width: 900px) {
+  #lw .lw-col { display: flex; flex-direction: column; position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; width: 440px; box-sizing: border-box;
+    padding: 116px 40px 36px 48px; background: #0A0A0C; border-right: 1px solid rgba(245, 240, 229, .07); overflow-y: auto; scrollbar-width: none;
+    transition: width .35s cubic-bezier(.2, .7, .2, 1), padding .35s; }
+  #lw .lw-col::-webkit-scrollbar { display: none; }
+  #lw .lw-col > .lw-copy { position: static; left: auto; right: auto; top: auto; bottom: auto; }
+  #lw .lw-col .lw-title { font-size: 40px; line-height: 1.15; max-width: none; min-height: calc(3 * 1.15em); } /* three lines kept for the longest role, so nothing under it moves as the roles turn */
+  #lw .lw-col .lw-sub { margin-top: 20px; max-width: none; font-size: 16px; line-height: 1.5; color: #A39C94; }
+  #lw .lw-col .lw-lg { margin-top: 28px; }
+  #lw .lw-col .lw-lg .w05-lglab { font-size: 13px; }
+  #lw .lw-col > .lw-pick { position: static; left: auto; top: auto; margin-top: auto; padding-top: 36px; }
+  #lw .lw-col .lw-eye { margin-top: 0; font-size: 13px; }
+  #lw .lw-col .lw-sw { font-size: 19px; }
+  #lw .lw-col .lw-legend.lw-legend { max-width: none; }
+  /* no veil and no blur at rest: nothing lies on the map now (the header keeps its own surface) */
+  #lw:not(.lw-open) .lw-veil { background: none; }
+  #lw .lw-blur { display: none; }
+  /* beside a panel: the column narrows to the list (the title, subtitle and marquee already step aside), at the top */
+  #lw.lw-open .lw-col { width: 260px; padding: 104px 24px 32px 40px; }
+  #lw.lw-open .lw-col > .lw-pick { margin-top: 0; padding-top: 0; }
+  #lw.lw-open .lw-veil { background: linear-gradient(to left, #0A0A0C 0, rgba(10, 10, 12, 0) calc(var(--pw, 640px) + 40px)); }
+}
+@media (min-width: 900px) and (max-width: 1199px) { #lw.lw-open .lw-col { width: 0; padding: 0; border: 0; overflow: hidden; } }
+@media (min-width: 900px) {
+  /* the reading order down the column: title, subtitle, then the clients (was title, clients, subtitle) */
+  #lw .lw-col > .lw-copy { display: flex; flex-direction: column; }
+  #lw .lw-col .lw-sub { order: 2; } #lw .lw-col .lw-lg { order: 3; }
+}
+/* a short window: the column's sizes step down so it all fits without scrolling (measured at 1024 x 768, 1280 x 720) */
+@media (min-width: 900px) and (max-height: 860px) {
+  #lw .lw-col { padding-top: 100px; padding-bottom: 24px; }
+  #lw .lw-col .lw-title { font-size: 34px; }
+  #lw .lw-col .lw-sub { margin-top: 14px; font-size: 15px; line-height: 1.45; }
+  #lw .lw-col .lw-lg { margin-top: 18px; }
+  #lw .lw-col > .lw-pick { padding-top: 20px; }
+  #lw .lw-col .lw-sw { font-size: 17px; }
+}
+/* THE TITLE LEADS (owner, 2026-12-20: "map should not take majority of the screen… title should"): the column is 55% of
+   the window (--cw, lw.js colW), the title set large (56 to 96), the projects a row of serif words with the downstream
+   line and the key on one line under them; the map the smaller part, at the right. Was: a 440 column, a 40 title, the
+   list stacked. */
+@media (min-width: 900px) {
+  #lw .lw-col { width: var(--cw, 760px); padding: 132px 56px 44px 56px; border-right: 0; }
+  #lw .lw-col .lw-title { font-size: clamp(56px, 5.4vw, 96px); line-height: 1.06; letter-spacing: -.012em; min-height: calc(2 * 1.06em); }
+  #lw .lw-col .lw-sub { margin-top: 28px; max-width: 34em; font-size: 18px; line-height: 1.5; }
+  #lw .lw-col .lw-lg { margin-top: 28px; }
+  #lw:not(.lw-open) .lw-col .lw-sws { flex-direction: row; flex-wrap: wrap; gap: 4px 26px; margin-top: 10px; }
+  #lw:not(.lw-open) .lw-col .lw-sw { font-size: 21px; }
+  #lw:not(.lw-open) .lw-col > .lw-pick { display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px; }
+  #lw:not(.lw-open) .lw-col > .lw-pick > :is(.lw-eye, .lw-sws) { flex: 0 0 100%; }
+  #lw:not(.lw-open) .lw-col > .lw-pick > .lw-down.lw-down { margin-top: 16px; }
+  #lw:not(.lw-open) .lw-col > .lw-pick > .lw-legend.lw-legend { margin-top: 16px; flex-wrap: nowrap; }
+}
+@media (min-width: 900px) and (max-width: 1199px) { #lw .lw-col .lw-title { min-height: calc(3 * 1.06em); } #lw .lw-col { padding-left: 44px; padding-right: 40px; } }
+@media (min-width: 900px) and (max-height: 860px) {
+  #lw .lw-col { padding-top: 108px; padding-bottom: 28px; }
+  #lw .lw-col .lw-title { font-size: clamp(48px, 4.6vw, 80px); }
+  #lw .lw-col .lw-sub { margin-top: 18px; font-size: 16px; }
+  #lw .lw-col .lw-lg { margin-top: 18px; }
+  #lw:not(.lw-open) .lw-col .lw-sw { font-size: 19px; }
+}
+/* the title first (owner, 2026-12-20: "title should be made larger and thats the first thing people should look at…
+   not necessarily taking a majority of visual real estate"): set larger still (64 to 124, 6.4vw: 92 at 1440), the
+   brightest and largest thing on the page; the column keeps its width, the map its quiet colours at rest */
+@media (min-width: 900px) {
+  #lw .lw-col .lw-title { font-size: clamp(64px, 6.4vw, 124px); line-height: 1.02; letter-spacing: -.018em; }
+}
+@media (min-width: 900px) and (max-height: 860px) { #lw .lw-col .lw-title { font-size: clamp(56px, 5.6vw, 96px); } }

@@ -387,6 +387,12 @@
     /* the downstream pill stays out of the corner (owner, 2026-12-20: "move this elsewhere where there is pure black, not
        touching anything or in close proximity with"): at rest it stands alone at the bottom right, above the legend */
     var lgd = el('div', 'lw-legend', pick || root, '<span>Designed for: the people who used it</span><span>Reaches downstream: the people it touches</span>'); lgd.setAttribute('aria-hidden', 'true');
+    /* THE WORDS IN A COLUMN (owner, 2026-12-20: "i just feel like the layout and typography isnt working… visually",
+       then "do A": the map and the words side by side). On desktop the title, the subtitle, the marquee and, under them,
+       the project list, the downstream line and the key stand in one solid column at the left (lw.css THE WORDS IN A
+       COLUMN, COLW wide), so no word sits on a dot; the map fills the rest, whole and undimmed (view()). Was: the words
+       laid over the map, the list at the top left and the title at the bottom left, the map dimmed and blurred under them. */
+    if (pick) { var col = el('div', 'lw-col', root); col.appendChild(main); col.appendChild(pick); }
 
     var S = { proj: null, down: true };
     var sws = P.map(function (p) {
@@ -401,6 +407,11 @@
     /* the frame for the state: desktop at rest, the whole map across the window (Figma: the 1439 px layer at 0, 14);
        a phone at rest, North America above the words (Figma 1335:94); a project on a phone, its own dots fitted to the
        space above the sheet (Texas zooms in for TexCivic). The panel (desktop) frames the left of the window. */
+    /* the column's width (lw.css reads it as --cw): at rest 55% of the window, 520 to 1000, so the title, not the map,
+       takes most of the screen (owner, 2026-12-20: "map should not take majority of the screen… title should"; was 440);
+       260 beside a panel, none beside one below 1200 */
+    function colW(open) { return narrow() ? 0 : !open ? Math.round(clamp(innerWidth * 0.55, 520, 1000)) : innerWidth < 1200 ? 0 : 260; }
+    root.style.setProperty('--cw', colW(false) + 'px'); addEventListener('resize', function () { root.style.setProperty('--cw', colW(false) + 'px'); });
     function view() {
       var W = innerWidth, Hh = innerHeight, sh = LW.sheetTop ? LW.sheetTop() : null;
       if (narrow()) {
@@ -416,11 +427,14 @@
          cropping (owner, 2026-12-20: "zoom in on the map enough so it never gets cut off on any device… when a project
          is switched on"). Was: 0.9 x min(height / 900, width / 800) centred on x 650, which ran the east coast off the
          edge on wide windows. The box is the land's own extent; the margins clear the header band and the legend. */
-      if (LW.panelW && S.proj) { var pw = LW.panelW(), aw = W - pw, D0 = mapData(false);
-        if (!D0.box) { var bx = [1e9, 1e9, -1e9, -1e9]; for (var q = 0; q < D0.N; q++) { bx[0] = Math.min(bx[0], D0.x[q]); bx[1] = Math.min(bx[1], D0.y[q]); bx[2] = Math.max(bx[2], D0.x[q]); bx[3] = Math.max(bx[3], D0.y[q]); } D0.box = bx; }
-        var b1 = D0.box, m = 8; return fitBox([b1[0] - m, b1[1] - m, b1[2] + m, b1[3] + m], [32, 72, aw - 64, Hh - 72 - 56]); }
-      var s = Math.max(W / 1439, (Hh - 14) / 851 * 0.95);
-      return { s: s, x: (W - 1439 * s) / 2 + (1439 * s > W ? (720 - 660) * s : 0), y: 14 * s };
+      var D0 = mapData(false);
+      if (!D0.box) { var bx = [1e9, 1e9, -1e9, -1e9]; for (var q = 0; q < D0.N; q++) { bx[0] = Math.min(bx[0], D0.x[q]); bx[1] = Math.min(bx[1], D0.y[q]); bx[2] = Math.max(bx[2], D0.x[q]); bx[3] = Math.max(bx[3], D0.y[q]); } D0.box = bx; }
+      var b1 = D0.box, m = 8, cw = colW(!!S.proj);
+      if (LW.panelW && S.proj) { var aw = W - LW.panelW() - cw;
+        return fitBox([b1[0] - m, b1[1] - m, b1[2] + m, b1[3] + m], [cw + 24, 72, aw - 48, Hh - 72 - 40]); }
+      /* at rest the whole land, as large as it goes, in the space right of the column (THE WORDS IN A COLUMN); was a
+         crop of it covering the window under the words */
+      return fitBox([b1[0] - m, b1[1] - m, b1[2] + m, b1[3] + m], [cw + 32, 96, W - cw - 64, Hh - 96 - 40]);
     }
     function choose(p, user) {
       S.proj = p;
