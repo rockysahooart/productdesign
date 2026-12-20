@@ -3,7 +3,12 @@
    The Landing (/) and About (#/about) are drawn by assets/vf/lw.js over the mounted board, which stays underneath,
    hidden and inert (the case studies, /projects and the scene engine still read it). Dark only. Type: Zen Old Mincho
    for titles and the Landing line, Geist for UI and body (ground rules card). Colour: background #0A0A0C, yellow
-   #FFE020 = designed for, amber #E8A854 = reaches downstream, orange #EE9350 = actions; never red for downstream. */
+   #FFE020 = designed for, amber #E8A854 = reaches downstream, orange #EE9350 = actions; never red for downstream.
+   TYPE SCALE (owner, 2026-12-20: "text size on non title text needs to go up by 4 px, so standardize title copy by
+   matching it with something that provides enough scale contrast to make it feel editorial"): every non-title size
+   is its handoff size + 2 (corrected the same day from + 4: body 16, labels 13 to 15, nav 16), and the titles sit
+   at three to four times the body: the Landing line 64 (its second line 32), a project's name 48, a note's 28, the
+   boarding pass 40. */
 
 html.lw, html.lw body { background: #0A0A0C; }
 html.lw body { overflow: hidden; }
@@ -26,8 +31,8 @@ html.lw #pscn { display: none !important; }
 .lw-hd { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 80px; display: flex; align-items: center;
   padding: 0 48px; pointer-events: none; }
 .lw-hd > * { pointer-events: auto; }
-.lw-name { font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #F2EBE0; }
-.lw-nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 14px; }
+.lw-name { font-size: 15px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #F2EBE0; }
+.lw-nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 16px; }
 .lw-nav a { color: #A39C94; transition: color .2s; padding: 8px 0; }
 .lw-nav a:hover, .lw-nav a[aria-current] { color: #F2EBE0; }
 .lw-nav a.lw-book { color: #EE9350; margin-left: 24px; }
@@ -38,27 +43,35 @@ html.lw #pscn { display: none !important; }
 .lw-map { position: absolute; inset: 0; z-index: 0; touch-action: none; cursor: grab; }
 .lw-map.is-drag { cursor: grabbing; }
 .lw-map canvas { position: absolute; left: 0; top: 0; display: block; }
-/* the veil: the header's band and the words' corner go dark so the type reads cleanly over the dots */
+/* the veil: the header's band and the words' corner go dark so the type reads cleanly over the dots. FADE EARLIER,
+   BLUR AND DARKEN UNDER THE WORDS (owner, 2026-12-20: "the map needs to start fading into black earlier before the
+   text comes in reading top to bottom… blur and darken underneath text"): the fade from the bottom now begins 75% of
+   the way up (was 62%) and is already .9 where the title starts; on the desktop Landing at rest a second layer blurs
+   the dots behind the words, masked so it grows in with the fade. Was: dark from 44% up, the dots sharp under the type. */
 .lw-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, rgba(10, 10, 12, .92) 0, rgba(10, 10, 12, .55) 90px, rgba(10, 10, 12, 0) 160px),
-    linear-gradient(to top, rgba(10, 10, 12, .96) 0, rgba(10, 10, 12, .82) 22%, rgba(10, 10, 12, .35) 44%, rgba(10, 10, 12, 0) 62%),
-    linear-gradient(to right, rgba(10, 10, 12, .5) 0, rgba(10, 10, 12, 0) 45%); }
+    linear-gradient(to top, rgba(10, 10, 12, .97) 0, rgba(10, 10, 12, .92) 30%, rgba(10, 10, 12, .9) 46%, rgba(10, 10, 12, .55) 58%, rgba(10, 10, 12, 0) 75%),
+    linear-gradient(to right, rgba(10, 10, 12, .55) 0, rgba(10, 10, 12, 0) 50%); }
+@media (min-width: 900px) {
+  #lw:not(.lw-open) .lw-veil::after { content: ''; position: absolute; inset: 0; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); }
+}
 
 /* ---------------------------------------------------------------- the words */
 .lw-copy { position: absolute; z-index: 2; left: 48px; right: 48px; bottom: 92px; pointer-events: none; }
 .lw-copy > * { pointer-events: auto; }
 .lw-copy .lw-title, .lw-copy .lw-calm, .lw-copy .lw-sub, .lw-copy .lw-hint { pointer-events: none; }
-.lw-title { font-size: clamp(36px, 3.61vw, 64px); line-height: 1.2; color: #F5F0E5; letter-spacing: -.005em; max-width: 22em; }
+.lw-title { font-size: clamp(38px, 4.44vw, 64px); line-height: 1.2; color: #F5F0E5; letter-spacing: -.005em; max-width: 22em; }
 .lw-light { color: #FFD64D; text-shadow: 0 0 12px rgba(255, 204, 64, .55), 0 0 30px rgba(255, 209, 77, .25); }
-/* the bracket: one word at a time, the box eases between widths so the full stop never jumps */
-.lw-rot { display: inline-block; color: #EE9350; white-space: nowrap; vertical-align: bottom; transition: width .45s cubic-bezier(.2, .7, .2, 1); }
+/* the role: one word at a time, each in its own colour (set inline, so it changes with the word), the box eases between widths so the full stop never jumps */
+.lw-rot { display: inline-block; white-space: nowrap; vertical-align: bottom; transition: width .45s cubic-bezier(.2, .7, .2, 1); }
 .lw-rot > span { display: inline-block; transition: opacity .28s ease, transform .28s ease; }
 .lw-rot.is-out > span { opacity: 0; transform: translateY(4px); }
-.lw-calm { margin-top: 22px; font-size: clamp(20px, 1.806vw, 32px); line-height: 1.3; color: #F5F0E5; }
-.lw-sub { margin-top: 24px; max-width: 720px; font-size: clamp(16px, 1.32vw, 22px); line-height: 1.32; color: #A39C94; }
-.lw-eye { margin-top: 21px; font-size: 11px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: #A39C94; }
+.lw-calm { margin-top: 22px; font-size: clamp(24px, 2.22vw, 32px); line-height: 1.3; color: #F5F0E5; }
+.lw-sub { margin-top: 24px; max-width: 720px; font-size: clamp(18px, 1.46vw, 24px); line-height: 1.32; color: #A39C94; }
+.lw-eye { margin-top: 21px; font-size: 13px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: #A39C94; }
 .lw-sws { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 34px; list-style: none; padding: 0; }
-.lw-hint { margin-top: 23px; font-size: 13px; color: #A39C94; transition: opacity .3s; }
+.lw-hint { margin-top: 23px; font-size: 15px; color: #A39C94; transition: opacity .3s; }
 
 /* a switch: an iOS-style toggle and the project's name in the serif */
 .lw-sw { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font-family: 'Zen Old Mincho', 'Newsreader', Georgia, serif;
@@ -73,8 +86,11 @@ html.lw #pscn { display: none !important; }
 .lw-down { position: absolute; z-index: 3; right: 48px; bottom: 127px; display: inline-flex; align-items: center; gap: 10px; height: 36px;
   padding: 0 16px 0 14px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(10, 10, 12, .5);
   font-size: 13px; font-weight: 500; color: #A39C94; transition: color .2s, border-color .2s; }
+/* "Show people impacted downstream" (owner, 2026-12-20; was "Show downstream"): between 900 and 1279 the row of
+   switches reaches the right edge, so the toggle moves to the top right, under the header, instead of over Scale */
+@media (min-width: 900px) and (max-width: 1279px) { #lw:not(.lw-open) .lw-down { bottom: auto; top: 92px; } }
 .lw-down[aria-checked="true"] { color: #F2EBE0; border-color: rgba(250, 199, 107, .55); }
-.lw-legend { position: absolute; z-index: 3; right: 42px; bottom: 12px; display: flex; gap: 22px; font-size: 12px; color: #A39C94; pointer-events: none; }
+.lw-legend { position: absolute; z-index: 3; right: 42px; bottom: 12px; display: flex; gap: 22px; font-size: 14px; color: #A39C94; pointer-events: none; }
 .lw-legend span::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; vertical-align: 1px; background: #FFE020; }
 .lw-legend span + span::before { background: #E8A854; }
 
@@ -82,15 +98,15 @@ html.lw #pscn { display: none !important; }
    top, the words and the switches (as chips) sit in the sheet below it, ••• opens the menu as a popover */
 @media (max-width: 899px) {
   .lw-hd { height: auto; top: calc(env(safe-area-inset-top, 0px) + 6px); padding: 0 16px 0 32px; }
-  .lw-name { text-transform: none; letter-spacing: 0; font-size: 15px; color: #F5F0E5; }
+  .lw-name { text-transform: none; letter-spacing: 0; font-size: 17px; color: #F5F0E5; }
   .lw-nav { display: none; }
   .lw-more { display: inline-flex; margin-left: auto; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 22px; }
   .lw-more svg { width: 20px; height: 20px; }
   .lw-veil { background: linear-gradient(to bottom, rgba(10, 10, 12, .95) 0, rgba(10, 10, 12, .5) 70px, rgba(10, 10, 12, 0) 120px),
     linear-gradient(to top, #0A0A0C 0, #0A0A0C 42%, rgba(10, 10, 12, .6) 50%, rgba(10, 10, 12, 0) 60%); }
   .lw-copy { left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 39px); }
-  .lw-title { font-size: 30px; line-height: 1.43; padding: 0 20px; }
-  .lw-calm { margin-top: 10px; font-size: 19px; line-height: 26px; padding: 0 20px; }
+  .lw-title { font-size: 34px; line-height: 1.43; padding: 0 20px; }
+  .lw-calm { margin-top: 10px; font-size: 21px; line-height: 26px; padding: 0 20px; }
   .lw-sub, .lw-eye, .lw-hint { display: none; }
   .lw-sws { margin-top: 72px; flex-wrap: nowrap; gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none;
     -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
@@ -108,8 +124,8 @@ html.lw #pscn { display: none !important; }
   border-radius: 24px; background: rgba(36, 35, 38, .92); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .08); transform-origin: 90% 0; opacity: 0; transform: scale(.92);
   transition: opacity .2s, transform .22s cubic-bezier(.2, .7, .2, 1); }
-.lw-menu a { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 21px; font-size: 16px; color: #F5F0E5; }
-.lw-menu a small { font-size: 14px; color: #8D877F; }
+.lw-menu a { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 21px; font-size: 18px; color: #F5F0E5; }
+.lw-menu a small { font-size: 16px; color: #8D877F; }
 .lw-menu hr { margin: 4px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .1); }
 .lw-menu-on .lw-scrim { opacity: 1; }
 .lw-menu-on .lw-menu { opacity: 1; transform: none; }
@@ -132,20 +148,20 @@ html.lw #pscn { display: none !important; }
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .lw-x svg { width: 14px; height: 14px; }
 .lw-pb { position: relative; z-index: 3; padding: 4px 40px 48px; }
-.lw-pt { font-size: 36px; line-height: 1.2; color: #F2EBE0; }
+.lw-pt { font-size: 48px; line-height: 1.2; color: #F2EBE0; }
 .lw-chain { margin-top: 28px; display: grid; grid-template-columns: 102px 1fr; row-gap: 16px; align-items: start; list-style: none; padding: 0; }
 .lw-chain li { display: contents; }
 .lw-chain svg { margin-top: 7px; }
-.lw-chain p { font-family: 'Zen Old Mincho', 'Newsreader', Georgia, serif; font-size: 19px; line-height: 1.32; color: #F2EBE0; }
+.lw-chain p { font-family: 'Zen Old Mincho', 'Newsreader', Georgia, serif; font-size: 21px; line-height: 1.32; color: #F2EBE0; }
 .lw-chain p b { font-weight: 400; color: #8D877F; }
-.lw-sum { margin-top: 26px; max-width: 520px; font-size: 14px; line-height: 1.33; color: #A39C94; }
-.lw-note { margin-top: 6px; font-size: 14px; line-height: 1.33; color: #A39C94; }
+.lw-sum { margin-top: 26px; max-width: 520px; font-size: 16px; line-height: 1.33; color: #A39C94; }
+.lw-note { margin-top: 6px; font-size: 16px; line-height: 1.33; color: #A39C94; }
 .lw-acts { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .lw-cta { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 24px; background: #F2EBE0; color: #0B0A0C !important;
   font-size: 15px; font-weight: 500; transition: background .2s; }
 .lw-cta:hover { background: #FFF8EC; }
 .lw-cta svg, .lw-next svg { width: 13px; height: 13px; }
-.lw-next { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 13px; color: #A39C94; transition: color .2s; }
+.lw-next { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 15px; color: #A39C94; transition: color .2s; }
 .lw-next:hover { color: #F2EBE0; }
 .lw-more2 { display: none; }
 
@@ -189,14 +205,14 @@ html.lw #pscn { display: none !important; }
   .lw-scn::after { display: none; }
   .lw-x { display: none; }
   .lw-pb { padding: 18px 24px calc(env(safe-area-inset-bottom, 0px) + 40px); }
-  .lw-pt { font-size: 30px; }
+  .lw-pt { font-size: 36px; }
   .lw-chain { margin-top: 20px; grid-template-columns: 102px 1fr; row-gap: 16px; }
-  .lw-chain p { font-size: 17px; line-height: 1.32; }
+  .lw-chain p { font-size: 19px; line-height: 1.32; }
   .lw-sum, .lw-note { display: none; }
   .lw-full :is(.lw-sum, .lw-note) { display: block; }
   .lw-acts { margin-top: 24px; }
   .lw-next { display: none; }
-  .lw-more2 { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; color: #A39C94; }
+  .lw-more2 { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 16px; color: #A39C94; }
   .lw-full .lw-more2 { display: none; }
   .lw-open .lw-copy { opacity: 0; pointer-events: none; }
   .lw-open .lw-copy * { pointer-events: none !important; }
@@ -235,7 +251,7 @@ html.lw #pscn { display: none !important; }
 .lw-topfade { position: absolute; left: 0; right: 0; top: 0; height: 76px; background: #0A0A0C; pointer-events: none; }
 
 .lw-ab .lw-nav a:first-child { display: none; } /* About has no Home: "Back to the map" stands in (frame 1319:1923) */
-.lw-back { margin-left: 61px; font-size: 14px; color: #A39C94; padding: 8px 0; transition: color .2s; }
+.lw-back { margin-left: 61px; font-size: 16px; color: #A39C94; padding: 8px 0; transition: color .2s; }
 .lw-back:hover { color: #F2EBE0; }
 
 /* the boarding pass: cream, a perforation and two notches, Geist Mono labels (a system monospace stands in until
@@ -248,18 +264,18 @@ html.lw #pscn { display: none !important; }
 .lw-pm { display: block; font: 500 10px/1.3 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #6B665E; }
 .lw-pass-l { padding: 22px 26px 0; }
 .lw-pass-top { display: flex; justify-content: space-between; padding-right: 4px; }
-.lw-pass h1 { margin-top: 12px; font-size: 36px; line-height: 1.1; color: #1B1A17; }
+.lw-pass h1 { margin-top: 12px; font-size: 40px; line-height: 1.1; color: #1B1A17; }
 .lw-route { margin-top: 24px; display: grid; grid-template-columns: 124px 46px 1fr; align-items: end; }
-.lw-route p .lw-pm { font-size: 9px; }
-.lw-route .lw-serif { display: block; margin-top: 3px; font-size: 17px; line-height: 1.4; }
+.lw-route p .lw-pm { font-size: 11px; }
+.lw-route .lw-serif { display: block; margin-top: 3px; font-size: 19px; line-height: 1.4; }
 .lw-aus { color: #C2561E; }
-.lw-arr { font-size: 16px; color: #7D766B; padding-bottom: 3px; }
-.lw-hov { margin-top: 20px; font-size: 13px; color: #5E5850; }
+.lw-arr { font-size: 18px; color: #7D766B; padding-bottom: 3px; }
+.lw-hov { margin-top: 20px; font-size: 15px; color: #5E5850; }
 .lw-hov .lw-p { display: none; }
 .lw-pass-r { padding: 22px 20px 0; }
 .lw-pass-r p + p { margin-top: 10px; }
-.lw-pass-r .lw-pm { font-size: 9px; }
-.lw-pass-r .lw-serif { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; }
+.lw-pass-r .lw-pm { font-size: 11px; }
+.lw-pass-r .lw-serif { display: block; margin-top: 2px; font-size: 16px; line-height: 1.4; }
 .lw-bar { position: relative; display: block; margin-top: 22px; width: 95px; height: 60px; }
 .lw-bar i { position: absolute; top: 0; bottom: 0; background: #1B1A17; }
 
@@ -270,9 +286,9 @@ html.lw #pscn { display: none !important; }
 .lw-note2 { position: absolute; z-index: 5; width: 292px; padding: 18px 16px 16px; background: #0F0F12; border-radius: 10px;
   box-shadow: inset 0 0 0 1px #2E2E33, 0 20px 44px -20px rgba(0, 0, 0, .8); opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
 .lw-note2.is-on { opacity: 1; transform: none; }
-.lw-note2 h2 { font-size: 20px; line-height: 1.3; color: #F5F0E5; }
-.lw-nb { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #A39C94; }
-.lw-na { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 500; color: #EE9350; padding: 4px 0; }
+.lw-note2 h2 { font-size: 28px; line-height: 1.3; color: #F5F0E5; }
+.lw-nb { margin-top: 8px; font-size: 16px; line-height: 1.45; color: #A39C94; }
+.lw-na { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 500; color: #EE9350; padding: 4px 0; }
 .lw-na:hover { color: #F7A86B; }
 
 /* the sheet (phone) */
@@ -281,35 +297,83 @@ html.lw #pscn { display: none !important; }
   background: #1B1A1E; border-radius: 28px 28px 0 0; box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .8); transform: translateY(100%); transition: transform .26s cubic-bezier(.2, .8, .2, 1); touch-action: none; }
 .lw-sheet-on .lw-sheet2 { transform: none; }
 .lw-grab2 { display: block; width: 36px; height: 5px; margin: 0 auto 20px; border-radius: 3px; background: #5A5860; }
-.lw-ne { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #A39C94; }
-.lw-sheet2 h2 { margin-top: 18px; font-size: 32px; line-height: 1.2; color: #F5F0E5; }
-.lw-sheet2 .lw-nb { font-size: 16px; color: #C9C3BA; }
-.lw-cta2 { display: flex; align-items: center; justify-content: center; gap: 6px; height: 52px; margin-top: 40px; border-radius: 26px; background: #EE9350; color: #17120E; font-size: 16px; font-weight: 500; }
+.lw-ne { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #A39C94; }
+.lw-sheet2 h2 { margin-top: 18px; font-size: 40px; line-height: 1.2; color: #F5F0E5; }
+.lw-sheet2 .lw-nb { font-size: 18px; color: #C9C3BA; }
+.lw-cta2 { display: flex; align-items: center; justify-content: center; gap: 6px; height: 52px; margin-top: 40px; border-radius: 26px; background: #EE9350; color: #17120E; font-size: 18px; font-weight: 500; }
 .lw-cta2:hover { color: #17120E; background: #F7A86B; }
-.lw-nbook { display: block; width: max-content; margin: 18px auto 0; padding: 6px; font-size: 15px; color: #EE9350; }
+.lw-nbook { display: block; width: max-content; margin: 18px auto 0; padding: 6px; font-size: 17px; color: #EE9350; }
 
 @media (max-width: 899px) {
   .lw-topfade { height: 96px; background: linear-gradient(#0A0A0C 70%, rgba(10, 10, 12, 0)); }
   .lw-back { display: none; }
   /* the pass at phone size, labels at 11 px at least (1335:5480) */
-  .lw-pass { left: 24px; right: 24px; top: calc(env(safe-area-inset-top, 0px) + 100px); width: auto; height: 134px; grid-template-columns: 1fr 90px;
+  .lw-pass { left: 24px; right: 24px; top: calc(env(safe-area-inset-top, 0px) + 100px); width: auto; height: auto; min-height: 134px; padding-bottom: 12px; grid-template-columns: 1fr 90px; /* sized to its words since the + 2 type (was a fixed 134) */
     -webkit-mask: radial-gradient(circle at calc(100% - 89px) 0, #0000 8px, #000 8.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 89px) 100%, #0000 8px, #000 8.5px) bottom / 100% 51% no-repeat;
     mask: radial-gradient(circle at calc(100% - 89px) 0, #0000 8px, #000 8.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 89px) 100%, #0000 8px, #000 8.5px) bottom / 100% 51% no-repeat; border-radius: 10px; }
   .lw-pass::after { left: auto; right: 89px; top: 10px; bottom: 10px; border-left-width: 1.5px; }
-  .lw-pm, .lw-route p .lw-pm, .lw-pass-r .lw-pm { font-size: 11px; letter-spacing: .06em; }
+  .lw-pm, .lw-route p .lw-pm, .lw-pass-r .lw-pm { font-size: 13px; letter-spacing: .06em; }
   .lw-pass-l { padding: 12px 14px 0 16px; }
   .lw-pass-top span + span { display: none; }
-  .lw-pass h1 { margin-top: 6px; font-size: 21px; }
+  .lw-pass h1 { margin-top: 6px; font-size: 24px; }
   .lw-route { margin-top: 10px; grid-template-columns: 1fr 26px 1.25fr; }
-  .lw-route .lw-serif { font-size: 13px; margin-top: 0; }
-  .lw-hov { margin-top: 8px; font-size: 11px; }
+  .lw-route .lw-serif { font-size: 15px; margin-top: 0; }
+  .lw-hov { margin-top: 8px; font-size: 13px; }
   .lw-hov .lw-d { display: none; } .lw-hov .lw-p { display: inline; }
   .lw-pass-r { padding: 12px 10px 0 12px; }
   .lw-pass-r p + p { margin-top: 4px; }
-  .lw-pass-r .lw-serif { font-size: 12px; margin-top: 0; }
+  .lw-pass-r .lw-serif { font-size: 14px; margin-top: 0; }
   .lw-bar { margin-top: 8px; transform: scale(.66, .58); transform-origin: 0 0; }
   .lw-now { left: 24px; right: 24px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lw-room, .lw-o .lw-L, .lw-o .lw-D, .lw-note2, .lw-sheet2, .lw-skp, .lw-ski, .lw-sks { transition: none; }
 }
+
+/* ---------------------------------------------------------------- the flight home (see THE FLIGHT HOME in lw.js) */
+.lw-fly { position: fixed; inset: 0; z-index: 40; background: #0B0A0C; opacity: 0; transition: opacity .6s ease; overflow: hidden; cursor: pointer; }
+.lw-fly.is-on { opacity: 1; }
+.lw-fly.is-now { transition: none; }
+.lw-fly.is-gone { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.lw-flying .lw-hd { z-index: 41; }
+.lw-fly-city { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; }
+/* K6's veil over the city (dark at the top and a little at the bottom), gone at touchdown */
+.lw-fly-dim { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11, 10, 12, .55), rgba(11, 10, 12, 0) 50%, rgba(11, 10, 12, .3)); transition: opacity .9s; }
+.lw-fly.is-down .lw-fly-dim, .lw-fly.is-down .lw-fly-trail { opacity: 0; }
+.lw-fly-trail { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .9s; }
+.lw-fly-trail line { stroke: #FAC76B; stroke-opacity: .6; stroke-width: 1.5; stroke-dasharray: 6 6; }
+.lw-fly-plane { position: absolute; height: auto; display: block; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.lw-fly-mk { position: absolute; left: calc(456 / 1440 * 100%); top: calc(511 / 900 * 100%); display: flex; align-items: center; gap: 9px; height: 33px; padding: 0 16px 0 13px;
+  border-radius: 17px; background: rgba(19, 18, 20, .92); border: 1px solid rgba(238, 147, 80, .5); color: #F2EBE0; font: 500 13px/1 Geist, system-ui, sans-serif; white-space: pre;
+  opacity: 0; transform: translateY(6px); transition: opacity .6s .3s, transform .6s .3s; }
+.lw-fly-mk i { width: 8px; height: 8px; border-radius: 50%; background: #EE9350; }
+.lw-fly.is-down .lw-fly-mk { opacity: 1; transform: none; }
+.lw-fly-cap { position: absolute; left: 48px; bottom: 96px; color: #F5F0E5; transition: opacity .25s ease; }
+.lw-fly-cap.is-out { opacity: 0; }
+.lw-fly-cap b { display: block; font-weight: 400; font-size: 40px; line-height: 1.2; }
+.lw-fly-cap span { display: block; margin-top: 4px; font-size: 16px; color: #A59F96; white-space: pre; }
+.lw-fly-skip { position: absolute; right: 48px; bottom: 96px; padding: 8px 14px; border-radius: 18px; border: 1px solid rgba(245, 240, 229, .25); background: rgba(11, 10, 12, .6);
+  color: #CFC8BD; font: 500 14px/1 Geist, system-ui, sans-serif; cursor: pointer; }
+.lw-fly-skip:hover { color: #F5F0E5; border-color: rgba(245, 240, 229, .5); }
+@media (max-width: 899px) {
+  .lw-fly-cap { left: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); }
+  .lw-fly-cap b { font-size: 32px; }
+  .lw-fly-skip { right: 20px; bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); }
+  .lw-fly-mk { left: auto; right: 24px; top: 44%; }
+}
+
+/* ---------------------------------------------------------------- the header as its own surface (desktop only)
+   (owner, 2026-12-20: "make the top nav on its own surface, like a top popping up from the top edge of the screen …
+   only on desktop"). At 900 and up the header is a dark frosted panel hanging from the top edge: square at the top,
+   rounded underneath, a hairline on three sides and a soft shadow, sliding down into place on load (still for reduced
+   motion and the site's pause). It replaces the bare row of words over the map; the phone header is unchanged. */
+@media (min-width: 900px) {
+  .lw-hd { left: 24px; right: 24px; height: 64px; padding: 0 28px; pointer-events: auto;
+    background: rgba(17, 16, 19, .78); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid rgba(245, 240, 229, .09); border-top: 0; border-radius: 0 0 18px 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 -1px 0 rgba(245, 240, 229, .03);
+    animation: lw-hd-drop .6s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  html.vf-still .lw-hd { animation: none; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .lw-hd { animation: none; } }
+@keyframes lw-hd-drop { from { transform: translateY(-100%); } to { transform: none; } }

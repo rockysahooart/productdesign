@@ -71,6 +71,74 @@
     var N0 = cell.length, L0 = {};
     Object.keys(D.L).forEach(function (n) { var s = atob(D.L[n]), b = new Uint8Array(N0);
       for (var j = 0; j < N0; j++) b[j] = (s.charCodeAt(j >> 3) >> (j & 7)) & 1; L0[n] = b; });
+    /* MORE OF THE PEOPLE IT WAS MADE FOR (owner, 2026-12-20: "there needs to be more direct users when downstream isn't
+       turned on, even when a certain project is selected… quadruple and disperse the current amount more"). The sampled
+       sites were 209 dots of 17,954, too few to read. Each designed-for dot (real and every <k>_f) gains three more on
+       land 4 to 22 cells away ("disperse even more"), at angles and distances seeded by the site itself, so a site scatters the same way at rest
+       and with its project on. Downstream layers are untouched; map.js keeps the sampled sites as they are. */
+    var idx = new Int32Array(D.R * D.C).fill(-1);
+    for (k = 0; k < N0; k++) idx[cell[k][1] * D.C + cell[k][0]] = k;
+    Object.keys(L0).forEach(function (n) {
+      if (!/_f$|^real$/.test(n)) return;
+      var a = L0[n], o = a.slice();
+      for (var j = 0; j < N0; j++) {
+        if (!a[j]) continue;
+        var sd = (j * 2654435761) >>> 0 || 1, put = 0;
+        for (var t = 0; t < 24 && put < 3; t++) {
+          sd ^= sd << 13; sd >>>= 0; sd ^= sd >>> 17; sd ^= sd << 5; sd >>>= 0;
+          var ang = (sd % 3600) / 3600 * 6.2832, rad = 4 + ((sd >>> 12) % 19);
+          var cc = cell[j][0] + Math.round(Math.cos(ang) * rad), rr = cell[j][1] + Math.round(Math.sin(ang) * rad);
+          if (cc < 0 || rr < 0 || cc >= D.C || rr >= D.R) continue;
+          var q = idx[rr * D.C + cc]; if (q < 0 || o[q]) continue;
+          o[q] = 1; put++;
+        }
+      }
+      L0[n] = o;
+    });
+    /* OPTIFLOW IN CALIFORNIA AND AUSTIN (owner, 2026-12-20: "optiflow should have more dispersed around california and
+       austin"). Added to the brief's north-east and north Texas sites, which stay: dots scattered 1 to 10 cells around
+       the Bay Area, Sacramento, Fresno, Los Angeles, San Diego and Austin, placed by grid cell (read off the map's own
+       coast and the TexCivic sites), on land only, and in real too so the Landing at rest shows them. */
+    (function () {
+      var of = L0.opt_f, re = L0.real, sd = 2463534242;
+      [[45, 78, 22], [48, 74, 12], [50, 85, 14], [52, 94, 24], [55, 99, 12], [117, 116, 30]].forEach(function (c) {
+        for (var t = 0, put = 0; t < c[2] * 8 && put < c[2]; t++) {
+          sd ^= sd << 13; sd >>>= 0; sd ^= sd >>> 17; sd ^= sd << 5; sd >>>= 0;
+          var ang = (sd % 3600) / 3600 * 6.2832, rad = 1 + ((sd >>> 12) % 10);
+          var cc = c[0] + Math.round(Math.cos(ang) * rad), rr = c[1] + Math.round(Math.sin(ang) * rad);
+          if (cc < 0 || rr < 0 || cc >= D.C || rr >= D.R) continue;
+          var q = idx[rr * D.C + cc]; if (q < 0 || of[q]) continue;
+          of[q] = 1; if (re) re[q] = 1; put++;
+        }
+      });
+    })();
+    /* MAJOR CITIES (owner, 2026-12-20: "major cities should have more dispersed and clustered dots… miami, ny, chicago,
+       milwaukee, phoenix, vegas, la, san francisco (the most), irving, dfw, dallas, houston"). Each city is a dense core
+       with a halo that thins out to 14 cells (distance drawn as 14 x u^1.7), its size the owner's order: San Francisco
+       most. Cells come from a fit of the grid to seven landmarks read off its own coast and lakes (San Diego, Seattle,
+       the Florida tip, the foot of Lake Michigan, Brownsville, Boston, Duluth; within about 3 cells of each). real (at
+       rest) gets every city; a project gets a city only where it already has people within 22 cells, so TexCivic gets
+       Dallas, Fort Worth, Irving and Houston, OptiFlow California and Austin. A city scatters the same way in both. */
+    var CITY = [[43, 74, 90], [53, 91, 55], [186, 65, 50], [120, 105, 30], [121, 105, 26], [119, 105, 24], [125, 116, 40],
+      [144, 69, 38], [144, 64, 20], [176, 128, 34], [72, 98, 28], [64, 86, 24], [117, 114, 24]];
+    var base = {}; Object.keys(L0).forEach(function (n) { base[n] = L0[n].slice(); });
+    CITY.forEach(function (ct, ci) {
+      Object.keys(L0).forEach(function (n) {
+        if (!/_f$|^real$/.test(n)) return;
+        if (n !== 'real') { var near = false, b0 = base[n];
+          for (var j = 0; j < N0 && !near; j++) if (b0[j] && Math.abs(cell[j][0] - ct[0]) <= 22 && Math.abs(cell[j][1] - ct[1]) <= 22) near = true;
+          if (!near) return; }
+        var lay = L0[n], sd = (ci + 1) * 2654435761 >>> 0;
+        for (var t = 0, put = 0; t < ct[2] * 6 && put < ct[2]; t++) {
+          sd ^= sd << 13; sd >>>= 0; sd ^= sd >>> 17; sd ^= sd << 5; sd >>>= 0;
+          var ang = (sd % 3600) / 3600 * 6.2832, rad = 14 * Math.pow(((sd >>> 12) % 1000) / 1000, 1.7);
+          var cc = ct[0] + Math.round(Math.cos(ang) * rad), rr = ct[1] + Math.round(Math.sin(ang) * rad);
+          if (cc < 0 || rr < 0 || cc >= D.C || rr >= D.R) continue;
+          var q = idx[rr * D.C + cc]; if (q < 0) continue;
+          if (!lay[q]) lay[q] = 1; put++;
+        }
+      });
+    });
     var L = {}, N;
     if (!coarse) { for (k = 0; k < N0; k++) { xs.push(D.O + cell[k][0] * D.P); ys.push(D.O + cell[k][1] * D.P); } N = N0; L = L0; }
     else {
@@ -176,10 +244,14 @@
   LW.Map = Map; LW.fitBox = fitBox; LW.litBox = litBox;
 
   /* ================================================================ THE LANDING */
-  /* "I've made work lighter for (bankers)." The bracket names the direct users, once through, then rests on the first
-     (owner's Concept 6 list, Figma 1297:239; 1.8 s each). Reduced motion, the site's pause and screen readers get the
-     resting sentence. It stops for good on the first interaction, a hidden tab waits (WCAG 2.2.2). */
-  var ROT = ['bankers', 'billing teams', 'clinicians', 'patients', 'music teachers', 'car buyers', 'Texans', 'bankers'];
+  /* "I've made work lighter for bankers." The role names the direct users, the people each project was made for
+     (owner's Concept 6 list, Figma 1297:239; 1.8 s each), each in its own colour, round and round (owner, 2026-12-20:
+     "not supposed to be parenthesis… rotate between all the roles… in different colors"). Replaced: the word in
+     brackets, in orange, once through, resting on bankers and stopping on the first interaction. Reduced motion and
+     the site's pause get the first role at rest, a hidden tab waits (WCAG 2.2.2), and screen readers get the whole
+     list in one sentence. The colours stay off the map's yellow (designed for) and amber (downstream), and each is 9.9:1 or more on #0A0A0C (owner, 2026-12-20: "legible and… stark contrast"). */
+  var ROT = [['bankers', '#F7A56A'], ['billing teams', '#7CC4F2'], ['clinicians', '#8FD9AA'], ['patients', '#F4A3BF'],
+    ['music teachers', '#C9B9FA'], ['car buyers', '#F0B77A'], ['Texans', '#6FD3CF']];
 
   function header(root, cur) {
     var hd = el('header', 'lw-hd', root);
@@ -207,22 +279,18 @@
   }
 
   function rotate(box) {
-    var sp = box.firstChild, i = 0, timer = 0, done = false;
-    function width(w) { var t = el('span', '', box.parentNode); t.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; t.textContent = '(' + w + ')'; var x = t.getBoundingClientRect().width; t.remove(); return x; }
-    function stop() { done = true; clearTimeout(timer); box.classList.remove('is-out'); sp.textContent = '(' + ROT[0] + ')'; box.style.width = ''; }
+    var sp = box.firstChild, i = 0, timer = 0;
+    function width(w) { var t = el('span', '', box.parentNode); t.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; t.textContent = w; var x = t.getBoundingClientRect().width; t.remove(); return x; }
     function next() {
-      if (done) return;
       if (document.hidden || still()) { timer = setTimeout(next, 600); return; }
-      i++; if (i >= ROT.length) { done = true; box.style.width = ''; return; }
+      i = (i + 1) % ROT.length;
       box.style.width = box.getBoundingClientRect().width + 'px';
       box.classList.add('is-out');
       timer = setTimeout(function () {
-        sp.textContent = '(' + ROT[i] + ')'; box.style.width = width(ROT[i]) + 'px'; box.classList.remove('is-out');
+        sp.textContent = ROT[i][0]; box.style.color = ROT[i][1]; box.style.width = width(ROT[i][0]) + 'px'; box.classList.remove('is-out');
         timer = setTimeout(next, 1800);
       }, 300);
     }
-    if (still()) return;
-    ['pointerdown', 'keydown', 'wheel'].forEach(function (ev) { document.addEventListener(ev, function () { if (!done && i > 0) stop(); else done = true; clearTimeout(timer); }, { once: true, capture: true }); });
     timer = setTimeout(next, 1800);
   }
 
@@ -233,13 +301,13 @@
     header(root, 'Projects');
     var main = el('main', 'lw-copy', root);
     var h1 = el('h1', 'lw-title lw-serif', main);
-    h1.innerHTML = '<span class="lw-vh">I’ve made work lighter for bankers.</span><span aria-hidden="true">I’ve made work <span class="lw-light">lighter</span> for <span class="lw-rot"><span>(bankers)</span></span>.</span>';
+    h1.innerHTML = '<span class="lw-vh">I’ve made work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers and Texans.</span><span aria-hidden="true">I’ve made work <span class="lw-light">lighter</span> for <span class="lw-rot" style="color:#F7A56A"><span>bankers</span></span>.</span>';
     el('p', 'lw-calm lw-serif', main, 'Most of my work happens quietly, inside other people’s days.');
     el('p', 'lw-sub', main, 'I’m Sarthak, a product designer. It’s the kind of software you only notice when it’s bad. I try to keep it that way. Most of the people it reaches never see it: borrowers, patients, people across North America.');
     var eye = el('p', 'lw-eye', main, 'Turn a project on'); eye.id = 'lw-eye';
     var ul = el('ul', 'lw-sws', main); ul.setAttribute('aria-labelledby', 'lw-eye');
     var hint = el('p', 'lw-hint', main, 'Turn a project on to see who it reached.');
-    var down = el('button', 'lw-down', root, '<span class="lw-tg" aria-hidden="true"></span>Show downstream'); down.type = 'button'; down.setAttribute('role', 'switch'); down.setAttribute('aria-checked', 'true');
+    var down = el('button', 'lw-down', root, '<span class="lw-tg" aria-hidden="true"></span>Show people impacted downstream'); down.type = 'button'; down.setAttribute('role', 'switch'); down.setAttribute('aria-checked', 'true');
     el('div', 'lw-legend', root, '<span>Designed for: the people who used it</span><span>Reaches downstream: the people it touches</span>').setAttribute('aria-hidden', 'true');
 
     var S = { proj: null, down: true };
@@ -539,6 +607,76 @@
     addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (narrow() !== was) { was = narrow(); if (cur) { if (was) close(); else closeSheet(); } } layout(); }, 60); });
   };
 
+  /* ================================================================ THE FLIGHT HOME
+     (owner, 2026-12-20: "implement the plane flying transition from the figma"; Figma Concept 5 page, "About · the way
+     home", v5 K4 to K8, 1274:918 to 1274:1167, wired into the Light work prototype). About from the Landing is a flight:
+     the map dims and the plane (the Figma Aircraft, exported as assets/vf/lw/plane.svg) enters from the lower right on
+     a dotted trail, heading north-west: K4 take off "Heading home… / Austin, TX" (held 1.4 s), K5 crossing "Austin, TX ·
+     descending" (1.8 s), K6 final approach over today's landing city (assets/vf/lw/landing-city.webp, the Figma frame's
+     own render of it; 1.8 s), K7 touchdown "Welcome home." with the Home · Austin, TX marker (1.6 s), each step 0.9 s,
+     the prototype's own timings. The Landing and About are separate loads (the router reloads on the hash), so the
+     Landing flies K4 to K7 and About opens on K7 and dissolves into the room (0.9 s), as K7 to K8 does. A click, a key
+     or Skip lands at once; reduced motion and the site's pause go straight to the room. Positions are the frames' own
+     (1440 x 900), mapped to the viewport; the plane keeps its size from the frame's scale, never under half. */
+  var FLY = {
+    K: [{ x: 1095, y: 661, w: 170, c: 0 }, { x: 665, y: 387, w: 190, c: 0 }, { x: 850, y: 795, w: 160, c: 1 }, { x: 311, y: 524, w: 150, c: 1 }],
+    cap: [['Heading home…', 'Austin, TX'], ['Heading home…', 'Austin, TX  ·  descending'], ['Final approach', ''], ['Welcome home.', '']],
+    hold: [1400, 1800, 1800, 1600], move: 900
+  };
+  function asset(p) { var me = document.querySelector('script[src*="assets/vf/lw.js"]'), v = me ? (/\?v=(\w+)/.exec(me.getAttribute('src')) || [])[1] : ''; return p + (v ? '?v=' + v : ''); }
+  function flightLayer() {
+    var o = el('div', 'lw-fly', document.getElementById('lw') || document.body); /* inside #lw (z 900), under its header */ o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<div class="lw-fly-city" style="background-image:url(' + asset('/assets/vf/lw/landing-city.webp') + ')"></div><div class="lw-fly-dim"></div>' +
+      '<svg class="lw-fly-trail"><line/></svg><img class="lw-fly-plane" alt="" src="' + asset('/assets/vf/lw/plane.svg') + '">' +
+      '<div class="lw-fly-mk"><i></i>Home  ·  Austin, TX</div><div class="lw-fly-cap"><b class="lw-serif"></b><span></span></div>';
+    return o;
+  }
+  function flyPlace(o, a, b, t) {
+    var W = innerWidth, Hh = innerHeight, k = Math.max(.5, Math.min(W / 1440, Hh / 900)), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    var x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e, w = (a.w + (b.w - a.w) * e) * k;
+    var px = x / 1440 * W, py = y / 900 * Hh, pl = o.querySelector('.lw-fly-plane'), ln = o.querySelector('.lw-fly-trail line');
+    pl.style.cssText = 'left:' + px + 'px;top:' + py + 'px;width:' + w + 'px';
+    var tx = px + w * .86, ty = py + w * .5;
+    ln.setAttribute('x1', tx); ln.setAttribute('y1', ty); ln.setAttribute('x2', tx + 1.76 * 2000); ln.setAttribute('y2', ty + 2000);
+    o.querySelector('.lw-fly-city').style.opacity = a.c + (b.c - a.c) * e;
+  }
+  function flyCap(o, i) {
+    var c = o.querySelector('.lw-fly-cap'); c.classList.add('is-out');
+    setTimeout(function () { c.querySelector('b').textContent = FLY.cap[i][0]; c.querySelector('span').textContent = FLY.cap[i][1]; c.classList.remove('is-out'); }, i ? 250 : 0);
+  }
+  /* the Landing: take off to touchdown, then About */
+  function flyHome() {
+    var go = function () { try { sessionStorage.setItem('lw-flew', '1'); } catch (e) {} location.href = '/#/about'; };
+    if (still()) { location.href = '/#/about'; return; }
+    var o = flightLayer(), K = FLY.K, start = { x: 1300, y: 790, w: 170, c: 0 }, seg = 0, t0 = 0, raf = 0, done = false;
+    var skip = el('button', 'lw-fly-skip', o, 'Skip'); skip.type = 'button';
+    o.removeAttribute('aria-hidden'); o.setAttribute('role', 'status'); o.setAttribute('aria-label', 'Flying home to Austin');
+    H.classList.add('lw-flying');
+    function land() { if (done) return; done = true; cancelAnimationFrame(raf); go(); }
+    o.addEventListener('click', land); addEventListener('keydown', land, { once: true });
+    /* steps: [from, to, move ms, hold ms after, caption at start] */
+    var steps = [[start, K[0], FLY.move, FLY.hold[0], 0], [K[0], K[1], FLY.move, FLY.hold[1], 1], [K[1], K[2], FLY.move, FLY.hold[2], 2], [K[2], K[3], FLY.move, FLY.hold[3], 3]];
+    flyPlace(o, start, start, 0); flyCap(o, 0);
+    requestAnimationFrame(function () { o.classList.add('is-on'); });
+    function tick(now) {
+      if (!t0) t0 = now;
+      var st = steps[seg], el2 = now - t0;
+      if (el2 < st[2]) flyPlace(o, st[0], st[1], el2 / st[2]);
+      else { flyPlace(o, st[0], st[1], 1); if (seg === 3) o.classList.add('is-down'); }
+      if (el2 >= st[2] + st[3]) { seg++; t0 = now; if (seg >= steps.length) return land(); flyCap(o, steps[seg][4]); }
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  /* About after a flight: K7 over the room, then the room */
+  function flyArrive() {
+    var f = false; try { f = sessionStorage.getItem('lw-flew') === '1'; sessionStorage.removeItem('lw-flew'); } catch (e) {}
+    if (!f || still()) return;
+    var o = flightLayer(); o.classList.add('is-on', 'is-down', 'is-now'); H.classList.add('lw-flying');
+    flyPlace(o, FLY.K[3], FLY.K[3], 1); o.querySelector('.lw-fly-cap b').textContent = FLY.cap[3][0];
+    setTimeout(function () { o.classList.add('is-gone'); setTimeout(function () { o.remove(); H.classList.remove('lw-flying'); }, 950); }, 700);
+  }
+
   /* ================================================================ WHAT STAYS OUT OF THE WAY
      The board underneath keeps running its own code; it is hidden and inert, and 05W's inputs (wheel, swipe, keys that
      start the journey to /projects) stand down while html.lw is set (w05.js checks LW.on). */
@@ -548,8 +686,17 @@
 
   function start() {
     quietBoard();
-    if (LW.page === 'landing') buildLanding();
-    if (LW.page === 'about' && LW.buildAbout) LW.buildAbout();
+    if (LW.page === 'landing') {
+      buildLanding();
+      /* About, from anywhere on the Landing (header, phone menu), is the flight home */
+      /* in the capture phase on window, ahead of the site router's own link handling (app.js), which would go at once */
+      addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href="/#/about"]');
+        if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault(); e.stopImmediatePropagation(); flyHome();
+      }, true);
+    }
+    if (LW.page === 'about' && LW.buildAbout) { LW.buildAbout(); flyArrive(); }
     document.title = LW.page === 'about' ? 'About · Sarthak Sahoo, Product Designer' : 'Sarthak Sahoo, Product Designer';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
