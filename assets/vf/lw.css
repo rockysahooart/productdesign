@@ -420,6 +420,9 @@ html.lw #pscn { display: none !important; }
   .lw-open .lw-pick .lw-hint { display: none; }
   #lw:not(.lw-open) > .lw-down.lw-down { left: auto; top: auto; right: 48px; bottom: 64px; } /* alone, in the black above the legend */
 }
+@media (min-width: 900px) and (max-width: 1439px) {
+  #lw:not(.lw-open) .lw-sub { max-width: calc(100vw - 474px); } /* below 1440 the subtitle wraps short of the pill (48px clear) */
+}
 /* the downstream pill in the panel, under the project's title (owner, 2026-12-20), on the phone's sheet too */
 #lw .lw-panel .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; display: inline-flex; margin: 16px 0 6px; opacity: 1; }
 #lw .lw-panel .lw-down.lw-down[hidden], #lw .lw-down[hidden] { display: none; }

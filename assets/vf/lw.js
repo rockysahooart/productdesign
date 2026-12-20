@@ -360,7 +360,9 @@
        selected"): on desktop the label, the switches, the hint and the downstream pill stand in the top-left column
        at rest too, where they sit with a panel open, so choosing a project no longer moves them; the copy keeps the
        title, the marquee and the subtitle. The phone keeps its chips in the sheet. */
-    if (!narrow()) { var pick = el('div', 'lw-pick', root); [eye, ul, hint, down].forEach(function (n) { pick.appendChild(n); }); }
+    if (!narrow()) { var pick = el('div', 'lw-pick', root); [eye, ul, hint].forEach(function (n) { pick.appendChild(n); }); }
+    /* the downstream pill stays out of the corner (owner, 2026-12-20: "move this elsewhere where there is pure black, not
+       touching anything or in close proximity with"): at rest it stands alone at the bottom right, above the legend */
     el('div', 'lw-legend', root, '<span>Designed for: the people who used it</span><span>Reaches downstream: the people it touches</span>').setAttribute('aria-hidden', 'true');
 
     var S = { proj: null, down: true };
