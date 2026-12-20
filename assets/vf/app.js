@@ -13,7 +13,7 @@
   var CASES = { carry: 'Carry', optiflow: 'OptiFlow', specimen: 'Specimen', audit: 'Audit', sbl: 'SBL', craigslist: 'Craigslist' };
   /* MOBILE TITLES (owner, 2026-12-01, mobile only; five corrected by the owner to what each case study states; Figma
      873:207617 section 07, card P). Plain-language "How I" titles for phones and tablets: the phone Projects list and the
-     case-study h1 below 1024px. Desktop titles, <title> and metadata are unchanged. Keyed by the boards' project id
+     case-study h1 below 1024px. <title> and metadata are unchanged. (Owner, 2026-12-19, "less like an ad": the desktop h1s, which read as pitches ("How I Centralized…", "…for Safer Handling"), now carry these same titles in the boards.) Keyed by the boards' project id
      (data-n): [the route of its case study (none for the two external projects), the title]. */
   var MTITLE = {
     '08': ['sbl', 'How I Made a Complicated Loan Tool Easier for Bankers to Use'],
@@ -412,7 +412,7 @@
     sbl: function (m) {
       return [
         { k: 'The problem', from: secBy(m, 'Bankers needed to handle') },
-        { k: 'My approach', from: secBy(m, 'I modernized the console') },
+        { k: 'My approach', from: secBy(m, 'I tidied up the console') },
         { k: 'What changed', from: secBy(m, 'Bankers now see every open item') },
         { k: 'Before and after', from: secBy(m, 'Side by side') },
         { k: 'Questions', at: m.querySelector('section.vf-faq') }
@@ -446,12 +446,12 @@
      a long lead). Before this, slides opened with whatever came first: a 30px heading, a 17px sentence, a 15px group
      name, or nothing. */
   var TITLES = {
-    sbl: ['Bankers needed to handle more loan applications without more effort', 'I modernized the console without changing how bankers work',
+    sbl: ['Bankers needed to handle more loan applications without more effort', 'I tidied up the console without changing how bankers work',
       'Bankers now see every open item, and why a step is blocked', 'Side by side, every screen bankers knew is still there'],
     craigslist: ['LiveFront asked me to rethink Craigslist’s iPhone app', 'I narrowed it to one journey: shopping for a used car',
       'Watching people shop for a car, I saw them hesitate screen after screen', 'Before designing, I set three rules for comfort, clarity and effort',
       'I kept the journey people knew and reorganized each screen', 'Five screens take a buyer from Home to a single car',
-      'I built a working prototype so you can try the redesign yourself', 'In timed tests the redesigned flows were consistently faster, and I know what to test next'],
+      'I built a working prototype so you can try the redesign yourself', 'In timed tests, people were quicker on every task with the new flows, and there’s more I want to test'],
     carry: ['I joined a small design team with three weeks to turn this idea into something patients could test',
       'Carry had to live inside an app patients already used, without changing it', 'I drew one complete journey, from writing questions to reading the answers back',
       'I designed Carry so patients could return to their own care conversations without giving up control of the experience.',
@@ -682,7 +682,7 @@
   var DEC = {
     sbl: [['Validation', 'Next, Submit and Start Request stay disabled until a step is complete, with the reason and a fix beside the button.', 'When a banker can’t continue', 'Bankers now see every open item'],
       ['Edge case', 'When underwriting sets a condition, the request is marked Action Required, with the condition and Respond to condition.', 'When underwriting needs more', 'Underwriting outcomes.'],
-      ['What I kept, and why', 'Every screen, section and label stayed where bankers expected it, so no one had to relearn the console.', 'I kept every screen', 'I modernized the console without changing'],
+      ['What I kept, and why', 'Every screen, section and label stayed where bankers expected it, so no one had to relearn the console.', 'I kept every screen', 'I tidied up the console without changing'],
       ['Before / after', 'The same Evaluation sections, before and after the redesign.', 'Bankers were piecing', 'Side by side, every screen bankers knew']],
     craigslist: [['Error-prone taps', '“Categories” and “my searches” sat side by side and taps hit the wrong one, so saved searches got their own entry.', 'Home: I put', 'Home: search takes the lead'],
       ['Filters', 'Every active filter, price included, sits in one row with an × to remove it.', 'Results: every active', 'Results: every filter in one row'],
@@ -1099,7 +1099,7 @@
     { sec: 'Discover', h: 'Bankers were piecing each application together from disconnected tools', s: 'Separate tools, spreadsheets and a legacy platform meant missing information surfaced late, causing errors, rework and delays.', v: { img: 'assets/vf/cs/sbl/sbl-02-before-console.webp', w: 1440, h: 900, alt: 'Before: the original console tabs' } },
     { sec: 'Define', h: 'PNC chose a new platform. I designed how bankers would use it.', s: 'Engineering had chosen the system. I designed the application experience on it, and the prototypes stakeholders used to decide.',
       c: '<p>The original loan request’s first step, rebuilt in my demo.</p>', v: { img: 'assets/vf/cs/sbl/sbl-08-before-loan-request.webp', w: 1440, h: 900, alt: 'Before, in the demo: the original loan request, step 1 Customer Information' } },
-    { sec: 'Define', h: 'Bankers knew this console well, so I modernized it instead of reinventing it', s: 'The business wanted modern, not new, in a regulated process. I kept the structure and changed how it looks and behaves.',
+    { sec: 'Define', h: 'Bankers knew this console well, so I tidied it up instead of reinventing it', s: 'The business wanted modern, not new, in a regulated process. I kept the structure and changed how it looks and behaves.',
       c: '<p>I didn’t run primary research; I worked from the existing workflows, stakeholder research, the brief and the console.</p>', v: { img: 'assets/vf/cs/sbl/sbl-03-before-evaluation.webp', w: 1440, h: 900, alt: 'Before: Evaluation, Customer Details, Auto, Manual and Total Evaluation' } },
     { sec: 'Develop', h: 'I kept every screen, section and label where bankers expected them', s: 'Moving things would make every banker relearn the console. The Evaluation screen keeps its sections, presented more clearly.', v: { img: 'assets/vf/cs/sbl/sbl-04-after-evaluation.webp', w: 1440, h: 900, alt: 'After: the same Evaluation sections, redesigned' } },
     { sec: 'Develop', h: 'I gave each application one panel that shows what’s still missing', s: 'It compares the amount requested with the most the client can borrow, and lists every open item, each linked to the field that completes it.', v: { img: 'assets/vf/cs/sbl/sbl-07-after-loan-request.webp', w: 1440, h: 900, alt: 'After, in the demo: loan request with the Application status panel and Submission readiness' }, hl: [[1068, 220, 340, 600]] },
@@ -1122,7 +1122,7 @@
      (approximate counts, reported vs observed, averages not yet reconciled) is part of it. */
   DECKS.craigslist = { states: [
     { sec: 'Overview', h: 'I redesigned how people shop for used cars in Craigslist’s iPhone app', s: 'One journey, home screen to listing: finding cars nearby, comparing them, and judging whether a seller seems trustworthy.',
-      c: '<dl class="vf-sum"><dt>Problem</dt><dd>Car buyers struggled to find cars nearby and to tell how near each one was.</dd><dt>Role and team</dt><dd>Research, design, the Figma file, the deck and a coded prototype, for a paid design challenge set by LiveFront (Craigslist was not a client)</dd><dt>Delivered</dt><dd>A redesigned used-car journey, home screen to listing, as a working iPhone-size prototype</dd><dt>Result</dt><dd>In timed tests with about 11 to 15 people, the redesigned flows were consistently faster</dd></dl>',
+      c: '<dl class="vf-sum"><dt>Problem</dt><dd>Car buyers struggled to find cars nearby and to tell how near each one was.</dd><dt>Role and team</dt><dd>Research, design, the Figma file, the deck and a coded prototype, for a paid design challenge set by LiveFront (Craigslist was not a client)</dd><dt>Delivered</dt><dd>A redesigned used-car journey, home screen to listing, as a working iPhone-size prototype</dd><dt>Result</dt><dd>In timed tests with about 11 to 15 people, people were quicker on every task they did with the redesigned flows</dd></dl>',
       v: { img: 'assets/vf/cs/craigslist/before-after-deck-19.png', w: 1920, h: 1080, alt: 'From the deck I presented: five screens of the current app above the same five steps in my redesign' } },
     { sec: 'Discover', h: 'Better browsing gives buyers a reason to return, and sellers a reason to post', s: 'Sellers pay $5 a post to reach local buyers. If buyers trust the app, more come back and sellers keep posting.',
       v: { html: '<p class="vf-dk__big">Clearer browsing → more trust → buyers return → sellers post again</p>', w: 900, fluid: 1 } },
@@ -1143,7 +1143,7 @@
     { sec: 'Deliver', h: 'I built the redesign as a working prototype you can try', s: 'I coded it at iPhone size from my Figma file, so people could feel how it behaves.',
       c: '<p><a href="https://rockysahooart.github.io/craigslist-livefront-prototype/" target="_blank" rel="noopener">Try the live prototype</a>. Listings are fictional; vehicle photos are AI-generated.</p>', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/proto-01-home.webp" width="430" height="932" alt="Prototype: Home"><img src="assets/vf/cs/craigslist/proto-03-results.webp" width="430" height="932" alt="Prototype: Results"><img src="assets/vf/cs/craigslist/proto-05-map.webp" width="430" height="932" alt="Prototype: Map view"><img src="assets/vf/cs/craigslist/proto-07-details.webp" width="430" height="932" alt="Prototype: Details"></div>', w: 1804 } },
     { sec: 'Deliver', h: 'I explored helping people return to a saved search, as an untested concept', s: 'Saved searches with alerts, “Continue your search” on the home screen, and price-drop alerts. Untested; notifications are simulated.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/proto-08-save-search.webp" width="430" height="932" alt="Prototype: Save search, an exploratory concept"></div>', w: 430 } },
-    { sec: 'Outcome', h: 'In timed tests, the redesigned flows were consistently faster', s: 'About 11 to 15 people, separate from the research group, did the same tasks on both versions.',
+    { sec: 'Outcome', h: 'In timed tests, people were quicker on every task with the redesigned flows', s: 'About 11 to 15 people, separate from the research group, did the same tasks on both versions.',
       c: '<p>Next: test individual decisions with car shoppers to see which reduce hesitation.</p>',
       v: { html: '<p class="vf-dk__big">Consistently faster across the measured tasks, including used-car discovery</p>', w: 900, fluid: 1 } },
     { sec: 'Reflection', h: 'What I learned: show fewer findings I can trace', s: 'I’d rather show fewer findings I can trace than numbers I can’t stand behind.', v: { html: '<div class="vf-dk__row"><img src="assets/vf/cs/craigslist/12d471814688.webp" width="430" height="932" alt="Redesign: Home in Minneapolis"><img src="assets/vf/cs/craigslist/99e70b62d143.webp" width="430" height="932" alt="Redesign: Cars and trucks browsing"><img src="assets/vf/cs/craigslist/f009f85f2577.webp" width="430" height="932" alt="Redesign: results for Volkswagen Golf"><img src="assets/vf/cs/craigslist/1579b4e217c7.webp" width="430" height="932" alt="Redesign: the four results up to $10,000"><img src="assets/vf/cs/craigslist/47888859f3ab.webp" width="430" height="932" alt="Redesign: the 2016 Volkswagen Golf item details"></div>', w: 2262 } }

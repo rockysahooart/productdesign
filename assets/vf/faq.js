@@ -6,7 +6,7 @@
    visual for that answer, so none is shown rather than one that does not substantiate it. TexCivic's FAQ lives in its
    own page (texcivic/index.html), in its own design system. */
 window.VF_FAQ = {
-  groups: [['Project understanding', 0, 4], ['Process and decisions', 4, 8], ['Collaboration, delivery, and impact', 8, 12]],
+  groups: [['Project understanding', 0, 4], ['Process and decisions', 4, 8], ['Working with others, and what came of it', 8, 12]],
   questions: [
     'What was the product trying to achieve?',
     'What problem did I solve?',
@@ -19,7 +19,7 @@ window.VF_FAQ = {
     'Who did I work with?',
     'What did I deliver or ship?',
     'What changed, and why did it matter?',
-    'How did I evaluate success, and what would I improve next?'
+    'How did I know it worked, and what would I change next?'
   ],
   sbl: [
     ['The console bankers use to put together securities-based loans had to handle more applications without more effort as lending demand grew. It also had to move off an expiring vendor arrangement onto a centralized backend that engineering had already approved.',
@@ -68,7 +68,7 @@ window.VF_FAQ = {
       null],
     ['I delivered the Figma file, a developer handoff for the used-car discovery flow and the deck I presented on October 14. I also built the redesign as a working prototype in HTML, CSS and JavaScript at 430 × 932 points, with sample data I label as sample data.',
       { s: 'img[src*="proto-02-search"]', c: 'Search in the working prototype: recent searches and the “cars” shortcut.' }],
-    ['In timed usability tests with about 11 to 15 people, separate from the research participants, the redesigned flows were consistently faster across the measured tasks, including used-car discovery.',
+    ['In timed usability tests with about 11 to 15 people, separate from the research participants, people were quicker with the redesigned flows on every task we measured, including used-car discovery.',
       { s: 'img[src*="proto-07-details"]', c: 'A listing in the working prototype: the seller’s facts in a details grid.' }],
     ['The timed tests measured whole task flows, not each change on its own, so I can’t say which change made the difference. Next I would run a round with car shoppers that isolates individual decisions, to see which of them actually reduce the hesitation people showed.',
       null]
