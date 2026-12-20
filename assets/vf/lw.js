@@ -412,6 +412,32 @@
     buildPanel(LW.landing);
     rotate(h1.querySelector('.lw-rot'));
     try { document.fonts.ready.then(function () { map.draw(); }); } catch (e) {}
+    /* THE PILL IN THE OCEAN (owner, 2026-12-20: "put the show people impacted downstream in the 'ocean'… left of north
+       carolina"): at rest on desktop it floats in the Atlantic, its left edge 6 cells off the North Carolina coast (grid
+       cell 187; its lower edge on row 93, the state's middle; the coast is at 181), placed from the map's rest view so it
+       moves with the map. Where that spot would run off the window or come within 24px of the words (the title's widest role allowed for), it keeps the
+       bottom right, above the legend. */
+    function seaDown() {
+      if (narrow() || root.classList.contains('lw-open') || !window.LW_MAP) return;
+      var D = window.LW_MAP, W = innerWidth, Hh = innerHeight, s = Math.max(W / 1439, (Hh - 14) / 851 * 0.95),
+        vx = (W - 1439 * s) / 2 + (1439 * s > W ? 60 * s : 0), vy = 14 * s, w = down.offsetWidth, h = down.offsetHeight,
+        x = (D.O + 187 * D.P) * s + vx, y = (D.O + 93 * D.P) * s + vy - h, ok = x + w <= W - 24 && y >= 84,
+        r, ti = root.querySelector('.lw-title'), tt = 1e9;
+      if (ti) { var rg0 = document.createRange(); rg0.selectNodeContents(ti); var q0 = rg0.getClientRects(); for (var j = 0; j < q0.length; j++) if (q0[j].width) tt = Math.min(tt, q0[j].top); }
+      /* where the state sits too low on a large map, the pill moves up the coast, at most to row 82 (Delaware Bay) */
+      y = Math.max(Math.min(y, tt - 32 - h), (D.O + 82 * D.P) * s + vy - h); ok = ok && y >= 84;
+      r = [x - 24, y - 24, x + w + 24, y + h + 24]; var rot = root.querySelector('.lw-rot'), extra = 0;
+      if (rot) { var t = document.createElement('span'); t.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; rot.parentNode.appendChild(t);
+        ROT.forEach(function (q) { t.textContent = q[0]; extra = Math.max(extra, t.offsetWidth - rot.offsetWidth); }); t.remove(); }
+      [].forEach.call(root.querySelectorAll('.lw-title, .lw-lg .w05-lglab, .lw-lg .w05-lgv, .lw-sub, .lw-pick'), function (n) {
+        var rs; if (n.classList.contains('lw-title') || n.classList.contains('lw-sub')) { var rg = document.createRange(); rg.selectNodeContents(n); rs = rg.getClientRects(); } else rs = [n.getBoundingClientRect()];
+        for (var i = 0; i < rs.length; i++) { var b = rs[i], rr = b.right + (n.classList.contains('lw-title') ? extra : 0);
+          if (b.width && b.left < r[2] && rr > r[0] && b.top < r[3] && b.bottom > r[1]) ok = false; } });
+      root.classList.toggle('lw-sea', ok);
+      if (ok) { root.style.setProperty('--dx', Math.round(x) + 'px'); root.style.setProperty('--dy', Math.round(y) + 'px'); }
+    }
+    seaDown(); addEventListener('resize', function () { setTimeout(seaDown, 120); });
+    try { document.fonts.ready.then(seaDown); } catch (e) {}
     return root;
   }
 
