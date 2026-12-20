@@ -246,7 +246,8 @@ html.lw #pscn { display: none !important; }
 /* ================================================================ ABOUT · WELCOME HOME (Figma 1314:2; 1335:5448-5483)
    The room is one SVG of per-object groups, each holding its Lit and Dim drawings (assets/vf/lw/room.js). A story
    object turns everything else to Dim; the boarding pass is never dimmed and stays on top. */
-.lw-stage { position: absolute; inset: 0; overflow: hidden; }
+.lw-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; } /* the room drags (lw.js TAP AND DRAG THE ROOM) */
+.lw-dragging .lw-stage { cursor: grabbing; }
 .lw-room { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: visible; opacity: 0; transition: opacity .5s; }
 .lw-ready .lw-room { opacity: 1; }
 .lw-o { pointer-events: none; }

@@ -699,6 +699,39 @@
         if (v < bv - 1) { bv = v; best = i; } });
       pass.style.left = C[best][0] + 'px'; pass.style.top = C[best][1] + 'px';
     }
+    /* TAP AND DRAG THE ROOM (owner, 2026-12-20: "enable tapping and dragging on the illustrated room in about me page"):
+       a drag pans the drawing, one axis at a time where the other would leave it, held by the same fits() test as NO
+       BLACK EDGES, so the window never shows past the room; a press that moves under 6px stays a tap and opens the
+       notes as before (a drag swallows its click); a resize keeps the drag while it still fits. */
+    var off = { x: 0, y: 0 }, base = null, dr = null;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.button || (e.target.closest && e.target.closest('a, button, .lw-pass, .lw-note2, .lw-sheet2'))) return;
+      dr = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y, moved: false, id: e.pointerId };
+    });
+    addEventListener('pointermove', function (e) {
+      if (!dr || e.pointerId !== dr.id || !base || !g) return;
+      var dx = e.clientX - dr.x, dy = e.clientY - dr.y;
+      if (!dr.moved && dx * dx + dy * dy < 36) return;
+      if (!dr.moved) { dr.moved = true; root.classList.add('lw-dragging'); try { stage.setPointerCapture(e.pointerId); } catch (er) {} }
+      var W = innerWidth, Hh = innerHeight, hw = W / g.s / 2, hh = Hh / g.s / 2, nx = dr.ox - dx / g.s, ny = dr.oy - dy / g.s;
+      /* each axis in turn goes as far toward the pointer as still fits (12 halvings), so it slides along the edge */
+      [0, 1].forEach(function (ax) { var tx = ax ? off.x : nx, ty = ax ? ny : off.y, fx = off.x, fy = off.y;
+        if (fits(base.cx + tx, base.cy + ty, hw, hh)) { off.x = tx; off.y = ty; return; }
+        for (var lo = 0, hi = 1, it = 0; it < 12; it++) { var m = (lo + hi) / 2;
+          if (fits(base.cx + fx + (tx - fx) * m, base.cy + fy + (ty - fy) * m, hw, hh)) lo = m; else hi = m; }
+        off.x = fx + (tx - fx) * lo; off.y = fy + (ty - fy) * lo; });
+      g.x = W / 2 - (base.cx + off.x) * g.s; g.y = Hh / 2 - (base.cy + off.y) * g.s;
+      svg.style.transform = 'translate(' + g.x + 'px,' + g.y + 'px)';
+      if (cur && !narrow()) placeNote(cur);
+    });
+    function endDrag(e) {
+      if (!dr || (e && e.pointerId !== dr.id)) return;
+      var was = dr.moved; dr = null; root.classList.remove('lw-dragging');
+      if (was) { var sw = function (ev) { ev.stopPropagation(); ev.preventDefault(); }; stage.addEventListener('click', sw, { capture: true, once: true });
+        setTimeout(function () { stage.removeEventListener('click', sw, { capture: true }); }, 80);
+        setTimeout(function () { layout(); }, 0); }
+    }
+    addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
     function layout() {
       var W = innerWidth, Hh = innerHeight, k, s, x, y;
       if (narrow()) { k = W / 402; s = 0.52 * k; x = -72 * k; y = 118 * k + Math.max(0, Hh - 874 * k) * 0.35; }
@@ -711,6 +744,11 @@
       /* a phone or tablet is too narrow for the keyboard and the sketch together once the room fills it, so it centres
          between the two (room 565, 800) to keep both within reach */
       var f = narrow() ? cover(s, 565, 800, W, Hh) : cover(s, (W / 2 - x) / s, (Hh / 2 - y) / s, W, Hh); s = f.s; x = W / 2 - f.cx * s; y = Hh / 2 - f.cy * s;
+      /* room to drag: the room is drawn 18% larger than the least that fills the window (where it fit exactly, a drag
+         had about 30px to travel); the designed centre stays, nudged back inside if the larger view needs it */
+      var z = cover(s * 1.18, f.cx, f.cy, W, Hh); f = z; s = z.s; x = W / 2 - f.cx * s; y = Hh / 2 - f.cy * s;
+      base = f; if (!fits(f.cx + off.x, f.cy + off.y, W / s / 2, Hh / s / 2)) off.x = off.y = 0; /* the drag, kept while it fits */
+      x = W / 2 - (f.cx + off.x) * s; y = Hh / 2 - (f.cy + off.y) * s;
       g = { s: s, x: x, y: y };
       passSpot(s, x, y, W, Hh);
       svg.style.width = 1500 * s + 'px'; svg.style.height = 1450 * s + 'px';
