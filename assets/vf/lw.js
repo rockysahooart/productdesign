@@ -503,7 +503,9 @@
     }
     function fill(p) {
       h2.textContent = p.name;
-      chain.innerHTML = '<li>' + MADE + '<p><b>Made for</b> ' + p.made + (p.pot ? ' <span class="lw-pot">(potential users)</span>' : '') + '</p></li>' + (p.felt ? '<li>' + FELT + '<p><b>Felt by</b> ' + p.felt + '</p></li>' : '');
+      /* no dot icons beside Made for / Felt by (owner, 2026-12-20, "something about the components feels very ai slop"):
+         the label words carry the legend's colours instead (lw.css PLAINER COMPONENTS); MADE and FELT stay, unused */
+      chain.innerHTML = '<li><p><b>Made for</b> ' + p.made + (p.pot ? ' <span class="lw-pot">(potential users)</span>' : '') + '</p></li>' + (p.felt ? '<li><p><b>Felt by</b> ' + p.felt + '</p></li>' : '');
       sum.textContent = p.sum; note.textContent = p.note || ''; note.hidden = !p.note;
       cta.href = p.href; cta.innerHTML = (p.cta || 'Read the case study') + ' ' + (p.ext ? ARRX : ARR);
       if (p.ext) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }

@@ -450,3 +450,34 @@ html.lw #pscn { display: none !important; }
    corner"; was bottom left), under the header */
 .lw-fly-cap { left: auto; right: 48px; top: 100px; bottom: auto; text-align: right; }
 @media (max-width: 899px) { .lw-fly-cap { left: auto; right: 24px; top: calc(env(safe-area-inset-top, 0px) + 76px); bottom: auto; } }
+
+/* ---------------------------------------------------------------- PLAINER COMPONENTS
+   (owner, 2026-12-20: "something about the components feels very ai slop… yes do that, just build for both landing and
+   project panel"). Fewer component kinds, the type doing the work: the projects are serif words (the one on underlined
+   in amber; were toggles on desktop and capsules on the phone); "Show people impacted downstream" is a line of text with
+   a small dot that fills when on (was an iOS switch inside an outlined pill); Made for / Felt by lose their dot icons and
+   take the legend's colours on the label words; "Read the case study" is an underlined link (was a cream pill); the
+   phone's sheet has a 10px corner and a hairline (was 28px and a deep shadow); the glow on "lighter" is one soft halo. */
+.lw-light { text-shadow: 0 0 14px rgba(255, 204, 64, .32); }
+#lw .lw-sw .lw-tg { display: none; }
+#lw .lw-sw { gap: 0; text-decoration: underline 1px transparent; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
+#lw .lw-sw:hover { color: #F2EBE0; }
+#lw .lw-sw[aria-checked="true"] { color: #FAC76B; text-decoration-color: rgba(250, 199, 107, .7); }
+#lw .lw-down { height: auto; min-height: 36px; padding: 0; border: 0; border-radius: 0; background: none; gap: 10px; color: #A39C94; }
+#lw .lw-down:hover { color: #F2EBE0; }
+#lw .lw-down[aria-checked="true"] { color: #F2EBE0; }
+#lw .lw-down .lw-tg { width: 9px; height: 9px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px #A39C94; transition: background .2s, box-shadow .2s; }
+#lw .lw-down .lw-tg::after { display: none; }
+#lw .lw-down[aria-checked="true"] .lw-tg { background: #E8A854; box-shadow: inset 0 0 0 1.5px #E8A854; }
+#lw .lw-chain { grid-template-columns: 1fr; row-gap: 12px; }
+#lw .lw-chain p b:first-child { color: #FFE020; }
+#lw .lw-chain li + li p b:first-child { color: #E8A854; }
+#lw .lw-cta { height: auto; min-height: 44px; padding: 0; border-radius: 0; background: none; color: #F2EBE0 !important; font-size: 17px;
+  text-decoration: underline 1px rgba(242, 235, 224, .45); text-underline-offset: 6px; transition: text-decoration-color .2s; }
+#lw .lw-cta:hover { background: none; text-decoration-color: #F2EBE0; }
+@media (max-width: 899px) {
+  #lw .lw-sw { height: 44px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: #A39C94; font-size: 19px; }
+  #lw .lw-sw[aria-checked="true"] { background: none; box-shadow: none; color: #FAC76B; }
+  #lw .lw-sws { gap: 24px; }
+  #lw .lw-panel { border-radius: 10px 10px 0 0; box-shadow: 0 -1px 0 rgba(255, 255, 255, .09); }
+}
