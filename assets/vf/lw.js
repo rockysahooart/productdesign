@@ -25,7 +25,8 @@
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   var CAL = 'https://calendly.com/rockysahooart/30min', CV = '/Sarthak-Sahoo-Product-Designer.pdf?v=f4b26207';
-  var ILLO = 'https://rockysahooart.framer.website/', MUSIC = 'https://soundcloud.com/rocky-sahoo';
+  /* Illustration is the site's own page (2026-12-20, illustration/index.html; was the Framer site in a new tab) */
+  var ILLO = '/illustration/', MUSIC = 'https://soundcloud.com/rocky-sahoo';
 
   /* THE PROJECTS THE MAP KNOWS, in the protected order (owner, 2026-12-15: Carry, TexCivic, SBL, OptiFlow, then the
      rest; the handoff frames list SBL first, the ground rules keep the order). Carry, TexCivic and SBL carry the
@@ -192,7 +193,7 @@
     /* the phone menu: a popover (handoff 5A, chosen), Projects, About / Illustration, Music / Resume, Book a call */
     var scrim = el('div', 'lw-scrim', root); scrim.hidden = true;
     var menu = el('nav', 'lw-menu', root); menu.id = 'lw-menu'; menu.hidden = true; menu.setAttribute('aria-label', 'Menu');
-    menu.innerHTML = '<a href="/">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '" target="_blank" rel="noopener">Illustration</a>' +
+    menu.innerHTML = '<a href="/">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '">Illustration</a>' +
       '<a href="' + MUSIC + '" target="_blank" rel="noopener">Music</a><hr><a href="' + CV + '" target="_blank" rel="noopener">Resume <small>PDF</small></a>' +
       '<a href="' + CAL + '" target="_blank" rel="noopener">Book a call <small aria-hidden="true">↗</small></a>';
     function open(on) {
