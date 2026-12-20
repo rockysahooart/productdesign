@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustration · Sarthak Sahoo, Product Designer</title>
+<meta name="description" content="Illustration by Sarthak Sahoo: physical media, digital media, branding and identity, and sketchbook work.">
+<link rel="canonical" href="https://www.rockysahoo.space/illustration/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Illustration · Sarthak Sahoo">
+<meta property="og:description" content="Illustration by Sarthak Sahoo: physical media, digital media, branding and identity, and sketchbook work.">
+<meta property="og:url" content="https://www.rockysahoo.space/illustration/">
+<meta property="og:image" content="https://www.rockysahoo.space/social-preview-v2.png">
+<meta name="theme-color" content="#0A0A0B">
+<!--
+  ILLUSTRATION (owner, 2026-12-20: "create the Illustration page"). A page of its own, like TexCivic's, replacing the
+  menu's link out to the owner's Framer site (rockysahooart.framer.website). The owner's choices: the pieces are the
+  Framer site's own, from the folder the owner gave (its four galleries, in their order; the Framer logo, signature
+  and icon images left out), images only under the four section names, no titles, captions or dates, built directly
+  without a Figma pass. Every piece is self-hosted in illustration/img as <section>-NN-800.webp (the grid) and
+  -1600.webp (the full view), turned upright and stripped of metadata. Alt text names only the section and position.
+  The site's dark system: #0A0A0B ground, Zen Old Mincho for the title and section names, Geist for everything else,
+  the orange #EE9350 only on the Odia name; no cards, frames or borders round the work. The header is the case
+  studies' desktop header (app.js deskHead) from 1024px, and TexCivic's Back to home with the name below that.
+-->
+<link rel="preload" href="/assets/vf/fonts/ZenOldMincho-Regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Zen Old Mincho';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/vf/fonts/ZenOldMincho-Regular-latin.woff2) format('woff2')}
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/vf/fonts/Geist-wght.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Oriya';font-style:normal;font-weight:300 400;font-display:swap;src:url(/assets/vf/fonts/NotoSansOriya-Regular.woff2) format('woff2')}
+:root{color-scheme:dark;--bg:#0A0A0B;--ink:#F2EDE7;--mute:#A3A099;--acc:#EE9350;--ring:#F7C9A0;--pad:64px;--gap:16px}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus{outline:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;padding:10px 14px;background:var(--ink);color:var(--bg);text-decoration:none;z-index:9}
+.skip:focus{top:12px}
+
+/* the header: the case studies' (index.html .vf-dh, app.js deskHead) from 1024px */
+.hd{display:flex;align-items:center;justify-content:space-between;position:relative;height:49px;padding:0 var(--pad);margin-top:12px}
+.sigw{display:flex;align-items:baseline;column-gap:18px;margin:0}
+.sigw a{display:flex;align-items:baseline;column-gap:18px;padding:12px 0;text-decoration:none}
+.sgn{font:500 16px/20px 'Geist',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#F2F0EC;white-space:nowrap}
+.or{font:400 17px/25px 'Noto Sans Oriya',sans-serif;color:var(--acc);white-space:nowrap}
+.hd nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:30px}
+.hd nav a{font:400 14px/18px 'Geist',system-ui,sans-serif;color:var(--mute);text-decoration:none;padding:12px 0}
+.hd nav a[aria-current="page"]{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 var(--ink)}
+.hd nav a:hover,.hdr .bk:hover{color:var(--ink)}
+.hdr{display:flex;align-items:center;gap:18px}
+.cv{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:var(--ink);color:#0A0A0B;text-decoration:none;font:500 14px/1 'Geist',system-ui,sans-serif;white-space:nowrap}
+.cv:hover{background:#fff}
+.hdr .bk{padding:0 4px;color:#D9D5CF;font:400 14px/1 'Geist',system-ui,sans-serif;text-underline-offset:4px;text-decoration-thickness:1px;white-space:nowrap}
+.back{display:none}
+
+main{padding:0 var(--pad) 120px}
+.top{padding:72px 0 0}
+h1{margin:0;font:400 clamp(48px,6.4vw,96px)/1.05 'Zen Old Mincho',serif;letter-spacing:-.01em}
+.jump{display:flex;flex-wrap:wrap;gap:4px 28px;margin:28px 0 0;padding:0;list-style:none}
+.jump a{display:inline-block;padding:10px 0;font-size:15px;color:var(--mute);text-decoration:none}
+.jump a:hover{color:var(--ink)}
+.sec{padding-top:96px}
+h2{margin:0 0 28px;font:400 clamp(28px,2.6vw,40px)/1.15 'Zen Old Mincho',serif}
+/* the work, whole, in columns: each piece keeps its own shape (no crop, no frame) */
+.gal{columns:3;column-gap:var(--gap)}
+.pc{display:block;margin:0 0 var(--gap);break-inside:avoid;cursor:zoom-in}
+.pc img{display:block;width:100%;height:auto;background:#141416}
+.foot{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:120px}
+.foot a{display:inline-block;padding:10px 0;font-size:15px;color:var(--mute);text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+/* the full view */
+dialog.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,10,11,.97);color:var(--ink)}
+dialog.lb::backdrop{background:rgba(10,10,11,.97)}
+.lb-f{position:absolute;inset:64px 88px 64px;display:flex;align-items:center;justify-content:center;margin:0}
+.lb-f img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb button{position:absolute;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;border:0;background:none;color:var(--mute);font:400 15px/1 'Geist',system-ui,sans-serif;cursor:pointer}
+.lb button:hover{color:var(--ink)}
+.lb-x{top:12px;right:20px}
+.lb-p{left:20px;top:50%;transform:translateY(-50%)}
+.lb-n{right:20px;top:50%;transform:translateY(-50%)}
+.lb button svg{width:22px;height:22px}
+.lb-c{position:absolute;left:0;right:0;bottom:20px;margin:0;text-align:center;font-size:14px;color:var(--mute)}
+
+@media (max-width:1279px){.hd nav{gap:22px}}
+@media (max-width:1023px){
+  :root{--pad:24px;--gap:12px}
+  .hd{height:auto;margin-top:16px}
+  .hd nav,.hdr{display:none}
+  .hd{justify-content:flex-start;flex-wrap:wrap;column-gap:22px}
+  .back{display:flex;order:-1;margin:0} /* TexCivic's: Back to home, then the name */
+  .back a{padding:10px 0;text-decoration:none}
+  .back .bh{font-size:14px;color:var(--mute)}
+  .top{padding-top:48px}
+  .sec{padding-top:72px}
+  .gal{columns:2}
+  .lb-f{inset:60px 16px 64px}
+  .lb-p,.lb-n{top:auto;bottom:8px;transform:none}
+  .lb-p{left:8px}.lb-n{right:8px}
+  .lb-c{bottom:20px}
+}
+@media (max-width:599px){:root{--pad:16px;--gap:8px}.sgn{font-size:14px;letter-spacing:.14em}.or{font-size:15px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+<p class="sigw"><a class="home" href="/"><span class="sgn">Sarthak Sahoo</span><span class="or" lang="or">ସାର୍ଥକ ସାହୁ</span></a></p>
+<p class="back"><a class="home bh" href="/">← Back to home</a></p>
+<nav aria-label="Primary"><a class="home" href="/">Home</a><a href="/projects">Projects</a><a href="/illustration/" aria-current="page">Illustration</a><a href="https://soundcloud.com/rocky-sahoo" target="_blank" rel="noopener">Music</a><a class="home" href="/#/about">About</a></nav>
+<div class="hdr"><a class="cv" href="/Sarthak-Sahoo-Product-Designer.pdf?v=f4b26207" target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)">Resume</a><a class="bk" href="https://calendly.com/rockysahooart/30min" target="_blank" rel="noopener">Book a call</a></div>
+</header>
+<main id="main">
+<div class="top">
+<h1>Illustration</h1>
+<nav class="jump" aria-label="Sections">
+<a href="#physical">Physical Media</a>
+<a href="#digital">Digital Media</a>
+<a href="#branding">Branding and Identity</a>
+<a href="#sketchbook">Sketchbook Archive</a>
+</nav>
+</div>
+<section class="sec" id="physical" aria-labelledby="physical-h">
+<h2 id="physical-h">Physical Media</h2>
+<div class="gal">
+<a class="pc" href="/illustration/img/physical-01-1600.webp" data-i="1"><img src="/illustration/img/physical-01-800.webp" srcset="/illustration/img/physical-01-800.webp 800w, /illustration/img/physical-01-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="750" height="800" alt="Physical Media, piece 1 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-02-1600.webp" data-i="2"><img src="/illustration/img/physical-02-800.webp" srcset="/illustration/img/physical-02-800.webp 800w, /illustration/img/physical-02-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="691" height="800" alt="Physical Media, piece 2 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-03-1600.webp" data-i="3"><img src="/illustration/img/physical-03-800.webp" srcset="/illustration/img/physical-03-800.webp 800w, /illustration/img/physical-03-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="640" height="800" alt="Physical Media, piece 3 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-04-1600.webp" data-i="4"><img src="/illustration/img/physical-04-800.webp" srcset="/illustration/img/physical-04-800.webp 800w, /illustration/img/physical-04-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="618" height="800" alt="Physical Media, piece 4 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-05-1600.webp" data-i="5"><img src="/illustration/img/physical-05-800.webp" srcset="/illustration/img/physical-05-800.webp 800w, /illustration/img/physical-05-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="555" alt="Physical Media, piece 5 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-06-1600.webp" data-i="6"><img src="/illustration/img/physical-06-800.webp" srcset="/illustration/img/physical-06-800.webp 800w, /illustration/img/physical-06-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="600" alt="Physical Media, piece 6 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-07-1600.webp" data-i="7"><img src="/illustration/img/physical-07-800.webp" srcset="/illustration/img/physical-07-800.webp 800w, /illustration/img/physical-07-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="800" alt="Physical Media, piece 7 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-08-1600.webp" data-i="8"><img src="/illustration/img/physical-08-800.webp" srcset="/illustration/img/physical-08-800.webp 800w, /illustration/img/physical-08-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="695" height="800" alt="Physical Media, piece 8 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-09-1600.webp" data-i="9"><img src="/illustration/img/physical-09-800.webp" srcset="/illustration/img/physical-09-800.webp 800w, /illustration/img/physical-09-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="597" height="800" alt="Physical Media, piece 9 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-10-1600.webp" data-i="10"><img src="/illustration/img/physical-10-800.webp" srcset="/illustration/img/physical-10-800.webp 800w, /illustration/img/physical-10-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="609" height="800" alt="Physical Media, piece 10 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-11-1600.webp" data-i="11"><img src="/illustration/img/physical-11-800.webp" srcset="/illustration/img/physical-11-800.webp 800w, /illustration/img/physical-11-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="648" height="800" alt="Physical Media, piece 11 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-12-1600.webp" data-i="12"><img src="/illustration/img/physical-12-800.webp" srcset="/illustration/img/physical-12-800.webp 800w, /illustration/img/physical-12-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="600" alt="Physical Media, piece 12 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-13-1600.webp" data-i="13"><img src="/illustration/img/physical-13-800.webp" srcset="/illustration/img/physical-13-800.webp 800w, /illustration/img/physical-13-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="575" alt="Physical Media, piece 13 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-14-1600.webp" data-i="14"><img src="/illustration/img/physical-14-800.webp" srcset="/illustration/img/physical-14-800.webp 800w, /illustration/img/physical-14-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="584" height="800" alt="Physical Media, piece 14 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-15-1600.webp" data-i="15"><img src="/illustration/img/physical-15-800.webp" srcset="/illustration/img/physical-15-800.webp 800w, /illustration/img/physical-15-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="600" height="800" alt="Physical Media, piece 15 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/physical-16-1600.webp" data-i="16"><img src="/illustration/img/physical-16-800.webp" srcset="/illustration/img/physical-16-800.webp 800w, /illustration/img/physical-16-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="600" height="800" alt="Physical Media, piece 16 of 16" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="sec" id="digital" aria-labelledby="digital-h">
+<h2 id="digital-h">Digital Media</h2>
+<div class="gal">
+<a class="pc" href="/illustration/img/digital-01-1600.webp" data-i="1"><img src="/illustration/img/digital-01-800.webp" srcset="/illustration/img/digital-01-800.webp 800w, /illustration/img/digital-01-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="749" alt="Digital Media, piece 1 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-02-1600.webp" data-i="2"><img src="/illustration/img/digital-02-800.webp" srcset="/illustration/img/digital-02-800.webp 800w, /illustration/img/digital-02-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="621" height="800" alt="Digital Media, piece 2 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-03-1600.webp" data-i="3"><img src="/illustration/img/digital-03-800.webp" srcset="/illustration/img/digital-03-800.webp 800w, /illustration/img/digital-03-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="799" height="800" alt="Digital Media, piece 3 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-04-1600.webp" data-i="4"><img src="/illustration/img/digital-04-800.webp" srcset="/illustration/img/digital-04-800.webp 800w, /illustration/img/digital-04-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="719" height="800" alt="Digital Media, piece 4 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-05-1600.webp" data-i="5"><img src="/illustration/img/digital-05-800.webp" srcset="/illustration/img/digital-05-800.webp 800w, /illustration/img/digital-05-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="799" height="800" alt="Digital Media, piece 5 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-06-1600.webp" data-i="6"><img src="/illustration/img/digital-06-800.webp" srcset="/illustration/img/digital-06-800.webp 800w, /illustration/img/digital-06-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="606" height="800" alt="Digital Media, piece 6 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-07-1600.webp" data-i="7"><img src="/illustration/img/digital-07-800.webp" srcset="/illustration/img/digital-07-800.webp 800w, /illustration/img/digital-07-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="796" height="800" alt="Digital Media, piece 7 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-08-1600.webp" data-i="8"><img src="/illustration/img/digital-08-800.webp" srcset="/illustration/img/digital-08-800.webp 800w, /illustration/img/digital-08-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="774" alt="Digital Media, piece 8 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-09-1600.webp" data-i="9"><img src="/illustration/img/digital-09-800.webp" srcset="/illustration/img/digital-09-800.webp 800w, /illustration/img/digital-09-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="753" alt="Digital Media, piece 9 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-10-1600.webp" data-i="10"><img src="/illustration/img/digital-10-800.webp" srcset="/illustration/img/digital-10-800.webp 800w, /illustration/img/digital-10-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="757" alt="Digital Media, piece 10 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-11-1600.webp" data-i="11"><img src="/illustration/img/digital-11-800.webp" srcset="/illustration/img/digital-11-800.webp 800w, /illustration/img/digital-11-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="747" alt="Digital Media, piece 11 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-12-1600.webp" data-i="12"><img src="/illustration/img/digital-12-800.webp" srcset="/illustration/img/digital-12-800.webp 800w, /illustration/img/digital-12-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="800" alt="Digital Media, piece 12 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-13-1600.webp" data-i="13"><img src="/illustration/img/digital-13-800.webp" srcset="/illustration/img/digital-13-800.webp 800w, /illustration/img/digital-13-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="767" alt="Digital Media, piece 13 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-14-1600.webp" data-i="14"><img src="/illustration/img/digital-14-800.webp" srcset="/illustration/img/digital-14-800.webp 800w, /illustration/img/digital-14-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="619" height="800" alt="Digital Media, piece 14 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-15-1600.webp" data-i="15"><img src="/illustration/img/digital-15-800.webp" srcset="/illustration/img/digital-15-800.webp 800w, /illustration/img/digital-15-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="734" alt="Digital Media, piece 15 of 16" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/digital-16-1600.webp" data-i="16"><img src="/illustration/img/digital-16-800.webp" srcset="/illustration/img/digital-16-800.webp 800w, /illustration/img/digital-16-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="791" alt="Digital Media, piece 16 of 16" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="sec" id="branding" aria-labelledby="branding-h">
+<h2 id="branding-h">Branding and Identity</h2>
+<div class="gal">
+<a class="pc" href="/illustration/img/branding-01-1600.webp" data-i="1"><img src="/illustration/img/branding-01-800.webp" srcset="/illustration/img/branding-01-800.webp 800w, /illustration/img/branding-01-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="752" height="800" alt="Branding and Identity, piece 1 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-02-1600.webp" data-i="2"><img src="/illustration/img/branding-02-800.webp" srcset="/illustration/img/branding-02-800.webp 800w, /illustration/img/branding-02-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="726" height="800" alt="Branding and Identity, piece 2 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-03-1600.webp" data-i="3"><img src="/illustration/img/branding-03-800.webp" srcset="/illustration/img/branding-03-800.webp 800w, /illustration/img/branding-03-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="502" height="742" alt="Branding and Identity, piece 3 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-04-1600.webp" data-i="4"><img src="/illustration/img/branding-04-800.webp" srcset="/illustration/img/branding-04-800.webp 800w, /illustration/img/branding-04-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="800" alt="Branding and Identity, piece 4 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-05-1600.webp" data-i="5"><img src="/illustration/img/branding-05-800.webp" srcset="/illustration/img/branding-05-800.webp 800w, /illustration/img/branding-05-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="487" height="423" alt="Branding and Identity, piece 5 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-06-1600.webp" data-i="6"><img src="/illustration/img/branding-06-800.webp" srcset="/illustration/img/branding-06-800.webp 800w, /illustration/img/branding-06-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="782" height="800" alt="Branding and Identity, piece 6 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-07-1600.webp" data-i="7"><img src="/illustration/img/branding-07-800.webp" srcset="/illustration/img/branding-07-800.webp 800w, /illustration/img/branding-07-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="800" alt="Branding and Identity, piece 7 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-08-1600.webp" data-i="8"><img src="/illustration/img/branding-08-800.webp" srcset="/illustration/img/branding-08-800.webp 800w, /illustration/img/branding-08-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="500" alt="Branding and Identity, piece 8 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-09-1600.webp" data-i="9"><img src="/illustration/img/branding-09-800.webp" srcset="/illustration/img/branding-09-800.webp 800w, /illustration/img/branding-09-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="500" height="500" alt="Branding and Identity, piece 9 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-10-1600.webp" data-i="10"><img src="/illustration/img/branding-10-800.webp" srcset="/illustration/img/branding-10-800.webp 800w, /illustration/img/branding-10-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="631" alt="Branding and Identity, piece 10 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/branding-11-1600.webp" data-i="11"><img src="/illustration/img/branding-11-800.webp" srcset="/illustration/img/branding-11-800.webp 800w, /illustration/img/branding-11-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="450" alt="Branding and Identity, piece 11 of 11" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<section class="sec" id="sketchbook" aria-labelledby="sketchbook-h">
+<h2 id="sketchbook-h">Sketchbook Archive</h2>
+<div class="gal">
+<a class="pc" href="/illustration/img/sketchbook-01-1600.webp" data-i="1"><img src="/illustration/img/sketchbook-01-800.webp" srcset="/illustration/img/sketchbook-01-800.webp 800w, /illustration/img/sketchbook-01-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="472" height="800" alt="Sketchbook Archive, piece 1 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-02-1600.webp" data-i="2"><img src="/illustration/img/sketchbook-02-800.webp" srcset="/illustration/img/sketchbook-02-800.webp 800w, /illustration/img/sketchbook-02-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="758" height="800" alt="Sketchbook Archive, piece 2 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-03-1600.webp" data-i="3"><img src="/illustration/img/sketchbook-03-800.webp" srcset="/illustration/img/sketchbook-03-800.webp 800w, /illustration/img/sketchbook-03-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="600" height="800" alt="Sketchbook Archive, piece 3 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-04-1600.webp" data-i="4"><img src="/illustration/img/sketchbook-04-800.webp" srcset="/illustration/img/sketchbook-04-800.webp 800w, /illustration/img/sketchbook-04-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="557" height="800" alt="Sketchbook Archive, piece 4 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-05-1600.webp" data-i="5"><img src="/illustration/img/sketchbook-05-800.webp" srcset="/illustration/img/sketchbook-05-800.webp 800w, /illustration/img/sketchbook-05-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="678" alt="Sketchbook Archive, piece 5 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-06-1600.webp" data-i="6"><img src="/illustration/img/sketchbook-06-800.webp" srcset="/illustration/img/sketchbook-06-800.webp 800w, /illustration/img/sketchbook-06-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="800" height="678" alt="Sketchbook Archive, piece 6 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-07-1600.webp" data-i="7"><img src="/illustration/img/sketchbook-07-800.webp" srcset="/illustration/img/sketchbook-07-800.webp 800w, /illustration/img/sketchbook-07-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="600" height="800" alt="Sketchbook Archive, piece 7 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-08-1600.webp" data-i="8"><img src="/illustration/img/sketchbook-08-800.webp" srcset="/illustration/img/sketchbook-08-800.webp 800w, /illustration/img/sketchbook-08-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="600" height="800" alt="Sketchbook Archive, piece 8 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-09-1600.webp" data-i="9"><img src="/illustration/img/sketchbook-09-800.webp" srcset="/illustration/img/sketchbook-09-800.webp 800w, /illustration/img/sketchbook-09-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="600" height="800" alt="Sketchbook Archive, piece 9 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-10-1600.webp" data-i="10"><img src="/illustration/img/sketchbook-10-800.webp" srcset="/illustration/img/sketchbook-10-800.webp 800w, /illustration/img/sketchbook-10-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="640" height="800" alt="Sketchbook Archive, piece 10 of 11" loading="lazy" decoding="async"></a>
+<a class="pc" href="/illustration/img/sketchbook-11-1600.webp" data-i="11"><img src="/illustration/img/sketchbook-11-800.webp" srcset="/illustration/img/sketchbook-11-800.webp 800w, /illustration/img/sketchbook-11-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, (min-width: 600px) 46vw, 46vw" width="618" height="800" alt="Sketchbook Archive, piece 11 of 11" loading="lazy" decoding="async"></a>
+</div>
+</section>
+<nav class="foot" aria-label="More"><a class="home" href="/">Home</a><a href="/projects">Projects</a><a href="https://soundcloud.com/rocky-sahoo" target="_blank" rel="noopener">Music</a><a class="home" href="/#/about">About</a></nav>
+</main>
+<dialog class="lb" aria-label="Illustration, full view">
+<figure class="lb-f"><img alt=""></figure>
+<p class="lb-c" aria-live="polite"></p>
+<button type="button" class="lb-x">Close</button>
+<button type="button" class="lb-p" aria-label="Previous piece"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+<button type="button" class="lb-n" aria-label="Next piece"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+</dialog>
+<script>
+(function () {
+  /* home links count as the site's own visit, so the Loading does not replay (as TexCivic's Back to home) */
+  [].forEach.call(document.querySelectorAll('a.home'), function (a) { a.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {}
+  }); });
+  /* THE FULL VIEW: a piece opens whole over the page, with previous / next within its section (arrow keys, buttons,
+     a swipe), Escape or Close to return. Without the dialog element each piece is a plain link to its large image. */
+  var dlg = document.querySelector('dialog.lb');
+  if (!dlg || !dlg.showModal) return;
+  var im = dlg.querySelector('img'), cap = dlg.querySelector('.lb-c'), set = [], at = 0, from = null;
+  function go(i) {
+    at = (i + set.length) % set.length; var a = set[at], t = a.querySelector('img');
+    im.src = a.getAttribute('href'); im.alt = t.alt; cap.textContent = t.alt;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.pc'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); from = a; set = [].slice.call(a.parentNode.querySelectorAll('a.pc')); go(set.indexOf(a)); dlg.showModal();
+  });
+  dlg.querySelector('.lb-x').addEventListener('click', function () { dlg.close(); });
+  dlg.querySelector('.lb-p').addEventListener('click', function () { go(at - 1); });
+  dlg.querySelector('.lb-n').addEventListener('click', function () { go(at + 1); });
+  dlg.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(at - 1); else if (e.key === 'ArrowRight') go(at + 1); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('lb-f')) dlg.close(); });
+  dlg.addEventListener('close', function () { im.removeAttribute('src'); if (from) from.focus(); });
+  var sx = null;
+  dlg.addEventListener('touchstart', function (e) { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  dlg.addEventListener('touchend', function (e) { if (sx === null) return; var d = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(d) > 48) go(at + (d < 0 ? 1 : -1)); }, { passive: true });
+})();
+</script>
+</body>
+</html>

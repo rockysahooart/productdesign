@@ -25,7 +25,8 @@
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   var CAL = 'https://calendly.com/rockysahooart/30min', CV = '/Sarthak-Sahoo-Product-Designer.pdf?v=f4b26207';
-  var ILLO = 'https://rockysahooart.framer.website/', MUSIC = 'https://soundcloud.com/rocky-sahoo';
+  /* Illustration is the site's own page (2026-12-20, illustration/index.html; was the Framer site in a new tab) */
+  var ILLO = '/illustration/', MUSIC = 'https://soundcloud.com/rocky-sahoo';
 
   /* THE PROJECTS THE MAP KNOWS, in the protected order (owner, 2026-12-15: Carry, TexCivic, SBL, OptiFlow, then the
      rest; the handoff frames list SBL first, the ground rules keep the order). Carry, TexCivic and SBL carry the
@@ -59,7 +60,8 @@
      One dot grid across the US, Canada and southern-to-central Mexico (assets/vf/lw/map.js, sampled from the Figma
      layers). Three colours: grey (everyone), amber (reaches downstream, the most numerous), yellow (designed for, at real
      sites, with a soft glow). Turning a project on updates the map in place: each dot eases from its old colour to its
-     new one, and the view eases to the new frame. It can be dragged (mouse on desktop, press and drag on a phone). */
+     new one, and the view eases to the new frame. It does not move under the pointer (owner, 2026-12-20: "remove the tap and
+     drag or hold and drag on the map"; it could be dragged, mouse on desktop, press and drag on a phone). */
   /* Phones use the coarse grid of the Figma phone map ("phone map · all layers, coarse grid"): every 2 x 2 block of
      the fine grid becomes one dot, lit if any of its four is. */
   var MAPS = {};
@@ -163,13 +165,12 @@
     m.from = new Uint8Array(D.N); m.to = new Uint8Array(D.N); m.t = 1;
     m.v = { s: 1, x: 0, y: 0 }; m.v0 = null; m.v1 = null; m.vt = 1; m.dx = 0; m.dy = 0;
     m.raf = 0; m.size();
-    /* dragging: pointer capture on the map; a press that moves under 4px is a tap (the phone lowers its sheet on one) */
+    /* no dragging (2026-12-20): a press that moves under 4px is still a tap (the phone lowers its sheet on one) */
     var st = null;
     box.addEventListener('pointerdown', function (e) { if (e.button) return; st = { x: e.clientX, y: e.clientY, dx: m.dx, dy: m.dy, moved: false, id: e.pointerId }; });
     box.addEventListener('pointermove', function (e) { if (!st || e.pointerId !== st.id) return; var ddx = e.clientX - st.x, ddy = e.clientY - st.y;
       if (!st.moved && Math.abs(ddx) + Math.abs(ddy) < 4) return;
-      if (!st.moved) { st.moved = true; try { box.setPointerCapture(st.id); } catch (x) {} box.classList.add('is-drag'); }
-      var lim = m.lim(); m.dx = clamp(st.dx + ddx, -lim[0], lim[0]); m.dy = clamp(st.dy + ddy, -lim[1], lim[1]); m.draw(); });
+      st.moved = true; });
     var up = function (e) { if (!st || e.pointerId !== st.id) return; var tap = !st.moved; st = null; box.classList.remove('is-drag'); if (tap && m.onTap) m.onTap(e); };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   }
@@ -257,14 +258,16 @@
     var hd = el('header', 'lw-hd', root);
     el('a', 'lw-name', hd, 'Sarthak Sahoo').href = '/';
     var nav = el('nav', 'lw-nav', hd); nav.setAttribute('aria-label', 'Site');
-    [['Home', '/'], ['Projects', '/'], ['About', '/#/about']].forEach(function (l) { var a = el('a', '', nav, l[0]); a.href = l[1]; if (l[0] === cur) a.setAttribute('aria-current', 'page'); });
+    /* Illustration and Music back in the desktop header (owner, 2026-12-20: "what happened to illustration and music
+       page on nav? add them"), in the site's order; they were only in the phone's ••• menu. Music opens SoundCloud. */
+    [['Home', '/'], ['Projects', '/'], ['Illustration', ILLO], ['Music', MUSIC, 1], ['About', '/#/about']].forEach(function (l) { var a = el('a', '', nav, l[0]); a.href = l[1]; if (l[2]) { a.target = '_blank'; a.rel = 'noopener'; } if (l[0] === cur) a.setAttribute('aria-current', 'page'); });
     var bk = el('a', 'lw-book', nav, 'Book a call <span aria-hidden="true">↗</span>'); bk.href = CAL; bk.target = '_blank'; bk.rel = 'noopener';
     var more = el('button', 'lw-more', hd, '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.9" fill="#F5F0E5"/><circle cx="10" cy="10" r="1.9" fill="#F5F0E5"/><circle cx="16" cy="10" r="1.9" fill="#F5F0E5"/></svg>');
     more.type = 'button'; more.setAttribute('aria-label', 'Menu'); more.setAttribute('aria-expanded', 'false'); more.setAttribute('aria-controls', 'lw-menu');
     /* the phone menu: a popover (handoff 5A, chosen), Projects, About / Illustration, Music / Resume, Book a call */
     var scrim = el('div', 'lw-scrim', root); scrim.hidden = true;
     var menu = el('nav', 'lw-menu', root); menu.id = 'lw-menu'; menu.hidden = true; menu.setAttribute('aria-label', 'Menu');
-    menu.innerHTML = '<a href="/">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '" target="_blank" rel="noopener">Illustration</a>' +
+    menu.innerHTML = '<a href="/">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '">Illustration</a>' +
       '<a href="' + MUSIC + '" target="_blank" rel="noopener">Music</a><hr><a href="' + CV + '" target="_blank" rel="noopener">Resume <small>PDF</small></a>' +
       '<a href="' + CAL + '" target="_blank" rel="noopener">Book a call <small aria-hidden="true">↗</small></a>';
     function open(on) {
@@ -569,11 +572,51 @@
       close();
     });
 
+    var HEX = [[910, 30], [1380, 303], [1380, 888], [505, 1394], [35, 1108], [35, 540]];
+    function inHex(px, py) { for (var i = 0; i < 6; i++) { var A = HEX[i], B = HEX[(i + 1) % 6];
+      if ((B[0] - A[0]) * (py - A[1]) - (B[1] - A[1]) * (px - A[0]) < 0) return false; } return true; }
+    function fits(cx, cy, hw, hh) { return inHex(cx - hw, cy - hh) && inHex(cx + hw, cy - hh) && inHex(cx + hw, cy + hh) && inHex(cx - hw, cy + hh); }
+    function cover(s, cx, cy, W, H) {
+      for (var t = s, n = 0; n < 80; n++, t *= 1.02) {
+        var hw = W / t / 2, hh = H / t / 2;
+        if (fits(cx, cy, hw, hh)) return { s: t, cx: cx, cy: cy };
+        var best = null, bd = Infinity;
+        for (var X = 35; X <= 1380; X += 10) for (var Y = 30; Y <= 1394; Y += 10) {
+          var d = (X - cx) * (X - cx) + (Y - cy) * (Y - cy); if (d < bd && fits(X, Y, hw, hh)) { bd = d; best = { s: t, cx: X, cy: Y }; } }
+        if (best) return best;
+      }
+      return { s: s, cx: cx, cy: cy };
+    }
+    /* THE TICKET OUT OF THE WAY (owner, 2026-12-20: "move the ticket elsewhere ... where it doesn't interfere"). Once
+       the room fills the window, the boarding pass takes the corner (top left, top right or bottom right; the Listening
+       card has the bottom left) that covers least of what is drawn to be seen: the keyboard and the sketch (weighted
+       5), the lamp, laptop, monitors and plants (room boxes from the drawing's own groups). Desktop only; the phone
+       keeps it across the top. */
+    var SEE = [[595, 667, 907, 857, 5], [363, 800, 480, 864, 5], [203, 708, 478, 879, 1], [402, 701, 501, 809, 1],
+      [434, 560, 533, 731, 1], [247, 644, 379, 812, 1], [379, 437, 582, 600, 1], [61, 623, 265, 786, 1]];
+    function passSpot(s, x, y, W, H) {
+      if (narrow()) { pass.style.left = pass.style.top = pass.style.right = pass.style.bottom = ''; return; }
+      var pw = 560, ph = 212, C = [[48, 96], [W - 48 - pw, 96], [W - 48 - pw, H - 32 - ph]], best = 0, bv = Infinity;
+      C.forEach(function (c, i) { var v = 0;
+        SEE.forEach(function (o) { var l = x + o[0] * s, t = y + o[1] * s, r = x + o[2] * s, b = y + o[3] * s;
+          v += o[4] * Math.max(0, Math.min(r, c[0] + pw) - Math.max(l, c[0])) * Math.max(0, Math.min(b, c[1] + ph) - Math.max(t, c[1])); });
+        if (v < bv - 1) { bv = v; best = i; } });
+      pass.style.left = C[best][0] + 'px'; pass.style.top = C[best][1] + 'px';
+    }
     function layout() {
       var W = innerWidth, Hh = innerHeight, k, s, x, y;
       if (narrow()) { k = W / 402; s = 0.52 * k; x = -72 * k; y = 118 * k + Math.max(0, Hh - 874 * k) * 0.35; }
       else { k = Math.max(W / 1440, Hh / 900); s = 1.3 * k; x = W / 2 - (720 - 188.6) * k; y = Hh / 2 - (450 + 544) * k; }
+      /* NO BLACK EDGES (owner, 2026-12-20: "no black space on the side, make sure the illustration fills whatever
+         screen"). The drawing is an isometric hexagon inside its 1500 x 1450 frame (HEX, measured from the lit
+         drawing, 5 units inside its edge), so a wide or tall window showed the frame's empty corners. The window now
+         always sits inside the hexagon: the designed scale and centre where they already fit, otherwise the least
+         zoom (2% steps) and the nearest centre that does. */
+      /* a phone or tablet is too narrow for the keyboard and the sketch together once the room fills it, so it centres
+         between the two (room 565, 800) to keep both within reach */
+      var f = narrow() ? cover(s, 565, 800, W, Hh) : cover(s, (W / 2 - x) / s, (Hh / 2 - y) / s, W, Hh); s = f.s; x = W / 2 - f.cx * s; y = Hh / 2 - f.cy * s;
       g = { s: s, x: x, y: y };
+      passSpot(s, x, y, W, Hh);
       svg.style.width = 1500 * s + 'px'; svg.style.height = 1450 * s + 'px';
       svg.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       if (cur && !narrow()) placeNote(cur);

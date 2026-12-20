@@ -40,8 +40,7 @@ html.lw #pscn { display: none !important; }
 .lw-more { display: none; }
 
 /* ---------------------------------------------------------------- the map */
-.lw-map { position: absolute; inset: 0; z-index: 0; touch-action: none; cursor: grab; }
-.lw-map.is-drag { cursor: grabbing; }
+.lw-map { position: absolute; inset: 0; z-index: 0; touch-action: none; } /* not draggable (2026-12-20): no grab cursor */
 .lw-map canvas { position: absolute; left: 0; top: 0; display: block; }
 /* the veil: the header's band and the words' corner go dark so the type reads cleanly over the dots. FADE EARLIER,
    BLUR AND DARKEN UNDER THE WORDS (owner, 2026-12-20: "the map needs to start fading into black earlier before the
