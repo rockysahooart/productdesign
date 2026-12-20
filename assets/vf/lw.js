@@ -178,7 +178,10 @@
     return (MAPS[key] = { N: N, x: new Float32Array(xs), y: new Float32Array(ys), L: L, P: coarse ? D.P * 2 : D.P, W: D.W, H: D.H });
   }
   /* colours: grey (the Figma layer's own grey and alpha), amber, yellow */
-  var COL = [[104, 116, 137, 0.62], [232, 168, 84, 1], [255, 224, 32, 1]];
+  /* QUIET AT REST (owner, 2026-12-20, agreeing to "start the map grey with a faint yellow, and light it up only when a
+     project is turned on"): with no project on, the people are drawn faint (3, 4: the same yellow and amber at .4), so
+     turning a project on is what lights the map; were full yellow and amber everywhere from the start */
+  var COL = [[104, 116, 137, 0.62], [232, 168, 84, 1], [255, 224, 32, 1], [255, 224, 32, 0.4], [232, 168, 84, 0.42]];
 
   function Map(box, coarse) {
     var m = this, D = mapData(coarse); m.D = D; m.box = box;
@@ -205,7 +208,7 @@
   /* which colour each dot takes for a state: proj (or null: every project together), down (amber shown or not) */
   Map.prototype.cats = function (proj, down) {
     var D = this.D, a = new Uint8Array(D.N), f = proj ? (proj.f && D.L[proj.f]) : D.L.real, g = proj ? (proj.d && D.L[proj.d]) : D.L.down;
-    for (var k = 0; k < D.N; k++) a[k] = f && f[k] ? 2 : (down && g && g[k] ? 1 : 0);
+    for (var k = 0; k < D.N; k++) a[k] = f && f[k] ? (proj ? 2 : 3) : (down && g && g[k] ? (proj ? 1 : 4) : 0);
     return a;
   };
   Map.prototype.set = function (cats, view, instant) {
@@ -237,14 +240,14 @@
     for (k = 0; k < D.N; k++) {
       x = D.x[k] * s + ox; y = D.y[k] * s + oy;
       if (x < -r || y < -r || x > W + r || y > Hh + r) continue;
-      key = m.t >= 1 ? m.to[k] * 4 + m.to[k] : m.from[k] * 4 + m.to[k];
+      key = m.t >= 1 ? m.to[k] * 5 + m.to[k] : m.from[k] * 5 + m.to[k];
       (paths[key] || (paths[key] = [])).push(x, y);
     }
-    var keys = Object.keys(paths).sort(function (a, b) { return (a % 4) - (b % 4); }); /* yellow last, on top */
+    var keys = Object.keys(paths).sort(function (a, b) { return (a % 5 === 2) - (b % 5 === 2); }); /* yellow last, on top */
     keys.forEach(function (key) {
-      var a = COL[(key / 4) | 0], b = COL[key % 4], q = m.t >= 1 ? 1 : e, pts = paths[key];
+      var a = COL[(key / 5) | 0], b = COL[key % 5], q = m.t >= 1 ? 1 : e, pts = paths[key];
       var col = 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * q) + ',' + Math.round(a[1] + (b[1] - a[1]) * q) + ',' + Math.round(a[2] + (b[2] - a[2]) * q) + ',' + (a[3] + (b[3] - a[3]) * q).toFixed(3) + ')';
-      var glow = key % 4 === 2;
+      var glow = key % 5 === 2;
       c.fillStyle = col; c.shadowBlur = glow ? 5 * d * q : 0; c.shadowColor = glow ? 'rgba(255,214,77,.75)' : 'transparent';
       c.beginPath();
       for (var i = 0; i < pts.length; i += 2) { c.moveTo(pts[i] + r, pts[i + 1]); c.arc(pts[i], pts[i + 1], r, 0, 6.2832); }
@@ -353,7 +356,7 @@
         var m = el('span', '', li); if (!copy) { m.setAttribute('role', 'img'); m.setAttribute('aria-label', g[3]); pitch += h * ar[0] / ar[1] + 32; }
       });
     });
-    lgv.style.setProperty('--win', Math.round(pitch / LOGOS.length * 2) + 'px');
+    lgv.style.setProperty('--win', Math.round(pitch / LOGOS.length * 4) + 'px'); /* four marks wide (was two: a cut fragment beside one logo read as broken) */
     /* the name bar (owner, 2026-12-20: "on mobile, add a bar from left to right that says 'Sarthak Sahoo, Product
        Designer' below the logo marquee"): edge to edge on the phone only (lw.css .lw-namebar) */
     main.insertBefore(el('p', 'lw-namebar', main, 'Sarthak Sahoo, Product Designer'), h1); /* above the title (owner, 2026-12-20; was under the marquee) */
@@ -376,9 +379,14 @@
        at rest too, where they sit with a panel open, so choosing a project no longer moves them; the copy keeps the
        title, the marquee and the subtitle. The phone keeps its chips in the sheet. */
     if (!narrow()) { var pick = el('div', 'lw-pick', root); [eye, ul, hint].forEach(function (n) { pick.appendChild(n); }); }
+    /* THE KEY WITH THE LIST (owner, 2026-12-20, agreeing to "put the downstream link and the key together under the
+       project list"): on desktop the downstream line and the two-colour key follow the hint in the corner column, so
+       what turns the map's colours on and what they mean sit with the projects; were the line in the Atlantic (THE PILL
+       IN THE OCEAN, now unused) and the key in the bottom-right corner */
+    if (pick) pick.appendChild(down);
     /* the downstream pill stays out of the corner (owner, 2026-12-20: "move this elsewhere where there is pure black, not
        touching anything or in close proximity with"): at rest it stands alone at the bottom right, above the legend */
-    el('div', 'lw-legend', root, '<span>Designed for: the people who used it</span><span>Reaches downstream: the people it touches</span>').setAttribute('aria-hidden', 'true');
+    var lgd = el('div', 'lw-legend', pick || root, '<span>Designed for: the people who used it</span><span>Reaches downstream: the people it touches</span>'); lgd.setAttribute('aria-hidden', 'true');
 
     var S = { proj: null, down: true };
     var sws = P.map(function (p) {
@@ -435,7 +443,7 @@
        moves with the map. Where that spot would run off the window or come within 24px of the words (the title's widest role allowed for), it keeps the
        bottom right, above the legend. */
     function seaDown() {
-      if (narrow() || root.classList.contains('lw-open') || !window.LW_MAP) return;
+      if (narrow() || root.classList.contains('lw-open') || !window.LW_MAP || down.parentNode === pick) { root.classList.remove('lw-sea'); return; }
       var D = window.LW_MAP, W = innerWidth, Hh = innerHeight, s = Math.max(W / 1439, (Hh - 14) / 851 * 0.95),
         vx = (W - 1439 * s) / 2 + (1439 * s > W ? 60 * s : 0), vy = 14 * s, w = down.offsetWidth, h = down.offsetHeight,
         x = (D.O + 187 * D.P) * s + vx, y = (D.O + 93 * D.P) * s + vy - h, ok = x + w <= W - 24 && y >= 84,

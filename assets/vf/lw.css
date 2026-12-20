@@ -515,3 +515,31 @@ html.lw #pscn { display: none !important; }
   #lw .lw-scrim { background: #0A0A0B; }
 }
 @media (max-width: 374px) { #lw .lw-hd { height: 108px; } }
+
+/* ---------------------------------------------------------------- THE LANDING, FIXED (owner, 2026-12-20: "what isnt
+   working on the landing page… visually", then "yes" to the five fixes) */
+/* the key with the list (lw.js THE KEY WITH THE LIST): the downstream line and the two-colour key in the corner column,
+   under the hint, in the flow; the panel still takes the line under a project's title when one is on */
+@media (min-width: 900px) {
+  #lw .lw-pick > .lw-down.lw-down { position: static; display: flex; margin: 22px 0 0; left: auto; top: auto; right: auto; bottom: auto; }
+  #lw .lw-pick > .lw-legend.lw-legend { position: static; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0 0; font-size: 13px; max-width: 420px; }
+  #lw .lw-pick > .lw-hint { display: none; } /* "Turn a project on…" said twice: the eyebrow above the list says it */
+  #lw.lw-open .lw-pick > .lw-legend { display: none; } /* a project's panel names its own colours (Made for, Felt by) */
+}
+/* the fade only under the words (was: dark and blur rising over the bottom 63% of the map, the South where most of the
+   people are, which read as an image not loading): dark from the foot to the subtitle, clear by the title's top, and no
+   blur over the land; the header's band and the left edge as before */
+#lw:not(.lw-open) .lw-veil { background: linear-gradient(to bottom, rgba(10, 10, 12, .96) 0, rgba(10, 10, 12, .78) 10%, rgba(10, 10, 12, .56) 20%, rgba(10, 10, 12, .34) 30%, rgba(10, 10, 12, .16) 38%, rgba(10, 10, 12, 0) 45%),
+  linear-gradient(to top, rgba(10, 10, 12, .9) 0, rgba(10, 10, 12, .78) 14%, rgba(10, 10, 12, .4) 26%, rgba(10, 10, 12, 0) 36%),
+  linear-gradient(to right, rgba(10, 10, 12, .55) 0, rgba(10, 10, 12, 0) 50%); }
+@media (min-width: 900px) { #lw:not(.lw-open) .lw-veil::before, #lw:not(.lw-open) .lw-veil::after { content: none; } }
+/* a short window (720 to 820 tall): the column tightens so its foot stays clear of the title (measured: 24px or more at
+   1024 x 768, 1280 x 720, 1366 x 768) */
+@media (min-width: 900px) and (max-height: 820px) {
+  #lw .lw-pick { top: 92px; }
+  #lw .lw-pick .lw-sws { gap: 0; margin-top: 6px; }
+  #lw .lw-pick .lw-sw { min-height: 27px; font-size: 17px; }
+  #lw .lw-pick > .lw-down.lw-down { margin-top: 12px; min-height: 28px; }
+  #lw .lw-pick > .lw-legend.lw-legend { margin-top: 6px; }
+}
+#lw .lw-pick > .lw-down.lw-down[hidden] { display: none; } /* a project with no downstream layer hides it (lw.js onChoose) */
