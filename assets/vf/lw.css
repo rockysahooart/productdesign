@@ -126,7 +126,10 @@ html.lw #pscn { display: none !important; }
   .lw-title { font-size: 34px; line-height: 1.43; padding: 0 20px; }
   .lw-calm { margin-top: 10px; font-size: 21px; line-height: 26px; padding: 0 20px; }
   .lw-sub, .lw-eye, .lw-hint { display: none; }
-  .lw-sws { margin: 16px 0 2px; flex-wrap: nowrap; /* under the title, above the marquee (was margin-top 72px, under the name bar) */ gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none;
+  .lw-sws { margin: 20px 0 0; flex-wrap: nowrap; /* under the title, above the marquee (was margin-top 72px, under the name bar). EVEN
+    SPACING (owner, 2026-12-20: "even the vertical spacing here"): name bar, title, chips and the clients' label 24px apart
+    as seen, measured on the ink at 390 and 402 (the title's line height adds 12px above its letters and 4px below, the
+    label 4px above), so the bar keeps 12px under it, the chips 20px over, the marquee 20px over (were 14, 16 and 16: 26, 20, 20) */ gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none;
     -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .lw-sws::-webkit-scrollbar { display: none; }
   .lw-sws li { flex: none; }
@@ -411,7 +414,7 @@ html.lw #pscn { display: none !important; }
 .lw-lg { position: relative; margin-top: 22px; }
 .lw-lg .w05-lglab { font-size: 14px; }
 .lw-open .lw-lg { display: none; }
-@media (max-width: 899px) { .lw-lg { margin: 16px 20px 0; } }
+@media (max-width: 899px) { .lw-lg { margin: 20px 20px 0; } } /* 20 (was 16): 24px as seen under the chips, with the label's own 4 */
 /* the switches in the corner at rest (owner, 2026-12-20; lw.js THE SWITCHES IN THE CORNER): desktop only, the column a
    panel shows (top 110, 48 in, one switch a row), the hint under it; the downstream pill alone at the bottom right (was: a row
    under the copy at the bottom, the pill at the bottom right, or top right between 900 and 1279) */
@@ -438,6 +441,6 @@ html.lw #pscn { display: none !important; }
 /* the name bar above the title, phone only (owner, 2026-12-20; first under the marquee): edge to edge, as the phone copy is */
 .lw-namebar { display: none; }
 @media (max-width: 899px) {
-  .lw-namebar { display: block; margin: 0 0 14px; padding: 11px 20px; background: rgba(245, 240, 229, .05); /* no strokes (owner, 2026-12-20) */
+  .lw-namebar { display: block; margin: 0 0 12px; padding: 11px 20px; background: rgba(245, 240, 229, .05); /* no strokes (owner, 2026-12-20) */
     font-size: 15px; letter-spacing: .01em; color: #E9E2D6; }
 }
