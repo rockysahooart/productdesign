@@ -207,3 +207,109 @@ html.lw #pscn { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   #lw *, #lw *::before, #lw *::after { transition-duration: 0s !important; animation: none !important; }
 }
+
+/* ================================================================ ABOUT · WELCOME HOME (Figma 1314:2; 1335:5448-5483)
+   The room is one SVG of per-object groups, each holding its Lit and Dim drawings (assets/vf/lw/room.js). A story
+   object turns everything else to Dim; the boarding pass is never dimmed and stays on top. */
+.lw-stage { position: absolute; inset: 0; overflow: hidden; }
+.lw-room { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: visible; opacity: 0; transition: opacity .5s; }
+.lw-ready .lw-room { opacity: 1; }
+.lw-o { pointer-events: none; }
+.lw-o .lw-L, .lw-o .lw-D { transition: opacity .35s ease; }
+.lw-o .lw-D { opacity: 0; }
+.lw-o.is-dim .lw-L { opacity: 0; }
+.lw-o.is-dim .lw-D { opacity: 1; }
+/* the sketch is one drawing whose two colours change (its outlined handwriting is too heavy to keep twice) */
+.lw-skp { fill: #F6F1E6; transition: fill .35s; }
+.lw-ski { fill: #26252B; transition: fill .35s; }
+.lw-sks { stroke: #26252B; transition: stroke .35s; }
+.lw-o-sketch.is-dim .lw-L { opacity: 1; }
+.lw-o-sketch.is-dim .lw-skp { fill: #55524E; }
+.lw-o-sketch.is-dim .lw-ski { fill: #1B1616; }
+.lw-o-sketch.is-dim .lw-sks { stroke: #1B1616; }
+/* "the keyboard and the drawing are full colour with a soft warm glow" (1335:5460): the keyboard's glow is in its Lit
+   drawing; the drawing's is here, the frame's drop shadow (16 px, warm white at .42) */
+.lw-o-sketch:not(.is-dim) .lw-L { filter: drop-shadow(0 0 6px rgba(255, 224, 166, .42)); }
+.lw-hot { pointer-events: visiblePainted; cursor: pointer; outline: none; }
+.lw-hot:focus-visible .lw-L { filter: drop-shadow(0 0 3px #EE9350) drop-shadow(0 0 1px #EE9350); }
+.lw-topfade { position: absolute; left: 0; right: 0; top: 0; height: 76px; background: #0A0A0C; pointer-events: none; }
+
+.lw-ab .lw-nav a:first-child { display: none; } /* About has no Home: "Back to the map" stands in (frame 1319:1923) */
+.lw-back { margin-left: 61px; font-size: 14px; color: #A39C94; padding: 8px 0; transition: color .2s; }
+.lw-back:hover { color: #F2EBE0; }
+
+/* the boarding pass: cream, a perforation and two notches, Geist Mono labels (a system monospace stands in until
+   Geist Mono is in the repository) */
+.lw-pass { position: absolute; z-index: 4; left: 48px; top: 96px; width: 560px; height: 212px; display: grid; grid-template-columns: 419px 1fr;
+  background: #FCF7ED; color: #1B1A17; border-radius: 14px; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .7);
+  -webkit-mask: radial-gradient(circle at 420px 0, #0000 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at 420px 100%, #0000 11px, #000 11.5px) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle at 420px 0, #0000 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at 420px 100%, #0000 11px, #000 11.5px) bottom / 100% 51% no-repeat; }
+.lw-pass::after { content: ''; position: absolute; left: 419px; top: 16px; bottom: 16px; border-left: 2px dashed rgba(27, 26, 23, .45); }
+.lw-pm { display: block; font: 500 10px/1.3 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #6B665E; }
+.lw-pass-l { padding: 22px 26px 0; }
+.lw-pass-top { display: flex; justify-content: space-between; padding-right: 4px; }
+.lw-pass h1 { margin-top: 12px; font-size: 36px; line-height: 1.1; color: #1B1A17; }
+.lw-route { margin-top: 24px; display: grid; grid-template-columns: 124px 46px 1fr; align-items: end; }
+.lw-route p .lw-pm { font-size: 9px; }
+.lw-route .lw-serif { display: block; margin-top: 3px; font-size: 17px; line-height: 1.4; }
+.lw-aus { color: #C2561E; }
+.lw-arr { font-size: 16px; color: #7D766B; padding-bottom: 3px; }
+.lw-hov { margin-top: 20px; font-size: 13px; color: #5E5850; }
+.lw-hov .lw-p { display: none; }
+.lw-pass-r { padding: 22px 20px 0; }
+.lw-pass-r p + p { margin-top: 10px; }
+.lw-pass-r .lw-pm { font-size: 9px; }
+.lw-pass-r .lw-serif { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; }
+.lw-bar { position: relative; display: block; margin-top: 22px; width: 95px; height: 60px; }
+.lw-bar i { position: absolute; top: 0; bottom: 0; background: #1B1A17; }
+
+.lw-now { position: absolute; z-index: 4; left: 48px; bottom: 32px; width: 330px; }
+.lw-now .vf-now { background: #0F0F12; box-shadow: inset 0 0 0 1px #2E2E33; }
+
+/* the note (desktop): dark, beside its object */
+.lw-note2 { position: absolute; z-index: 5; width: 292px; padding: 18px 16px 16px; background: #0F0F12; border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #2E2E33, 0 20px 44px -20px rgba(0, 0, 0, .8); opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.lw-note2.is-on { opacity: 1; transform: none; }
+.lw-note2 h2 { font-size: 20px; line-height: 1.3; color: #F5F0E5; }
+.lw-nb { margin-top: 8px; font-size: 14px; line-height: 1.45; color: #A39C94; }
+.lw-na { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 500; color: #EE9350; padding: 4px 0; }
+.lw-na:hover { color: #F7A86B; }
+
+/* the sheet (phone) */
+.lw-sscrim { position: absolute; inset: 0; z-index: 6; }
+.lw-sheet2 { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding: 12px 24px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  background: #1B1A1E; border-radius: 28px 28px 0 0; box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .8); transform: translateY(100%); transition: transform .26s cubic-bezier(.2, .8, .2, 1); touch-action: none; }
+.lw-sheet-on .lw-sheet2 { transform: none; }
+.lw-grab2 { display: block; width: 36px; height: 5px; margin: 0 auto 20px; border-radius: 3px; background: #5A5860; }
+.lw-ne { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #A39C94; }
+.lw-sheet2 h2 { margin-top: 18px; font-size: 32px; line-height: 1.2; color: #F5F0E5; }
+.lw-sheet2 .lw-nb { font-size: 16px; color: #C9C3BA; }
+.lw-cta2 { display: flex; align-items: center; justify-content: center; gap: 6px; height: 52px; margin-top: 40px; border-radius: 26px; background: #EE9350; color: #17120E; font-size: 16px; font-weight: 500; }
+.lw-cta2:hover { color: #17120E; background: #F7A86B; }
+.lw-nbook { display: block; width: max-content; margin: 18px auto 0; padding: 6px; font-size: 15px; color: #EE9350; }
+
+@media (max-width: 899px) {
+  .lw-topfade { height: 96px; background: linear-gradient(#0A0A0C 70%, rgba(10, 10, 12, 0)); }
+  .lw-back { display: none; }
+  /* the pass at phone size, labels at 11 px at least (1335:5480) */
+  .lw-pass { left: 24px; right: 24px; top: calc(env(safe-area-inset-top, 0px) + 100px); width: auto; height: 134px; grid-template-columns: 1fr 90px;
+    -webkit-mask: radial-gradient(circle at calc(100% - 89px) 0, #0000 8px, #000 8.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 89px) 100%, #0000 8px, #000 8.5px) bottom / 100% 51% no-repeat;
+    mask: radial-gradient(circle at calc(100% - 89px) 0, #0000 8px, #000 8.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 89px) 100%, #0000 8px, #000 8.5px) bottom / 100% 51% no-repeat; border-radius: 10px; }
+  .lw-pass::after { left: auto; right: 89px; top: 10px; bottom: 10px; border-left-width: 1.5px; }
+  .lw-pm, .lw-route p .lw-pm, .lw-pass-r .lw-pm { font-size: 11px; letter-spacing: .06em; }
+  .lw-pass-l { padding: 12px 14px 0 16px; }
+  .lw-pass-top span + span { display: none; }
+  .lw-pass h1 { margin-top: 6px; font-size: 21px; }
+  .lw-route { margin-top: 10px; grid-template-columns: 1fr 26px 1.25fr; }
+  .lw-route .lw-serif { font-size: 13px; margin-top: 0; }
+  .lw-hov { margin-top: 8px; font-size: 11px; }
+  .lw-hov .lw-d { display: none; } .lw-hov .lw-p { display: inline; }
+  .lw-pass-r { padding: 12px 10px 0 12px; }
+  .lw-pass-r p + p { margin-top: 4px; }
+  .lw-pass-r .lw-serif { font-size: 12px; margin-top: 0; }
+  .lw-bar { margin-top: 8px; transform: scale(.66, .58); transform-origin: 0 0; }
+  .lw-now { left: 24px; right: 24px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lw-room, .lw-o .lw-L, .lw-o .lw-D, .lw-note2, .lw-sheet2, .lw-skp, .lw-ski, .lw-sks { transition: none; }
+}

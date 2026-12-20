@@ -375,6 +375,170 @@
     var rt = 0; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { root.style.setProperty('--pw', pw() + 'px'); if (cur && narrow()) setDet(det, true); if (window.PSCN) PSCN.fit(); }, 80); });
   }
 
+  /* ================================================================ ABOUT · WELCOME HOME
+     The flight from the map lands in Austin: an isometric room at night (Figma 1314:2; behaviour card 1335:5448-5483).
+     - The room is drawn from per-object SVGs, Lit and Dim (assets/vf/lw/room.js, generated from "Room components"
+       1321:2), loaded only here. Each object keeps both states stacked; a state swaps which one shows.
+     - Story objects: the keyboard (a note with "Open my music →"; the gate reads Living Room) and the 747 sketch (the
+       lamp, its light and the sketch stay lit; "← Fly back to the map"). Hover or focus shows the note, click pins it,
+       a click elsewhere or Escape closes it. On a phone, a tap opens the same note as a bottom sheet; a tap above it
+       closes it. Hit areas are the objects' own painted shapes (SVG pointer-events), not boxes.
+     - The music and art stories are not written yet, so they have no panels (owner, 2026-12-19); the drawing board is
+       not in the room (owner, 2026-12-19).
+     - The boarding pass is always full brightness and on top; nothing dims it. The Listening card is app.js's own
+       (the existing Worker), placed bottom left. */
+  var NOTES = {
+    kb: { t: 'The keyboard', b: 'I work at the white desk and make music at the dark one. I just turn my chair.',
+      a: 'Open my music <span aria-hidden="true">→</span>', href: MUSIC, ext: 1, keep: ['kb'], gate: 'Living Room',
+      at: [664.6, 589.2], side: 'top' },
+    sk: { e: 'On my desk', t: 'The 747', b: 'The plane that flew you here from the map. Planes inspired me to get into making visuals.',
+      a: '<span aria-hidden="true">←</span> Fly back to the map', href: '/', keep: ['lamp', 'light', 'sketch', 'cone'],
+      at: [499.2, 785.4], side: 'top' }
+  };
+  function roomScript(done) {
+    if (window.LW_ROOM) return done();
+    var me = document.querySelector('script[src*="assets/vf/lw.js"]'), v = me ? (/\?v=(\w+)/.exec(me.getAttribute('src')) || [])[1] : '';
+    var s = el('script', '', document.head); s.onload = done; s.src = '/assets/vf/lw/room.js' + (v ? '?v=' + v : '');
+  }
+  LW.buildAbout = function () {
+    var root = el('div', 'lw-ab', document.body); root.id = 'lw';
+    var stage = el('div', 'lw-stage', root);
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'lw-room'); stage.appendChild(svg);
+    svg.setAttribute('viewBox', '0 0 1500 1450'); svg.setAttribute('aria-hidden', 'true');
+    el('div', 'lw-topfade', root);
+    var hd = header(root, 'About');
+    var back = el('a', 'lw-back home', null, '<span aria-hidden="true">←</span>&ensp;Back to the map'); back.href = '/';
+    hd.insertBefore(back, hd.children[1]);
+
+    /* the boarding pass */
+    var pass = el('section', 'lw-pass', root); pass.setAttribute('aria-labelledby', 'lw-pass-h');
+    pass.innerHTML = '<div class="lw-pass-l"><p class="lw-pm lw-pass-top"><span>Boarding pass</span><span>SS 0001</span></p>' +
+      '<h1 class="lw-serif" id="lw-pass-h">Welcome to my home.</h1>' +
+      '<div class="lw-route"><p><span class="lw-pm">From</span><span class="lw-serif">The map</span></p><span class="lw-arr" aria-hidden="true">→</span>' +
+      '<p><span class="lw-pm">To</span><span class="lw-serif lw-aus">AUS · Austin</span></p></div>' +
+      '<p class="lw-hov"><span class="lw-d">Hover over anything.</span><span class="lw-p">Tap anything.</span></p></div>' +
+      '<div class="lw-pass-r"><p><span class="lw-pm">Gate</span><span class="lw-serif lw-gate" aria-live="polite">Front door</span></p>' +
+      '<p><span class="lw-pm">Seat</span><span class="lw-serif">Yours</span></p><span class="lw-bar" aria-hidden="true"></span></div>';
+    var bars = [[0,1],[4,1],[8,2],[11,1],[15,2],[19,1],[22,1],[25,3],[29,1],[32,3],[37,1],[41,1],[45,2],[48,1],[52,2],[56,1],[59,1],[62,3],[66,1],[69,3],[74,1],[78,1],[82,2],[85,1],[89,2],[93,1]];
+    pass.querySelector('.lw-bar').innerHTML = bars.map(function (b) { return '<i style="left:' + b[0] + 'px;width:' + b[1] + 'px"></i>'; }).join('');
+    var gate = pass.querySelector('.lw-gate');
+
+    /* the Listening card: app.js's nowCard, fed by the existing Worker */
+    var now = el('div', 'lw-now', root);
+    (function feed(n) { if (window.PFNOW) window.PFNOW(now); else if (n < 80) setTimeout(function () { feed(n + 1); }, 100); })(0);
+
+    /* the note (desktop) and the sheet (phone) */
+    var note = el('div', 'lw-note2', root); note.hidden = true; note.setAttribute('role', 'dialog'); note.setAttribute('aria-modal', 'false');
+    var scrim = el('div', 'lw-sscrim', root); scrim.hidden = true;
+    var sheet = el('div', 'lw-sheet2', root); sheet.hidden = true; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+
+    var O = {}, hot = {}, cur = null, pinned = false, leaveT = 0, lastFocus = null;
+    function fill(box, k, phone) {
+      var n = NOTES[k], ext = n.ext ? ' target="_blank" rel="noopener"' : '';
+      box.setAttribute('aria-label', n.t);
+      box.innerHTML = (phone ? '<span class="lw-grab2" aria-hidden="true"></span>' : '') + (n.e && phone ? '<p class="lw-ne">' + n.e + '</p>' : '') +
+        '<h2 class="lw-serif">' + n.t + '</h2><p class="lw-nb">' + n.b + '</p>' +
+        '<a class="lw-na' + (phone ? ' lw-cta2' : '') + (n.href === '/' ? ' home' : '') + '" href="' + n.href + '"' + ext + '>' + n.a + '</a>' +
+        (phone ? '<a class="lw-nbook" href="' + CAL + '" target="_blank" rel="noopener">Book a call <span aria-hidden="true">↗</span></a>' : '');
+      [].forEach.call(box.querySelectorAll('a.home'), function (a) { a.addEventListener('click', internal); });
+    }
+    function internal(e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {} }
+    back.addEventListener('click', internal);
+
+    function stateOn(k) {
+      for (var id in O) O[id].classList.toggle('is-dim', !!k && NOTES[k].keep.indexOf(id) < 0);
+      root.classList.toggle('lw-exploring', !!k);
+      gate.textContent = k && NOTES[k].gate ? NOTES[k].gate : 'Front door';
+    }
+    var g = { s: 1, x: 0, y: 0 };
+    function placeNote(k) {
+      var n = NOTES[k], r = note.getBoundingClientRect();
+      var x = g.x + n.at[0] * g.s, y = g.y + n.at[1] * g.s;
+      note.style.left = clamp(x, 16, innerWidth - r.width - 16) + 'px';
+      note.style.top = clamp(y, 88, innerHeight - r.height - 16) + 'px';
+    }
+    function open(k, pin, from) {
+      clearTimeout(leaveT);
+      if (narrow()) { if (!pin) return; return openSheet(k, from); }
+      if (cur !== k) { fill(note, k, false); }
+      cur = k; pinned = pinned || !!pin; note.hidden = false; stateOn(k); placeNote(k);
+      requestAnimationFrame(function () { note.classList.add('is-on'); });
+    }
+    function close() {
+      clearTimeout(leaveT); cur = null; pinned = false; stateOn(null); note.classList.remove('is-on');
+      setTimeout(function () { if (!cur) note.hidden = true; }, RM ? 0 : 200);
+    }
+    function soon() { if (pinned) return; clearTimeout(leaveT); leaveT = setTimeout(close, 160); }
+    note.addEventListener('pointerenter', function () { clearTimeout(leaveT); });
+    note.addEventListener('pointerleave', soon);
+
+    function openSheet(k, from) {
+      lastFocus = from || document.activeElement; cur = k; fill(sheet, k, true); stateOn(k);
+      scrim.hidden = sheet.hidden = false; requestAnimationFrame(function () { root.classList.add('lw-sheet-on'); });
+      var a = sheet.querySelector('a'); if (a) a.focus({ preventScroll: true });
+    }
+    function closeSheet() {
+      cur = null; stateOn(null); root.classList.remove('lw-sheet-on');
+      setTimeout(function () { if (!cur) scrim.hidden = sheet.hidden = true; }, RM ? 0 : 260);
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    scrim.addEventListener('click', closeSheet);
+    /* the sheet drags down to close */
+    var sy0 = null;
+    sheet.addEventListener('pointerdown', function (e) { if (e.target.closest('a')) return; sy0 = e.clientY; sheet.setPointerCapture(e.pointerId); });
+    sheet.addEventListener('pointermove', function (e) { if (sy0 == null) return; sheet.style.transform = 'translateY(' + Math.max(0, e.clientY - sy0) + 'px)'; });
+    function drop(e) { if (sy0 == null) return; var d = e.clientY - sy0; sy0 = null; sheet.style.transform = ''; if (d > 70) closeSheet(); }
+    sheet.addEventListener('pointerup', drop); sheet.addEventListener('pointercancel', drop);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !cur) return;
+      if (narrow()) closeSheet(); else { var h = hot[cur]; close(); if (h) h.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!cur || narrow()) return;
+      if (note.contains(e.target) || (e.target.closest && e.target.closest('.lw-hot'))) return;
+      close();
+    });
+
+    function layout() {
+      var W = innerWidth, Hh = innerHeight, k, s, x, y;
+      if (narrow()) { k = W / 402; s = 0.52 * k; x = -72 * k; y = 118 * k + Math.max(0, Hh - 874 * k) * 0.35; }
+      else { k = Math.max(W / 1440, Hh / 900); s = 1.3 * k; x = W / 2 - (720 - 188.6) * k; y = Hh / 2 - (450 + 544) * k; }
+      g = { s: s, x: x, y: y };
+      svg.style.width = 1500 * s + 'px'; svg.style.height = 1450 * s + 'px';
+      svg.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      if (cur && !narrow()) placeNote(cur);
+    }
+
+    roomScript(function () {
+      var R = window.LW_ROOM; if (!R) return;
+      var html = '<defs>' + R.defs + '</defs>';
+      R.o.forEach(function (o) {
+        var h = NOTES[o.k === 'kb' ? 'kb' : o.k === 'sketch' ? 'sk' : ''] ? (o.k === 'kb' ? 'kb' : 'sk') : '';
+        html += '<g class="lw-o lw-o-' + o.k + (o.c ? ' lw-o-c' : '') + (h ? ' lw-hot' : '') + '" data-k="' + o.k + '"' +
+          (h ? ' data-n="' + h + '" tabindex="0" role="button" aria-label="' + NOTES[h].t + '"' : '') + '>' +
+          '<g class="lw-L">' + o.L + '</g>' + (o.D ? '<g class="lw-D">' + o.D + '</g>' : '') + '</g>';
+      });
+      svg.innerHTML = html;
+      svg.removeAttribute('aria-hidden');
+      [].forEach.call(svg.querySelectorAll('.lw-o'), function (n) { O[n.getAttribute('data-k')] = n; });
+      [].forEach.call(svg.querySelectorAll('.lw-hot'), function (n) {
+        var k = n.getAttribute('data-n'); hot[k] = n;
+        n.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !narrow() && !pinned) open(k); });
+        n.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') soon(); });
+        n.addEventListener('click', function (e) { e.stopPropagation(); if (narrow()) openSheet(k, n); else if (pinned && cur === k) close(); else { pinned = false; open(k, true); } });
+        n.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); n.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+        n.addEventListener('focus', function () { if (!narrow() && !pinned) open(k); });
+        n.addEventListener('blur', function () { setTimeout(function () { if (!pinned && !note.contains(document.activeElement)) close(); }, 0); });
+      });
+      layout(); root.classList.add('lw-ready');
+    });
+    layout();
+    var was = narrow(), rt = 0;
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (narrow() !== was) { was = narrow(); if (cur) { if (was) close(); else closeSheet(); } } layout(); }, 60); });
+  };
+
   /* ================================================================ WHAT STAYS OUT OF THE WAY
      The board underneath keeps running its own code; it is hidden and inert, and 05W's inputs (wheel, swipe, keys that
      start the journey to /projects) stand down while html.lw is set (w05.js checks LW.on). */

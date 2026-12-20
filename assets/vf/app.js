@@ -3790,6 +3790,8 @@
      NOW_SRC is the Worker's workers.dev address, filled in by the owner once it is deployed (SETUP.md); empty, the card
      never asks. On localhost only, ?now=<url> points it at a test response. */
   var NOW_SRC = 'https://rocky-listening.rockysahoo.workers.dev/';
+  /* LIGHT WORK (2026-12-19): About · Welcome home (assets/vf/lw.js) places the same card, bottom left of the room */
+  window.PFNOW = function (slot) { nowCard(slot); };
   function nowCard(slot) {
     var src = NOW_SRC, q = /[?&]now=([^&#]+)/.exec(location.search);
     if (q && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) src = decodeURIComponent(q[1]);
