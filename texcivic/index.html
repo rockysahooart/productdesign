@@ -16,9 +16,11 @@
   TexCivic's case study, LIGHT WORK (owner's approved direction, 2026-12-19; Figma bPL6MGssvoxu8FVo2wGaRU, handoff
   page 1335:2, frames 1335:615 at 1440 and 1335:889 at 402). Replaced the cobalt-on-paper page built from
   V4wcL2bzXqhitRq1bHBD1g (2026-12-09), whose 22 sections and twelve-question FAQ stay in git history. The page now tells
-  one story in six parts: how much lighter, the two groups (made for / felt by, the Landing map's yellow and amber),
-  how each was studied, what changed for the readers, what stayed exact for everyone else, where it is still heavy.
-  Every figure, date and source line is the old page's own; nothing new was measured or written as evidence.
+  one story in seven parts (the first added 2026-12-19 in the owner's words: a public resource for everyday Texans,
+  made for the public good, paid for by nonprofits, any advertising gated to Texas businesses only): why I made it, what got easier, the two groups (made for / felt by, the Landing map's yellow and amber),
+  how each was studied, what changed for the readers, what stayed exact for everyone else, where it falls short.
+  TONE (owner, 2026-12-19): told like showing someone the work over coffee, not an ad; the headlines soften, the
+  figures stay. Every figure, date and source line is the old page's own; nothing new was measured or written as evidence.
   The data cards (1 of 10 / 6 of 10, the four downstream figures, the stage timeline, 5 of 5 / 0 of 5, 35 of 50) are
   HTML in the page's dark type, not the light exports (owner's Figma comments on 1306:126, 2026-12-19: "make sure this
   is properly rendered in development", "follow the design of the rest of the page"). Product captures stay images.
@@ -144,6 +146,8 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 .three p { margin-top: 10px; font-size: 15px; color: var(--grey); }
 
 /* 06 */
+.why { margin-top: 28px; max-width: 760px; display: grid; gap: 16px; font-size: 18px; color: var(--grey); }
+.why p:first-child { color: var(--ink); }
 .lead { margin-top: 28px; font-size: 18px; color: var(--grey); max-width: 820px; }
 .heavy { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .cmp > div + div { margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line); }
@@ -242,7 +246,7 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 <p class="top" id="back"><a class="home" href="/"><span aria-hidden="true">←</span> Projects</a><a class="nm home" href="/">Sarthak Sahoo</a></p>
 <p class="meta">Civic information <span class="dt">&nbsp;·&nbsp; A public guide</span> &nbsp;·&nbsp; Launched Dec 8, 2026</p>
 <h1>TexCivic</h1>
-<p class="claim">I made finding the bills that affect you <span class="lit">lighter</span>.</p>
+<p class="claim">I wanted finding the bills that affect you to feel a little <span class="lit">lighter</span>.</p>
 <ul class="chain">
 <li><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><circle cx="3" cy="3" r="3" fill="#FFE020"/><circle cx="12" cy="3" r="3" fill="#FFE020"/><circle cx="3" cy="12" r="3" fill="#FFE020"/><circle cx="12" cy="12" r="3" fill="#FFE020"/><circle cx="21" cy="13" r="3" fill="#FFE020"/></svg><p><span>Made for</span> Texans looking for the bills that affect them.</p></li>
 <li><svg width="70" height="18" viewBox="0 0 70 18" aria-hidden="true" id="felt"></svg><p><span>Felt by</span> everyone in Texas the state’s laws reach.</p></li>
@@ -256,9 +260,18 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 <div><dt>Built in</dt><dd>12 days, 73 pull requests merged.</dd></div>
 </dl>
 
-<section class="sec" id="s1" data-n="01" data-t="How much lighter" aria-labelledby="h1s">
-<p class="eye y"><span>01</span><span>How much lighter</span></p>
-<h2 id="h1s">Three places the work got lighter for the person using it.</h2>
+<section class="sec" id="s0" data-n="01" data-t="Why I made it" aria-labelledby="h0s">
+<p class="eye y"><span>01</span><span>Why I made it</span></p>
+<h2 id="h0s">Most of what I design sits inside a company. This one is just for people.</h2>
+<div class="why">
+<p>TexCivic isn’t a business tool, and nobody buys it. It’s a public resource for everyday Texans, and the people using it are the people it’s for. I’m making it for the public good.</p>
+<p>That changes how it gets paid for. It’s one of the only projects I have where the money would come from nonprofits. If it ever carries advertising, that sits behind a gate: the only businesses that can take a spot are Texas businesses.</p>
+</div>
+</section>
+
+<section class="sec" id="s1" data-n="02" data-t="What got easier" aria-labelledby="h1s">
+<p class="eye y"><span>02</span><span>What got easier</span></p>
+<h2 id="h1s">Three small places it got easier for the person using it.</h2>
 <ul class="ba">
 <li><h3>Finding a bill</h3><div><p class="k">Before</p><p class="b">On the official site, 1 of 10 people found a named bill without help.</p></div><div><p class="k y">After</p><p class="af">On TexCivic, people finished 35 of 50 tasks without help.</p><p class="cap">Stage 03 moderated benchmark, 10 people · Stage 06, 5 recorded moderated sessions, 50 task attempts. Different tasks and different people: read it as direction, not a controlled comparison.</p></div></li>
 <li><h3>Changing a choice on a phone</h3><div><p class="k">Before</p><p class="b">A 488 px scroll back up, 2 taps and two page jumps.</p></div><div><p class="k y">After</p><p class="af">1 tap, no scroll.</p><p class="cap">Live front page at 390 px, captured Dec 9, 2026.</p></div></li>
@@ -273,9 +286,9 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 </figure>
 </section>
 
-<section class="sec" id="s2" data-n="02" data-t="Two groups of people" aria-labelledby="h2s">
-<p class="eye"><span>02</span><span>Two groups of people</span></p>
-<h2 id="h2s">The people I designed for are a small part of the people it reaches.</h2>
+<section class="sec" id="s2" data-n="03" data-t="Two groups of people" aria-labelledby="h2s">
+<p class="eye"><span>03</span><span>Two groups of people</span></p>
+<h2 id="h2s">The people who open it, and the much bigger group a law reaches anyway.</h2>
 <div class="two">
 <div>
 <p class="who"><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><circle cx="3" cy="3" r="3" fill="#FFE020"/><circle cx="12" cy="3" r="3" fill="#FFE020"/><circle cx="3" cy="12" r="3" fill="#FFE020"/><circle cx="12" cy="12" r="3" fill="#FFE020"/><circle cx="21" cy="13" r="3" fill="#FFE020"/></svg>Made for</p>
@@ -300,9 +313,9 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 </div>
 </section>
 
-<section class="sec" id="s3" data-n="03" data-t="How I studied each group" aria-labelledby="h3s">
-<p class="eye"><span>03</span><span>How I studied each group</span></p>
-<h2 id="h3s">I studied the readers in sessions. I studied everyone else through the public record.</h2>
+<section class="sec" id="s3" data-n="04" data-t="How I studied each group" aria-labelledby="h3s">
+<p class="eye"><span>04</span><span>How I studied each group</span></p>
+<h2 id="h3s">I sat with readers. For everyone else, I read the public record.</h2>
 <div class="two">
 <div>
 <p class="who"><svg width="30" height="18" viewBox="0 0 30 18" aria-hidden="true"><circle cx="3" cy="3" r="3" fill="#FFE020"/><circle cx="12" cy="3" r="3" fill="#FFE020"/><circle cx="3" cy="12" r="3" fill="#FFE020"/><circle cx="12" cy="12" r="3" fill="#FFE020"/><circle cx="21" cy="13" r="3" fill="#FFE020"/></svg>Readers, in sessions</p>
@@ -334,33 +347,33 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 </figure>
 </section>
 
-<section class="sec" id="s4" data-n="04" data-t="What I changed for the readers" aria-labelledby="h4s">
-<p class="eye y"><span>04</span><span>What I changed for the readers</span></p>
-<h2 id="h4s">Three decisions, each one less thing for the reader to carry.</h2>
+<section class="sec" id="s4" data-n="05" data-t="What I changed" aria-labelledby="h4s">
+<p class="eye y"><span>05</span><span>What I changed for the readers</span></p>
+<h2 id="h4s">Three changes, mostly by taking things away.</h2>
 <div class="dec">
-<div><h3>I set my first version aside.</h3><p class="body">It was a search box. Search only helps people who already know what to ask, and in the benchmark most people didn’t.</p>
+<div><h3>I let go of my first version.</h3><p class="body">It was a search box. Search only helps if you already know what to ask, and in the benchmark most people didn’t.</p>
 <figure><div class="shot"><img src="img/cs-2811.webp" width="1201" height="425" loading="lazy" decoding="async" alt="Before, Dec 3: Civic Texas as built, a search box over a list of bills. After, live Dec 7: TexCivic’s front page, what bills in the Texas Legislature could mean for you, with everyday areas beside the bills."></div><figcaption class="cap">Civic Texas as built, Dec 3, 2026 · live front page, Dec 7, 2026.</figcaption></figure></div>
 <div><h3>I put the bills right under the choice that found them.</h3><p class="body">On a phone, a reader now meets 30 words before acting instead of 81.</p>
 <figure><div class="shot"><img src="img/cs-3343.webp" width="1202" height="565" loading="lazy" decoding="async" alt="Five phone screens: 1 · Introduction; 2 · Areas; 3 · Circumstance chosen; 4 · Bills inline; 5 · Second circumstance."></div><figcaption class="cap">Live front page, captured Dec 9, 2026 · components/edition/discovery.tsx</figcaption></figure></div>
-<div><h3>I cut 52 detailed options down to 28 plain choices in four everyday areas.</h3><p class="body">Fewer, plainer choices, each pointing to the section of the bill that names the reader.</p><p class="cap">Pull requests #42, #52, #55 and #65, Dec 4–7, 2026 · taxonomy.json.</p></div>
+<div><h3>I cut 52 detailed options down to 28 plain choices in four everyday areas.</h3><p class="body">Fewer choices, in plainer words, each one pointing to the part of the bill that names you.</p><p class="cap">Pull requests #42, #52, #55 and #65, Dec 4–7, 2026 · taxonomy.json.</p></div>
 </div>
 </section>
 
-<section class="sec" id="s5" data-n="05" data-t="What I kept accurate" aria-labelledby="h5s">
-<p class="eye a"><span>05</span><span>What I kept accurate for everyone else</span></p>
-<h2 id="h5s">The law reaches past the reader, so the record had to stay exact.</h2>
+<section class="sec" id="s5" data-n="06" data-t="What I kept accurate" aria-labelledby="h5s">
+<p class="eye a"><span>06</span><span>What I kept accurate for everyone else</span></p>
+<h2 id="h5s">The part I was careful with: the official record stays exactly as it is.</h2>
 <div class="three">
 <div><h3>I never edited the official record.</h3><p>Official text is stored once, hashed and never changed. Facts, AI explanations and community content are kept apart, and every page links back to its source.</p></div>
 <div><h3>No summary goes out without my approval.</h3><p>Each AI-drafted summary has to pass automated checks and my approval. I approved 559 of 583 in bulk, without reading each one, and the site says so.</p></div>
-<div><h3>Spot checks matched the official files.</h3><p>8 of 8 sampled Council records and 148 of 148 House votes matched.</p></div>
+<div><h3>I spot-checked it against the official files.</h3><p>8 of 8 sampled Council records and 148 of 148 House votes matched.</p></div>
 </div>
 <p class="cap">supabase/migrations, Nov 26 – Dec 7, 2026 · summarization/validate.py · live /transparency, Dec 8, 2026 · launch audit, Dec 8, 2026.</p>
 </section>
 
-<section class="sec" id="s6" data-n="06" data-t="Where it’s still heavy" aria-labelledby="h6s">
-<p class="eye"><span>06</span><span>Where it’s still heavy</span></p>
-<h2 id="h6s">Everyone said the explanations were clear. Nobody understood them well enough on their own.</h2>
-<p class="lead">All five people rated the explanations 5 of 5 for clarity, yet none met my comprehension criterion without help. So the retest targets comprehension first: from 0 of 5 to 3 of 5, and discovery from 2 of 5 to 4 of 5.</p>
+<section class="sec" id="s6" data-n="07" data-t="Where it falls short" aria-labelledby="h6s">
+<p class="eye"><span>07</span><span>Where it falls short</span></p>
+<h2 id="h6s">People told me the explanations were clear. None of them understood them well enough on their own yet.</h2>
+<p class="lead">All five rated the explanations 5 of 5 for clarity, and none met my comprehension criterion without help. So that’s what I’m working on next: comprehension from 0 of 5 to 3 of 5, and discovery from 2 of 5 to 4 of 5.</p>
 <figure>
 <div class="heavy">
 <div class="card cmp">
@@ -402,12 +415,12 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     try { sessionStorage.setItem('vf-internal', '1'); } catch (x) {}
   }); });
-  /* Phone bar: the section in view, "01 / 06  How much lighter", TexCivic above the first. */
+  /* Phone bar: the section in view, "01 / 07  Why I made it", TexCivic above the first. */
   var now = document.getElementById('now'), secs = document.querySelectorAll('.sec');
   function tick() {
     var cur = null, y = window.innerHeight * 0.35;
     for (var i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top < y) cur = secs[i];
-    var t = cur ? cur.getAttribute('data-n') + ' / 06 ' + cur.getAttribute('data-t') : 'TexCivic';
+    var t = cur ? cur.getAttribute('data-n') + ' / 0' + secs.length + ' ' + cur.getAttribute('data-t') : 'TexCivic';
     if (now.textContent !== t) now.textContent = t;
   }
   tick(); window.addEventListener('scroll', tick, { passive: true }); window.addEventListener('resize', tick);
