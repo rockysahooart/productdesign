@@ -44,16 +44,21 @@ html.lw #pscn { display: none !important; }
 .lw-map canvas { position: absolute; left: 0; top: 0; display: block; }
 /* the veil: the header's band and the words' corner go dark so the type reads cleanly over the dots. FADE EARLIER,
    BLUR AND DARKEN UNDER THE WORDS (owner, 2026-12-20: "the map needs to start fading into black earlier before the
-   text comes in reading top to bottom… blur and darken underneath text"): the fade from the bottom now begins 75% of
-   the way up (was 62%) and is already .9 where the title starts; on the desktop Landing at rest a second layer blurs
-   the dots behind the words, masked so it grows in with the fade. Was: dark from 44% up, the dots sharp under the type. */
+   text comes in reading top to bottom… blur and darken underneath text"), then LATER AND GRADUAL (owner, 2026-12-20:
+   "fade and blur comes too early, and blur should be gradual"): the fade from the bottom begins 64% of the way up (was
+   75%, and 62% before that) and reaches .85 at 44%, just above the title; on the desktop Landing at rest two layers
+   blur the dots behind the words, a light one (3px) that starts with the fade and a heavier one (8px) that only comes
+   in near the type, so the blur grows rather than switching on. Was: .9 dark from 46% up, one 7px blur from 72% up. */
 .lw-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, rgba(10, 10, 12, .92) 0, rgba(10, 10, 12, .55) 90px, rgba(10, 10, 12, 0) 160px),
-    linear-gradient(to top, rgba(10, 10, 12, .97) 0, rgba(10, 10, 12, .92) 30%, rgba(10, 10, 12, .9) 46%, rgba(10, 10, 12, .55) 58%, rgba(10, 10, 12, 0) 75%),
+    linear-gradient(to top, rgba(10, 10, 12, .97) 0, rgba(10, 10, 12, .92) 28%, rgba(10, 10, 12, .85) 44%, rgba(10, 10, 12, .45) 54%, rgba(10, 10, 12, 0) 64%),
     linear-gradient(to right, rgba(10, 10, 12, .55) 0, rgba(10, 10, 12, 0) 50%); }
 @media (min-width: 900px) {
-  #lw:not(.lw-open) .lw-veil::after { content: ''; position: absolute; inset: 0; -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
-    -webkit-mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); }
+  #lw:not(.lw-open) .lw-veil::before, #lw:not(.lw-open) .lw-veil::after { content: ''; position: absolute; inset: 0; }
+  #lw:not(.lw-open) .lw-veil::before { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 64%); mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 64%); }
+  #lw:not(.lw-open) .lw-veil::after { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 52%); mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 52%); }
 }
 
 /* ---------------------------------------------------------------- the words */
@@ -73,18 +78,20 @@ html.lw #pscn { display: none !important; }
 .lw-hint { margin-top: 23px; font-size: 15px; color: #A39C94; transition: opacity .3s; }
 
 /* a switch: an iOS-style toggle and the project's name in the serif */
-.lw-sw { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font-family: 'Zen Old Mincho', 'Newsreader', Georgia, serif;
-  font-size: 16px; color: #A39C94; transition: color .2s; }
+/* the switches +2px (owner, 2026-12-20: "make switch text go up in size by 2 px, along with their switches, adjusting to
+   their heights"): text 18 (was 16), row 32 (was 28), track 34 x 20 with a 16 knob (was 30 x 18, 14) */
+.lw-sw { display: inline-flex; align-items: center; gap: 11px; min-height: 32px; font-family: 'Zen Old Mincho', 'Newsreader', Georgia, serif;
+  font-size: 18px; color: #A39C94; transition: color .2s; }
 .lw-sw:hover, .lw-sw[aria-checked="true"] { color: #F2EBE0; }
-.lw-tg { position: relative; flex: none; width: 30px; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, .18); transition: background .25s; }
-.lw-tg::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+.lw-tg { position: relative; flex: none; width: 34px; height: 20px; border-radius: 10px; background: rgba(255, 255, 255, .18); transition: background .25s; }
+.lw-tg::after { content: ''; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .4); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
 [aria-checked="true"] > .lw-tg { background: #FAC76B; }
-[aria-checked="true"] > .lw-tg::after { transform: translateX(12px); }
+[aria-checked="true"] > .lw-tg::after { transform: translateX(14px); }
 
-.lw-down { position: absolute; z-index: 3; right: 48px; bottom: 127px; display: inline-flex; align-items: center; gap: 10px; height: 36px;
-  padding: 0 16px 0 14px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(10, 10, 12, .5);
-  font-size: 13px; font-weight: 500; color: #A39C94; transition: color .2s, border-color .2s; }
+.lw-down { position: absolute; z-index: 3; right: 48px; bottom: 127px; display: inline-flex; align-items: center; gap: 10px; height: 40px; /* +2px text, +4 height with the switches (2026-12-20; was 13px in 36) */
+  padding: 0 18px 0 14px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(10, 10, 12, .5);
+  font-size: 15px; font-weight: 500; color: #A39C94; transition: color .2s, border-color .2s; }
 /* "Show people impacted downstream" (owner, 2026-12-20; was "Show downstream"): between 900 and 1279 the row of
    switches reaches the right edge, so the toggle moves to the top right, under the header, instead of over Scale */
 @media (min-width: 900px) and (max-width: 1279px) { #lw:not(.lw-open) .lw-down { bottom: auto; top: 92px; } }
@@ -111,7 +118,7 @@ html.lw #pscn { display: none !important; }
     -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .lw-sws::-webkit-scrollbar { display: none; }
   .lw-sws li { flex: none; }
-  .lw-sw { height: 44px; padding: 0 16px; border-radius: 22px; background: rgba(255, 255, 255, .08); color: #F5F0E5; white-space: nowrap; }
+  .lw-sw { height: 46px; padding: 0 17px; border-radius: 23px; background: rgba(255, 255, 255, .08); color: #F5F0E5; white-space: nowrap; }
   .lw-sw .lw-tg { display: none; }
   .lw-sw[aria-checked="true"] { background: rgba(238, 147, 80, .22); box-shadow: inset 0 0 0 1px rgba(238, 147, 80, .75); }
   .lw-down, .lw-legend { display: none; }

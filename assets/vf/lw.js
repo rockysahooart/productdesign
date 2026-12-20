@@ -305,8 +305,13 @@
     var main = el('main', 'lw-copy', root);
     var h1 = el('h1', 'lw-title lw-serif', main);
     h1.innerHTML = '<span class="lw-vh">I’ve made work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers and Texans.</span><span aria-hidden="true">I’ve made work <span class="lw-light">lighter</span> for <span class="lw-rot" style="color:#F7A56A"><span>bankers</span></span>.</span>';
-    el('p', 'lw-calm lw-serif', main, 'Most of my work happens quietly, inside other people’s days.');
-    el('p', 'lw-sub', main, 'I’m Sarthak, a product designer. It’s the kind of software you only notice when it’s bad. I try to keep it that way. Most of the people it reaches never see it: borrowers, patients, people across North America.');
+    /* the serif line under the title ("Most of my work happens quietly, inside other people’s days.") is gone (owner,
+       2026-12-20: "too much text… remove the middle line"); .lw-calm stays in lw.css, unused */
+    /* the subtitle (owner, 2026-12-20: "I'm sarthak sahoo, redesigning fragmented experiences to give more time back to
+       your day… mention industries, and then the downstream impact"): the industries are the projects' own (SBL banking,
+       Carry and OptiFlow healthcare, TexCivic public, Scale music) and the downstream groups are the panels' Felt by.
+       Was: "I'm Sarthak, a product designer. It's the kind of software you only notice when it's bad…" */
+    el('p', 'lw-sub', main, 'I’m Sarthak Sahoo. I redesign fragmented tools in banking, healthcare, public services and music, so they give people a little time back in their day, and the care teams, loan clients and Texans downstream feel it too.');
     var eye = el('p', 'lw-eye', main, 'Turn a project on'); eye.id = 'lw-eye';
     var ul = el('ul', 'lw-sws', main); ul.setAttribute('aria-labelledby', 'lw-eye');
     var hint = el('p', 'lw-hint', main, 'Turn a project on to see who it reached.');
