@@ -435,9 +435,9 @@ html.lw #pscn { display: none !important; }
 .lw-fly.lw-fly { background: transparent; }
 .lw-fly-bg { position: absolute; inset: 0; background: #0B0A0C; opacity: 0; }
 .lw-flying #lw :is(.lw-copy, .lw-pick, .lw-down, .lw-legend) { opacity: 0; transition: opacity .4s; pointer-events: none; }
-/* the name bar under the marquee, phone only (owner, 2026-12-20): edge to edge, as the phone copy is */
+/* the name bar above the title, phone only (owner, 2026-12-20; first under the marquee): edge to edge, as the phone copy is */
 .lw-namebar { display: none; }
 @media (max-width: 899px) {
-  .lw-namebar { display: block; margin: 16px 0 0; padding: 11px 20px; border-top: 1px solid rgba(245, 240, 229, .14); border-bottom: 1px solid rgba(245, 240, 229, .14);
-    background: rgba(245, 240, 229, .04); font-size: 15px; letter-spacing: .01em; color: #E9E2D6; }
+  .lw-namebar { display: block; margin: 0 0 14px; padding: 11px 20px; background: rgba(245, 240, 229, .05); /* no strokes (owner, 2026-12-20) */
+    font-size: 15px; letter-spacing: .01em; color: #E9E2D6; }
 }

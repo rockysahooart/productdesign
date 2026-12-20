@@ -347,7 +347,7 @@
     lgv.style.setProperty('--win', Math.round(pitch / LOGOS.length * 2) + 'px');
     /* the name bar (owner, 2026-12-20: "on mobile, add a bar from left to right that says 'Sarthak Sahoo, Product
        Designer' below the logo marquee"): edge to edge on the phone only (lw.css .lw-namebar) */
-    el('p', 'lw-namebar', main, 'Sarthak Sahoo, Product Designer');
+    main.insertBefore(el('p', 'lw-namebar', main, 'Sarthak Sahoo, Product Designer'), h1); /* above the title (owner, 2026-12-20; was under the marquee) */
     /* the serif line under the title ("Most of my work happens quietly, inside other people’s days.") is gone (owner,
        2026-12-20: "too much text… remove the middle line"); .lw-calm stays in lw.css, unused */
     /* the subtitle (owner, 2026-12-20: "I'm sarthak sahoo, redesigning fragmented experiences to give more time back to
