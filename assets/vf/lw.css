@@ -444,3 +444,9 @@ html.lw #pscn { display: none !important; }
   .lw-namebar { display: block; margin: 0 0 12px; padding: 11px 20px; background: rgba(245, 240, 229, .05); /* no strokes (owner, 2026-12-20) */
     font-size: 15px; letter-spacing: .01em; color: #E9E2D6; }
 }
+/* scene 1's plane from above (lw.js SCENE 1 FROM ABOVE): its shadow falls on the map below and to the right */
+.lw-fly-top { position: absolute; left: 0; top: 0; height: auto; opacity: 0; will-change: transform; filter: drop-shadow(26px 40px 14px rgba(0, 0, 0, .55)); }
+/* the caption in the top right (owner, 2026-12-20: "the text in the corner on airport scene should move to the top right
+   corner"; was bottom left), under the header */
+.lw-fly-cap { left: auto; right: 48px; top: 100px; bottom: auto; text-align: right; }
+@media (max-width: 899px) { .lw-fly-cap { left: auto; right: 24px; top: calc(env(safe-area-inset-top, 0px) + 76px); bottom: auto; } }

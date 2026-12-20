@@ -845,7 +845,7 @@
   function flightLayer() {
     var o = el('div', 'lw-fly', document.getElementById('lw') || document.body); o.setAttribute('aria-hidden', 'true');
     o.innerHTML = '<div class="lw-fly-bg"></div><div class="lw-fly-city"><div class="lw-fly-svg"></div></div><div class="lw-fly-dim"></div>' +
-      '<svg class="lw-fly-trail"><path/></svg><i class="lw-fly-shadow"></i><img class="lw-fly-plane" alt="" src="' + asset('/assets/vf/lw/plane.svg') + '">' +
+      '<svg class="lw-fly-trail"><path/></svg><img class="lw-fly-top" alt="" src="' + asset('/assets/vf/lw/plane-top.svg') + '"><i class="lw-fly-shadow"></i><img class="lw-fly-plane" alt="" src="' + asset('/assets/vf/lw/plane.svg') + '">' +
       '<div class="lw-fly-mk"><i></i>Home  ·  Austin, TX</div><div class="lw-fly-cap"><b class="lw-serif"></b><span></span></div>';
     return o;
   }
@@ -872,7 +872,7 @@
     var o = flightLayer(), F = FLY, t0 = 0, raf = 0, done = false, ci = -1, gone = false;
     var city = o.querySelector('.lw-fly-city'), box = o.querySelector('.lw-fly-svg'), dim = o.querySelector('.lw-fly-dim'),
       pl = o.querySelector('.lw-fly-plane'), sh = o.querySelector('.lw-fly-shadow'), tr = o.querySelector('.lw-fly-trail path'),
-      mk = o.querySelector('.lw-fly-mk'), cap = o.querySelector('.lw-fly-cap'), drawn = false, bk = 0, pw0 = 0, bg = o.querySelector('.lw-fly-bg');
+      mk = o.querySelector('.lw-fly-mk'), cap = o.querySelector('.lw-fly-cap'), drawn = false, bk = 0, pw0 = 0, bg = o.querySelector('.lw-fly-bg'), tp = o.querySelector('.lw-fly-top');
     /* the city parsed ahead, in the Landing's idle time (cityPrep), is attached now; otherwise it is parsed on arrival */
     if (CITY_EL) { box.appendChild(CITY_EL); drawn = true; }
     else citySvg(function (s) { if (!gone) { box.innerHTML = s; drawn = true; } });
@@ -887,20 +887,22 @@
        just past the window's lower-right corner to just past its upper-left, along the diagonal; the dark comes up
        behind it in its second half, and the approach then brings it back in from the lower right, already descending */
     function cross(t) {
-      var W = innerWidth, Hh = innerHeight, k = flyFrame().k, W0 = 160 * k * 1.5, L = Math.sqrt(W * W + Hh * Hh),
-        ux = W / L, uy = Hh / L, m = W0 * 0.62, u = t / F.CR, a = Math.atan2(Hh, W) * 180 / Math.PI;
-      var sx = W + m * ux - (L + 2 * m) * ux * u, sy = Hh + m * uy - (L + 2 * m) * uy * u;
-      if (W0 !== pw0) { pw0 = W0; pl.style.width = W0 + 'px'; }
-      pl.style.transform = 'translate(' + (sx - W0 / 2) + 'px,' + (sy - W0 * 0.36) + 'px) rotate(' + (a - 30) + 'deg)';
-      sh.style.cssText = 'width:' + (W0 * 0.8) + 'px;height:' + (W0 * 0.26) + 'px;opacity:.12;filter:blur(12px);' +
-        'transform:translate(' + (sx - W0 * 0.4 + 40 * k) + 'px,' + (sy + 70 * k) + 'px) rotate(' + a + 'deg)';
+      /* SCENE 1 FROM ABOVE (owner, 2026-12-20: "create a flat birds eye view of the plane in figma. scene 1 of the about
+         me should have the plan fly through the middle of the screen horizontally, and then land in the airport… only
+         use the birds eye view plane for scene 1"): the flat plane drawn in Figma ("Plane · bird's-eye", handoff page,
+         assets/vf/lw/plane-top.svg, nose left) crosses the middle of the window right to left at one speed, its shadow
+         on the map below it; the isometric plane only flies the approach. Was: the isometric plane corner to corner. */
+      var W = innerWidth, Hh = innerHeight, k = flyFrame().k, w = Math.max(150, 230 * k), m = w * 0.6, u = t / F.CR;
+      var sx = W + m - (W + 2 * m) * u, sy = Hh / 2;
+      tp.style.width = w + 'px'; tp.style.transform = 'translate(' + (sx - w / 2) + 'px,' + (sy - w * 0.47) + 'px)';
+      tp.style.opacity = 1; pl.style.opacity = 0; sh.style.opacity = 0;
       var b = clamp((t - F.CR * 0.4) / (F.CR * 0.6), 0, 1); bg.style.opacity = b * b * (3 - 2 * b);
       city.style.opacity = 0.004; dim.style.opacity = bg.style.opacity; tr.setAttribute('d', '');
       if (ci < 0) { ci = 0; caption(0); }
     }
     function place(T) {
       if (T < F.CR) return cross(T);
-      var t = T - F.CR; bg.style.opacity = 1;
+      var t = T - F.CR; bg.style.opacity = 1; tp.style.opacity = 0; pl.style.opacity = '';
       var p = flyAt(t), fr = flyFrame(p.gx), k = fr.k, w = 160 * k * (1 + p.h / 900), W0 = 160 * k * 1.5;
       var sx = fr.x + p.gx * k, sy = fr.y + (p.gy - p.h + p.yb) * k; /* the plane: the ground point lifted by its height */
       /* drawn once at its largest and scaled on the compositor, never re-laid out per frame (was: its width set each frame) */
