@@ -48,17 +48,20 @@ html.lw #pscn { display: none !important; }
    "fade and blur comes too early, and blur should be gradual"): the fade from the bottom begins 64% of the way up (was
    75%, and 62% before that) and reaches .85 at 44%, just above the title; on the desktop Landing at rest two layers
    blur the dots behind the words, a light one (3px) that starts with the fade and a heavier one (8px) that only comes
-   in near the type, so the blur grows rather than switching on. Was: .9 dark from 46% up, one 7px blur from 72% up. */
+   in near the type, so the blur grows rather than switching on. Was: .9 dark from 46% up, one 7px blur from 72% up.
+   LATER AND SOFTER STILL (owner, 2026-12-20: "still… too early and too drastically"): with the serif line gone the
+   words sit lower, so the fade now begins 50% of the way up (was 64%), is .6 at 38% and .8 only under the words, and
+   the blur is 2px then 5px (was 3 and 8), each reaching full strength lower down. */
 .lw-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, rgba(10, 10, 12, .92) 0, rgba(10, 10, 12, .55) 90px, rgba(10, 10, 12, 0) 160px),
-    linear-gradient(to top, rgba(10, 10, 12, .97) 0, rgba(10, 10, 12, .92) 28%, rgba(10, 10, 12, .85) 44%, rgba(10, 10, 12, .45) 54%, rgba(10, 10, 12, 0) 64%),
+    linear-gradient(to top, rgba(10, 10, 12, .94) 0, rgba(10, 10, 12, .86) 20%, rgba(10, 10, 12, .8) 30%, rgba(10, 10, 12, .6) 38%, rgba(10, 10, 12, .3) 44%, rgba(10, 10, 12, 0) 50%),
     linear-gradient(to right, rgba(10, 10, 12, .55) 0, rgba(10, 10, 12, 0) 50%); }
 @media (min-width: 900px) {
   #lw:not(.lw-open) .lw-veil::before, #lw:not(.lw-open) .lw-veil::after { content: ''; position: absolute; inset: 0; }
-  #lw:not(.lw-open) .lw-veil::before { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-    -webkit-mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 64%); mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 64%); }
-  #lw:not(.lw-open) .lw-veil::after { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    -webkit-mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 52%); mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 52%); }
+  #lw:not(.lw-open) .lw-veil::before { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 50%); mask-image: linear-gradient(to top, #000 0, #000 34%, transparent 50%); }
+  #lw:not(.lw-open) .lw-veil::after { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 22%, transparent 40%); mask-image: linear-gradient(to top, #000 0, #000 22%, transparent 40%); }
 }
 
 /* ---------------------------------------------------------------- the words */
@@ -181,7 +184,8 @@ html.lw #pscn { display: none !important; }
   .lw-open :is(.lw-title, .lw-calm, .lw-sub, .lw-hint) { display: none; }
   .lw-open .lw-eye { margin-top: 0; }
   .lw-open .lw-sws { flex-direction: column; gap: 5px; margin-top: 12px; }
-  .lw-open .lw-down { right: auto; bottom: auto; top: 136px; left: min(420px, calc(100vw - var(--pw, 640px) - 220px)); }
+  /* under the switch list (owner's 1024 / 1280 screens, 2026-12-20: beside it, the larger pill ran under the panel) */
+  .lw-open .lw-down { right: auto; bottom: auto; top: 392px; left: 48px; }
   .lw-open .lw-legend { right: auto; left: 20px; bottom: 66px; max-width: calc(100vw - var(--pw, 640px) - 40px); flex-wrap: wrap; gap: 8px 22px; }
   .lw-open .lw-veil { background: linear-gradient(to bottom, #0A0A0C 0, rgba(10, 10, 12, .9) 230px, rgba(10, 10, 12, 0) 380px),
     linear-gradient(to right, #0A0A0C 0, rgba(10, 10, 12, 0) 7%), linear-gradient(to top, #0A0A0C 0, rgba(10, 10, 12, 0) 16%),
@@ -383,3 +387,12 @@ html.lw #pscn { display: none !important; }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) { .lw-hd { animation: none; } }
 @keyframes lw-hd-drop { from { transform: translateY(-100%); } to { transform: none; } }
+
+/* "(potential users)" after Made for, for Craigslist cars and Scale (owner, 2026-12-20): the chain's quieter grey */
+.lw-pot { color: #A39C94; white-space: nowrap; }
+/* the logo marquee under the title (owner, 2026-12-20; lw.js THE LOGO MARQUEE BACK): the 05W row in the copy's flow
+   rather than placed by w05.js, the label 2px up with the rest of the small text; hidden with the title once a panel opens */
+.lw-lg { position: relative; margin-top: 22px; }
+.lw-lg .w05-lglab { font-size: 14px; }
+.lw-open .lw-lg { display: none; }
+@media (max-width: 899px) { .lw-lg { margin: 16px 20px 0; } }

@@ -47,10 +47,10 @@
     { k: 'opt', n: '04', sw: 'OptiFlow', name: 'OptiFlow', f: 'opt_f', d: null, href: '/#/optiflow',
       made: 'billing reviewers.', felt: 'billing operations, and the engineers who read the corrections.',
       sum: 'With a design lead, I designed how reviewers correct AI-tagged billing documents.' },
-    { k: 'cl', n: '01', sw: 'Craigslist cars', name: 'Craigslist cars', f: null, d: null, href: '/#/craigslist',
+    { k: 'cl', n: '01', sw: 'Craigslist cars', name: 'Craigslist cars', f: 'cl_f', pot: 1, d: null, href: '/#/craigslist',
       made: 'people looking for a used car on their phone.', felt: null,
       sum: 'In a paid challenge, I redesigned how Craigslist’s iPhone app finds used cars nearby.' },
-    { k: 'scale', n: '10', sw: 'Scale', name: 'Scale', f: null, d: null, href: 'https://github.com/rockysahooart/underground-mvp', ext: 1,
+    { k: 'scale', n: '10', sw: 'Scale', name: 'Scale', f: 'scale_f', pot: 1, d: null, href: 'https://github.com/rockysahooart/underground-mvp', ext: 1,
       cta: 'See the project', made: 'music teachers and the students who book them.', felt: null,
       sum: 'I’m designing and building a marketplace where students book music teachers.' }
   ];
@@ -80,9 +80,14 @@
        and with its project on. Downstream layers are untouched; map.js keeps the sampled sites as they are. */
     var idx = new Int32Array(D.R * D.C).fill(-1);
     for (k = 0; k < N0; k++) idx[cell[k][1] * D.C + cell[k][0]] = k;
+    /* TEXCIVIC STAYS IN TEXAS (owner, 2026-12-20: "would texascivic affect people outside of texas… ok be factual"): its
+       added dots may only land on Texas, the cells of its own drawn layers (tex_d covers the state, tex_f the sites), so
+       the scatter near the state line no longer crosses into Oklahoma, New Mexico or Louisiana. */
+    var TX = null;
+    if (L0.tex_d && L0.tex_f) { TX = new Uint8Array(N0); for (k = 0; k < N0; k++) TX[k] = L0.tex_d[k] || L0.tex_f[k] ? 1 : 0; }
     Object.keys(L0).forEach(function (n) {
       if (!/_f$|^real$/.test(n)) return;
-      var a = L0[n], o = a.slice();
+      var a = L0[n], o = a.slice(), only = n === 'tex_f' ? TX : null;
       for (var j = 0; j < N0; j++) {
         if (!a[j]) continue;
         var sd = (j * 2654435761) >>> 0 || 1, put = 0;
@@ -91,7 +96,7 @@
           var ang = (sd % 3600) / 3600 * 6.2832, rad = 4 + ((sd >>> 12) % 19);
           var cc = cell[j][0] + Math.round(Math.cos(ang) * rad), rr = cell[j][1] + Math.round(Math.sin(ang) * rad);
           if (cc < 0 || rr < 0 || cc >= D.C || rr >= D.R) continue;
-          var q = idx[rr * D.C + cc]; if (q < 0 || o[q]) continue;
+          var q = idx[rr * D.C + cc]; if (q < 0 || o[q] || (only && !only[q])) continue;
           o[q] = 1; put++;
         }
       }
@@ -136,10 +141,26 @@
           var ang = (sd % 3600) / 3600 * 6.2832, rad = 14 * Math.pow(((sd >>> 12) % 1000) / 1000, 1.7);
           var cc = ct[0] + Math.round(Math.cos(ang) * rad), rr = ct[1] + Math.round(Math.sin(ang) * rad);
           if (cc < 0 || rr < 0 || cc >= D.C || rr >= D.R) continue;
-          var q = idx[rr * D.C + cc]; if (q < 0) continue;
+          var q = idx[rr * D.C + cc]; if (q < 0 || (n === 'tex_f' && TX && !TX[q])) continue; /* TexCivic stays in Texas */
           if (!lay[q]) lay[q] = 1; put++;
         }
       });
+    });
+    /* POTENTIAL USERS (owner, 2026-12-20: "when scale and craigslist are switched on add thousands of dots dispersed, and
+       make it say (potential users)"). Neither has users to map yet (Craigslist cars was a paid challenge, Scale is being
+       built), so each gets its own layer of the people it is for, marked as potential wherever it shows: about one land
+       cell in eight across the country, denser within 14 cells of the major cities, seeded per project. They stay out of
+       real, so the Landing at rest still shows only people who used the work. */
+    [['cl_f', 99991], ['scale_f', 7919]].forEach(function (pp) {
+      var o = new Uint8Array(N0), sd = pp[1] >>> 0;
+      for (var j = 0; j < N0; j++) {
+        var pr = 0.11, cx0 = cell[j][0], cy0 = cell[j][1];
+        for (var c = 0; c < CITY.length; c++) { var dx = cx0 - CITY[c][0], dy = cy0 - CITY[c][1], dd = Math.sqrt(dx * dx + dy * dy);
+          if (dd < 14) pr = Math.max(pr, 0.11 + 0.34 * (1 - dd / 14)); }
+        sd ^= sd << 13; sd >>>= 0; sd ^= sd >>> 17; sd ^= sd << 5; sd >>>= 0;
+        if ((sd % 10000) / 10000 < pr) o[j] = 1;
+      }
+      L0[pp[0]] = o;
     });
     var L = {}, N;
     if (!coarse) { for (k = 0; k < N0; k++) { xs.push(D.O + cell[k][0] * D.P); ys.push(D.O + cell[k][1] * D.P); } N = N0; L = L0; }
@@ -305,6 +326,25 @@
     var main = el('main', 'lw-copy', root);
     var h1 = el('h1', 'lw-title lw-serif', main);
     h1.innerHTML = '<span class="lw-vh">I’ve made work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers and Texans.</span><span aria-hidden="true">I’ve made work <span class="lw-light">lighter</span> for <span class="lw-rot" style="color:#F7A56A"><span>bankers</span></span>.</span>';
+    /* THE LOGO MARQUEE BACK, 15% LARGER (owner, 2026-12-20: "bring back the logo marquee below the title and enlarge it by
+       15%"). The 05W row (w05.js THE LOGO MARQUEE, its classes and motion in w05.css): "Trusted clients:" and a window
+       two marks wide, the five employers in the owner's order moving left to right, held by hover, focus, the site's
+       pause and reduced motion. Each mark is the board's own mask with its measured height and aspect (Landing board
+       .vf-logos), heights x 1.15. */
+    var LOGOS = [['natera', 18.1, '785/160', 'Natera'], ['pnc', 21.5, '578/160', 'PNC'], ['cognizant', 17.9, '1600/288', 'Cognizant'],
+      ['fub', 18.9, '1014/234', 'First United Bank'], ['cvs', 26.0, '316/160', 'CVS Health']];
+    var lg = el('div', 'w05-lgrow lw-lg', main); lg.setAttribute('role', 'region'); lg.setAttribute('aria-labelledby', 'lw-lglab'); lg.tabIndex = 0;
+    var lgl = el('span', 'w05-lglab', lg, 'Trusted clients:'); lgl.id = 'lw-lglab';
+    var lgv = el('div', 'w05-lgv', lg), lgt = el('div', 'w05-lgt', lgv), pitch = 0;
+    [false, true].forEach(function (copy) {
+      var u = el('ul', '', lgt); if (copy) u.setAttribute('aria-hidden', 'true'); else u.setAttribute('role', 'list');
+      LOGOS.forEach(function (g) {
+        var li = el('li', '', u), h = Math.round(g[1] * 1.15 * 10) / 10, ar = g[2].split('/');
+        li.setAttribute('style', '--h:' + h + ';--ar:' + g[2] + ';--m:url("' + new URL('/assets/vf/logos/' + g[0] + '.png', location.href).href + '")');
+        var m = el('span', '', li); if (!copy) { m.setAttribute('role', 'img'); m.setAttribute('aria-label', g[3]); pitch += h * ar[0] / ar[1] + 32; }
+      });
+    });
+    lgv.style.setProperty('--win', Math.round(pitch / LOGOS.length * 2) + 'px');
     /* the serif line under the title ("Most of my work happens quietly, inside other people’s days.") is gone (owner,
        2026-12-20: "too much text… remove the middle line"); .lw-calm stays in lw.css, unused */
     /* the subtitle (owner, 2026-12-20: "I'm sarthak sahoo, redesigning fragmented experiences to give more time back to
@@ -340,8 +380,13 @@
           var pad = 50; return fitBox([b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], R, base.s, base.s * 3.2); }
         return { s: s0, x: W / 2 - 655 * s0, y: 45 + (Hh - 874) * 0.08 };
       }
-      if (LW.panelW && S.proj) { var pw = LW.panelW(), aw = W - pw, s1 = 0.9 * Math.min(Hh / 900, aw / 800);
-        return { s: s1, x: aw / 2 - 650 * s1, y: Hh * 0.862 - 851 * s1 }; }
+      /* a project on beside the panel: the whole map fitted to the space left of it, as large as it goes without
+         cropping (owner, 2026-12-20: "zoom in on the map enough so it never gets cut off on any device… when a project
+         is switched on"). Was: 0.9 x min(height / 900, width / 800) centred on x 650, which ran the east coast off the
+         edge on wide windows. The box is the land's own extent; the margins clear the header band and the legend. */
+      if (LW.panelW && S.proj) { var pw = LW.panelW(), aw = W - pw, D0 = mapData(false);
+        if (!D0.box) { var bx = [1e9, 1e9, -1e9, -1e9]; for (var q = 0; q < D0.N; q++) { bx[0] = Math.min(bx[0], D0.x[q]); bx[1] = Math.min(bx[1], D0.y[q]); bx[2] = Math.max(bx[2], D0.x[q]); bx[3] = Math.max(bx[3], D0.y[q]); } D0.box = bx; }
+        var b1 = D0.box, m = 8; return fitBox([b1[0] - m, b1[1] - m, b1[2] + m, b1[3] + m], [32, 72, aw - 64, Hh - 72 - 56]); }
       var s = Math.max(W / 1439, (Hh - 14) / 851 * 0.95);
       return { s: s, x: (W - 1439 * s) / 2 + (1439 * s > W ? (720 - 660) * s : 0), y: 14 * s };
     }
@@ -349,6 +394,8 @@
       S.proj = p;
       sws.forEach(function (b) { b.setAttribute('aria-checked', String(b.__p === p)); });
       hint.style.opacity = p ? '0' : '';
+      /* the legend's yellow names potential users for the projects that have none yet (Craigslist cars, Scale) */
+      var lg = root.querySelector('.lw-legend span'); if (lg) lg.textContent = p && p.pot ? 'Potential users: the people it is for' : 'Designed for: the people who used it';
       if (LW.onChoose) LW.onChoose(p, user);
       map.set(map.cats(p, S.down), view());
     }
@@ -406,7 +453,7 @@
     }
     function fill(p) {
       h2.textContent = p.name;
-      chain.innerHTML = '<li>' + MADE + '<p><b>Made for</b> ' + p.made + '</p></li>' + (p.felt ? '<li>' + FELT + '<p><b>Felt by</b> ' + p.felt + '</p></li>' : '');
+      chain.innerHTML = '<li>' + MADE + '<p><b>Made for</b> ' + p.made + (p.pot ? ' <span class="lw-pot">(potential users)</span>' : '') + '</p></li>' + (p.felt ? '<li>' + FELT + '<p><b>Felt by</b> ' + p.felt + '</p></li>' : '');
       sum.textContent = p.sum; note.textContent = p.note || ''; note.hidden = !p.note;
       cta.href = p.href; cta.innerHTML = (p.cta || 'Read the case study') + ' ' + (p.ext ? ARRX : ARR);
       if (p.ext) { cta.target = '_blank'; cta.rel = 'noopener'; } else { cta.removeAttribute('target'); cta.removeAttribute('rel'); }
@@ -631,6 +678,9 @@
       var R = window.LW_ROOM; if (!R) return;
       var html = '<defs>' + R.defs + '</defs>';
       R.o.forEach(function (o) {
+        /* no pool under the sketch (owner, 2026-12-20: "remove the filled circle that the drawing sits on"): the room's
+           'light' component, the lamp's tan ellipse on the desk, is left out here; room.js keeps it (generated) */
+        if (o.k === 'light') return;
         var h = NOTES[o.k === 'kb' ? 'kb' : o.k === 'sketch' ? 'sk' : ''] ? (o.k === 'kb' ? 'kb' : 'sk') : '';
         html += '<g class="lw-o lw-o-' + o.k + (o.c ? ' lw-o-c' : '') + (h ? ' lw-hot' : '') + '" data-k="' + o.k + '"' +
           (h ? ' data-n="' + h + '" tabindex="0" role="button" aria-label="' + NOTES[h].t + '"' : '') + '>' +
