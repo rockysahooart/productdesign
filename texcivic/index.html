@@ -239,6 +239,40 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 </style>
 </head>
 <body>
+<!-- ONE HEADER ON THE PHONE (owner, 2026-12-20: "make nav consistent throughout on mobile, use the universal nav thats
+     present in the case studies as the style for the universal nav on all pages"): below 900 this page wears the case
+     studies' header, as the Landing and About do (assets/vf/lw.css ONE HEADER ON THE PHONE): a #161518 card from the
+     screen's top to 100 with 20px lower corners, ← Back to home, SARTHAK SAHOO in spaced caps with the Odia name in amber,
+     a round two-line menu button that stays as the page scrolls, opening a full-screen sheet. -->
+<style id="mh">
+.mh,.mhb,.mhp{display:none}
+@media (max-width:899px){
+.mh{display:flex;align-items:center;position:absolute;z-index:30;left:0;right:0;top:0;height:100px;padding:32px 24px 0;box-sizing:border-box;background:#161518;border-radius:0 0 20px 20px}
+.mh a{text-decoration:none}
+.mh .mhk{display:inline-flex;align-items:center;min-height:44px;margin-right:24px;font:400 16px Geist,system-ui,sans-serif;color:#E6E4DF}
+.mh .mhn{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:400 16px Geist,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2F0EC;white-space:nowrap}
+.mh .mhn span{font:400 17px 'Noto Sans Oriya',sans-serif;letter-spacing:0;text-transform:none;color:#EE9350}
+.mhb{display:flex;align-items:center;justify-content:center;position:fixed;z-index:31;top:46px;right:24px;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(242,240,236,.2);background:rgba(22,21,24,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#F2F0EC;cursor:pointer}
+.mhp{position:fixed;z-index:60;inset:0;padding:100px 24px calc(env(safe-area-inset-bottom,0px) + 40px);background:#0A0A0B;overflow-y:auto}
+.mhp:not([hidden]){display:block}
+.mhp a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:6px 0;font:400 26px/1.2 Geist,sans-serif;letter-spacing:-.005em;color:#F2F0EC;text-decoration:none}
+.mhp a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.mhp small{font-size:17px;color:#A3A099}
+.mhx{position:absolute;top:44px;right:22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:#F2F0EC;cursor:pointer}
+.mhp a:focus-visible,.mhb:focus-visible,.mhx:focus-visible,.mh a:focus-visible{outline:2px solid #F2F0EC;outline-offset:3px}
+html.mh-lock{overflow:hidden}
+.bar{display:none}
+}
+@media (max-width:374px){.mh{height:108px}}
+</style>
+<header class="mh"><a class="mhk" href="/" aria-label="Back to home"><span aria-hidden="true">←</span></a><a class="mhn" href="/" aria-label="Sarthak Sahoo, home">Sarthak Sahoo<span lang="or">ସାର୍ଥକ ସାହୁ</span></a></header>
+<button type="button" class="mhb" id="mhb" aria-label="Menu" aria-expanded="false" aria-controls="mhp"><svg width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M1 1h18M1 9h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+<nav class="mhp" id="mhp" role="dialog" aria-modal="true" aria-label="Menu" hidden><button type="button" class="mhx" id="mhx" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><a href="/">Projects</a><a href="/#/about">About</a><a href="/illustration/">Illustration</a><a href="https://soundcloud.com/rocky-sahoo" target="_blank" rel="noopener">Music</a><a href="/Sarthak-Sahoo-Product-Designer.pdf?v=f4b26207" target="_blank" rel="noopener">Resume <small>PDF</small></a><a href="https://calendly.com/rockysahooart/30min" target="_blank" rel="noopener">Book a call <small aria-hidden="true">↗</small></a></nav>
+<script>(function(){var b=document.getElementById('mhb'),p=document.getElementById('mhp'),x=document.getElementById('mhx');
+function set(on){b.setAttribute('aria-expanded',String(on));p.hidden=!on;document.documentElement.classList.toggle('mh-lock',on);if(on)p.querySelector('a').focus();else b.focus();}
+b.addEventListener('click',function(){set(p.hidden)});x.addEventListener('click',function(){set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)set(false)});})();</script>
+
 <a class="skip" href="#main">Skip to content</a>
 <nav class="bar" aria-label="Case study"><a href="/" class="home"><span aria-hidden="true">←</span> Map</a><span id="now" aria-hidden="true">TexCivic</span></nav>
 <div class="wrap">

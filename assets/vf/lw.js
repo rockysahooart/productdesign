@@ -277,18 +277,26 @@
 
   function header(root, cur) {
     var hd = el('header', 'lw-hd', root);
-    el('a', 'lw-name', hd, 'Sarthak Sahoo').href = '/';
+    /* ONE HEADER ON THE PHONE (owner, 2026-12-20: "make nav consistent throughout on mobile, use the universal nav
+       thats present in the case studies as the style for the universal nav on all pages"): below 900 the Landing and
+       About wear the case studies' header (w05.css body::before, the boards' #mnb / #mnp): a grey card to the screen's
+       top with 20px lower corners, ← Back to home before the name on every page but the Landing, SARTHAK SAHOO spaced
+       caps with the Odia name in amber, a round two-line menu button that opens a full-screen sheet (lw.css). Was:
+       "Sarthak Sahoo" in sentence case and ••• opening a popover. */
+    if (cur === 'About') { var hb = el('a', 'lw-hback', hd, '<span aria-hidden="true">\u2190</span>'); hb.href = '/'; hb.setAttribute('aria-label', 'Back to home'); }
+    var nm = el('a', 'lw-name', hd, 'Sarthak Sahoo<span class="lw-or" lang="or">\u0b38\u0b3e\u0b30\u0b4d\u0b25\u0b15 \u0b38\u0b3e\u0b39\u0b41</span>'); nm.href = '/';
+    nm.setAttribute('aria-label', 'Sarthak Sahoo, home');
     var nav = el('nav', 'lw-nav', hd); nav.setAttribute('aria-label', 'Site');
     /* Illustration and Music back in the desktop header (owner, 2026-12-20: "what happened to illustration and music
        page on nav? add them"), in the site's order; they were only in the phone's ••• menu. Music opens SoundCloud. */
     [['Home', '/'], ['Projects', '/'], ['Illustration', ILLO], ['Music', MUSIC, 1], ['About', '/#/about']].forEach(function (l) { var a = el('a', '', nav, l[0]); a.href = l[1]; if (l[2]) { a.target = '_blank'; a.rel = 'noopener'; } if (l[0] === cur) a.setAttribute('aria-current', 'page'); });
     var bk = el('a', 'lw-book', nav, 'Book a call <span aria-hidden="true">↗</span>'); bk.href = CAL; bk.target = '_blank'; bk.rel = 'noopener';
-    var more = el('button', 'lw-more', hd, '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.9" fill="#F5F0E5"/><circle cx="10" cy="10" r="1.9" fill="#F5F0E5"/><circle cx="16" cy="10" r="1.9" fill="#F5F0E5"/></svg>');
+    var more = el('button', 'lw-more', hd, '<svg width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M1 1h18M1 9h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>');
     more.type = 'button'; more.setAttribute('aria-label', 'Menu'); more.setAttribute('aria-expanded', 'false'); more.setAttribute('aria-controls', 'lw-menu');
     /* the phone menu: a popover (handoff 5A, chosen), Projects, About / Illustration, Music / Resume, Book a call */
     var scrim = el('div', 'lw-scrim', root); scrim.hidden = true;
     var menu = el('nav', 'lw-menu', root); menu.id = 'lw-menu'; menu.hidden = true; menu.setAttribute('aria-label', 'Menu');
-    menu.innerHTML = '<a href="/">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '">Illustration</a>' +
+    menu.innerHTML = '<button type="button" class="lw-mx" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><a href="/">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '">Illustration</a>' +
       '<a href="' + MUSIC + '" target="_blank" rel="noopener">Music</a><hr><a href="' + CV + '" target="_blank" rel="noopener">Resume <small>PDF</small></a>' +
       '<a href="' + CAL + '" target="_blank" rel="noopener">Book a call <small aria-hidden="true">↗</small></a>';
     function open(on) {
@@ -298,6 +306,7 @@
     }
     more.addEventListener('click', function () { open(more.getAttribute('aria-expanded') !== 'true'); });
     scrim.addEventListener('click', function () { open(false); });
+    menu.querySelector('.lw-mx').addEventListener('click', function () { open(false); more.focus(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && more.getAttribute('aria-expanded') === 'true') { open(false); more.focus(); } });
     return hd;
   }
@@ -393,7 +402,7 @@
           /* the project's people all above the sheet: no floor at the base zoom (was base.s, which left Texas, Florida and
              the Gulf under the sheet on a phone); still at most 3.2 times it for a small region */
           var pad = 30; return fitBox([b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad], R, null, base.s * 3.2); }
-        return { s: s0, x: W / 2 - 655 * s0, y: 45 + (Hh - 874) * 0.08 };
+        return { s: s0, x: W / 2 - 655 * s0, y: 75 + (Hh - 874) * 0.08 }; /* 30 lower than before, under the header card (ONE HEADER ON THE PHONE) */
       }
       /* a project on beside the panel: the whole map fitted to the space left of it, as large as it goes without
          cropping (owner, 2026-12-20: "zoom in on the map enough so it never gets cut off on any device… when a project
@@ -711,10 +720,12 @@
     }
     try { new ResizeObserver(function () { passSpot(); }).observe(now); } catch (e) {}
     /* TAP AND DRAG THE ROOM (owner, 2026-12-20: "enable tapping and dragging on the illustrated room in about me page"):
-       a drag pans the drawing, one axis at a time where the other would leave it, held by the same fits() test as NO
-       BLACK EDGES, so the window never shows past the room; a press that moves under 6px stays a tap and opens the
+       a drag pans the drawing, one axis at a time where the other would leave it, held by near() (A LITTLE FURTHER BACK); a press that moves under 6px stays a tap and opens the
        notes as before (a drag swallows its click); a resize keeps the drag while it still fits. */
     var off = { x: 0, y: 0 }, base = null, dr = null;
+    /* with the room drawn smaller than the window (A LITTLE FURTHER BACK), a drag holds while the middle third of the
+       window stays over the drawing, so the room never leaves the view (was: the whole window inside it, fits()) */
+    function near(cx, cy, hw, hh) { return fits(cx, cy, hw / 3, hh / 3); }
     stage.addEventListener('pointerdown', function (e) {
       if (e.button || (e.target.closest && e.target.closest('a, button, .lw-pass, .lw-note2, .lw-sheet2'))) return;
       dr = { x: e.clientX, y: e.clientY, ox: off.x, oy: off.y, moved: false, id: e.pointerId };
@@ -725,11 +736,11 @@
       if (!dr.moved && dx * dx + dy * dy < 36) return;
       if (!dr.moved) { dr.moved = true; root.classList.add('lw-dragging'); try { stage.setPointerCapture(e.pointerId); } catch (er) {} }
       var W = innerWidth, Hh = innerHeight, hw = W / g.s / 2, hh = Hh / g.s / 2, nx = dr.ox - dx / g.s, ny = dr.oy - dy / g.s;
-      /* each axis in turn goes as far toward the pointer as still fits (12 halvings), so it slides along the edge */
+      /* each axis in turn goes as far toward the pointer as still holds (12 halvings), so it slides along the edge */
       [0, 1].forEach(function (ax) { var tx = ax ? off.x : nx, ty = ax ? ny : off.y, fx = off.x, fy = off.y;
-        if (fits(base.cx + tx, base.cy + ty, hw, hh)) { off.x = tx; off.y = ty; return; }
+        if (near(base.cx + tx, base.cy + ty, hw, hh)) { off.x = tx; off.y = ty; return; }
         for (var lo = 0, hi = 1, it = 0; it < 12; it++) { var m = (lo + hi) / 2;
-          if (fits(base.cx + fx + (tx - fx) * m, base.cy + fy + (ty - fy) * m, hw, hh)) lo = m; else hi = m; }
+          if (near(base.cx + fx + (tx - fx) * m, base.cy + fy + (ty - fy) * m, hw, hh)) lo = m; else hi = m; }
         off.x = fx + (tx - fx) * lo; off.y = fy + (ty - fy) * lo; });
       g.x = W / 2 - (base.cx + off.x) * g.s; g.y = Hh / 2 - (base.cy + off.y) * g.s;
       svg.style.transform = 'translate(' + g.x + 'px,' + g.y + 'px)';
@@ -755,10 +766,11 @@
       /* a phone or tablet is too narrow for the keyboard and the sketch together once the room fills it, so it centres
          between the two (room 565, 800) to keep both within reach */
       var f = narrow() ? cover(s, 565, 800, W, Hh) : cover(s, (W / 2 - x) / s, (Hh / 2 - y) / s, W, Hh); s = f.s; x = W / 2 - f.cx * s; y = Hh / 2 - f.cy * s;
-      /* room to drag: the room is drawn 18% larger than the least that fills the window (where it fit exactly, a drag
-         had about 30px to travel); the designed centre stays, nudged back inside if the larger view needs it */
-      var z = cover(s * 1.18, f.cx, f.cy, W, Hh); f = z; s = z.s; x = W / 2 - f.cx * s; y = Hh / 2 - f.cy * s;
-      base = f; if (!fits(f.cx + off.x, f.cy + off.y, W / s / 2, Hh / s / 2)) off.x = off.y = 0; /* the drag, kept while it fits */
+      /* A LITTLE FURTHER BACK (owner, 2026-12-20: "zoom out a bit on the room for about me page. its ok to show
+         surrounding space"): the room is drawn at .85 of the least that fills the window, so the whole desk reads and the
+         dark shows past the drawing's edges; the designed centre stays. Was 1.18 times it, for room to drag. */
+      s = s * 0.85; x = W / 2 - f.cx * s; y = Hh / 2 - f.cy * s;
+      base = f; if (!near(f.cx + off.x, f.cy + off.y, W / s / 2, Hh / s / 2)) off.x = off.y = 0; /* the drag, kept while it holds */
       x = W / 2 - (f.cx + off.x) * s; y = Hh / 2 - (f.cy + off.y) * s;
       g = { s: s, x: x, y: y };
       passSpot();
@@ -828,7 +840,9 @@
     CR: 1900,                           /* the crossing: corner to corner over the map at cruise, before the approach */
     TA: 3800, TR: 3900, END: 750,       /* approach and rollout times (ms), then the dissolve into the room */
     cap: [[0, 'Heading home…', 'Austin, TX'], [3100, 'Heading home…', 'Austin, TX  ·  descending'], [4500, 'Final approach', ''], [5700, 'Welcome home.', '']],
-    CROP: '1056.3 499.3 1382.7 864.2'
+    CROP: '998.7 787.4 2035.7 865.6',   /* the city drawn: BOX in the frame's pixels (was '1056.3 499.3 1382.7 864.2', the frame) */
+    BOX: [-60, 300, 2120, 901.5],       /* left, top, width, height, as the camera sees it along the approach and rollout */
+    Z: 1.35                             /* the camera's zoom over the frame's cover, so the city fills the view wherever it is */
   };
   function asset(p) { var me = document.querySelector('script[src*="assets/vf/lw.js"]'), v = me ? (/\?v=(\w+)/.exec(me.getAttribute('src')) || [])[1] : ''; return p + (v ? '?v=' + v : ''); }
   function flyFrame(gx) { /* the 1440 x 900 frame covering the window; on a narrow screen the view pans with the plane
@@ -836,6 +850,14 @@
     var W = innerWidth, Hh = innerHeight, k = Math.max(W / 1440, Hh / 900), ox = (W - 1440 * k) / 2, oy = (Hh - 900 * k) / 2;
     if (W < 900) ox = clamp(W / 2 - (gx == null ? 600 : gx - 60) * k, W - 1440 * k, 0);
     return { k: k, x: ox, y: oy };
+  }
+  /* THE CAMERA FOLLOWS (owner, 2026-12-20: "move the camera on scene 2 of the about me entry animation so that the camera
+     follows the plane and the plane is centered"): the view is centred on the plane in the air (its ground point lifted by
+     its height), at Z over the frame's cover, and held inside the city drawn (BOX) so no edge of it shows; the city moves
+     under the plane. Was: the frame fixed over the window (flyFrame), the plane crossing it. */
+  function camAt(p) {
+    var F = FLY, W = innerWidth, Hh = innerHeight, k = Math.max(W / 1440, Hh / 900) * F.Z, B = F.BOX;
+    return { k: k, x: clamp(W / 2 - p.gx * k, W - (B[0] + B[2]) * k, -B[0] * k), y: clamp(Hh / 2 - (p.gy - p.h) * k, Hh - (B[1] + B[3]) * k, -B[1] * k) };
   }
   /* where the plane is at t ms: ground point, height above it, speed, pitch (deg) */
   /* THE WEIGHT OF IT (owner, 2026-12-20: "i dont see the change (landing physics-speed and weight)"): the approach
@@ -908,20 +930,24 @@
       var sx = W + m - (W + 2 * m) * u, sy = Hh / 2;
       tp.style.width = w + 'px'; tp.style.transform = 'translate(' + (sx - w / 2) + 'px,' + (sy - w * 0.47) + 'px)';
       tp.style.opacity = 1; pl.style.opacity = 0; sh.style.opacity = 0;
-      var b = clamp((t - F.CR * 0.4) / (F.CR * 0.6), 0, 1); bg.style.opacity = b * b * (3 - 2 * b);
-      city.style.opacity = 0.004; dim.style.opacity = bg.style.opacity; tr.setAttribute('d', '');
-      if (ci < 0) { ci = 0; caption(0); }
+      /* ONLY THE PLANE (owner, 2026-12-20: "when the plane flys across, everything on the page should turn black and scene
+         1 should only have the plane flying horizontally"): the page goes black as the layer fades in (.5 s, lw.css), the
+         header, caption and Skip stand down (html.lw-s1); a click or any key still skips. Was: the map under the plane,
+         the dark coming up in the crossing's second half. */
+      bg.style.opacity = 1; city.style.opacity = 0.004; dim.style.opacity = 1; tr.setAttribute('d', '');
+      H.classList.add('lw-s1');
     }
     function place(T) {
       if (T < F.CR) return cross(T);
-      var t = T - F.CR; bg.style.opacity = 1; tp.style.opacity = 0; pl.style.opacity = '';
-      var p = flyAt(t), fr = flyFrame(p.gx), k = fr.k, w = 160 * k * (1 + p.h / 900), W0 = 160 * k * 1.5;
+      var t = T - F.CR; bg.style.opacity = 1; tp.style.opacity = 0; H.classList.remove('lw-s1');
+      var a = clamp(t / 450, 0, 1); pl.style.opacity = a; /* the plane comes up with the city, not at once */
+      var p = flyAt(t), fr = camAt(p), k = fr.k, w = 160 * k * (1 + p.h / 900), W0 = 160 * k * 1.5;
       var sx = fr.x + p.gx * k, sy = fr.y + (p.gy - p.h + p.yb) * k; /* the plane: the ground point lifted by its height */
       /* drawn once at its largest and scaled on the compositor, never re-laid out per frame (was: its width set each frame) */
       if (W0 !== pw0) { pw0 = W0; pl.style.width = W0 + 'px'; }
       pl.style.transform = 'translate(' + (sx - W0 / 2) + 'px,' + (sy - W0 * 0.36) + 'px) scale(' + (w / W0) + ') rotate(' + p.pitch + 'deg)';
       var lo = Math.max(0, 1 - p.h / 260); /* the shadow sharpens and darkens as the ground comes up */
-      sh.style.cssText = 'width:' + (w * 0.8) + 'px;height:' + (w * 0.26) + 'px;opacity:' + (0.12 + 0.4 * lo) + ';filter:blur(' + (2 + 10 * (1 - lo)) + 'px);' +
+      sh.style.cssText = 'width:' + (w * 0.8) + 'px;height:' + (w * 0.26) + 'px;opacity:' + a * (0.12 + 0.4 * lo) + ';filter:blur(' + (2 + 10 * (1 - lo)) + 'px);' +
         'transform:translate(' + (fr.x + p.gx * k - w * 0.4) + 'px,' + (fr.y + p.gy * k - w * 0.13) + 'px) rotate(30deg)';
       if (!path.length || t - path[path.length - 1][2] > 60) path.push([p.gx, p.gy - p.h, t]);
       tr.setAttribute('d', path.map(function (q, i) { return (i ? 'L' : 'M') + (fr.x + q[0] * k).toFixed(1) + ' ' + (fr.y + q[1] * k).toFixed(1); }).join('') + 'L' + sx.toFixed(1) + ' ' + sy.toFixed(1));
@@ -932,10 +958,10 @@
       o.classList.toggle('is-down', t >= F.TA); o.classList.toggle('no-svg', !drawn);
       var i = 0; while (i + 1 < F.cap.length && T >= F.cap[i + 1][0]) i++; if (i !== ci) { ci = i; caption(i); }
       mk.style.transform = 'translate(' + (fr.x + 456 * k) + 'px,' + (fr.y + 511 * k) + 'px)';
-      if (k !== bk) { bk = k; box.style.width = 1440 * k + 'px'; box.style.height = 900 * k + 'px'; } /* moved, never re-laid out */
-      box.style.transform = 'translate(' + fr.x + 'px,' + fr.y + 'px)';
+      if (k !== bk) { bk = k; box.style.width = F.BOX[2] * k + 'px'; box.style.height = F.BOX[3] * k + 'px'; } /* moved, never re-laid out */
+      box.style.transform = 'translate(' + (fr.x + F.BOX[0] * k) + 'px,' + (fr.y + F.BOX[1] * k) + 'px)';
     }
-    function land() { if (done) return; done = true; cancelAnimationFrame(raf); toAbout(o); }
+    function land() { if (done) return; done = true; cancelAnimationFrame(raf); H.classList.remove('lw-s1'); toAbout(o); }
     o.addEventListener('click', land); addEventListener('keydown', function kd() { removeEventListener('keydown', kd); land(); });
     place(0);
     /* the clock starts once the layer with the city attached has painted (three frames), so the one-time cost of drawing

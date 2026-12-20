@@ -481,3 +481,37 @@ html.lw #pscn { display: none !important; }
   #lw .lw-sws { gap: 24px; }
   #lw .lw-panel { border-radius: 10px 10px 0 0; box-shadow: 0 -1px 0 rgba(255, 255, 255, .09); }
 }
+/* scene 1, only the plane (lw.js ONLY THE PLANE): the header, caption and Skip stand down while it crosses the black */
+.lw-s1 .lw-hd, .lw-s1 .lw-fly-cap, .lw-s1 .lw-fly-skip, .lw-s1 .lw-fly-mk { opacity: 0; transition: opacity .3s; pointer-events: none; }
+/* the frame's image, while the city is still being drawn, where the frame sits inside the city drawn (lw.js FLY.BOX) */
+.lw-fly.no-svg .lw-fly-svg { background: none; }
+.lw-fly.no-svg .lw-fly-svg::before { content: ''; position: absolute; left: 2.83%; top: -33.28%; width: 67.92%; height: 99.83%; background: url(lw/landing-city.webp) 0 0 / 100% 100% no-repeat; }
+
+/* ---------------------------------------------------------------- ONE HEADER ON THE PHONE (lw.js header())
+   (owner, 2026-12-20: "make nav consistent throughout on mobile, use the universal nav thats present in the case
+   studies as the style for the universal nav on all pages"): the case studies' measures, read off /#/carry at 402
+   (w05.css body::before; the boards' .sgn, .or and #mnb): a #161518 card from the screen's top edge to 100 (108 below
+   375), lower corners 20; the name Geist 16 in caps spaced .12em, #F2F0EC, the Odia Noto Sans Oriya 17 in #EE9350 after
+   it; ← 13 wide at the left, the name 37 in; the menu a 40 circle with a 1px rgba(242,240,236,.2) ring, its two lines
+   20 wide; the menu a full-screen sheet, #0A0A0B, Geist 26 items 56 high, a close × where the button was. The desktop
+   header is unchanged. */
+.lw-hback, .lw-or, .lw-mx { display: none; }
+@media (max-width: 899px) {
+  #lw .lw-hd { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: 100px; padding: 32px 24px 0; align-items: center; justify-content: flex-start;
+    background: #161518; border-radius: 0 0 20px 20px; box-sizing: border-box; }
+  #lw .lw-hd .lw-hback { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; font: 400 16px Geist, system-ui, sans-serif; color: #E6E4DF; }
+  #lw .lw-hd .lw-name { display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; align-items: center; font: 400 16px Geist, system-ui, sans-serif;
+    letter-spacing: .12em; text-transform: uppercase; color: #F2F0EC; white-space: nowrap; }
+  #lw .lw-hd .lw-or { display: inline; font: 400 17px 'Noto Sans Oriya', sans-serif; letter-spacing: 0; text-transform: none; color: #EE9350; }
+  #lw .lw-hd .lw-more { width: 40px; height: 40px; margin-left: auto; border-radius: 50%; border: 1px solid rgba(242, 240, 236, .2); background: transparent; color: #F2F0EC; }
+  #lw .lw-hd .lw-more svg { width: 20px; height: 10px; }
+  #lw .lw-menu { position: fixed; z-index: 60; inset: 0; width: auto; padding: 100px 24px calc(env(safe-area-inset-bottom, 0px) + 40px); border-radius: 0;
+    background: #0A0A0B; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: none; overflow-y: auto; }
+  #lw .lw-menu a { min-height: 56px; padding: 6px 0; font: 400 26px/1.2 Geist, sans-serif; letter-spacing: -.005em; color: #F2F0EC; }
+  #lw .lw-menu a small { font-size: 17px; color: #A3A099; }
+  #lw .lw-menu hr { display: none; }
+  #lw .lw-menu .lw-mx { display: flex; position: absolute; top: 44px; right: 22px; width: 44px; height: 44px; align-items: center; justify-content: center;
+    border: 0; border-radius: 50%; background: transparent; color: #F2F0EC; }
+  #lw .lw-scrim { background: #0A0A0B; }
+}
+@media (max-width: 374px) { #lw .lw-hd { height: 108px; } }
