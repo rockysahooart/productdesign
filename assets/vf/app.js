@@ -3622,7 +3622,22 @@
      Home / Projects / Illustration / Music / About centred, the theme control and Book a call at the right. About and
      the case studies, whose boards each drew their own header, take this one from 1024px; their own bars step aside.
      Projects is current on a case study (it sits inside Projects), About on About. The Landing keeps its hero header. */
-  var NAV = [['Home', '/'], ['Projects', '/projects'], ['Illustration', 'https://rockysahooart.framer.website/', 1], ['Music', 'https://soundcloud.com/rocky-sahoo', 1], ['About', '#/about']];
+  var ILL = '/illustration/'; /* ILLUSTRATION ON THE SITE, below */
+  var NAV = [['Home', '/'], ['Projects', '/projects'], ['Illustration', ILL], ['Music', 'https://soundcloud.com/rocky-sahoo', 1], ['About', '#/about']];
+  /* ILLUSTRATION ON THE SITE (owner, 2026-12-20: "create the Illustration page"). The menu's Illustration went out to
+     the owner's Framer site in a new tab; it is now the site's own page, /illustration/ (illustration/index.html). The
+     boards still carry the Framer address in their headers, phone menus and About's Off the clock links, so every link
+     to it is pointed at the page once a board mounts, and again a little later for the headers w05.js builds after it
+     (as RESUME FIRST does). Same tab, no external mark. ILL is declared above NAV, which reads it. */
+  function illus() {
+    function run() { [].forEach.call(document.querySelectorAll('a[href^="https://rockysahooart.framer.website"]'), function (a) {
+      a.setAttribute('href', ILL); a.removeAttribute('target'); a.removeAttribute('rel');
+      [].forEach.call(a.querySelectorAll('[data-external]'), function (x) { x.removeAttribute('data-external'); });
+      a.removeAttribute('data-external');
+      var l = a.getAttribute('aria-label'); if (l) a.setAttribute('aria-label', l.replace(/,?\s*\(?opens in a new tab\)?/i, ''));
+    }); }
+    run(); setTimeout(run, 60); setTimeout(run, 600); setTimeout(run, 2000);
+  }
   function deskHead(host) {
     if (MOB || (R.k !== 'case' && R.k !== 'about')) return;
     var root = host.querySelector('.root') || host, old = R.k === 'about' ? root.querySelector('header') : root.querySelector('header.nav');
@@ -3939,7 +3954,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); cuModes(cur.el); opener(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el); if (w05 && R.k === 'landing' && window.W05.nowSlot) nowCard(window.W05.nowSlot());
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); illus(); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); cuModes(cur.el); opener(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el); if (w05 && R.k === 'landing' && window.W05.nowSlot) nowCard(window.W05.nowSlot());
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */
