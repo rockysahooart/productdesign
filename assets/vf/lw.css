@@ -53,17 +53,22 @@ html.lw #pscn { display: none !important; }
    words sit lower, so the fade now begins 50% of the way up (was 64%), is .6 at 38% and .8 only under the words, and
    the blur is 2px then 5px (was 3 and 8), each reaching full strength lower down. Then THE BLUR EARLIER, THE FADE
    KEPT (owner, 2026-12-20: "keep the fade to black where it is, but make the progressive blurring earlier"): the 2px
-   layer begins 72% of the way up (was 50%) and is full by 46%, the 5px one begins at 56% (was 40%) and is full by 32%. */
+   layer begins 72% of the way up (was 50%) and is full by 46%, the 5px one begins at 56% (was 40%) and is full by 32%.
+   THE FADE WAY EARLIER AND GRADUAL (owner, 2026-12-20: "start the fade to black way earlier and make it way more gradual. I
+   understand this would darken a majority of the map"), then TOP TO BOTTOM: DARK, LIGHTER, THEN BLACK AND BLUR (owner,
+   2026-12-20): the header's band fades out over the top third (was 160px), the map is clearest in the middle, and the
+   fade from the bottom begins 63% of the way up and deepens evenly (.44 at 41%, .8 at 22%, .94 at the foot; was 0 to .8
+   between 50% and 30%); the blur begins with it, 2px from 63% (full by 40%), 5px from 50% (full by 26%). */
 .lw-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(10, 10, 12, .92) 0, rgba(10, 10, 12, .55) 90px, rgba(10, 10, 12, 0) 160px),
-    linear-gradient(to top, rgba(10, 10, 12, .94) 0, rgba(10, 10, 12, .86) 20%, rgba(10, 10, 12, .8) 30%, rgba(10, 10, 12, .6) 38%, rgba(10, 10, 12, .3) 44%, rgba(10, 10, 12, 0) 50%),
+  background: linear-gradient(to bottom, rgba(10, 10, 12, .92) 0, rgba(10, 10, 12, .62) 9%, rgba(10, 10, 12, .34) 18%, rgba(10, 10, 12, .12) 27%, rgba(10, 10, 12, 0) 34%),
+    linear-gradient(to top, rgba(10, 10, 12, .94) 0, rgba(10, 10, 12, .88) 12%, rgba(10, 10, 12, .8) 22%, rgba(10, 10, 12, .64) 32%, rgba(10, 10, 12, .44) 41%, rgba(10, 10, 12, .24) 50%, rgba(10, 10, 12, .09) 57%, rgba(10, 10, 12, 0) 63%),
     linear-gradient(to right, rgba(10, 10, 12, .55) 0, rgba(10, 10, 12, 0) 50%); }
 @media (min-width: 900px) {
   #lw:not(.lw-open) .lw-veil::before, #lw:not(.lw-open) .lw-veil::after { content: ''; position: absolute; inset: 0; }
   #lw:not(.lw-open) .lw-veil::before { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-    -webkit-mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); mask-image: linear-gradient(to top, #000 0, #000 46%, transparent 72%); }
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 40%, transparent 63%); mask-image: linear-gradient(to top, #000 0, #000 40%, transparent 63%); }
   #lw:not(.lw-open) .lw-veil::after { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-    -webkit-mask-image: linear-gradient(to top, #000 0, #000 32%, transparent 56%); mask-image: linear-gradient(to top, #000 0, #000 32%, transparent 56%); }
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 26%, transparent 50%); mask-image: linear-gradient(to top, #000 0, #000 26%, transparent 50%); }
 }
 
 /* ---------------------------------------------------------------- the words */
@@ -405,7 +410,7 @@ html.lw #pscn { display: none !important; }
 .lw-open .lw-lg { display: none; }
 @media (max-width: 899px) { .lw-lg { margin: 16px 20px 0; } }
 /* the switches in the corner at rest (owner, 2026-12-20; lw.js THE SWITCHES IN THE CORNER): desktop only, the column a
-   panel shows (top 110, 48 in, one switch a row), the hint under it, then the downstream pill in the flow (was: a row
+   panel shows (top 110, 48 in, one switch a row), the hint under it; the downstream pill alone at the bottom right (was: a row
    under the copy at the bottom, the pill at the bottom right, or top right between 900 and 1279) */
 @media (min-width: 900px) {
   .lw-pick { position: absolute; z-index: 2; left: 48px; top: 110px; }
@@ -413,7 +418,7 @@ html.lw #pscn { display: none !important; }
   .lw-pick .lw-sws { flex-direction: column; flex-wrap: nowrap; gap: 5px; margin-top: 12px; }
   .lw-pick .lw-hint { margin-top: 16px; }
   .lw-open .lw-pick .lw-hint { display: none; }
-  #lw .lw-pick .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; margin-top: 20px; }
+  #lw:not(.lw-open) > .lw-down.lw-down { left: auto; top: auto; right: 48px; bottom: 64px; } /* alone, in the black above the legend */
 }
 /* the downstream pill in the panel, under the project's title (owner, 2026-12-20), on the phone's sheet too */
 #lw .lw-panel .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; display: inline-flex; margin: 16px 0 6px; opacity: 1; }
