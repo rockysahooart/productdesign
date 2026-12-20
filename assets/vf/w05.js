@@ -174,7 +174,7 @@
     new MutationObserver(trafficRun).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     trafficRun();
   }
-  function trafficOn() { return TR && mode === 'landing' && !J && !document.hidden && !still(); }
+  function trafficOn() { return TR && mode === 'landing' && !J && !document.hidden && !still() && !(window.LW && window.LW.on); }
   function trafficRun() {
     if (!TR) return;
     if (!trafficOn()) { if (TR.raf) cancelAnimationFrame(TR.raf); TR.raf = 0; return; }
@@ -1523,9 +1523,12 @@
      gesture steps one project; the rest of the gesture that ended a journey is swallowed; there is no wheel-up exit (the
      name, "Introduction" and Back go home). Phones and tablets: native scrolling, pages change only by explicit controls. */
   var wacc = 0, wstep = false, wlast = 0, wquiet = 0, ty0 = null, tx0 = 0, tdone = false;
-  function free() { return W05.on && !document.getElementById('vf-loading'); }
+  /* LIGHT WORK (2026-12-19): where assets/vf/lw.js draws the page (the Landing, About) this composition sits hidden under
+     it, so its inputs stand down: no wheel, swipe or key starts the journey, and the cars stop. */
+  function lw() { return !!(window.LW && window.LW.on); }
+  function free() { return W05.on && !lw() && !document.getElementById('vf-loading'); }
   function onWheel(e) {
-    if (!W05.on || !isD) return;
+    if (!W05.on || !isD || lw()) return;
     var now = performance.now(), dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
     if (now - wlast > 200) { wquiet = now; wacc = 0; wstep = false; } /* a new gesture after 200 ms of wheel silence */
     wlast = now;
@@ -1540,7 +1543,7 @@
   }
   function onTouchStart(e) { tdone = false; ty0 = e.touches.length === 1 ? e.touches[0].clientY : null; tx0 = ty0 === null ? 0 : e.touches[0].clientX; }
   function onTouchMove(e) {
-    if (!W05.on || !isD || ty0 === null) return;
+    if (!W05.on || !isD || ty0 === null || lw()) return;
     if (J && J.running) { e.preventDefault(); return; }
     if (mode !== 'landing' || !free()) return;
     var t = e.touches[0], dy = ty0 - t.clientY; e.preventDefault();

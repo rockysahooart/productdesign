@@ -1,0 +1,120 @@
+/* LIGHT WORK + WELCOME HOME (owner-approved for development 2026-12-19; Figma bPL6MGssvoxu8FVo2wGaRU, page
+   "HANDOFF · Light work + Welcome home" 1335:2, prototypes on Winners 1305:2 and About · Welcome home 1314:2).
+   The Landing (/) and About (#/about) are drawn by assets/vf/lw.js over the mounted board, which stays underneath,
+   hidden and inert (the case studies, /projects and the scene engine still read it). Dark only. Type: Zen Old Mincho
+   for titles and the Landing line, Geist for UI and body (ground rules card). Colour: background #0A0A0C, yellow
+   #FFE020 = designed for, amber #E8A854 = reaches downstream, orange #EE9350 = actions; never red for downstream. */
+
+html.lw, html.lw body { background: #0A0A0C; }
+html.lw body { overflow: hidden; }
+html.lw #vf, html.lw .w05-intro { visibility: hidden !important; }
+html.lw #pscn { display: none !important; }
+
+#lw { position: fixed; inset: 0; z-index: 900; overflow: hidden; background: #0A0A0C; color: #F2EBE0;
+  font-family: 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+/* the resets sit at zero specificity (:where), so every component rule below wins over them */
+:where(#lw) *, :where(#lw) *::before, :where(#lw) *::after { box-sizing: border-box; }
+:where(#lw) :is(h1, h2, h3, h4, p, ul, ol, figure, blockquote) { margin: 0; }
+:where(#lw) :is(h1, h2, h3, h4, p, li, figcaption) { text-wrap: pretty; }
+:where(#lw) a { color: inherit; text-decoration: none; }
+:where(#lw) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+#lw :focus-visible { outline: 2px solid #EE9350; outline-offset: 3px; border-radius: 4px; }
+.lw-serif { font-family: 'Zen Old Mincho', 'Newsreader', Georgia, serif; font-weight: 400; }
+.lw-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- header (desktop) */
+.lw-hd { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 80px; display: flex; align-items: center;
+  padding: 0 48px; pointer-events: none; }
+.lw-hd > * { pointer-events: auto; }
+.lw-name { font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #F2EBE0; }
+.lw-nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 14px; }
+.lw-nav a { color: #A39C94; transition: color .2s; padding: 8px 0; }
+.lw-nav a:hover, .lw-nav a[aria-current] { color: #F2EBE0; }
+.lw-nav a.lw-book { color: #EE9350; margin-left: 24px; }
+.lw-nav a.lw-book:hover { color: #F7A86B; }
+.lw-more { display: none; }
+
+/* ---------------------------------------------------------------- the map */
+.lw-map { position: absolute; inset: 0; z-index: 0; touch-action: none; cursor: grab; }
+.lw-map.is-drag { cursor: grabbing; }
+.lw-map canvas { position: absolute; left: 0; top: 0; display: block; }
+/* the veil: the header's band and the words' corner go dark so the type reads cleanly over the dots */
+.lw-veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(10, 10, 12, .92) 0, rgba(10, 10, 12, .55) 90px, rgba(10, 10, 12, 0) 160px),
+    linear-gradient(to top, rgba(10, 10, 12, .96) 0, rgba(10, 10, 12, .82) 22%, rgba(10, 10, 12, .35) 44%, rgba(10, 10, 12, 0) 62%),
+    linear-gradient(to right, rgba(10, 10, 12, .5) 0, rgba(10, 10, 12, 0) 45%); }
+
+/* ---------------------------------------------------------------- the words */
+.lw-copy { position: absolute; z-index: 2; left: 48px; right: 48px; bottom: 92px; pointer-events: none; }
+.lw-copy > * { pointer-events: auto; }
+.lw-copy .lw-title, .lw-copy .lw-calm, .lw-copy .lw-sub, .lw-copy .lw-hint { pointer-events: none; }
+.lw-title { font-size: clamp(36px, 3.61vw, 64px); line-height: 1.2; color: #F5F0E5; letter-spacing: -.005em; max-width: 22em; }
+.lw-light { color: #FFD64D; text-shadow: 0 0 12px rgba(255, 204, 64, .55), 0 0 30px rgba(255, 209, 77, .25); }
+/* the bracket: one word at a time, the box eases between widths so the full stop never jumps */
+.lw-rot { display: inline-block; color: #EE9350; white-space: nowrap; vertical-align: bottom; transition: width .45s cubic-bezier(.2, .7, .2, 1); }
+.lw-rot > span { display: inline-block; transition: opacity .28s ease, transform .28s ease; }
+.lw-rot.is-out > span { opacity: 0; transform: translateY(4px); }
+.lw-calm { margin-top: 22px; font-size: clamp(20px, 1.806vw, 32px); line-height: 1.3; color: #F5F0E5; }
+.lw-sub { margin-top: 24px; max-width: 720px; font-size: clamp(16px, 1.32vw, 22px); line-height: 1.32; color: #A39C94; }
+.lw-eye { margin-top: 21px; font-size: 11px; font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: #A39C94; }
+.lw-sws { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 34px; list-style: none; padding: 0; }
+.lw-hint { margin-top: 23px; font-size: 13px; color: #A39C94; transition: opacity .3s; }
+
+/* a switch: an iOS-style toggle and the project's name in the serif */
+.lw-sw { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font-family: 'Zen Old Mincho', 'Newsreader', Georgia, serif;
+  font-size: 16px; color: #A39C94; transition: color .2s; }
+.lw-sw:hover, .lw-sw[aria-checked="true"] { color: #F2EBE0; }
+.lw-tg { position: relative; flex: none; width: 30px; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, .18); transition: background .25s; }
+.lw-tg::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+[aria-checked="true"] > .lw-tg { background: #FAC76B; }
+[aria-checked="true"] > .lw-tg::after { transform: translateX(12px); }
+
+.lw-down { position: absolute; z-index: 3; right: 48px; bottom: 127px; display: inline-flex; align-items: center; gap: 10px; height: 36px;
+  padding: 0 16px 0 14px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(10, 10, 12, .5);
+  font-size: 13px; font-weight: 500; color: #A39C94; transition: color .2s, border-color .2s; }
+.lw-down[aria-checked="true"] { color: #F2EBE0; border-color: rgba(250, 199, 107, .55); }
+.lw-legend { position: absolute; z-index: 3; right: 42px; bottom: 12px; display: flex; gap: 22px; font-size: 12px; color: #A39C94; pointer-events: none; }
+.lw-legend span::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; vertical-align: 1px; background: #FFE020; }
+.lw-legend span + span::before { background: #E8A854; }
+
+/* ---------------------------------------------------------------- phones and narrow windows: the map stays fixed at the
+   top, the words and the switches (as chips) sit in the sheet below it, ••• opens the menu as a popover */
+@media (max-width: 899px) {
+  .lw-hd { height: auto; top: calc(env(safe-area-inset-top, 0px) + 6px); padding: 0 16px 0 32px; }
+  .lw-name { text-transform: none; letter-spacing: 0; font-size: 15px; color: #F5F0E5; }
+  .lw-nav { display: none; }
+  .lw-more { display: inline-flex; margin-left: auto; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 22px; }
+  .lw-more svg { width: 20px; height: 20px; }
+  .lw-veil { background: linear-gradient(to bottom, rgba(10, 10, 12, .95) 0, rgba(10, 10, 12, .5) 70px, rgba(10, 10, 12, 0) 120px),
+    linear-gradient(to top, #0A0A0C 0, #0A0A0C 42%, rgba(10, 10, 12, .6) 50%, rgba(10, 10, 12, 0) 60%); }
+  .lw-copy { left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 39px); }
+  .lw-title { font-size: 30px; line-height: 1.43; padding: 0 20px; }
+  .lw-calm { margin-top: 10px; font-size: 19px; line-height: 26px; padding: 0 20px; }
+  .lw-sub, .lw-eye, .lw-hint { display: none; }
+  .lw-sws { margin-top: 72px; flex-wrap: nowrap; gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none;
+    -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .lw-sws::-webkit-scrollbar { display: none; }
+  .lw-sws li { flex: none; }
+  .lw-sw { height: 44px; padding: 0 16px; border-radius: 22px; background: rgba(255, 255, 255, .08); color: #F5F0E5; white-space: nowrap; }
+  .lw-sw .lw-tg { display: none; }
+  .lw-sw[aria-checked="true"] { background: rgba(238, 147, 80, .22); box-shadow: inset 0 0 0 1px rgba(238, 147, 80, .75); }
+  .lw-down, .lw-legend { display: none; }
+}
+
+/* the ••• menu (phone): a popover under the button; the scrim closes it */
+.lw-scrim { position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, .35); opacity: 0; transition: opacity .2s; }
+.lw-menu { position: absolute; z-index: 21; right: 16px; top: calc(env(safe-area-inset-top, 0px) + 56px); width: 250px; padding: 6px 0;
+  border-radius: 24px; background: rgba(36, 35, 38, .92); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .08); transform-origin: 90% 0; opacity: 0; transform: scale(.92);
+  transition: opacity .2s, transform .22s cubic-bezier(.2, .7, .2, 1); }
+.lw-menu a { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 21px; font-size: 16px; color: #F5F0E5; }
+.lw-menu a small { font-size: 14px; color: #8D877F; }
+.lw-menu hr { margin: 4px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.lw-menu-on .lw-scrim { opacity: 1; }
+.lw-menu-on .lw-menu { opacity: 1; transform: none; }
+.lw-scrim[hidden], .lw-menu[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #lw *, #lw *::before, #lw *::after { transition-duration: 0s !important; animation: none !important; }
+}
