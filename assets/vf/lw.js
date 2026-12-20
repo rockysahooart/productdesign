@@ -690,15 +690,14 @@
        keeps it across the top. */
     var SEE = [[595, 667, 907, 857, 5], [363, 800, 480, 864, 5], [203, 708, 478, 879, 1], [402, 701, 501, 809, 1],
       [434, 560, 533, 731, 1], [247, 644, 379, 812, 1], [379, 437, 582, 600, 1], [61, 623, 265, 786, 1]];
-    function passSpot(s, x, y, W, H) {
-      if (narrow()) { pass.style.left = pass.style.top = pass.style.right = pass.style.bottom = ''; return; }
-      var pw = 560, ph = 212, C = [[48, 96], [W - 48 - pw, 96], [W - 48 - pw, H - 32 - ph]], best = 0, bv = Infinity;
-      C.forEach(function (c, i) { var v = 0;
-        SEE.forEach(function (o) { var l = x + o[0] * s, t = y + o[1] * s, r = x + o[2] * s, b = y + o[3] * s;
-          v += o[4] * Math.max(0, Math.min(r, c[0] + pw) - Math.max(l, c[0])) * Math.max(0, Math.min(b, c[1] + ph) - Math.max(t, c[1])); });
-        if (v < bv - 1) { bv = v; best = i; } });
-      pass.style.left = C[best][0] + 'px'; pass.style.top = C[best][1] + 'px';
+    /* THE TICKET ON THE CARD (owner, 2026-12-20: "move the ticket on about me to be right above the listening to card"):
+       the pass stands 12px above the Listening card, on its left edge, on desktop and phone alike, measured each time the
+       card changes size (it fills in when the track arrives). Was: the corner covering least of the drawing (SEE). */
+    function passSpot() {
+      var c = now.getBoundingClientRect(), H = innerHeight, b = c.height ? H - c.top + 12 : 32;
+      pass.style.left = narrow() ? '' : '48px'; pass.style.right = ''; pass.style.top = 'auto'; pass.style.bottom = b + 'px';
     }
+    try { new ResizeObserver(function () { passSpot(); }).observe(now); } catch (e) {}
     /* TAP AND DRAG THE ROOM (owner, 2026-12-20: "enable tapping and dragging on the illustrated room in about me page"):
        a drag pans the drawing, one axis at a time where the other would leave it, held by the same fits() test as NO
        BLACK EDGES, so the window never shows past the room; a press that moves under 6px stays a tap and opens the
@@ -750,7 +749,7 @@
       base = f; if (!fits(f.cx + off.x, f.cy + off.y, W / s / 2, Hh / s / 2)) off.x = off.y = 0; /* the drag, kept while it fits */
       x = W / 2 - (f.cx + off.x) * s; y = Hh / 2 - (f.cy + off.y) * s;
       g = { s: s, x: x, y: y };
-      passSpot(s, x, y, W, Hh);
+      passSpot();
       svg.style.width = 1500 * s + 'px'; svg.style.height = 1450 * s + 'px';
       svg.style.transform = 'translate(' + x + 'px,' + y + 'px)';
       if (cur && !narrow()) placeNote(cur);
