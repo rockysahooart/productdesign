@@ -126,7 +126,7 @@ html.lw #pscn { display: none !important; }
   .lw-title { font-size: 34px; line-height: 1.43; padding: 0 20px; }
   .lw-calm { margin-top: 10px; font-size: 21px; line-height: 26px; padding: 0 20px; }
   .lw-sub, .lw-eye, .lw-hint { display: none; }
-  .lw-sws { margin-top: 72px; flex-wrap: nowrap; gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none;
+  .lw-sws { margin: 16px 0 2px; flex-wrap: nowrap; /* under the title, above the marquee (was margin-top 72px, under the name bar) */ gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none;
     -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .lw-sws::-webkit-scrollbar { display: none; }
   .lw-sws li { flex: none; }
@@ -429,3 +429,14 @@ html.lw #pscn { display: none !important; }
 /* the downstream pill in the panel, under the project's title (owner, 2026-12-20), on the phone's sheet too */
 #lw .lw-panel .lw-down.lw-down { position: relative; left: auto; top: auto; right: auto; bottom: auto; display: inline-flex; margin: 16px 0 6px; opacity: 1; }
 #lw .lw-panel .lw-down.lw-down[hidden], #lw .lw-down[hidden] { display: none; }
+/* the crossing happens over the map (lw.js THE CROSSING): the flight's dark is its own layer, faded up behind the plane
+   in the crossing's second half (was: the whole layer dark from the start); the Landing's words step aside for it */
+.lw-fly.lw-fly { background: transparent; }
+.lw-fly-bg { position: absolute; inset: 0; background: #0B0A0C; opacity: 0; }
+.lw-flying #lw :is(.lw-copy, .lw-pick, .lw-down, .lw-legend) { opacity: 0; transition: opacity .4s; pointer-events: none; }
+/* the name bar under the marquee, phone only (owner, 2026-12-20): edge to edge, as the phone copy is */
+.lw-namebar { display: none; }
+@media (max-width: 899px) {
+  .lw-namebar { display: block; margin: 16px 0 0; padding: 11px 20px; border-top: 1px solid rgba(245, 240, 229, .14); border-bottom: 1px solid rgba(245, 240, 229, .14);
+    background: rgba(245, 240, 229, .04); font-size: 15px; letter-spacing: .01em; color: #E9E2D6; }
+}
