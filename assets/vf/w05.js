@@ -299,7 +299,7 @@
          2.1s (was 2.6s; "the others should be slightly faster"); while the opening still covers the headline (.w05-op) the turn waits on a Product, so the
          headline always arrives on it and its first hold starts when it is seen (was one 2.6s interval from load) */
       var held = 0, step = function () {
-        if (RM || document.documentElement.classList.contains('vf-still') || document.hidden || document.querySelector('.w05-op')) {
+        if (RM || document.documentElement.classList.contains('vf-still') || document.hidden || (window.LW && window.LW.on) || document.querySelector('.w05-op')) { /* LW.on: nobody sees this board under the Landing or About, so its role stops turning (and measuring) there */
           if (ri) { ri = 0; rw.removeAttribute('data-i'); fit(); } held = 1; setTimeout(step, 400); return; }
         if (held) { held = 0; setTimeout(step, 4200); return; } /* seen again: a Product's full hold first */
         ri = (ri + 1) % (RW.length + 1); if (ri) rw.setAttribute('data-i', ri); else rw.removeAttribute('data-i'); fit();

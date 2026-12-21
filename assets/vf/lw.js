@@ -241,13 +241,19 @@
        line (its first row) and in Mexico along its last, so the land there ended in a hard ruled edge. Dots near those
        two lines now fade towards black and soften, a little more each step towards the line: five steps over the top
        fifth of the land and the bottom eighth. */
-    var bx = m.lb || (m.lb = (function () { var b = [1e9, -1e9]; for (var q = 0; q < D.N; q++) { b[0] = Math.min(b[0], D.y[q]); b[1] = Math.max(b[1], D.y[q]); } return b; })());
+    /* each fade only over the stretch of coast the grid actually cuts: the x span of the land on its first row (Canada)
+       and on its last (Mexico); was the whole width, which softened south Florida and the Texas Gulf coast too */
+    var bx = m.lb || (m.lb = (function () { var b = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9], q;
+      for (q = 0; q < D.N; q++) { b[0] = Math.min(b[0], D.y[q]); b[1] = Math.max(b[1], D.y[q]); }
+      for (q = 0; q < D.N; q++) { if (D.y[q] <= b[0] + 0.5) { b[2] = Math.min(b[2], D.x[q]); b[3] = Math.max(b[3], D.x[q]); }
+        if (D.y[q] >= b[1] - 0.5) { b[4] = Math.min(b[4], D.x[q]); b[5] = Math.max(b[5], D.x[q]); } }
+      return b; })());
     var bT = (bx[1] - bx[0]) * 0.2, bB = (bx[1] - bx[0]) * 0.125, EA = [1, .72, .48, .28, .12], EB = [0, .5, 1, 1.8, 2.8];
     var paths = {}, k, x, y, key, lv, u;
     for (k = 0; k < D.N; k++) {
       x = D.x[k] * s + ox; y = D.y[k] * s + oy;
       if (x < -r || y < -r || x > W + r || y > Hh + r) continue;
-      u = Math.min((D.y[k] - bx[0]) / bT, (bx[1] - D.y[k]) / bB); lv = u >= 1 ? 0 : 4 - Math.min(3, Math.floor(u * 4));
+      u = Math.min(D.x[k] >= bx[2] && D.x[k] <= bx[3] ? (D.y[k] - bx[0]) / bT : 1, D.x[k] >= bx[4] && D.x[k] <= bx[5] ? (bx[1] - D.y[k]) / bB : 1); lv = u >= 1 ? 0 : 4 - Math.min(3, Math.floor(u * 4));
       key = (m.t >= 1 ? m.to[k] * 5 + m.to[k] : m.from[k] * 5 + m.to[k]) + lv * 25;
       (paths[key] || (paths[key] = [])).push(x, y);
     }
@@ -643,7 +649,7 @@
     el('div', 'lw-topfade', root);
     var hd = header(root, 'About');
     var back = el('a', 'lw-back home', null, '<span aria-hidden="true">←</span>&ensp;Back to the map'); back.href = '/';
-    hd.insertBefore(back, hd.children[1]);
+    hd.insertBefore(back, hd.querySelector('.lw-name').nextSibling); /* after the name, as frame 1319:1923 sets it (was children[1], which became before the name once the phone's back arrow joined the header and left the two touching) */
 
     /* the boarding pass */
     var pass = el('section', 'lw-pass', root); pass.setAttribute('aria-labelledby', 'lw-pass-h');
@@ -739,7 +745,12 @@
     function inHex(px, py) { for (var i = 0; i < 6; i++) { var A = HEX[i], B = HEX[(i + 1) % 6];
       if ((B[0] - A[0]) * (py - A[1]) - (B[1] - A[1]) * (px - A[0]) < 0) return false; } return true; }
     function fits(cx, cy, hw, hh) { return inHex(cx - hw, cy - hh) && inHex(cx + hw, cy - hh) && inHex(cx + hw, cy + hh) && inHex(cx - hw, cy + hh); }
+    var coverMemo = {}; /* the same window asks the same question: answered once (it costs ~80 ms on a slowed phone) */
     function cover(s, cx, cy, W, H) {
+      var key = [s, cx, cy, W, H].map(function (n) { return Math.round(n * 100); }).join(',');
+      return coverMemo[key] || (coverMemo[key] = cover0(s, cx, cy, W, H));
+    }
+    function cover0(s, cx, cy, W, H) {
       for (var t = s, n = 0; n < 80; n++, t *= 1.02) {
         var hw = W / t / 2, hh = H / t / 2;
         if (fits(cx, cy, hw, hh)) return { s: t, cx: cx, cy: cy };
@@ -936,6 +947,7 @@
     var go = function () { citySvg(function (s) { if (CITY_EL) return; var d = document.createElement('div'); d.innerHTML = s;
       CITY_EL = document.createDocumentFragment(); while (d.firstChild) CITY_EL.appendChild(d.firstChild); }); };
     setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else go(); }, 1500);
+    setTimeout(function () { var r = function () { roomScript(function () {}); }; if (window.requestIdleCallback) requestIdleCallback(r, { timeout: 6000 }); else r(); }, 3000); /* the room's drawing too (ABOUT BUILT BEFORE TAKE-OFF) */
   }
   function citySvg(done) {
     if (CITY_SVG) return done(CITY_SVG);
@@ -960,6 +972,17 @@
     o.removeAttribute('aria-hidden'); o.setAttribute('role', 'status'); o.setAttribute('aria-label', 'Flying home to Austin');
     H.classList.add('lw-flying');
     roomScript(function () {}); /* the room's drawing, ready for the hand-over */
+    /* ABOUT BUILT BEFORE TAKE-OFF (owner, 2026-12-21: "about me is laggy and being delayed"). Building the room (its
+       drawing, its first layout, the camera's fit) took one long task, measured at about 590 ms on a 4x slowed phone, and
+       it ran at the landing, so the room arrived on a frozen frame. It now runs here, before the flight's clock starts
+       (the plane waits three frames for it anyway), hidden under the Landing; the landing only shows it. The room's
+       drawing is fetched in the Landing's idle time (cityPrep), so it is there; if not, the old way stands. */
+    var pre = null;
+    if (window.LW_ROOM) { LW.buildAbout(); pre = document.querySelectorAll('.lw-ab'); pre = pre[pre.length - 1]; pre.style.zIndex = '899'; pre.setAttribute('inert', ''); }
+    /* (it waits under the Landing, z-index 899 to the Landing's 900, drawn and inert; at the landing the flight is not
+       moved into it, as it was: moving the layer re-styled and re-laid the whole city drawing, a second long task, about
+       500 ms slowed. The Landing's own parts step aside instead, the flight dissolves over the room where it stands,
+       and the Landing goes once it has.) */
     function caption(i) { cap.classList.add('is-out'); setTimeout(function () { cap.querySelector('b').textContent = F.cap[i][1]; cap.querySelector('span').textContent = F.cap[i][2]; cap.classList.remove('is-out'); }, i ? 220 : 0); }
     var path = [];
     /* THE CROSSING (owner, 2026-12-20: "i need the plane to first fly continously from the exact bottom right corner to
@@ -1021,12 +1044,14 @@
       try { history.pushState(null, '', '/#/about'); } catch (e) { location.href = '/#/about'; return; }
       /* Back: the router still holds the Landing (it never saw this address), so leaving /#/about reloads the map */
       addEventListener('popstate', function () { if (!/^#\/about(\/|$)/.test(location.hash)) location.reload(); });
-      var old = document.getElementById('lw'); if (old) old.id = '';
+      var old = o.parentNode;
       LW.page = 'about'; H.classList.remove('lw-landing'); H.classList.add('lw-about');
-      LW.buildAbout(); var nr = document.getElementById('lw'); nr.appendChild(o);
-      if (old) old.remove();
+      if (pre) {
+        pre.removeAttribute('inert'); old.style.background = 'transparent';
+        [].forEach.call(old.children, function (c) { if (c !== o) c.style.visibility = 'hidden'; });
+      } else { old.id = ''; LW.buildAbout(); document.getElementById('lw').appendChild(o); old.remove(); old = null; }
       document.title = 'About · Sarthak Sahoo, Product Designer';
-      setTimeout(function () { o.classList.add('is-gone'); setTimeout(function () { o.remove(); H.classList.remove('lw-flying'); }, F.END + 50); }, 120);
+      setTimeout(function () { o.classList.add('is-gone'); setTimeout(function () { o.remove(); if (old) { old.remove(); pre.style.zIndex = ''; } H.classList.remove('lw-flying'); }, F.END + 50); }, 120);
     }
   }
 
@@ -1035,6 +1060,18 @@
      start the journey to /projects) stand down while html.lw is set (w05.js checks LW.on). */
   function quietBoard() {
     var v = document.getElementById('vf'); if (v) { v.setAttribute('inert', ''); v.setAttribute('aria-hidden', 'true'); }
+    /* THE BOARDS HELD (owner, 2026-12-21: "about me is laggy"): the hidden board's frames kept their own animation loops
+       running under the Landing and About, one of them querying its whole document every frame (about 4% of a slowed
+       phone's time, all the time). Here no one can see them, and every route change is a full load, so each frame's
+       loops and animations are held for good, as the Pause control holds them (app.js frames()). */
+    function hold() { if (!v) return; [].forEach.call(v.querySelectorAll('iframe'), function (f) {
+      var w, d; try { w = f.contentWindow; d = f.contentDocument; } catch (e) { return; }
+      if (!w || !d || w.__lwHeld) return; w.__lwHeld = 1;
+      w.requestAnimationFrame = function () { return 0; }; w.__pfPaused = true; if (w.__vfGate) w.__vfGate.set(true); /* loops that kept app.js's gated function hold at their next frame */
+      var st = d.createElement('style'); st.textContent = '*,*::before,*::after{animation-play-state:paused!important}'; (d.head || d.documentElement).appendChild(st);
+      f.addEventListener('load', function () { w.__lwHeld = 0; hold(); });
+    }); }
+    if (v) { hold(); new MutationObserver(hold).observe(v, { childList: true, subtree: true }); }
   }
 
   function start() {

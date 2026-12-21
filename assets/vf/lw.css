@@ -634,3 +634,10 @@ html.lw #pscn { display: none !important; }
   #lw:not(.lw-open) .lw-col > .lw-pick > .lw-legend.lw-legend { flex-direction: column; gap: 4px; }
 }
 @media (min-width: 900px) and (max-width: 1199px) { #lw.lw-open .lw-col { visibility: hidden; } } /* stepped aside: nothing of it laid out at width 0 */
+/* ALL SIX ON THE PHONE (owner, 2026-12-21: "lots of bugs, fix them on mobile… lots of improper renders"): the projects
+   stood in one sideways-scrolling line, so OptiFlow sat cut at the screen's edge and Craigslist cars and Scale were out of
+   sight with nothing to say so. They now stand as two rows of three, on the Landing and in the sheet, all six seen. */
+@media (max-width: 899px) {
+  #lw .lw-sws { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 22px; row-gap: 0; overflow: visible; -webkit-mask: none; mask: none; }
+}
+@media (max-width: 380px) { #lw .lw-sws { column-gap: 16px; } #lw .lw-sw { font-size: 18px; } }
