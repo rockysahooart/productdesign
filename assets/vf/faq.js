@@ -38,14 +38,14 @@ window.VF_FAQ = {
       { s: 'img[src*="sbl-04-after"]', c: 'After: the same four evaluation sections, in the same order.' }],
     ['The case study doesn’t record alternative directions I explored. The direction I took followed the brief: keep the original console’s information architecture and make each step explain itself, rather than introduce a new way of working.',
       { s: 'img[src*="sbl-05-after"]', c: 'After: the same tabs, toolbar and columns, as a Carbon UI shell.' }],
-    ['I was the sole UX designer on this workstream for about three months, working with engineering and business stakeholders. Engineering owned the backend direction, and stakeholders used my prototypes and visualizations to make their decisions.',
+    ['I was on a three-month contract. I built on the previous designer’s testing and early ideas and got the project to the finish line, working with engineering and the business. Engineering owned the backend direction, and stakeholders used my prototypes and visualizations to make their decisions.',
       null],
     ['I delivered the interaction designs, prototypes and visualizations stakeholders used to make decisions. The demo linked from this page is my own reconstruction, not PNC’s production application, with fictional data and simulated security and compliance behaviour.',
       { s: 'div.cmp', i: 1, c: 'Before and after: the console bankers already knew, redesigned.' }],
-    ['Bankers now see every open item and the reason a step is blocked, without relearning the console. An internal controlled pilot recorded 55% more successfully submitted applications and 30% less time to complete one, under the tested conditions.',
-      { s: 'dl.met', c: 'Internally reported pilot results.' }],
-    ['An internal controlled pilot compared the existing and redesigned workflows with the same representative tasks and comparable participants. Those results belong to the whole workstream, not to my designs alone, and this case study does not name a next improvement.',
-      { s: 'p.q', c: 'How the pilot was run, and what its results do and do not cover.' }]
+    ['Bankers now see every open item and the reason a step is blocked, without relearning the console. Fewer tools and vendors meant each application cost less, and bankers could get through more loans a day.',
+      { s: 'dl.met', c: 'Application time, in the first MVP and by the end of my contract.' }],
+    ['We tested the first MVP with 30 bankers and it cut application time in half. We aimed for 70% and got to about 67% by the end of my contract. These are the team’s results, not just my designs, and this case study doesn’t name a next improvement.',
+      { s: 'p.q', c: 'The results.' }]
   ],
   craigslist: [
     ['I wanted browsing to feel clearer and listings to tell people more, so buyers would trust the app enough to come back and sellers, who pay $5 a listing, would have a reason to post again. I sketched what that could be worth as an illustration, not a forecast: each extra $5 post, less an assumed $1 in operating cost, contributes $4 toward the design work.',
