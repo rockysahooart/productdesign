@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Encryption explainer, case study (dark)</title></head><body>
+<x-dc><helmet><style id="vf-shell">
+/* VFINAL — fluid case-study page (cs5). Tokens / type roles / header identity = VFINAL Case boards (r6 / light-r6 / m-r8 / p2-r2);
+   sizes are fluid between the m (390) / d (1440) / uw (2560) values. Micro-cut: no tracked-caps micro labels; sentence case. */
+.root{--bg:#1F2023;--ink:#EFE8DA;--ink2:#C9C2B5;--ink3:#D9D1C3;--mute:#A9A296;--acc:#E39A7C;--ctl:#77716A;--neu:#8F8A82;--surf:#26272B;--plane:#232428;--rule:#3A3936;--hl:239,232,218;--sh:0,0,0;--sha:1;color-scheme:dark}
+.root.t-light{--bg:#ECE7DE;--ink:#23211E;--ink2:#48443E;--ink3:#2E2B27;--mute:#625D55;--acc:#A0482A;--ctl:#857D71;--neu:#67615A;--surf:#E3DDD2;--plane:#E6E0D6;--rule:#CDC6BA;--hl:35,33,30;--sh:74,56,40;--sha:.4;color-scheme:light}
+.root{--vf-gut:clamp(16px,3.89vw,96px);--vf-max:clamp(0px,100%,1680px);
+ --vf-fs-d2:clamp(42px,5.556vw,120px);--vf-fs-h2:clamp(32px,3.2vw,56px);--vf-fs-title:clamp(20px,1.667vw,30px);--vf-fs-lede:clamp(18px,1.389vw,24px);
+ --vf-fs-body:clamp(16px,calc(.179vw + 13.43px),18px);--vf-fs-meta:15px;--vf-fs-cap:14px}
+body{margin:0;background:var(--bg)}
+.root{position:relative;box-sizing:border-box;width:100%;min-height:100vh;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:'Geist',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+.root a{color:inherit;text-decoration:none}
+.root a:focus-visible,.root button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.root .ser{font-family:'VF2 Display',serif;font-weight:400}
+.root .or{font-family:'Noto Sans Oriya',sans-serif;font-weight:300;line-height:1.75}
+/* HEADER IDENTITY: serif name | Product Designer + Odia name (lang="or"), one baseline */
+.root header.nav{position:relative;z-index:5;box-sizing:border-box;min-height:72px;max-width:var(--vf-max);margin:0 auto;padding:12px var(--vf-gut);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.root header.nav .id{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.root header.nav .bn{font-size:24px;line-height:1.1}
+.root header.nav .bsep{font:300 15px/1 'Geist',sans-serif;color:var(--ctl);margin:0 -2px}
+.root header.nav .brl{font:300 15px/1.2 'Geist',sans-serif;letter-spacing:.01em;color:var(--ink2);white-space:nowrap}
+.root header.nav .bor{font-size:15px;font-weight:400;color:var(--mute);line-height:1.2}
+.root header.nav nav{display:flex;gap:30px}
+.root header.nav nav a{font:400 15px/1 'Geist',sans-serif;padding:16px 0;color:var(--mute);transition:color .2s}
+.root header.nav nav a:hover,.root header.nav nav a[aria-current]{color:var(--ink)}
+.root header.nav nav a[aria-current]{box-shadow:inset 0 -1px 0 var(--acc)}
+.root .back{display:inline-flex;align-items:center;min-height:44px;font:400 15px/1 'Geist',sans-serif;color:var(--ink2);transition:color .2s}
+.root .back:hover{color:var(--acc)}
+.root .flow{box-sizing:border-box;max-width:var(--vf-max);margin:0 auto;padding:8px var(--vf-gut) 0}
+/* prev / next between the five studies */
+.root .pn{box-sizing:border-box;max-width:var(--vf-max);margin:0 auto;padding:clamp(48px,6vw,120px) var(--vf-gut) clamp(56px,6vw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;border-top:1px solid var(--rule)}
+.root .pn a{display:block;padding-top:14px;border-top:1px solid var(--rule);position:relative}
+.root .pn a::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:1px;background:var(--acc)}
+.root .pn .l{display:block;font:400 15px/1.45 'Geist',sans-serif;color:var(--mute)}
+.root .pn .t{display:block;margin-top:6px;font:400 var(--vf-fs-title)/1.2 'VF2 Display',serif;color:var(--ink);text-wrap:balance}
+.root .pn a:hover .t{color:var(--acc)}
+.root .pn .nx{text-align:right}.root .pn .nx::before{left:auto;right:0}
+.root .pn .al{text-align:center}.root .pn .al::before{left:calc(50% - 12px)}
+@media (max-width:719px){.root .pn .nx,.root .pn .al{text-align:left}.root .pn .nx::before,.root .pn .al::before{left:0;right:auto}}
+
+.root .cl{display:block;max-width:var(--vf-max);margin:0 auto;padding:clamp(24px,3vw,56px) var(--vf-gut) 0;box-sizing:border-box}
+.root .cl .t{margin:0;font:400 var(--vf-fs-d2)/1 'VF2 Display',serif;letter-spacing:-.01em;max-width:16em;text-wrap:balance}
+.root .cl .lede{margin:clamp(20px,2vw,32px) 0 0;max-width:36em;font:300 var(--vf-fs-lede)/1.5 'Geist',sans-serif;color:var(--ink)}
+.root .cl .pair{margin-top:clamp(40px,4vw,72px);padding-top:16px;border-top:1px solid var(--rule);max-width:56rem;position:relative}
+.root .cl .pair::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:1px;background:var(--acc)}
+.root .cl .h{margin:0;font:400 var(--vf-fs-h2)/1.08 'VF2 Display',serif;text-wrap:balance}
+.root .cl .h3{margin:clamp(32px,3vw,48px) 0 0;font:400 var(--vf-fs-title)/1.2 'VF2 Display',serif}
+.root .cl .p{margin:clamp(14px,1.4vw,20px) 0 0;max-width:44em;font:300 var(--vf-fs-body)/1.65 'Geist',sans-serif;color:var(--ink2)}
+.root .cl .p b,.root .cl .clb b{font-weight:400;color:var(--ink)}
+.root .cl code{font:400 .92em/1 'Geist',sans-serif;color:var(--ink)}
+.root .cl a:not(.lk){box-shadow:inset 0 -1px 0 var(--rule)}.root .cl a:hover{color:var(--acc)}
+.root .cl .lk{color:var(--acc);white-space:nowrap}
+.root .cl .clb{margin:clamp(14px,1.4vw,20px) 0 0;padding:0;list-style:none;max-width:48em}
+.root .cl .clb li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--rule);font:300 var(--vf-fs-body)/1.6 'Geist',sans-serif;color:var(--ink2)}
+.root .cl .clb li::before{content:"";position:absolute;left:0;top:calc(12px + .8em);width:10px;height:1px;background:var(--acc)}
+.root .cl .clb ul{list-style:none;padding:0;margin:6px 0 0}.root .cl .clb ul li{border-top:0;padding:4px 0 4px 22px}
+.root .cl .hero{margin:clamp(48px,5vw,96px) 0 0}
+.root .cl .dk{position:relative;background-color:var(--surf);background-image:linear-gradient(rgba(var(--hl),.05) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--hl),.05) 1px,transparent 1px);background-size:14px 14px;background-position:-1px -1px;border:1px solid rgba(var(--hl),.12);box-shadow:4px 8px 12px -8px rgba(var(--sh),calc(.7 * var(--sha)))}
+.root .cl .mount{padding:clamp(24px,4vw,72px) clamp(16px,3vw,56px);display:flex;justify-content:center}
+.root .cl .mount>.pv__embed{width:100%;height:clamp(520px,48vw,880px);margin:0 auto}
+.root .cl .cap,.root .cl figcaption{margin:14px 0 0;font:400 14px/1.55 'Geist',sans-serif;color:var(--mute);max-width:56em}
+.root .cl .sec{padding-top:clamp(56px,6vw,120px)}
+.root .cl .grid6,.root .cl .grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(24px,2.4vw,40px)}
+.root .cl .grid4{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),260px))}
+.root .cl .scr{margin:0}
+/* screens framed once: Figma exports already carry their rounded screen corners (transparent alpha) -> shown as-is, no frame;
+   raw prototype captures (rectangular) get the same screen radius as the exports, 55/430 x 55/932 of the image, nothing else */
+.root .cl .scr .ph{border:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.root .cl .scr .ph.pr img{border-radius:12.79% / 5.9%}
+.root .cl .scr img{display:block;width:100%;height:auto}
+
+.root .cl .res{display:flex;flex-wrap:wrap;gap:12px 32px;margin:clamp(20px,2vw,28px) 0 0;font:400 15px/1.45 'Geist',sans-serif}
+.root .cl .res .lk{box-shadow:inset 0 -1px 0 var(--acc);padding-bottom:2px}
+.root .cl .kk{margin:0 0 10px}.root .cl .kk .n{font:400 15px/1.45 'Geist',sans-serif;font-variant-numeric:tabular-nums;color:var(--acc)}
+.root .cl .cmp{display:grid;gap:clamp(28px,3vw,48px);margin-top:clamp(24px,2.4vw,40px)}
+.root .cl figcaption b{font-weight:400;color:var(--ink)}
+.root .cl .ar-mast{min-height:0}
+.root .cl .fr{color:var(--ink)}
+.root .cl .pcv{display:block;width:min(100%,560px);height:auto;margin:0 auto}
+.root .cl .met{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin:clamp(24px,2.4vw,40px) 0 0;max-width:44rem}
+.root .cl .met>div{padding-top:16px;border-top:1px solid var(--rule);position:relative}.root .cl .met>div::before{content:"";position:absolute;left:0;top:-1px;width:24px;height:1px;background:var(--acc)}
+.root .cl .met dt{font:400 15px/1.45 'Geist',sans-serif;color:var(--mute)}.root .cl .met dd{margin:8px 0 0;font:400 clamp(40px,4.44vw,96px)/1 'VF2 Display',serif;color:var(--ink)}
+.root .cl .q{color:var(--mute)}
+.root .cl .why{list-style:none;counter-reset:w;margin:clamp(14px,1.4vw,20px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.root .cl .why li{counter-increment:w;padding-top:14px;border-top:1px solid var(--rule)}
+.root .cl .why li::before{content:counter(w,decimal-leading-zero);display:block;font:400 15px/1.45 'Geist',sans-serif;color:var(--acc)}
+.root .cl .why b{display:block;margin-top:6px;font:400 var(--vf-fs-title)/1.2 'VF2 Display',serif;color:var(--ink)}
+.root .cl .why span{display:block;margin-top:8px;font:300 var(--vf-fs-body)/1.6 'Geist',sans-serif;color:var(--ink2)}
+.root .cl .grid1,.root .cl .grid2{display:grid;gap:clamp(20px,2.4vw,40px);margin-top:clamp(24px,2.4vw,40px)}
+.root .cl .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.root .cl .scr .ph.sh img{border-radius:6px}
+.root .cl .tw{overflow-x:auto;margin-top:clamp(20px,2vw,32px);max-width:100%}
+.root .cl .st{border-collapse:collapse;width:100%;min-width:560px;font:300 15px/1.55 'Geist',sans-serif;color:var(--ink2)}
+.root .cl .st th{text-align:left;font-weight:400;color:var(--mute);padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}
+.root .cl .st td{vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.root .cl .st b{font-weight:400;color:var(--ink)}
+
+/* ENCRYPTION: A VERTICAL SLIDESHOW (owner, 2026-12-22: "each slide is basically designed around the viewport. Imagine
+   stacking a slideshow vertically ... responsive for all devices"). The title screen and every numbered slide are exactly
+   one window tall, at any size, phone to monitor; nothing in a slide reaches past the window, so scrolling goes slide to
+   slide. The numbering, the section pill and the questions come from the shared slide sequence (SLIDES.encryption in
+   assets/vf/app.js); this sheet only sizes each slide to the window. Landscape windows set the words beside the picture;
+   portrait windows stack them, words first, and the picture takes what height is left, scaled whole, never cropped.
+   No snapping, as on the other studies. */
+.root .ec{--ec-pt:clamp(20px,5vh,56px);--ec-pb:clamp(72px,9vh,96px)}
+.root .cl.ec .ec-hero{box-sizing:border-box;height:calc(100svh - 164px);min-height:420px;display:flex;flex-direction:column;gap:clamp(16px,3vh,40px);padding-bottom:clamp(16px,3vh,32px)}
+.root .cl.ec .ec-hero .t{font-size:clamp(34px,min(5.556vw,8.5vh),120px)}
+.root .cl.ec .ec-hero .lede{margin-top:clamp(12px,2vh,28px)}
+.root .cl.ec .ec-v{margin:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.root .cl.ec .ec-v img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 0 0 1px rgba(var(--hl),.12)}
+.root .cl.ec .ec-hero .ec-v{flex:1 1 0;height:0}
+/* a slide: the shared sequence's own block, one window tall, its label and section filling it */
+.root main.cl.ec.vf-sl-on .vf-sl{box-sizing:border-box;height:100svh;min-height:0;padding:var(--ec-pt) 0 var(--ec-pb);justify-content:flex-start}
+.root main.cl.ec.vf-sl-on .vf-sl__in{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.root main.cl.ec .ec-s{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:clamp(16px,2.6vh,32px)}
+.root main.cl.ec .ec-s .h{font-size:clamp(26px,min(2.6vw,4.4vh),48px)}
+.root main.cl.ec .ec-s .p,.root main.cl.ec .ec-s .clb li{font-size:clamp(15px,min(1.15vw,2.1vh),19px)}
+.root main.cl.ec .ec-s .p{margin-top:clamp(8px,1.4vh,18px)}
+.root main.cl.ec .ec-s .clb li{padding-top:clamp(5px,.9vh,10px);padding-bottom:clamp(5px,.9vh,10px)}
+.root main.cl.ec .ec-s .clb li::before{top:calc(clamp(5px,.9vh,10px) + .8em)}
+.root main.cl.ec .ec-s .ec-v{flex:1 1 0}
+.root main.cl.ec .ec-ph{--g:clamp(10px,2vw,32px);gap:var(--g)}
+.root main.cl.ec .ec-ph>img{max-height:100%;width:auto;max-width:calc((100% - var(--g)) / 2);border-radius:7% / 3.2%}
+.root main.cl.ec .ec-ph>img:first-child:nth-last-child(3),.root main.cl.ec .ec-ph>img:first-child:nth-last-child(3)~img{max-width:calc((100% - 2 * var(--g)) / 3)}
+/* landscape: words left, picture right */
+@media (min-aspect-ratio:5/4) and (min-width:900px){
+ .root main.cl.ec .ec-s{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,88px)}
+ .root main.cl.ec .ec-s .ec-v{height:100%}
+ .root .cl.ec .ec-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,88px)}
+ .root .cl.ec .ec-hero .ec-v{height:100%}
+}
+/* where the slide's own words lean on the picture */
+.root main.cl.ec .ec-dg{flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(16px,3vh,40px)}
+.root main.cl.ec .ec-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px)}
+.root main.cl.ec .ec-path li{position:relative;padding:clamp(12px,2vh,24px) clamp(12px,1.4vw,20px);border:1px solid var(--rule);border-radius:6px;background:var(--surf)}
+.root main.cl.ec .ec-path li.me{border-color:var(--acc)}
+.root main.cl.ec .ec-path b{display:block;font:400 clamp(17px,min(1.5vw,2.6vh),26px)/1.2 'VF2 Display',serif;color:var(--ink)}
+.root main.cl.ec .ec-path span{display:block;margin-top:6px;font:300 clamp(13px,min(1vw,1.9vh),16px)/1.45 'Geist',sans-serif;color:var(--ink2)}
+.root main.cl.ec .ec-chain{margin:0;display:flex;flex-wrap:wrap;gap:8px 0;font:400 clamp(13px,min(1vw,1.9vh),16px)/1.3 'Geist',sans-serif;color:var(--ink)}
+.root main.cl.ec .ec-chain span{padding:8px 12px;border:1px solid var(--rule);border-radius:999px}
+.root main.cl.ec .ec-chain span+span::before{content:"→";margin:0 10px 0 -2px;color:var(--acc)}
+.root main.cl.ec .ec-chain span+span{border-left:0;border-radius:0 999px 999px 0;margin-left:-1px}
+@media (max-width:599px){.root main.cl.ec .ec-path{grid-template-columns:1fr}.root main.cl.ec .ec-path span{margin-top:2px}}
+@media (max-width:599px){.root .cl.ec .ec-hero{height:calc(100svh - 176px)}}
+/* phones and tablets: the header is taller, and the site's menu button floats at the top right, so the title screen is
+   shorter and the first lines of a slide keep clear of the button */
+@media (max-width:1023px){
+ .root .cl.ec .ec-hero{height:calc(100svh - 216px)}
+ .root main.cl.ec.vf-sl-on .vf-sl__in>.vf-sl-k,.root main.cl.ec .ec-t>.h:first-child{padding-right:60px}
+}
+/* a window too short for any slide to fit (a phone on its side): slides grow to their content instead */
+@media (max-height:479px){
+ .root main.cl.ec.vf-sl-on .vf-sl{height:auto;min-height:100svh}
+ .root main.cl.ec .ec-s,.root main.cl.ec.vf-sl-on .vf-sl__in{flex:none}
+ .root main.cl.ec .ec-s .ec-v{flex:none;height:80svh}
+ .root .cl.ec .ec-hero{height:auto}.root .cl.ec .ec-hero .ec-v{flex:none;height:80svh}
+}
+</style></helmet>
+<div class="root t-dark"><header class="nav"><a class="id" href="./"><span class="ser bn">Sarthak Sahoo</span><span class="bsep" aria-hidden="true">|</span><span class="brl">Product Designer</span><span lang="or" class="or bor">ସାର୍ଥକ ସାହୁ</span></a><nav aria-label="Primary"><a href="./">Projects</a></nav></header><div class="flow"><a class="back" href="./#/projects">← All projects</a></div><div class="cs5" data-theme="dark"><div class="cs5b"><main class="cl ec">
+<header class="ar-mast ec-hero"><div class="ec-ht"><h1 class="t">How I Made Data Encryption Easier to Understand</h1><p class="lede">On a startup contract, I designed an interactive page that shows how two strangers agree on a secret while someone listens. It is part of the docs for Buffer, an open-source library, and it has to earn developers’ trust.</p>
+<p class="res"><a class="lk" href="https://rockysahooart.github.io/encryption-coffee-shop/" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="lk" href="https://rockysahooart.github.io/encryption-coffee-shop/?curious" target="_blank" rel="noopener noreferrer">Curious mode <span aria-hidden="true">↗</span></a><a class="lk" href="https://rockysahooart.github.io/encryption-coffee-shop/?present" target="_blank" rel="noopener noreferrer">Present mode <span aria-hidden="true">↗</span></a><a class="lk" href="https://github.com/rockysahooart/encryption-coffee-shop" target="_blank" rel="noopener noreferrer">GitHub repo <span aria-hidden="true">↗</span></a></p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-final-cafe.webp" alt="The final page on a laptop: an isometric café at night, Alice and Bob at their tables and Eve at her laptop between them, with the line Eve is on the same Wi-Fi." width="1920" height="1200"></figure></header>
+<div class="cs-wrap">
+<section class="ec-s" id="ec-s1"><div class="ec-t"><h2 class="h">DitchOOM builds open-source networking libraries, and Buffer sits under all of them</h2><p class="p">DitchOOM is an open-source GitHub organization that makes Kotlin Multiplatform libraries for sockets, WebSockets, MQTT and WebRTC. <b>Buffer</b> is the one they stand on: one way to read and write raw bytes, the data under every message and network request, that works the same on JVM, Android, iOS, macOS, Linux, JavaScript and WebAssembly.</p><p class="p">Its crypto module adds encryption, signatures and key agreement, so developers can protect the bytes they move.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-buffer-docs.webp" alt="Buffer’s documentation home: Kotlin Multiplatform byte buffers, the same code on JVM, Android, iOS, macOS, Linux, JS and WASM, and a list of why to use it." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s2"><div class="ec-t"><h2 class="h">Its docs teach encryption with a Crypto Playground, and that page earns trust</h2><p class="p">In the Playground, Alice seals a message with <b>AES-GCM</b>, a standard cipher that scrambles a message and detects any change to it, then sends it past Eve. Eve copies every byte and can’t read any of them.</p><p class="p">The lead engineer told me why the page matters: it validates trust. Developers who see encryption explained clearly and correctly trust his library with their data.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-playground.webp" alt="Buffer’s Crypto Playground: chapters Intro, Meet, Seal, Send and Open, and a sealed message shown as bytes with a Seal it button." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s3"><div class="ec-t"><h2 class="h">The Playground ended on a catch, and I was asked to design the answer</h2><p class="p">It only worked because Alice and Bob met in person to share the key. Two strangers on the internet can’t do that.</p><p class="p">The lead engineer had vibe coded the Playground, building it quickly with AI, and iterating on its design was taking too much of his time. He asked me to study Diffie–Hellman and its history, study the Playground, and design the next step: two strangers agreeing on a secret while Eve listens.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-playground-catch.webp" alt="The end of the Crypto Playground: The catch, and how to escape it. All of this worked only because Alice and Bob met in person to share that secret." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s4"><div class="ec-t"><h2 class="h">I designed for developers, and tested with people who knew nothing about encryption</h2><p class="p">Developers are who the page has to convince. I tested it with an impatient teen with ADHD, an 8th grader in class and alone, and a 6th grader.</p><p class="p">They needed one short line at a time, so that is how the page speaks.</p></div>
+<figure class="ec-v ec-ph"><img src="assets/vf/cs/encryption/ec-phone-cafe.webp" alt="The page on a phone: the café, with Eve on the same Wi-Fi." width="786" height="1704" loading="lazy"><img src="assets/vf/cs/encryption/ec-phone-shared.webp" alt="On a phone: Alice and Bob both reach the same colour, the shared key." width="786" height="1704" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s5"><div class="ec-t"><h2 class="h">My page picks up where the Playground stops</h2><p class="p">Inside it, <b>ECDH</b> (elliptic-curve Diffie–Hellman, today’s form of the 1976 method) gives both sides the same secret. <b>HKDF</b>, a key derivation function, turns that raw secret into a proper key, and AES-GCM seals the message with it. All of it runs in the visitor’s browser.</p></div>
+<figure class="ec-v ec-dg" aria-label="Where the page sits: Buffer, then the Crypto Playground, then my page; inside my page, ECDH, a shared secret, HKDF, a key, AES-GCM and a sealed message."><ol class="ec-path"><li><b>Buffer</b><span>reads and writes bytes on seven platforms</span></li><li><b>Crypto Playground</b><span>seals a message with a key both sides already share</span></li><li class="me"><b>My page</b><span>agrees on that key without ever meeting</span></li></ol><p class="ec-chain"><span>ECDH</span><span>shared secret</span><span>HKDF</span><span>key</span><span>AES-GCM</span><span>sealed message</span></p></figure></section>
+<section class="ec-s" id="ec-s6"><div class="ec-t"><h2 class="h">Before designing, I wrote down what the page could never get wrong</h2><p class="p">In 1976, Whitfield Diffie and Martin Hellman published the first public way for two strangers to agree on a secret over an open line. I studied that, then listed five facts:</p><ul class="clb"><li>ECDH agrees on a key. It doesn’t encrypt the message.</li><li>Private values never leave each person’s device.</li><li>Both sides compute the same secret, and it is never sent.</li><li>The secret goes through HKDF, then AES-GCM.</li><li>A listener can’t get the secret. Stopping an impostor in the middle takes certificates.</li></ul></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-final-ideas.webp" alt="The café with a panel: the same three ideas, with their real names: keep your private key, send your public key; add your private key to their public key; Eve has both public keys, but no private key." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s7"><div class="ec-t"><h2 class="h">I told it as a story you play, with paint standing in for the maths</h2><p class="p">Alice, Bob and Eve are characters, and you play Alice. Eve is always in the room, copying everything that crosses the Wi-Fi.</p><p class="p">Paint works because mixing is easy and unmixing is hard, the same one-way idea the maths relies on. The page says where the analogy breaks: paint can be unmixed, and the real numbers can’t.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-final-swap.webp" alt="Alice and Bob swap their colour mixes along the café Wi-Fi while Eve copies both: They swap mixes. Eve copies both." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s8"><div class="ec-t"><h2 class="h">People learn differently, so there are three ways in</h2><p class="p"><b>Guided</b> tells the story one step at a time. <b>Curious</b> is a sandbox where you mix the colours yourself. <b>Present</b> lets a teacher set the pace on a big screen.</p><p class="p">The real values sit behind “See the actual values”, there for the developer and never in the way of the 6th grader.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-curious.webp" alt="Curious mode: Alice, Bob and Eve each hold yellow, with Pick a secret color, and a panel of things to try." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s9"><div class="ec-t"><h2 class="h">My first version, in August, was a network diagram</h2><p class="p">You, a mail server and a café Wi-Fi list, in three steps: connect, secure, email. It was accurate, and easy to ignore. Nothing in it gave anyone a reason to care.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-v1.webp" alt="The first version, August 25: You’re checking email at a coffee shop. A laptop and a mail server, a list of Wi-Fi networks, and steps Connect, Secure and Email." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s10"><div class="ec-t"><h2 class="h">Then I made it a film, and an audit found it too long</h2><p class="p">The second version gave the story characters, in 27 timed beats. An audit on December 3 found it correct but too long and too indirect: the paint analogy ran for about two thirds of it before the first real value appeared.</p><p class="p">So I rebuilt it as one guided story you play.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-film.webp" alt="The film: Three people, one Wi-Fi. Alice, Eve and Bob in a dark café, with a timeline and Replay chapter." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s11"><div class="ec-t"><h2 class="h">The final page is one café that never changes, in five chapters</h2><p class="p">Encrypt, Meet, Seal, Send and Open all happen in the same isometric café. Nothing is replaced: the camera moves to whoever acts, and anything sent passes Eve.</p><p class="p">Every value on screen is real browser cryptography from your visit: ECDH on P-256, HKDF-SHA256 and AES-256-GCM.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-final-seal.webp" alt="Seal: Alice scrambles her note with the shared key. Each byte of the note is mixed with a key byte, shown as rows of real hex values." width="1920" height="1200" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s12"><div class="ec-t"><h2 class="h">I designed it for phones first</h2><p class="p">On a phone, each instruction sits on the phone being used, and the one action you need is in reach of your thumb.</p></div>
+<figure class="ec-v ec-ph"><img src="assets/vf/cs/encryption/ec-phone-scramble.webp" alt="On a phone: Alice’s phone, Scramble the note, with the shared key and the note to drag together." width="786" height="1704" loading="lazy"><img src="assets/vf/cs/encryption/ec-phone-mix.webp" alt="On a phone: Alice’s phone, Mix in yellow, dragging yellow onto her own colour." width="786" height="1704" loading="lazy"><img src="assets/vf/cs/encryption/ec-phone-recap.webp" alt="On a phone: the recap, Eve copied everything and she still can’t read it." width="786" height="1704" loading="lazy"></figure></section>
+<section class="ec-s" id="ec-s13"><div class="ec-t"><h2 class="h">I built it over 99 commits, and learned to understand the system first</h2><p class="p">From the network diagram on August 25 to the guided story, the page took 99 commits. It is live with all three modes.</p><p class="p">What I took from it: learn the system first, then design for the moment a person has to trust it. Here that moment is a secret that was never sent.</p></div>
+<figure class="ec-v"><img src="assets/vf/cs/encryption/ec-final-recap.webp" alt="The end of the story: Eve copied everything. She still can’t read it. The whole trick in three ideas, in paint and on the phone." width="1920" height="1200" loading="lazy"></figure></section>
+</div></main></div></div><nav class="pn" aria-label="More case studies"><a class="pv" href="#/sbl"><span class="l">← Previous</span><span class="t">How I Made a Complicated Loan Tool Easier for Bankers to Use</span></a><a class="al" href="./#/projects"><span class="l">Index</span><span class="t">All projects</span></a><a class="nx" href="#/craigslist"><span class="l">Next →</span><span class="t">How I Redesigned Car Shopping in Craigslist’s iPhone App</span></a></nav></div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+/* Encryption: static page (screens are captures of the live explainer, the Buffer docs and the earlier versions); no runtime script needed. */
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body></html>

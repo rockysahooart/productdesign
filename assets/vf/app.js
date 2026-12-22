@@ -10,7 +10,7 @@
   /* the deploy's content hash (tools/bust.py writes it as ?v= on this script); boards are fetched with it, so a new deploy
      is never served from an old cache */
   var VER = (/[?&]v=(\w+)/.exec((document.currentScript && document.currentScript.src) || '') || [])[1] || '';
-  var CASES = { carry: 'Carry', optiflow: 'OptiFlow', specimen: 'Specimen', audit: 'Audit', sbl: 'SBL', craigslist: 'Craigslist' };
+  var CASES = { carry: 'Carry', optiflow: 'OptiFlow', specimen: 'Specimen', audit: 'Audit', sbl: 'SBL', craigslist: 'Craigslist', encryption: 'Encryption' };
   /* MOBILE TITLES (owner, 2026-12-01, mobile only; five corrected by the owner to what each case study states; Figma
      873:207617 section 07, card P). Plain-language "How I" titles for phones and tablets: the phone Projects list and the
      case-study h1 below 1024px. <title> and metadata are unchanged. (Owner, 2026-12-19, "less like an ad": the desktop h1s, which read as pitches ("How I Centralized…", "…for Safer Handling"), now carry these same titles in the boards.) Keyed by the boards' project id
@@ -18,7 +18,7 @@
   var MTITLE = {
     '08': ['sbl', 'How I Made a Complicated Loan Tool Easier for Bankers to Use'],
     '01': ['craigslist', 'How I Redesigned Car Shopping in Craigslist\u2019s iPhone App'],
-    '03': [null, 'How I Made Data Encryption Easier to Understand'],
+    '03': ['encryption', 'How I Made Data Encryption Easier to Understand'],
     '02': ['carry', 'How I Designed a Way for Patients to Prepare for and Remember Doctor Visits'],
     '05': ['specimen', 'How I Redesigned a Kit to Protect Cancer Test Samples'],
     '10': [null, 'How I Designed a Marketplace for Music Students and Teachers'],
@@ -415,6 +415,21 @@
         { k: 'My approach', from: secBy(m, 'I tidied up the console') },
         { k: 'What changed', from: secBy(m, 'Bankers now see every open item') },
         { k: 'Before and after', from: secBy(m, 'Side by side') },
+        { k: 'Questions', at: m.querySelector('section.vf-faq') }
+      ];
+    },
+    /* Encryption (owner, 2026-12-22): a slideshow stacked vertically, each slide one window tall (the board's own sheet
+       sizes them; vf/boards/Encryption.html). Its order is the questions' order: what the product is and why the page
+       matters, the problem, who it is for, where it fits, what I decided, the evidence, the constraints, the versions
+       before, and what shipped. */
+    encryption: function (m) {
+      var q = function (n) { return m.querySelector('#ec-s' + n); };
+      return [
+        { k: 'DitchOOM and Buffer', from: q(1) }, { k: 'Why the page matters', from: q(2) }, { k: 'The ask', from: q(3) },
+        { k: 'Who it is for', from: q(4) }, { k: 'Where it fits', from: q(5) }, { k: 'What could not be wrong', from: q(6) },
+        { k: 'The story', from: q(7) }, { k: 'Three ways in', from: q(8) }, { k: 'First version', from: q(9) },
+        { k: 'The film', from: q(10) }, { k: 'The final page', from: q(11) }, { k: 'On a phone', from: q(12) },
+        { k: 'Reflection', from: q(13) },
         { k: 'Questions', at: m.querySelector('section.vf-faq') }
       ];
     },
@@ -1611,7 +1626,7 @@
      project list, a desktop / ultrawide index row opens its project; on phones the list is the board's accordion. Destinations are the verified ones the
      board's "View Project" links already carry (tools/vfinal_build.py PROJ). Clicks inside a live PCV stay inside its
      own document, so a prototype's controls never navigate. */
-  var DEST = { 'Craigslist Redesign': '#/craigslist', 'Carry': '#/carry', 'Cryptography Explained': 'https://rockysahooart.github.io/encryption-coffee-shop/',
+  var DEST = { 'Craigslist Redesign': '#/craigslist', 'Carry': '#/carry', 'Cryptography Explained': '#/encryption',
     'Oncology Specimen Kit': '#/specimen', 'OptiFlow': '#/optiflow', 'Design System Audit': '#/audit',
     'AI Design Governance': './slop-audit.pdf', 'Securities-Based Lending': '#/sbl', 'Scale': 'https://github.com/rockysahooart/underground-mvp' };
   function go(t) {
