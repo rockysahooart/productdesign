@@ -109,7 +109,9 @@
      claims desk (OptiFlow); clinicians, the audit's layered sheets (Design System Audit, the owner's screenshot);
      patients, the patient and doctor (Carry); music teachers, the lesson at the piano (Scale); car buyers, the lot
      (Craigslist); encryption learners, Alice, Bob and Eve listening between them in the cafe (the encryption project, Buffer
-     Crypto Playground; owner, 2026-12-22); Texans, the records room (TexCivic; no person is drawn there). The scenes are the vector illustrations
+     Crypto Playground; owner, 2026-12-22); Texans, the Texas Capitol at night, its dome
+     lit, the Great Walk and downtown around it (drawn for this from the building as photographed: tools/w05/capitol.py, w05/bg/tx.svg;
+     owner, 2026-12-22; was the TexCivic records room). The scenes are the vector illustrations
      without their devices (pcv3/sbl-NN.svg), cut to the area around each shot (w05/bg/NN.svg; the Audit has no vector,
      so its 2880 picture, w05/bg/06.webp), each placed so its moment stands right of the headline (76% across, 45%
      down) under the same 120deg shade the city had, so nothing shows behind the words. Each one fades in over 1.2s as
@@ -117,7 +119,7 @@
      next scene loads ahead. Reduced motion and the site's pause: bankers' scene, still. f: the focal point in the cut
      file's own units; z: how far in (1 = the whole scene's height on screen). */
   var BG_ON = true, BG_TX = 0.76, BG_TY = 0.45, BG_IN = 1200, BG_PUSH = 1.05;
-  var BG = [['08', 'svg', 2820, 1763, 1949, 816, 1.25], ['04', 'svg', 2350, 1469, 1625, 680, 1.5], ['06', 'webp', 3065, 1916, 2119, 887, 1.15], ['02', 'svg', 2712, 1695, 1874, 785, 1.3], ['10', 'svg', 2712, 1695, 1875, 785, 1.3], ['01', 'svg', 2938, 1836, 2030, 850, 1.2], ['03', 'svg', 3065, 1916, 2118, 888, 1.15], ['11', 'svg', 2938, 1836, 2030, 850, 1.2]];
+  var BG = [['08', 'svg', 2820, 1763, 1949, 816, 1.25], ['04', 'svg', 2350, 1469, 1625, 680, 1.5], ['06', 'webp', 3065, 1916, 2119, 887, 1.15], ['02', 'svg', 2712, 1695, 1874, 785, 1.3], ['10', 'svg', 2712, 1695, 1875, 785, 1.3], ['01', 'svg', 2938, 1836, 2030, 850, 1.2], ['03', 'svg', 3065, 1916, 2118, 888, 1.15], ['tx', 'svg', 3357, 2098, 2320, 972, 1.05]];
   var bgL = null, bgI = [], bgCur = -1;
   function bgImg(i) {
     if (!bgI[i]) { var b = BG[i], im = el('img', 'w05-bgi', bgL); im.alt = ''; im.decoding = 'async'; im.src = BASE + 'bg/' + b[0] + '.' + b[1] + (ver ? '?v=' + ver : ''); bgI[i] = im; bgPlace(i); }
