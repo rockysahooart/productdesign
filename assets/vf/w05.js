@@ -108,7 +108,7 @@
      scene, framed on the moment that matters: bankers, the banker and client at the desk (SBL); billing teams, the
      claims desk (OptiFlow); clinicians, the audit's layered sheets (Design System Audit, the owner's screenshot);
      patients, the patient and doctor (Carry); music teachers, the lesson at the piano (Scale); car buyers, the lot
-     (Craigslist); encryption learners, Alice, Bob and Eve listening between them in the cafe (the encryption project, Buffer
+     (Craigslist); people new to encryption, Alice, Bob and Eve listening between them in the cafe (the encryption project, Buffer
      Crypto Playground; owner, 2026-12-22); Texans, the Texas Capitol at night, its dome
      lit, the Great Walk and downtown around it (drawn for this from the building as photographed: tools/w05/capitol.py, w05/bg/tx.svg;
      owner, 2026-12-22; was the TexCivic records room). The scenes are the vector illustrations
@@ -119,7 +119,9 @@
      next scene loads ahead. Reduced motion and the site's pause: bankers' scene, still. f: the focal point in the cut
      file's own units; z: how far in (1 = the whole scene's height on screen). */
   var BG_ON = true, BG_TX = 0.76, BG_TY = 0.45, BG_IN = 1200, BG_PUSH = 1.05;
-  var BG = [['08', 'svg', 2820, 1763, 1949, 816, 1.25], ['04', 'svg', 2350, 1469, 1625, 680, 1.5], ['06', 'webp', 3065, 1916, 2119, 887, 1.15], ['02', 'svg', 2712, 1695, 1874, 785, 1.3], ['10', 'svg', 2712, 1695, 1875, 785, 1.3], ['01', 'svg', 2938, 1836, 2030, 850, 1.2], ['03', 'svg', 3065, 1916, 2118, 888, 1.15], ['tx', 'svg', 3357, 2098, 2320, 972, 1.05]];
+  /* In the roles' order (owner, 2026-12-22: "first 4: ...new to encryption, patients, clinicians, texans"; was bankers
+     first). BG[i] belongs to LWR[i]: reorder them together. */
+  var BG = [['03', 'svg', 3065, 1916, 2118, 888, 1.15], ['02', 'svg', 2712, 1695, 1874, 785, 1.3], ['06', 'webp', 3065, 1916, 2119, 887, 1.15], ['tx', 'svg', 3357, 2098, 2320, 972, 1.05], ['08', 'svg', 2820, 1763, 1949, 816, 1.25], ['04', 'svg', 2350, 1469, 1625, 680, 1.5], ['10', 'svg', 2712, 1695, 1875, 785, 1.3], ['01', 'svg', 2938, 1836, 2030, 850, 1.2]];
   var bgL = null, bgI = [], bgCur = -1;
   function bgImg(i) {
     if (!bgI[i]) { var b = BG[i], im = el('img', 'w05-bgi', bgL); im.alt = ''; im.decoding = 'async'; im.src = BASE + 'bg/' + b[0] + '.' + b[1] + (ver ? '?v=' + ver : ''); bgI[i] = im; bgPlace(i); }
@@ -321,7 +323,7 @@
          rotate between roles"): the people each project was made for, from the Light work title (lw.js ROT), each in its
          own colour, every one at least 9.9:1 on the page; two rows ("making work lighter" / "for bankers."), as one row
          it set the whole headline about 40% smaller. The roles turn below (LWR). Was: "based in Austin, TX." */
-      said = 'I’m Rocky, a Product Designer making work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers, encryption learners and Texans.'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
+      said = 'I’m Rocky, a Product Designer making work lighter for people new to encryption, patients, clinicians, Texans, bankers, billing teams, music teachers and car buyers.'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     /* THE ROLE WORD TURNS (owner, 2026-12-16: "make product in product designer rotate between "interface" "experience"
@@ -339,7 +341,7 @@
     if (lwb) {
       /* each person holds 4.5s, the time their scene needs to fade in and settle (was 2.1s, before THE PEOPLE'S PLACES) */
       var LW_HOLD = bgL ? 4500 : 2100;
-      var LWR = [['bankers', '#F7A56A'], ['billing teams', '#7CC4F2'], ['clinicians', '#8FD9AA'], ['patients', '#F4A3BF'], ['music teachers', '#C9B9FA'], ['car buyers', '#F0B77A'], ['encryption learners', '#D7E08A'], ['Texans', '#6FD3CF']]; /* encryption learners (owner, 2026-12-22: first "developers", then "say people learning about encryption", then the shorter wording: on one line the long one set the headline at 53px at 1440), the encryption project's people, in a pale chartreuse, 13.9:1 */
+      var LWR = [['people new to encryption', '#D7E08A'], ['patients', '#F4A3BF'], ['clinicians', '#8FD9AA'], ['Texans', '#6FD3CF'], ['bankers', '#F7A56A'], ['billing teams', '#7CC4F2'], ['music teachers', '#C9B9FA'], ['car buyers', '#F0B77A']]; /* people new to encryption (owner, 2026-12-22: first "developers", then "say people learning about encryption", then the shorter wording: on one line the long one set the headline at 53px at 1440), the encryption project's people, in a pale chartreuse, 13.9:1 */
       LWR.forEach(function (r, i) { var e = el('span', 'w05-lwr' + (i ? '' : ' on'), lwb); e.setAttribute('aria-hidden', 'true'); e.textContent = r[0] + '.'; e.style.color = r[1]; });
       var li = 0, lstep = function () {
         if (!(RM || document.documentElement.classList.contains('vf-still') || document.hidden || (window.LW && window.LW.on) || document.querySelector('.w05-op'))) {
