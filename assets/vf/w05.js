@@ -515,6 +515,14 @@
     sync();
   }
   /* the headline's widest line at 100px, counting row 2 with each turning role phrase in place */
+  /* the headline's leading as ink: [box top to the capitals' top, last baseline to the box foot] (EVEN SPACE) */
+  function inkPads(h) {
+    var cs = getComputedStyle(h), c = document.createElement('canvas').getContext('2d');
+    c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = c.measureText('H'), A = m.fontBoundingBoxAscent, D = m.fontBoundingBoxDescent, L = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2, hl = (L - A - D) / 2;
+    if (!(A > 0)) return [0, 0];
+    return [hl + A - m.actualBoundingBoxAscent, hl + D];
+  }
   function hlWidest(h) {
     var keep = h.style.getPropertyValue('--w05-h'), w = 0; h.style.setProperty('--w05-h', '100px');
     var rw = h.querySelector('.w05-rw'), rww = rw ? rw.style.width : ''; if (rw) rw.style.width = '';
@@ -543,8 +551,14 @@
       var fd = Math.min(uk ? 160 * uk : 92 * sh, 100 * (0.62 * W - mx) / hlWidest(P.h)); /* 62% since the three fuller rows (was 59%) */
       P.h.style.setProperty('--w05-h', fd.toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
       /* the tools marquee above the headline, 28 above it, as wide and as scaled as the clients' row (owner, 2026-12-16) */
-      if (P.tools) { P.tools.style.width = '520px'; P.tools.style.left = mx + 'px'; P.tools.style.transform = 'scale(' + sb + ')'; P.tools.style.transformOrigin = '0 0'; P.tools.style.top = Math.round(y - (P.tools.offsetHeight + 28) * sb) + 'px'; }
-      y += P.h.offsetHeight + (uk ? 33 * uk : 25 * sb);
+      /* EVEN SPACE ABOVE AND BELOW THE HEADLINE (owner, 2026-12-22: "fix vertical spacing between the marquees and the
+         title, even it out"): the gaps were set from the headline's box, whose leading sits mostly above the capitals, so
+         the space read 49 above and 32 below at 1440. Now the same total, split evenly between the tools' foot and the
+         capitals' top, and the last baseline and the clients' row (inkPads). Was: 28 above and 25 below the box. */
+      var ip = inkPads(P.h), gA = 28 * sb, gB = uk ? 33 * uk : 25 * sb, ev = (gA + ip[0] + gB + ip[1]) / 2;
+      gA = ev - ip[0]; gB = ev - ip[1];
+      if (P.tools) { P.tools.style.width = '520px'; P.tools.style.left = mx + 'px'; P.tools.style.transform = 'scale(' + sb + ')'; P.tools.style.transformOrigin = '0 0'; P.tools.style.top = Math.round(y - P.tools.offsetHeight * sb - gA) + 'px'; }
+      y += P.h.offsetHeight + gB;
       /* THE MARQUEE UNDER THE HEADLINE (owner, 2026-12-12: "put it below the title above the subtitle"; it closed the
          introduction under the supporting line). Headline, then the marquee at the headline's old gap, then the
          supporting line 28 below it; the headline itself does not move */
@@ -636,10 +650,11 @@
       if (hr > x) { fs = fs * (RL - x) / (hr - x); P.h.style.setProperty('--w05-h', fs.toFixed(1) + 'px'); }
       var mk = P.row && P.row.querySelector('.w05-lgv'), mc = P.row ? (mk ? mk.offsetTop + mk.offsetHeight / 2 : P.row.offsetHeight / 2) + 20 : 0; /* the marks' middle, not the label's */
       if (P.tools) { P.tools.style.width = cw0 + 'px'; P.tools.style.left = x + 'px'; P.tools.style.transform = ''; }
-      var th = P.tools ? P.tools.offsetHeight + 18 : 0; /* the tools marquee stands 18 above the headline */
+      var ip = inkPads(P.h), ev = (18 + ip[0] + 20 + ip[1]) / 2; /* the same even split as the desktop's (EVEN SPACE) */
+      var th = P.tools ? P.tools.offsetHeight + (ev - ip[0]) : 0; /* the tools marquee above the headline (was 18 above its box) */
       P.h.style.top = Math.round(Math.max(HT + th, H * 0.42 - mc - P.h.offsetHeight)) + 'px';
       if (P.tools) P.tools.style.top = (P.h.offsetTop - th) + 'px'; /* the marks at 42% of the height (owner, 2026-12-16: "a bit higher"; they sat at the middle) */
-      var yy = P.h.offsetTop + P.h.offsetHeight + 20;
+      var yy = P.h.offsetTop + P.h.offsetHeight + (P.row ? ev - ip[1] : 20); /* was 20 below the box */
       if (P.row) { P.row.style.width = (W - 2 * x) + 'px'; P.row.style.left = x + 'px'; P.row.style.top = yy + 'px'; P.row.style.transform = ''; yy += P.row.offsetHeight + 20; } /* the marquee under the headline, the column's width (owner, 2026-12-12) */
       if (P.sub) { P.sub.style.left = x + 'px'; P.sub.style.top = yy + 'px'; P.sub.style.fontSize = '15px'; P.sub.style.lineHeight = '23px'; P.sub.style.color = '#A3A099'; P.sub.style.maxWidth = (W - 2 * x) + 'px'; /* the column's width, as the marquee (was min(300k, the column) for the earlier sentence; the rotating line needs the room for its groups on one line) */ if (P.sub.__fit) P.sub.__fit(); P.sub.style.transform = ''; yy += P.sub.offsetHeight + 12; }
       /* View Projects back at the foot of the screen, full column width, 34 above the bottom edge (owner, 2026-12-16: "put the
