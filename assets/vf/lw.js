@@ -248,12 +248,25 @@
       for (q = 0; q < D.N; q++) { if (D.y[q] <= b[0] + 0.5) { b[2] = Math.min(b[2], D.x[q]); b[3] = Math.max(b[3], D.x[q]); }
         if (D.y[q] >= b[1] - 0.5) { b[4] = Math.min(b[4], D.x[q]); b[5] = Math.max(b[5], D.x[q]); } }
       return b; })());
-    var bT = (bx[1] - bx[0]) * 0.2, bB = (bx[1] - bx[0]) * 0.125, EA = [1, .72, .48, .28, .12], EB = [0, .5, 1, 1.8, 2.8];
+    /* SMOOTH, AND NO BLOCKS (owner, 2026-12-21: "fix rendering issues and make sure that the fade to black and the
+       progressive blur are smooth"): the blur was the canvas filter (c.filter = 'blur()'), which Chrome paints through a
+       layer the size of each path's box, so grey rectangles showed over Canada and Mexico; and five steps read as bands.
+       Now sixteen steps on an eased curve, the opacity falling to .06 and the softening growing to 3px, each step drawn
+       as its own shadow (shadowBlur, which has no layer box: the dots are drawn off the canvas and only their blurred
+       shadow lands). Was: EA [1, .72, .48, .28, .12], EB [0, .5, 1, 1.8, 2.8], c.filter. */
+    var bT = (bx[1] - bx[0]) * 0.2, bB = (bx[1] - bx[0]) * 0.125, NL = 16, EA = [1], EB = [0], j, z;
+    for (j = 1; j <= NL; j++) { z = j / NL; z = z * z * (3 - 2 * z); EA.push(1 - 0.94 * z); EB.push(3 * z); }
+    var FX = (bx[1] - bx[0]) * 0.12, feather = function (px, a, b) { var t = Math.min(1, Math.max(0, (Math.min(px - a, b - px) + FX) / (2 * FX))); return t * t * (3 - 2 * t); };
     var paths = {}, k, x, y, key, lv, u;
     for (k = 0; k < D.N; k++) {
       x = D.x[k] * s + ox; y = D.y[k] * s + oy;
       if (x < -r || y < -r || x > W + r || y > Hh + r) continue;
-      u = Math.min(D.x[k] >= bx[2] && D.x[k] <= bx[3] ? (D.y[k] - bx[0]) / bT : 1, D.x[k] >= bx[4] && D.x[k] <= bx[5] ? (bx[1] - D.y[k]) / bB : 1); lv = u >= 1 ? 0 : 4 - Math.min(3, Math.floor(u * 4));
+      /* no seams at the ends of a cut (owner, same day: "no abrupt edges or corners"): each fade also eases in sideways
+         over FX map units either side of where the cut starts and stops (was: full strength right up to the end of the
+         span, then nothing, a vertical seam by Labrador and square corners) */
+      u = Math.min(1 - (1 - Math.min(1, Math.max(0, (D.y[k] - bx[0]) / bT))) * feather(D.x[k], bx[2], bx[3]),
+        1 - (1 - Math.min(1, Math.max(0, (bx[1] - D.y[k]) / bB))) * feather(D.x[k], bx[4], bx[5]));
+      lv = u >= 1 ? 0 : Math.max(1, Math.min(NL, Math.ceil((1 - u) * NL)));
       key = (m.t >= 1 ? m.to[k] * 5 + m.to[k] : m.from[k] * 5 + m.to[k]) + lv * 25;
       (paths[key] || (paths[key] = [])).push(x, y);
     }
@@ -261,14 +274,15 @@
     keys.forEach(function (key) {
       var L = (key / 25) | 0, k5 = key % 25, a = COL[(k5 / 5) | 0], b = COL[k5 % 5], q = m.t >= 1 ? 1 : e, pts = paths[key];
       var col = 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * q) + ',' + Math.round(a[1] + (b[1] - a[1]) * q) + ',' + Math.round(a[2] + (b[2] - a[2]) * q) + ',' + ((a[3] + (b[3] - a[3]) * q) * EA[L]).toFixed(3) + ')';
-      var glow = k5 % 5 === 2 && !L;
-      c.fillStyle = col; c.shadowBlur = glow ? 5 * d * q : 0; c.shadowColor = glow ? 'rgba(255,214,77,.75)' : 'transparent';
-      c.filter = L ? 'blur(' + (EB[L] * d).toFixed(1) + 'px)' : 'none';
+      var glow = k5 % 5 === 2 && !L, off = L ? W + Hh + 100 : 0;
+      c.fillStyle = col;
+      if (L) { c.shadowColor = col; c.shadowBlur = 2 * EB[L] * d; c.shadowOffsetX = off; } /* the shadow is the dot */
+      else { c.shadowBlur = glow ? 5 * d * q : 0; c.shadowColor = glow ? 'rgba(255,214,77,.75)' : 'transparent'; c.shadowOffsetX = 0; }
       c.beginPath();
-      for (var i = 0; i < pts.length; i += 2) { c.moveTo(pts[i] + r, pts[i + 1]); c.arc(pts[i], pts[i + 1], r, 0, 6.2832); }
+      for (var i = 0; i < pts.length; i += 2) { c.moveTo(pts[i] - off + r, pts[i + 1]); c.arc(pts[i] - off, pts[i + 1], r, 0, 6.2832); }
       c.fill();
     });
-    c.shadowBlur = 0; c.filter = 'none';
+    c.shadowBlur = 0; c.shadowOffsetX = 0;
   };
   /* the frame that shows a box of map units [x0, y0, x1, y1] inside a rectangle of the window [l, t, w, h] */
   function fitBox(b, R, smin, smax) {
