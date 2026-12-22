@@ -100,10 +100,53 @@
     i.style.left = box[0] + 'px'; i.style.top = box[1] + 'px'; i.style.width = box[2] + 'px'; i.style.height = box[3] + 'px';
     if (src) i.src = src; return i;
   }
+  /* THE PEOPLE'S PLACES (owner, 2026-12-22: "save the city as it is appearing right now ... hide it for now ... I want
+     the background to be the illustrations that are used for each of the projects ... cycle through based on the person
+     that's affected", then "dont show anything related to the product (mobile/web mockups), clinicians is the design
+     system audit, and a slow push in"). On the desktop Landing the city is hidden, kept whole (BG_ON = false brings it
+     back exactly as it was; tag rollback/pre-people-places), and each person in the headline brings in their project's
+     scene, framed on the moment that matters: bankers, the banker and client at the desk (SBL); billing teams, the
+     claims desk (OptiFlow); clinicians, the audit's layered sheets (Design System Audit, the owner's screenshot);
+     patients, the patient and doctor (Carry); music teachers, the lesson at the piano (Scale); car buyers, the lot
+     (Craigslist); Texans, the records room (TexCivic; no person is drawn there). The scenes are the vector illustrations
+     without their devices (pcv3/sbl-NN.svg), cut to the area around each shot (w05/bg/NN.svg; the Audit has no vector,
+     so its 2880 picture, w05/bg/06.webp), each placed so its moment stands right of the headline (76% across, 45%
+     down) under the same 120deg shade the city had, so nothing shows behind the words. Each one fades in over 1.2s as
+     the person changes and pushes in slowly (5%) while it holds; the outgoing one keeps its push as it fades. Only the
+     next scene loads ahead. Reduced motion and the site's pause: bankers' scene, still. f: the focal point in the cut
+     file's own units; z: how far in (1 = the whole scene's height on screen). */
+  var BG_ON = true, BG_TX = 0.76, BG_TY = 0.45, BG_IN = 1200, BG_PUSH = 1.05;
+  var BG = [['08', 'svg', 2820, 1763, 1949, 816, 1.25], ['04', 'svg', 2350, 1469, 1625, 680, 1.5], ['06', 'webp', 3065, 1916, 2119, 887, 1.15], ['02', 'svg', 2712, 1695, 1874, 785, 1.3], ['10', 'svg', 2712, 1695, 1875, 785, 1.3], ['01', 'svg', 2938, 1836, 2030, 850, 1.2], ['11', 'svg', 2938, 1836, 2030, 850, 1.2]];
+  var bgL = null, bgI = [], bgCur = -1;
+  function bgImg(i) {
+    if (!bgI[i]) { var b = BG[i], im = el('img', 'w05-bgi', bgL); im.alt = ''; im.decoding = 'async'; im.src = BASE + 'bg/' + b[0] + '.' + b[1] + (ver ? '?v=' + ver : ''); bgI[i] = im; bgPlace(i); }
+    return bgI[i];
+  }
+  function bgPlace(i) {
+    var im = bgI[i]; if (!im) return; var b = BG[i], W = window.innerWidth, H = window.innerHeight, k = b[6] * Math.max(W / 2880, H / 1620);
+    im.style.width = Math.round(b[2] * k) + 'px'; im.style.height = Math.round(b[3] * k) + 'px';
+    im.style.left = Math.round(BG_TX * W - b[4] * k) + 'px'; im.style.top = Math.round(BG_TY * H - b[5] * k) + 'px';
+    im.style.transformOrigin = Math.round(b[4] * k) + 'px ' + Math.round(b[5] * k) + 'px';
+  }
+  function bgBuild(w) {
+    bgL = el('div', 'w05-bgs', w); H5().setAttribute('data-w05-bg', '');
+    window.addEventListener('resize', function () { for (var i = 0; i < bgI.length; i++) bgPlace(i); });
+    bgShow(0, true);
+  }
+  function bgShow(i, first) {
+    if (!bgL || i === bgCur) return;
+    var still = RM || document.documentElement.classList.contains('vf-still'), nx = bgImg(i), old = bgCur >= 0 ? bgI[bgCur] : null;
+    if (old) { old.classList.remove('on'); old.classList.add('out'); (function (o) { setTimeout(function () { if (!o.classList.contains('on')) { o.classList.remove('out'); o.style.transition = 'none'; o.style.transform = 'scale(1)'; } }, BG_IN + 60); })(old); }
+    nx.classList.remove('out'); nx.style.transition = 'none'; nx.style.transform = 'scale(1)'; void nx.offsetWidth;
+    nx.style.transition = first && still ? 'none' : ''; nx.classList.add('on');
+    if (!still) nx.style.transform = 'scale(' + BG_PUSH + ')';
+    bgCur = i; bgImg((i + 1) % BG.length); /* the next one loads now, while this one holds */
+  }
   function buildWorld(nightNow) {
     world = el('div', 'w05-world'); world.setAttribute('aria-hidden', 'true');
     if (narrow) world.classList.add('w05-narrow');
     cam = el('div', 'w05-cam', world);
+    if (BG_ON && !narrow) bgBuild(world); /* THE PEOPLE'S PLACES (below): between the city and the shade */
     var q = ver ? '?v=' + ver : '';
     /* ONE CITY LAYER (owner, 2026-12-01 final direction): the night city and its dusk -> night crossfade are retired; Landing
        and Projects are the same city, dimmed further on Projects (w05.css) */
@@ -291,14 +334,16 @@
        pause, bankers alone */
     var lwb = h.querySelector('.w05-lw');
     if (lwb) {
+      /* each person holds 4.5s, the time their scene needs to fade in and settle (was 2.1s, before THE PEOPLE'S PLACES) */
+      var LW_HOLD = bgL ? 4500 : 2100;
       var LWR = [['bankers', '#F7A56A'], ['billing teams', '#7CC4F2'], ['clinicians', '#8FD9AA'], ['patients', '#F4A3BF'], ['music teachers', '#C9B9FA'], ['car buyers', '#F0B77A'], ['Texans', '#6FD3CF']];
       LWR.forEach(function (r, i) { var e = el('span', 'w05-lwr' + (i ? '' : ' on'), lwb); e.setAttribute('aria-hidden', 'true'); e.textContent = r[0] + '.'; e.style.color = r[1]; });
       var li = 0, lstep = function () {
         if (!(RM || document.documentElement.classList.contains('vf-still') || document.hidden || (window.LW && window.LW.on) || document.querySelector('.w05-op'))) {
-          lwb.children[li].classList.remove('on'); li = (li + 1) % LWR.length; lwb.children[li].classList.add('on'); }
-        setTimeout(lstep, 2100);
+          lwb.children[li].classList.remove('on'); li = (li + 1) % LWR.length; lwb.children[li].classList.add('on'); bgShow(li); }
+        setTimeout(lstep, LW_HOLD);
       };
-      setTimeout(lstep, 2100);
+      setTimeout(lstep, LW_HOLD);
     }
     /* ONE TITLE (owner, 2026-12-21: "dont rotate between roles", then, of the two turning parts, "Designer title"): the
        headline stays "a Product Designer"; only the people after "making work lighter for" turn (LWR above). The turn
