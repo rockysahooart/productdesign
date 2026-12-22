@@ -1255,3 +1255,9 @@ html[data-w05="landing"] .w05-world::after { content: ''; position: absolute; in
    ... doesn't look grouped together with the changing words": the roles are saturated pastels, this is a quiet grey-blue), Noto Sans Oriya (the header's Odia face), a little smaller than the serif so its x-height sits with it. */
 .w05-h1 .w05-odia { display: inline-block; font-family: 'Noto Sans Oriya', sans-serif; font-weight: 400; font-style: normal;
   font-size: calc(.78em + 1.5px); line-height: 1; color: #A9B4C6; /* +1.5px: owner, 2026-12-18 "Increase the Odia type by 1.5px" */ margin: 0 .22em; vertical-align: .02em; letter-spacing: 0; }
+/* MAKING WORK LIGHTER (w05.js LWR): the people in one box the width of the longest (every name stacked in it, the widest
+   in the flow, the rest laid over it), each cross-fading in turn */
+.w05-hero h1.w05-h1 .w05-lw { position: relative; display: inline-grid !important; white-space: nowrap; vertical-align: baseline; }
+.w05-hero h1.w05-h1 .w05-lw > .w05-lwr { grid-area: 1 / 1; display: block !important; opacity: 0; transition: opacity .35s ease; -webkit-text-fill-color: currentColor; }
+.w05-hero h1.w05-h1 .w05-lw > .w05-lwr.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .w05-hero h1.w05-h1 .w05-lw > .w05-lwr { transition: none; } }

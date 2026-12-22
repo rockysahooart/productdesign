@@ -270,7 +270,12 @@
       var odia = '<span class="w05-odia" lang="or">ରକି</span>';
       h.innerHTML = '<span class="ln"><span class="cn">I’m</span>' + odia + '<em class="vf-rk w">Rocky</em><span class="cn">,</span></span>' +
         ' <span class="ln"><span class="w05-rw"><span class="w05-rw0"><span class="cn">a</span> <span class="vf-gt w">Product</span></span></span> <span class="vf-gt w">Designer</span></span>' +
-        ' <span class="ln"><span class="cn">based in Austin, TX.</span></span>'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
+        ' <span class="ln"><span class="cn">making work lighter</span></span> <span class="ln"><span class="cn">for</span> <span class="w05-lw"></span></span>';
+      /* MAKING WORK LIGHTER (owner, 2026-12-21: "instead of \"based in Austin, TX\" say making work lighter for and then
+         rotate between roles"): the people each project was made for, from the Light work title (lw.js ROT), each in its
+         own colour, every one at least 9.9:1 on the page; two rows ("making work lighter" / "for bankers."), as one row
+         it set the whole headline about 40% smaller. The roles turn below (LWR). Was: "based in Austin, TX." */
+      said = 'I’m Rocky, a Product Designer making work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers and Texans.'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     /* THE ROLE WORD TURNS (owner, 2026-12-16: "make product in product designer rotate between "interface" "experience"
@@ -281,6 +286,20 @@
        the phrase, so a longer one only uses more of the line's end, and the headline is sized for the longest
        (layoutHero, hlWidest). The h1 is read by its aria-label; the turning phrases are decoration. Still under reduced
        motion and the site's pause: a Product alone */
+    /* LWR: the people, turning. Every name stands in one box as wide as the longest, at the end of its row (so the row is
+       measured at its widest and nothing after it moves), and cross-fades every 2.1s; under reduced motion or the site's
+       pause, bankers alone */
+    var lwb = h.querySelector('.w05-lw');
+    if (lwb) {
+      var LWR = [['bankers', '#F7A56A'], ['billing teams', '#7CC4F2'], ['clinicians', '#8FD9AA'], ['patients', '#F4A3BF'], ['music teachers', '#C9B9FA'], ['car buyers', '#F0B77A'], ['Texans', '#6FD3CF']];
+      LWR.forEach(function (r, i) { var e = el('span', 'w05-lwr' + (i ? '' : ' on'), lwb); e.setAttribute('aria-hidden', 'true'); e.textContent = r[0] + '.'; e.style.color = r[1]; });
+      var li = 0, lstep = function () {
+        if (!(RM || document.documentElement.classList.contains('vf-still') || document.hidden || (window.LW && window.LW.on) || document.querySelector('.w05-op'))) {
+          lwb.children[li].classList.remove('on'); li = (li + 1) % LWR.length; lwb.children[li].classList.add('on'); }
+        setTimeout(lstep, 2100);
+      };
+      setTimeout(lstep, 2100);
+    }
     var rw = h.querySelector('.w05-rw');
     if (rw) {
       /* owner, 2026-12-16: "to that second row, add illustrator and musician and adjust the a/an when needed": the two
