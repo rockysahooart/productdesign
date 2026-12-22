@@ -291,6 +291,11 @@ html.lw #pscn { display: none !important; }
 .lw-route { margin-top: 24px; display: grid; grid-template-columns: 124px 46px 1fr; align-items: end; }
 .lw-route p .lw-pm { font-size: 11px; }
 .lw-route .lw-serif { display: block; margin-top: 3px; font-size: 19px; line-height: 1.4; }
+/* From reads "Wherever you were" (owner, 2026-12-21), so its column fits the words on one line (was 124px, sized for
+   "Home"; at 124 it broke onto two lines and pushed "Hover over anything" out of the pass) */
+.lw-route { grid-template-columns: max-content 46px 1fr; }
+.lw-route p .lw-serif { white-space: nowrap; } /* both places on one line */
+.lw-route .lw-arr { justify-self: center; } /* the arrow centred between them (was at the left of its column) */
 .lw-aus { color: #C2561E; }
 .lw-arr { font-size: 18px; color: #7D766B; padding-bottom: 3px; }
 .lw-hov { margin-top: 20px; font-size: 15px; color: #5E5850; }
@@ -339,7 +344,7 @@ html.lw #pscn { display: none !important; }
   .lw-pass-l { padding: 12px 14px 0 16px; }
   .lw-pass-top span + span { display: none; }
   .lw-pass h1 { margin-top: 6px; font-size: 24px; }
-  .lw-route { margin-top: 10px; grid-template-columns: 1fr 26px 1.25fr; }
+  .lw-route { margin-top: 10px; grid-template-columns: max-content 24px 1fr; }
   .lw-route .lw-serif { font-size: 15px; margin-top: 0; }
   .lw-hov { margin-top: 8px; font-size: 13px; }
   .lw-hov .lw-d { display: none; } .lw-hov .lw-p { display: inline; }

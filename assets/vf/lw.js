@@ -17,7 +17,8 @@
      illustration page… and the new about me experience"): the Landing is the board's own again (the city and "I'm Rocky"),
      so Light work draws About alone, the room and its boarding pass. The Landing code below stays, unused (landing is
      never set); the flight home starts from the Light work Landing only, so About now opens on the room directly. The
-     boarding pass reads From Home (was From The map; owner, 2026-12-21: "Yes, change it"). */
+     boarding pass reads From Wherever you were (was From Home, and before that From The map; owner, 2026-12-21:
+     "instead of saying home on the boarding pass on the about me page, say \"wherever you were\""). */
   landing = false;
   if (!about) return;
   var LW = window.LW = { on: true, page: 'about' };
@@ -675,7 +676,7 @@
     var pass = el('section', 'lw-pass', root); pass.setAttribute('aria-labelledby', 'lw-pass-h');
     pass.innerHTML = '<div class="lw-pass-l"><p class="lw-pm lw-pass-top"><span>Boarding pass</span><span>SS 0001</span></p>' +
       '<h1 class="lw-serif" id="lw-pass-h">Welcome to my home.</h1>' +
-      '<div class="lw-route"><p><span class="lw-pm">From</span><span class="lw-serif">Home</span></p><span class="lw-arr" aria-hidden="true">→</span>' +
+      '<div class="lw-route"><p><span class="lw-pm">From</span><span class="lw-serif">Wherever you were</span></p><span class="lw-arr" aria-hidden="true">→</span>' +
       '<p><span class="lw-pm">To</span><span class="lw-serif lw-aus">AUS · Austin</span></p></div>' +
       '<p class="lw-hov"><span class="lw-d">Hover over anything.</span><span class="lw-p">Tap anything.</span></p></div>' +
       '<div class="lw-pass-r"><p><span class="lw-pm">Gate</span><span class="lw-serif lw-gate" aria-live="polite">Front door</span></p>' +
