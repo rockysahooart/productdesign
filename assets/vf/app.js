@@ -276,15 +276,10 @@
      checked against the page first: if any passage is not where it was, the study is left exactly as it is. Visible
      prose outside the artifacts, before and after, is noted on each list. */
   var CUTS = {
-    /* Audit: about 2,800 words before, about 1,960 after */
+    /* Audit: rewritten and re-sequenced in the board itself (owner, 2026-12-22, a recruiter's read: "it doesn't say what
+       was done"), so only the generated overview and the FAQ's lead line still go. Was a list of 21 passages cut here. */
     audit: function (m) {
-      var prp = m.querySelector('section.prp'), gl = m.querySelector('section.gloss'), cov = byText(m, 'h3', 'What the audit covered');
-      return [m.querySelector('section.vf-jr'), byText(m, '.bim__howbody p', 'Inputs from this project'), cov, cov && cov.nextElementSibling,
-        byText(m, 'p.wr__turn', 'Working through'), byText(m, 'p.cs-beat', 'I worked through all four'), byText(m, 'p', 'I then worked'),
-        m.querySelector('ul.au-scope'), byText(prp, 'p', 'Providers move through'), byText(prp, 'p', 'Recovery is part'),
-        byText(prp, 'p', 'Accessibility was treated'), byText(m, '.au-rule p', 'One treatment per meaning'), byText(m, '.au-rule p', 'Colour tokens carry'),
-        usSec(m), byText(m, 'p', 'What was implemented'), byText(m, 'p.acc__lede', 'Rewriting labels'), byText(m, '.vf-faq p', 'Twelve answers')]
-        .concat(cutPair(gl, 'Status token'), cutPair(gl, 'Provider Action Queue'), cutPair(gl, 'Build spec'), cutPair(gl, 'Acceptance criteria'));
+      return [m.querySelector('section.vf-jr'), byText(m, '.vf-faq p', 'Twelve answers')];
     },
     /* Specimen: about 2,050 words before, about 1,450 after */
     specimen: function (m) {
@@ -369,17 +364,17 @@
     },
     /* the other studies keep their own order (owner, 2026-12-09: "roll out"); each run of sections becomes a numbered
        slide named for what it shows, in words the slide itself uses */
+    /* Audit, re-sequenced (owner, 2026-12-22): context, problem, solution, patient rights, the work, reflection, and the
+       build spec last; each slide one idea and one visual, sized to the window (fitSlides). The animation is the opening. */
     audit: function (m) {
+      var q = function (n) { return m.querySelector('#au-s' + n); };
       return [
-        { k: 'Scope', from: m.querySelector('#ph-audit-01') },
-        { k: 'Four workflows', from: m.querySelector('.cs-wrap > section.wr') },
-        { k: 'Who uses it', from: m.querySelector('#ph-audit-02') },
-        { k: 'Before and after', from: m.querySelector('.cs-wrap > section.wfx') },
-        { k: 'One action per row', from: secBy(m, 'What repeated across them') },
-        { k: 'Patient rights', from: m.querySelector('.cs-wrap > section.prp') },
-        { k: 'The row pattern', from: m.querySelector('#ph-audit-03') },
-        { k: 'Build spec', from: m.querySelector('#ph-audit-04') },
-        { k: 'Reflection', from: m.querySelector('#ph-audit-05') },
+        { k: 'Context', from: q(1) }, { k: 'My role', from: q(2) },
+        { k: 'The problem', from: q(3) }, { k: 'The problem', from: q(4) },
+        { k: 'The solution', from: q(5) }, { k: 'Patient rights', from: q(6) },
+        { k: 'The work', from: q(7) }, { k: 'The work', from: q(8) }, { k: 'The work', from: q(9) }, { k: 'The work', from: q(10) },
+        { k: 'Reflection', from: q(11) },
+        { k: 'Build spec', from: q(12) }, { k: 'Build spec', from: q(13) }, { k: 'Build spec', from: q(14) },
         { k: 'Questions', at: m.querySelector('section.vf-faq') }
       ];
     },
@@ -456,8 +451,8 @@
   /* THE TITLES, READ IN ORDER (owner, 2026-12-15: "audit the titles so that they flow one after each other and tell a
      story"). One title per slide, in slide order; read down a list they are the study's argument. Each is the write-up's
      own heading for that slide, or its own opening sentence where the slide had no heading (the three constraint slides).
-     Three slides had nothing to promote, and take their deck headline, already on the site: Specimen 02, Audit 02 and 04.
-     Audit 03 keeps its "So": it answers 02. OptiFlow's overview and reflection keep their own openings (a summary list,
+     Three slides had nothing to promote, and take their deck headline, already on the site: Specimen 02 and two of Audit's.
+     Audit's fourteen (2026-12-22) are its own section headings, rewritten with the page. OptiFlow's overview and reflection keep their own openings (a summary list,
      a long lead). Before this, slides opened with whatever came first: a 30px heading, a 17px sentence, a 15px group
      name, or nothing. */
   var TITLES = {
@@ -477,11 +472,13 @@
       'I reordered the sheet so the reasons a sample gets refused read first', 'I designed the kit around the fact that every specimen belonged to a patient, not a shipping process.',
       'I gave the specimen a cavity of its own so it couldn’t travel loose', 'Both changes had to fit a box that was already being made',
       'Neither change added information; both were about where it sits'],
-    audit: ['The component library passed its own check, yet its screens slowed providers down', 'Each workflow broke in its own way, for the same reasons',
-      'So I audited the four workflows providers actually use, not the library', 'One failed submission, worked through the old portal and then the new one',
-      'The same four problems repeated in every workflow, so I ranked them', 'I designed provider workflows around what someone needed to act, not everything the system could expose.',
-      'I replaced four different rows with one pattern, and colour stopped carrying meaning alone', 'I wrote the row as a build spec engineers could test against',
-      'Delivering the rules taught me that design governance needs a check that runs on its own'],
+    audit: ['The portal is where cancer care teams order tests and read results', 'I was the supporting designer on a 13-person team',
+      'Each workflow broke in its own way, for the same reasons', 'Every row needed the provider, and no two said so the same way',
+      'I designed one row that all four workflows share', 'I designed provider workflows around what someone needed to act, not everything the system could expose.',
+      'One required action per row, always in the same column', 'Every status named a system state, not an owner',
+      'Errors were visible but did not say what to fix', 'No status may arrive as colour alone',
+      'Next time I would build the check, not just write the rules', 'Some of the inconsistency started at handoff',
+      'I wrote the row as a build spec engineers could test against', 'The spec was detailed enough for an AI coding tool to build from'],
     optiflow: [null, 'I followed one billing letter through the pipeline to see where a person steps in', 'Three roles depended on this step, and only one of them worked inside my screen',
       'I designed the moment a reviewer disagrees with the model', 'I treated every correction as a decision about a patient’s information, not just a fix to a model’s output.',
       'I kept a record of how each ticket moved, and why the team sent work back', 'Each correction fed a cycle that made the model more confident week by week']
@@ -716,7 +713,7 @@
     audit: [['Error states', 'Every failed submission now says what went wrong, why, and how to fix it.', 'A failed submission', 'Errors were visible but did not say'],
       ['Accessibility', 'No status relies on colour alone, and every pairing is measured against WCAG AA.', 'No status relies', 'No status may arrive as colour alone'],
       ['Privacy', 'Rows show protected health information, so every status, detail and error was reviewed for privacy.', 'What a row shows', 'I designed provider workflows around what'],
-      ['Before / after', 'One failed submission, worked through the old portal and then the new one.', 'One failed submission', 'One failed submission, worked through']]
+      ['Before / after', 'One failed submission, worked through the old portal and then the new one.', 'One failed submission', 'The portal, rebuilt with sample patients']]
   };
   function deck(host) {
     var key = R.k === 'case' ? String(route().s).toLowerCase() : '', spec = DECKS[key], MK = spec && spec.mode ? 'vf-dk-mode:' + key : 'vf-dk-mode';
@@ -1234,7 +1231,7 @@
   function an(sel, i) { return function (m) { return m.querySelectorAll(sel)[i || 0]; }; }
   DECKS.audit = { states: [
     { sec: 'Overview', h: 'I audited a clinical portal by the decisions people make in it', s: 'Oncologists, nurses and testing coordinators use it between patients to order tests, track samples and read results. I reviewed four workflows and rewrote what slowed them down.',
-      c: '<dl class="vf-sum"><dt>Problem</dt><dd>The portal matched its design system, yet the same action looked different from row to row and no status said who had to act.</dd><dt>Role and team</dt><dd>The only designer, with product, engineering and the design system team</dd><dt>What shipped</dt><dd>One shared row pattern, which engineering built into production, plus status, error and contrast rules</dd><dt>Result</dt><dd>The row pattern is in production; the 15% less rework was the spec’s target, never measured</dd></dl>', v: { node: an('section.wr'), move: 1, w: 1200 } },
+      c: '<dl class="vf-sum"><dt>Problem</dt><dd>The portal matched its design system, yet the same action looked different from row to row and no status said who had to act.</dd><dt>Role and team</dt><dd>Supporting UX designer on a 13-person team, taking overflow work off the provider pod’s two UX designers</dd><dt>What shipped</dt><dd>One shared row pattern, which engineering built into production, plus status, error and contrast rules</dd><dt>Result</dt><dd>The row pattern is in production; the 15% less rework was the spec’s target, never measured</dd></dl>', v: { node: an('section.wr'), move: 1, w: 1200 } },
     { sec: 'Discover', h: 'The components matched the design system, yet the screens still slowed providers down', s: 'One action was a button in one row and a link or menu item in others, and no status said who had to act.',
       c: '<p>My question for every screen: can a provider tell what’s happening, what needs attention and what to do next?</p>', v: { node: an('figure.au-fig'), move: 1, w: 1200 } },
     { sec: 'Discover', h: 'Three kinds of provider use the portal, mostly between other work', s: 'For the oncologist and nurse it’s a quick stop between patients; the coordinator works from its queue. Screens must read at a glance.',
@@ -1278,7 +1275,9 @@
       '.cs5[data-theme] .cu.cu:not([data-cu-mode="dark"]){--cu-app:#F8F9FA;--cu-surface:#FCFCFD;--cu-tint:#E8F4F8;--cu-sunken:#F1F3F4;--cu-teal:#3F6970;--cu-teal-8:rgba(63,105,112,.08);--cu-teal-12:rgba(63,105,112,.12);--cu-teal-20:rgba(63,105,112,.20);--cu-on-teal:#FFFFFF;--cu-text:#1A1C1E;--cu-text-2:#43474E;--cu-text-3:#6B7075;--cu-line:rgba(0,0,0,.08);--cu-line-strong:rgba(0,0,0,.16);--cu-icon-bg:rgba(0,0,0,.04);--cu-scrim:rgba(0,0,0,.32);--cu-danger:#B3261E;--cu-danger-bg:rgba(179,38,30,.08);--cu-warn:#8A5A00;--cu-warn-bg:rgba(138,90,0,.08);--cu-check-off:#767C82}' +
       /* the status bar's icons: dark glyphs on the light screen (the board swaps in light ones under the dark page) */
       '.cs5[data-theme] .cu.cu:not([data-cu-mode="dark"]) .cu-app::before{background:var(--cu-island,none) no-repeat top 9px center/108px 30px,url("assets/vf/cs/carry/i-46ed215a86.svg") no-repeat right 30px center/46px 12px}' },
-    audit: { sel: 'section.ap', flow: 1, css:
+    /* Audit's player is the portal, and the portal had no dark mode (owner, 2026-12-22), so it is light only: no switch.
+       Was: Light / Dark like Carry's. */
+    audit: { sel: 'section.ap', flow: 1, fixed: 1, css:
       '.cs5[data-theme] .ap.ap:not([data-cu-mode="dark"]){color-scheme:light;--surface:#FFFFFF;--surface-raised:#FFFFFF;--border:#D2D2D2;--border-strong:#B4B4B4;--focus:#262626;--ink:#262626;--ink-secondary:#4A4A4A;--ink-muted:#6A6A6A}' }
   };
   function cuModes(host) {
@@ -1302,7 +1301,7 @@
     [].forEach.call(host.querySelectorAll(M.sel), function (s) {
       var v = M.flow ? (s.closest('.ap-fit') || s) : (s.closest('.vf-dk__v') || s);
       if (s.hasAttribute('data-cu-mode')) return;
-      s.setAttribute('data-cu-mode', 'light');
+      s.setAttribute('data-cu-mode', 'light'); if (M.fixed) return;
       var g = document.createElement('div'); g.className = 'vf-cum' + (M.flow ? ' vf-cum--flow' : ''); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Prototype colour mode');
       ['Light', 'Dark'].forEach(function (t) {
         var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(t === 'Light'));
@@ -1336,9 +1335,11 @@
   var KIT = [1712, 400, 446, 800]; /* the kit in ovl-05.svg's own 2880 x 1620 space (its image sits at 1730, 420, 409 x 761) */
   /* the room's own box where SB[n] does not suit it: OptiFlow's right half is the empty floor its screens stood on */
   var ILLB = { '04': [340, 170, 1130, 970], '06': [550, 120, 1460, 1020] }; /* Audit: wider, so the edge fade clears the sheets' corners */
-  /* Audit's scene has no screen apart from its room: it opens on the deliverable, the Provider Action Queue table, a copy
-     (the original stays in its place in the study; the copy is hidden from screen readers so it is read once) */
-  var OPENF = { audit: 'One row structure, carrying all four workflows' };
+  /* Audit's scene has no screen apart from its room: it opens on its before / after animation, the workflow tabs, the
+     player and its read-out, moved whole from the board's data-vf-open block so they keep working (owner, 2026-12-22:
+     "the HTML animation ... moves right below the title"). Was a copy of the Provider Action Queue table, which read
+     as unexplained. OPENF is kept for a study that opens on a copied figure; none does now. */
+  var OPENF = {}, OPENM = { audit: '[data-vf-open]' };
   function opener(host) {
     var main = host.querySelector('main.case, main.cl'), key = route().s.toLowerCase(), n = main && CASEN[key]; if (!n || main.querySelector('.vf-open')) return;
     var mh = main.querySelector(':scope > header'), h1 = mh && mh.querySelector('h1'), sub = mh.querySelector('.ar-standfirst, .lede'); if (!h1) return; /* the page's own header, not the deck's copy */
@@ -1374,6 +1375,7 @@
     } else if (OVL[n]) {
       box = KIT; var k = E('div', 'vf-open__kit', st); k.setAttribute('role', 'img'); k.setAttribute('aria-label', (SET3[n] || '').split(';')[0] || 'The redesigned kit');
       k.style.backgroundImage = 'url(assets/vf/pcv3/ovl-' + n + '.svg' + V + ')';
+    } else if (OPENM[key] && main.querySelector(OPENM[key])) { var mv = main.querySelector(OPENM[key]); st.appendChild(mv); st.style.width = '100%';
     } else { var of = OPENF[key] && [].filter.call(main.querySelectorAll('figure'), function (f) { var c = f.querySelector('figcaption'); return c && c.textContent.indexOf(OPENF[key]) >= 0; })[0];
       if (of) { var cp = of.cloneNode(true); cp.setAttribute('aria-hidden', 'true'); [].forEach.call(cp.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
         var fc = cp.querySelector('figcaption'); if (fc) fc.parentNode.removeChild(fc); cp.style.margin = '0'; st.appendChild(cp); st.style.width = '100%'; } else op.removeChild(fig); }
@@ -1449,6 +1451,49 @@
     try { var ro = new ResizeObserver(soon); [].forEach.call(main.querySelectorAll(SEL), function (w) { if (w.firstElementChild) ro.observe(w.firstElementChild); }); } catch (e) {}
     if (fitwide.off) removeEventListener('resize', fitwide.off);
     fitwide.off = soon; addEventListener('resize', soon);
+  }
+
+  /* EACH SLIDE IS ONE WINDOW (owner, 2026-12-22: "the viewport ... needs to represent a slide ... imagine stacking a
+     slideshow vertically ... responsive for all devices"). Audit's slides are written short, one idea and one visual
+     each; where a slide still runs past the window (a wide table on a short laptop, the build spec on a phone), its
+     visuals are scaled down together, whole and centred, until the slide fits, never below 0.6 (0.85 on a phone, so
+     its text stays legible); past that the slide is allowed to run long. Measured at every width change and once fonts load. */
+  var FITV = { audit: '.au-fig, .au-ba, .au-spec, section.wr, .acc__b > .ar-table__wrap, ol.au-seq' };
+  function fitSlides(host) {
+    var key = R.k === 'case' ? String(route().s).toLowerCase() : '', sel = FITV[key];
+    var main = sel && host.querySelector('main.case'); if (!main) return;
+    function run() {
+      [].forEach.call(main.querySelectorAll('.vf-sl'), function (sl) {
+        var inr = sl.querySelector('.vf-sl__in'); if (!inr) return;
+        var vs = [].filter.call(inr.querySelectorAll(sel), function (v) { return !v.parentNode.closest(sel); });
+        vs.forEach(function (v) { v.style.removeProperty('transform'); v.style.removeProperty('transform-origin'); v.style.removeProperty('margin-bottom'); });
+        var cs = getComputedStyle(sl), avail = innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        var total = inr.getBoundingClientRect().height, over = total - avail; if (over <= 1 || !vs.length) return;
+        var V = vs.reduce(function (n, v) { return n + v.getBoundingClientRect().height; }, 0); if (!V) return;
+        var k = Math.max(innerWidth < 768 ? 0.85 : 0.6, Math.min(1, (V - over) / V)); /* a phone keeps its text legible: 0.85 at most */
+        vs.forEach(function (v) { var h = v.getBoundingClientRect().height, mb = parseFloat(getComputedStyle(v).marginBottom) || 0;
+          v.style.setProperty('transform-origin', '50% 0', 'important'); v.style.setProperty('transform', 'scale(' + k.toFixed(3) + ')', 'important');
+          v.style.setProperty('margin-bottom', (mb - h * (1 - k)).toFixed(1) + 'px', 'important'); });
+      });
+      /* the animation is the slide after the title (it fills one window of its own, .au-open in the board): its player
+         shrinks until the caption, tabs and player fit that window, never below half size; the words keep their size.
+         Above 900 only: below that the player's own fit (ap-fit) already scales it to the column. */
+      var op = main.querySelector('.vf-open'), pl = op && op.querySelector('.ap');
+      if (pl && innerWidth >= 900) {
+        pl.style.removeProperty('transform'); pl.style.removeProperty('transform-origin'); pl.style.removeProperty('margin-bottom');
+        var ao = pl.closest('.au-open') || op, pr = pl.getBoundingClientRect(), ar = ao.getBoundingClientRect(),
+          room = innerHeight - (pr.top - ar.top) - (ar.bottom - pr.bottom), k2 = Math.max(0.5, Math.min(1, room / pr.height));
+        if (k2 < 1) { pl.style.setProperty('transform-origin', '50% 0', 'important'); pl.style.setProperty('transform', 'scale(' + k2.toFixed(3) + ')', 'important');
+          pl.style.setProperty('margin-bottom', (-pr.height * (1 - k2)).toFixed(1) + 'px', 'important'); }
+      }
+    }
+    var q = 0, lw = innerWidth, lh = innerHeight;
+    function soon() { if (q) return; q = setTimeout(function () { q = 0; run(); }, 150); }
+    run(); try { document.fonts.ready.then(soon); } catch (e) {}
+    setTimeout(run, 600); /* after fitwide's late passes */
+    if (fitSlides.off) removeEventListener('resize', fitSlides.off);
+    fitSlides.off = function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 120) return; lw = innerWidth; lh = innerHeight; soon(); };
+    addEventListener('resize', fitSlides.off);
   }
 
   function stages(host) {
@@ -3445,7 +3490,7 @@
      Studies"; supersedes the screens above). Each project on a phone is its isometric illustration, its words and the
      bar: no prototype, capture or screen is built here, so nothing is mounted and nothing runs. The live work is in each
      case study. MSC gives each scene's height in its 1080-wide 949:345 crop. */
-  var MSHORT = { "How I Designed a Way for Patients to Prepare for and Remember Doctor Visits": [ "How I Helped Patients Prepare for Visits", "Carry helps patients prepare questions before a visit and find the answers in their recording after. In tests, 85 to 90% prepared unassisted." ], "How I Designed a Public Guide to Texas Legislation": [ "How I Made Texas Bills Easy to Follow", "TexCivic shows Texans which state bills affect them, in plain language. In moderated tests, people completed 35 of 50 tasks unaided." ], "How I Made a Complicated Loan Tool Easier for Bankers to Use": [ "How I Simplified a Bank’s Loan Tool", "On a three-month contract, I got PNC’s securities-based loan tool to the finish line. We cut application time in half in the first MVP, and got to about 67% by the end." ], "How I Designed a Way to Check AI-Generated Billing Information": [ "How I Kept Humans in the Loop on AI Billing", "With a design lead, I designed how reviewers correct AI-tagged billing documents. The team reported 70% fewer manual reviews and 5× more cleared per hour." ], "How I Redesigned Car Shopping in Craigslist’s iPhone App": [ "How I Redesigned Craigslist Car Search", "In a paid challenge, I redesigned how Craigslist’s iPhone app finds used cars nearby. In timed tests, it was faster across the measured tasks." ], "How I Made Data Encryption Easier to Understand": [ "How I Explained Encryption", "On a startup contract, I’m designing an interactive explainer that shows developers how ECDH and AES-GCM keep a message private." ], "How I Redesigned a Kit to Protect Cancer Test Samples": [ "How I Redesigned a Cancer Sample Kit", "As support designer for two weeks, I redrew the packing instructions for oncology specimen kits. Affected tasks got about 20% faster in internal timing." ], "How I Designed a Marketplace for Music Students and Teachers": [ "How I Built a Music Lesson Marketplace", "I’m designing and building a marketplace where students book music teachers. Users have tested the MVP end to end." ], "How I Audited a Healthcare Portal and Wrote Clearer Rules for It": [ "How I Audited a Healthcare Portal", "I audited four provider workflows in a healthcare portal and proposed one shared row pattern for the problems they all repeated." ] };
+  var MSHORT = { "How I Designed a Way for Patients to Prepare for and Remember Doctor Visits": [ "How I Helped Patients Prepare for Visits", "Carry helps patients prepare questions before a visit and find the answers in their recording after. In tests, 85 to 90% prepared unassisted." ], "How I Designed a Public Guide to Texas Legislation": [ "How I Made Texas Bills Easy to Follow", "TexCivic shows Texans which state bills affect them, in plain language. In moderated tests, people completed 35 of 50 tasks unaided." ], "How I Made a Complicated Loan Tool Easier for Bankers to Use": [ "How I Simplified a Bank’s Loan Tool", "On a three-month contract, I got PNC’s securities-based loan tool to the finish line. We cut application time in half in the first MVP, and got to about 67% by the end." ], "How I Designed a Way to Check AI-Generated Billing Information": [ "How I Kept Humans in the Loop on AI Billing", "With a design lead, I designed how reviewers correct AI-tagged billing documents. The team reported 70% fewer manual reviews and 5× more cleared per hour." ], "How I Redesigned Car Shopping in Craigslist’s iPhone App": [ "How I Redesigned Craigslist Car Search", "In a paid challenge, I redesigned how Craigslist’s iPhone app finds used cars nearby. In timed tests, it was faster across the measured tasks." ], "How I Made Data Encryption Easier to Understand": [ "How I Explained Encryption", "On a startup contract, I’m designing an interactive explainer that shows developers how ECDH and AES-GCM keep a message private." ], "How I Redesigned a Kit to Protect Cancer Test Samples": [ "How I Redesigned a Cancer Sample Kit", "As support designer for two weeks, I redrew the packing instructions for oncology specimen kits. Affected tasks got about 20% faster in internal timing." ], "How I Designed a Marketplace for Music Students and Teachers": [ "How I Built a Music Lesson Marketplace", "I’m designing and building a marketplace where students book music teachers. Users have tested the MVP end to end." ], "How I Audited a Healthcare Portal and Wrote Clearer Rules for It": [ "How I Audited a Healthcare Portal", "As support designer on a provider team, I audited four workflows in a healthcare portal and designed one shared row pattern, which engineering built." ] };
   var MSC = { '08': 851, '01': 851, '03': 851, '02': 851, '05': 851, '10': 851, '06': 1138, '04': 851, '11': 851 };
   function mscenes(host) {
     var gal = host.querySelector('#vf-gallery'); if (mscenes.on || !gal || !window.W05) return; mscenes.on = 1;
@@ -3971,7 +4016,7 @@
       if (window.W05 && window.W05.home) window.W05.home(cur); /* the header name leads home from every page */
       vf2Fit(cur.el); gallery(cur); mscenes(cur.el); (function (h) { /* the world is measured once the Landing has settled (fonts, entrance) */
         var go = function () { setTimeout(function () { if (h.isConnected && !w05) isoWorld(h); }, 1400); }; /* 05W draws its own city */
-        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); illus(); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); cuModes(cur.el); opener(cur.el); fitwide(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el); if (w05 && R.k === 'landing' && window.W05.nowSlot) nowCard(window.W05.nowSlot());
+        try { document.fonts.ready.then(go); } catch (e) { go(); } })(cur.el); disable(cur.el); if (R.k !== 'about' && R.k !== 'projects') motion(cur.el); toggle(cur.el); resume(cur.el); illus(); (function (h) { setTimeout(function () { present(h); }, 300); })(cur.el); slotRing(cur.el); wheelCentre(cur.el); phoneGutter(cur.el); accCentre(cur.el); openCards(cur.el); if (R.k === 'case') { journey(cur.el); evidence(cur.el); expand(cur.el); a11yCase(cur.el); chips(cur.el); faq(cur.el); trim(cur.el); slides(cur.el); stages(cur.el); deck(cur.el); cuModes(cur.el); opener(cur.el); fitwide(cur.el); fitSlides(cur.el); headings(cur.el); pnavClear(cur.el); } title(cur.el); if (w05 && R.k === 'landing' && window.W05.nowSlot) nowCard(window.W05.nowSlot());
       /* SCROLL ON ENTRY: history.scrollRestoration is manual (head script), so every entry starts at 0 - fresh visit,
          refresh, Back, the brand or nav link. Only a theme switch (vf-y, same page) or an explicit in-page anchor
          (#projects, #top) places it elsewhere. */

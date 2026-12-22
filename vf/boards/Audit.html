@@ -761,6 +761,49 @@ body{margin:0;background:var(--bg)}
   gap: 14px;
   padding: 7px 11px;
   font-size: 12.5px; }
+
+/* PORTAL SCREENS ARE LIGHT, DIAGRAMS ARE THE PAGE'S (owner, 2026-12-22: "I'm not sure if it's tables within the platform
+   or ... supporting visuals ... there's no dark mode on the software"). Anything that shows the portal (.au-scr: the
+   queues, the before / after rows, the failed order, the status labels) is drawn on a white screen in the portal's own
+   light tokens, the colours the contrast record was measured on. Everything made for the case study keeps the dark page.
+   Every visual's caption opens with a chip saying which it is. Was: all of it dark, with nothing saying which was which. */
+.cs5 #audit .au-scr .ar-table__wrap,.cs5 #audit .au-scr.au-fig--row .au-row,.cs5 #audit .au-seq--scr .au-seq__p,.cs5 #audit .au-tbl--tok td:last-child{color-scheme:light;--surface:#FFFFFF;--surface-sunken:#F4F4F4;--surface-raised:#FFFFFF;--border:#D2D2D2;--border-strong:#B4B4B4;--ink:#262626;--ink-secondary:#4A4A4A;--ink-muted:#6A6A6A;--on-ink:#F7F7F7;--au-provider:#9A5B06;--au-provider-bg:#FBF0DE;--au-review:#5B4AD4;--au-review-bg:#EDEAFC;--au-error:#A8322A;--au-error-bg:#FAE6E4;--au-lab:#1F5F8B;--au-lab-bg:#E3EFF7;--au-done:#1C6B4B;--au-done-bg:#E1F1E9;color:#262626;background:#FFFFFF}
+.cs5 #audit .au-scr .ar-table__wrap{border-radius:12px;padding:4px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.35)}
+.cs5 #audit .au-scr .ar-table__wrap th,.cs5 #audit .au-scr .ar-table__wrap td{border-color:#E2E2E2}
+.cs5 #audit .au-scr.au-fig--row .au-row{border-color:#D2D2D2}
+.cs5 #audit .au-seq--scr .au-seq__p{width:max-content;max-width:100%;box-sizing:border-box;padding:8px 12px;border-radius:10px}
+.cs5 #audit .au-tbl--tok td:last-child{padding-inline:12px}
+.cs5 #audit .au-cap[data-kind]::before{display:inline-block;margin:0 10px 0 0;padding:2px 9px;border-radius:5px;font:600 10.5px/1.6 var(--font-sans,sans-serif);letter-spacing:.09em;text-transform:uppercase;vertical-align:1px}
+.cs5 #audit .au-cap[data-kind="screen"]::before{content:"Portal screen";background:#FFFFFF;color:#262626}
+.cs5 #audit .au-cap[data-kind="diagram"]::before{content:"Case study diagram";border:1px solid var(--border-strong);color:var(--ink-secondary)}
+.cs5 #audit .au-cap b{color:var(--ink);font-weight:640}
+.cs5 #audit .au-cap--p{margin:var(--cs-zone,56px) 0 14px;color:var(--ink-muted)}
+.cs5 #audit .au-cap--p+:is(.au-spec,.au-ba,.au-seq,.ar-table__wrap){margin-top:0}
+.cs5 #audit .au-cap__k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* where I sat: three nested rows, the team, the pod, me */
+.cs5 #audit .au-team__l{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:40rem}
+.cs5 #audit .au-team__l li{margin:0;padding:14px 18px;border:1px solid var(--border-strong);border-radius:12px;display:grid;gap:4px}
+.cs5 #audit .au-team__l li:nth-child(2){margin-inline-start:24px}
+.cs5 #audit .au-team__l li[data-me]{margin-inline-start:48px;border-color:var(--ink)}
+.cs5 #audit .au-team__l b{color:var(--ink);font-weight:640}
+.cs5 #audit .au-team__l span{color:var(--ink-secondary)}
+/* one window per slide (see fitSlides in assets/vf/app.js): this study's slides keep 7vh of air above and below, not
+   the write-up's 12vh, so a slide's visual can stay near full size inside the window; the status list goes two across
+   where there is room */
+.cs5 #audit.vf-sl-on .vf-sl{padding-block:clamp(40px,7vh,96px)!important}
+@media (min-width:900px){.cs5 #audit .au-seq--scr{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.cs5 #audit .au-seq--scr li:nth-last-child(2){border-block-end:1px solid var(--border)}}
+/* the before and after queues side by side, and the build spec in two columns, where the window is wide enough:
+   stacked, each ran past one window */
+@media (min-width:1200px){.cs5 #audit #au-s7 .acc__b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;align-items:start}.cs5 #audit #au-s7 .acc__b>p{grid-column:1/-1}
+.cs5 #audit .au-spec__b{column-count:2;column-gap:48px}.cs5 #audit .au-spec__l{break-after:avoid}.cs5 #audit .au-spec__b>*{break-inside:avoid}}
+/* the opening: the tabs, the player and its read-out, under the title */
+.cs5 #audit .au-open{width:100%;display:grid;gap:16px;text-align:left;box-sizing:border-box;min-height:100svh;align-content:center;padding-block:32px}
+.cs5 #audit .au-open>*{margin-block:0}
+.cs5 #audit .au-open .wfx__k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cs5 #audit .au-open .wfx,.cs5 #audit .au-open .wfx__read,.cs5 #audit .au-open .ap{margin-block:0!important}
+.cs5 #audit .au-open .wfx__head{padding-block-end:14px}.cs5 #audit .au-open .wfx__tabs{margin-block-start:14px}
+.cs5 #audit .au-open .wfx__read{padding-block-start:14px}.cs5 #audit .au-open .wfx__dl{margin-top:10px}
+.cs5 #audit .au-open .wfx__lede{max-width:48rem}
 </style></helmet>
 <div class="root t-dark"><header class="nav"><a class="id" href="./"><span class="ser bn">Sarthak Sahoo</span><span class="bsep" aria-hidden="true">|</span><span class="brl">Product Designer</span><span lang="or" class="or bor">ସାର୍ଥକ ସାହୁ</span></a><nav aria-label="Primary"><a href="./">Projects</a></nav></header><div class="flow"><a class="back" href="./#/projects">← All projects</a></div><div class="cs5" data-theme="dark" data-route="audit" data-landing="work" data-stage="5"><div class="cs5b"><main class="page case ar" id="audit" data-view="audit" aria-labelledby="au-title">
 
@@ -770,13 +813,13 @@ body{margin:0;background:var(--bg)}
     <header class="ar-mast cs-mast">
       <p class="ar-kicker">Case study</p>
       <h1 class="ar-title" id="au-title">How I Audited a Healthcare Portal and Wrote Clearer Rules for It</h1>
-      <p class="ar-standfirst">I reviewed four workflows in a clinical provider portal and rewrote the statuses, actions and error messages that were slowing providers down. I did it for the oncologists, nurses and testing coordinators who work in the portal.</p>
+      <p class="ar-standfirst">A healthcare client&rsquo;s provider portal looked consistent, yet it slowed down the oncologists, nurses and testing coordinators who used it. As the supporting designer on the provider team, I audited four of its workflows and designed one shared row, with clearer statuses, actions and error messages. Engineering built that row into production.</p>
       <dl class="ar-meta">
-        <div class="ar-meta__row"><dt>Role</dt><dd>The only designer on the audit: findings, component and copy standards, handoff</dd></div>
-        <div class="ar-meta__row"><dt>Team</dt><dd>Product, engineering, design system</dd></div>
-        <div class="ar-meta__row"><dt>Phase</dt><dd>Audit delivered as documentation and system rules; engineering built the row pattern into production</dd></div>
+        <div class="ar-meta__row"><dt>Role</dt><dd>Supporting UX designer: overflow support for the provider pod&rsquo;s two UX designers</dd></div>
+        <div class="ar-meta__row"><dt>Team</dt><dd>A 13-person team, working with product, engineering and the design system team</dd></div>
+        <div class="ar-meta__row"><dt>Phase</dt><dd>Audit and build spec; engineering built the row pattern into production</dd></div>
       </dl>
-      <div class="bim" data-bim="">
+      <div class="bim" data-bim>
         <div class="bim__item">
           <p class="bim__val">4</p>
           <p class="bim__sub">provider workflows audited: Orders, Specimens, Results and Provider Tasks</p>
@@ -792,7 +835,6 @@ body{margin:0;background:var(--bg)}
             <summary>Where this target comes from</summary>
             <div class="bim__howbody">
               <p><b>What it represents</b> Engineering time not spent rebuilding states that were never specified in the first place.</p>
-              <p><b>Inputs from this project</b> Four audited provider workflows; one row pattern replacing three competing action styles; approved status labels, error-state rules, measured contrast pairings and acceptance criteria, handed over as a build spec.</p>
               <p><b>The logic</b> Rework concentrates in states nobody wrote down: empty, error, pending, permission. Specifying them once and reusing the pattern across workflows removes that round trip between design and engineering. This is a design target, not a result: nothing was measured against it after the row pattern shipped.</p>
             </div>
           </details>
@@ -801,76 +843,154 @@ body{margin:0;background:var(--bg)}
 
     </header>
 
-    <!-- ======================================================================
-         THE FOUR WORKFLOWS
+    <!-- THE OPENING ANIMATION (owner, 2026-12-22: "the HTML animation now at the very bottom moves right below the
+         title"). The workflow tabs, the player and its read-out travel as one block; app.js opener() moves this block
+         (data-vf-open) under the title. Was: the tabs in section 04 and the player after section 07. -->
+    <div class="au-open" data-vf-open>
+              <section class="wfx" aria-labelledby="wfx-k">
+      <div class="wfx__head">
+        <p class="wfx__k" id="wfx-k">What you are watching</p>
+        <p class="wfx__lede au-cap" data-kind="screen"><b>The portal, rebuilt with sample patients, doing one task twice.</b> First as I found it, then with my changes: same record, same problem, so only the design changes. Choose a workflow to replay it.</p>
+      </div>
 
-         The standfirst above claims four workflows. This is those four, at the
-         same time, before the reader has scrolled anywhere: who the provider
-         is, what each workflow is for, and what was wrong with it. Each one
-         carries a small drawing of its own shape (a form, a chain of
-         statuses, a results table, a queue), because four cards of prose is a
-         list of names, not an overview of a product.
-         ====================================================================== -->
-    
+      <div class="wfx__tabs" role="tablist" aria-label="Workflow">
+        <button class="wfx__tab" type="button" role="tab" id="wfx-t-orders"
+                aria-controls="ap-demo" aria-selected="true" tabindex="0"
+                data-wf-tab="orders">Orders</button>
+        <button class="wfx__tab" type="button" role="tab" id="wfx-t-specimens"
+                aria-controls="ap-demo" aria-selected="false" tabindex="-1"
+                data-wf-tab="specimens">Specimens</button>
+        <button class="wfx__tab" type="button" role="tab" id="wfx-t-results"
+                aria-controls="ap-demo" aria-selected="false" tabindex="-1"
+                data-wf-tab="results">Results</button>
+        <button class="wfx__tab" type="button" role="tab" id="wfx-t-tasks"
+                aria-controls="ap-demo" aria-selected="false" tabindex="-1"
+                data-wf-tab="tasks">Provider Tasks</button>
+      </div>
+    </section>
+              <div class="ap-fit" data-ap-fit>
+    <section class="ap" id="ap-demo" role="tabpanel" data-audit-proto
+             data-mode="before" data-wf="orders" aria-labelledby="ap-t">
+      <div class="ap__bar">
+        <p class="ap__t" id="ap-t">One task, before and after the system changes</p>
+        <p class="ap__s" data-ap-sub>The same submission issue, worked through the legacy system and
+          then the updated one.</p>
+      </div>
 
+      <div class="ap__app">
+        <div class="ap__chrome">
+          <p class="ap__app-n">Provider Portal</p>
+          <ul class="ap__nav">
+            <li><button type="button" tabindex="-1" aria-current="page">Orders</button></li>
+            <li><button type="button" tabindex="-1">Specimens</button></li>
+            <li><button type="button" tabindex="-1">Results</button></li>
+            <li><button type="button" tabindex="-1">Tasks</button></li>
+          </ul>
+          <p class="ap__user">A. Smith</p>
+        </div>
+        <div class="ap__stage" data-ap-stage aria-hidden="true"></div>
+        <span class="ap__cur" data-ap-cursor aria-hidden="true">
+          <svg viewBox="0 0 12 18" focusable="false"><path d="M1 1l9.2 7.3-4.1.5 2.4 5-2.1.9-2.3-5-3.1 2.7z"/></svg>
+        </span>
+        <span class="ap__phase" data-ap-phase aria-hidden="true">Before</span>
 
+        
+        <p class="ap__card" data-ap-card aria-hidden="true"><span data-ap-card-t>Before</span></p>
+      </div>
 
-    <!-- ======================================================================
-         INTERACTIVE WORKFLOW DEMOS
+      
+      <div class="ap__flow" data-ap-flow aria-hidden="true">
+        <div class="ap__view" data-ap-view>
+          <!-- The two paths are drawn by js/audit-proto.js from the workflow
+               that is selected: four workflows differ only in their labels,
+               and the geometry is arithmetic on how many steps a phase has.
+               Empty here on purpose, and filled before the first frame. -->
+          <div class="ap__map" data-ap-map>
+        </div>
+        </div>
+      </div>
 
-         One player, four workflows. The four buttons below swap the data the
-         player reads: the queue, the record, the overflow menu, the panel,
-         the flow underneath and the copy beneath it, and return the clock to
-         zero. Nothing is fetched and nothing is mounted twice, so the switch
-         happens inside the click.
+      <div class="ap__player">
+        <button class="ap__pp" type="button" data-ap-play aria-label="Play">
+          <svg class="ap__pp-i" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path class="ap__pp-play" d="M4 2.6l9 5.4-9 5.4z"/>
+            <path class="ap__pp-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/>
+          </svg>
+        </button>
+        <input class="ap__seek" type="range" min="0" max="1000" value="0" step="1"
+               data-ap-seek aria-label="Timeline">
+        <p class="ap__time"><span data-ap-now>0:00</span> / <span data-ap-dur>0:22</span></p>
+      </div>
 
-         They are a tablist rather than four links because that is what they
-         are: one region below, four ways of naming what is in it. Arrow keys,
-         Home and End move between them; the selected one is filled rather
-         than outlined, which survives a greyscale print and a colour-blind
-         reader both.
-         ====================================================================== -->
-    
-
-    <!-- The wrapper is display:contents above 900, so on a desktop it is not
-         in the layout at all and .ap is the grid item it has always been. -->
-    
-
-    <!-- The same three questions of every workflow, in the same order, so the
-         four can be compared rather than only watched. Written by
-         js/audit-proto.js from the workflow that is selected; the markup here
-         is the Orders answer, which is what a reader with no script gets. -->
-    
+      <p class="visually-hidden" data-ap-sr aria-live="polite"></p>
+    </section>
+    </div>
+              <div class="wfx__read" data-wf-copy aria-live="polite">
+      <p class="wfx__read-k"><span data-wf-name>Orders</span></p>
+      <dl class="wfx__dl">
+        <div class="wfx__row">
+          <dt>What the provider is doing</dt>
+          <dd data-wf-doing>Placing and managing oncology test orders.</dd>
+        </div>
+        <div class="wfx__row">
+          <dt>What was breaking</dt>
+          <dd data-wf-broke>The required action was a button in one row, a link in another
+            and a menu item in a third, and a failed submission said only that it had
+            failed.</dd>
+        </div>
+        <div class="wfx__row">
+          <dt>What I changed</dt>
+          <dd data-wf-fixed>One primary action per row in the same position, and an error
+            that names the missing field and is resolved where it happened.</dd>
+        </div>
+      </dl>
+    </div>
+    </div>
 
 <div class="cs-wrap">
 
-
-<section id="ph-audit-01" data-phase="01" data-phase-anchor="01" class="acc acc--static" data-open="1">
-  <div class="acc__h"><span class="acc__t">
-    <span class="acc__n">What the audit was</span>
-    <span class="ar-h2">The component library passed its own check, yet its screens slowed providers down</span>
-  </span></div>
-  <div class="acc__b" data-acc-b="" id="sec-5e5e23">
-    <p class="ar-p">Auditing the four workflows the library is used in, I found the same required action as a button in one row, a link in another and a menu item in a third. Statuses named what the system was doing, not who had to act.</p>
-
-    
-    <div class="ar-note"><p>Contrast ratios are measured pairings, including one reported as it came out rather than corrected. The findings are what I observed in the four workflows. Engineering built the row pattern into production; the status copy and error rules are standards I recommended, and I can’t show which of them shipped. There are no speed or error-rate figures from after the release.</p></div>
-
-    <h3 class="ar-h3">What the audit covered</h3>
-    <ul class="cs-did">
-      <li>Audited four provider workflows against the decisions providers make in them</li>
-      <li>Rewrote status and action copy to name an owner and a next step</li>
-      <li>Defined the Provider Action Queue, one row pattern used by all four workflows</li>
-      <li>Wrote it as a build spec with states, approved copy and acceptance criteria</li>
-    </ul>
+              <section id="au-s1" class="acc acc--static" data-open="1">
+  <div data-acc-h>
+    <span class="acc__n">Context</span>
+    <span class="ar-h2">The portal is where cancer care teams order tests and read results</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">The portal is the healthcare client&rsquo;s provider experience. Oncologists, nurses and testing coordinators use it to order tests, track specimens through the lab, read results and clear follow-up work.</p>
+    <p class="ar-p">Oncologists and nurses stop in between patients, when a result or an order needs them, and leave again. Testing coordinators work from its queue for most of their time in it.</p>
+    <p class="ar-p">Rows in it show protected health information, so what a row shows has to stay within HIPAA&rsquo;s minimum necessary standard, and its colours have to meet WCAG AA, the accessibility standard for contrast.</p>
   </div>
 </section>
 
+              <section id="au-s2" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">Context</span>
+    <span class="ar-h2">I was the supporting designer on a 13-person team</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">Two UX designers owned the provider pod, the part of the team that designed the portal. My job was overflow support for those two: the work they had no room for.</p>
+    <p class="ar-p">This audit was that work. I took the four workflows and the rules they would share, so the two pod designers could keep designing their own screens, and the providers they designed for got the same action in the same place on every screen.</p>
+    <figure class="au-fig au-team">
+      <figcaption class="au-fig__c au-cap" data-kind="diagram"><b>A diagram for this case study, not a portal screen.</b> Where I sat on the team.</figcaption>
+      <ol class="au-team__l">
+        <li><b>The team</b><span>13 people</span></li>
+        <li><b>The provider pod</b><span>Two UX designers, who owned the portal&rsquo;s design</span></li>
+        <li data-me><b>Me</b><span>Overflow support for those two: this audit, and the build spec it became</span></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+              <section id="au-s3" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">The problem</span>
+    <span class="ar-h2">Each workflow broke in its own way, for the same reasons</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">The portal&rsquo;s components passed the design system&rsquo;s own check. But across the four workflows providers use, the same required action was a button in one row, a link in another and a menu item in a third, and statuses named what the system was doing, not who had to act.</p>
               <section class="wr" aria-labelledby="wr-k">
       <div class="wr__head">
-        <p class="wr__k" id="wr-k">The four workflows</p>
-        <p class="wr__lede">Clinical providers using the oncology portal to place
-          orders, track specimens, review results, and respond to follow-up work.</p>
+        <p class="wr__k" id="wr-k">The four workflows I audited</p>
+        <p class="wr__lede au-cap" data-kind="diagram"><b>A diagram for this case study, not a portal screen.</b> One card per workflow: what providers do in it, and what was breaking.</p>
       </div>
 
       <ol class="wr__grid">
@@ -930,8 +1050,6 @@ body{margin:0;background:var(--bg)}
 
       </ol>
 
-      <p class="wr__turn">Working through the four workflows, I found that the screens differed but the problems repeated.</p>
-
       <ul class="wr__iss">
         <li>Unclear status</li>
         <li>Inconsistent action hierarchy</li>
@@ -939,227 +1057,77 @@ body{margin:0;background:var(--bg)}
         <li>Accessibility issues</li>
       </ul>
     </section>
+  </div>
+</section>
 
-              <p id="ph-audit-02" data-phase="02" data-phase-anchor="02" class="cs-beat">I found the library passed its check while providers still could not act.</p>
-
-              <section class="acc" data-open="1">
-  <button class="acc__h" type="button" aria-expanded="true" aria-controls="sec-lwsak6"><span class="acc__t">
-    <span class="acc__n">Why I audited workflows</span>
-    <span class="ar-h2">So I audited the four workflows providers actually use, not the library</span>
-  </span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10l5 5 5-5"></path></svg></span></button>
-  <div class="acc__b" data-acc-b="" id="sec-lwsak6">
-    <p class="acc__lede ar-p">A design system audit checks components against the library. That check passed.</p>
-
-    <p class="ar-p">None of the three roles is in the portal for long, which is what convinced me that a row has to say whose move it is.</p>
-
-    
-    <section class="acc acc--sub" data-open="1">
-      <button class="acc__h" type="button" aria-expanded="true" aria-controls="sec-xrn0qe"><span class="acc__t">
-        <span class="acc__n">Proto personas</span>
-        <span class="ar-h2">Three kinds of provider pass through the portal, mostly between other work</span>
-      </span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10l5 5 5-5"></path></svg></span></button>
-      <div class="acc__b" data-acc-b="" id="sec-xrn0qe">
-        <p class="acc__lede ar-p">For the oncologist and the nurse the portal is a checkpoint between other work. For the testing coordinator it is the queue he works from.</p>
-
-        <div class="ar-note"><p>Composites of the roles these workflows serve, not people I interviewed. No quotes or figures are claimed for them.</p></div>
-
-        <div class="ape__deck" data-ape="" data-ape-ready="1">
-          <div class="ape__bar">
-            <button class="ape__nav" type="button" data-ape-prev="" disabled="">
-              <span aria-hidden="true">←</span> Previous</button>
-            <button class="ape__nav" type="button" data-ape-next="">
-              Next <span aria-hidden="true">→</span></button>
-            <p class="ape__pos"><span data-ape-i="">1</span> / 3</p>
-          </div>
-
-      <article class="ape__card is-run" data-ape-card="" data-ape-on="1" aria-label="Dr. Maya Shah, 44">
-        <header class="ape__who">
-          <svg class="ape__av" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="21" cy="19" r="7"></circle><path d="M8 41a13 13 0 0 1 26 0"></path><path d="M31.8 15h2.6l1.5-4 1.9 8 1.5-4h2.5"></path></svg>
-          <h4 class="ape__name">Dr. Maya Shah, 44</h4>
-          <p class="ape__role">Medical oncologist</p>
-        </header>
-
-        <dl class="ape__facts">
-          <div><dt>Everyday work</dt><dd>Patient visits, labs and imaging, treatment planning, molecular results, coordinating with other specialists.</dd></div>
-          <div><dt>Provider experience</dt><dd>In the portal when a result or an order needs her, then out again.</dd></div>
-          <div><dt>What they need here</dt><dd>See what needs attention, act on it, get back to patient care.</dd></div>
-        </dl>
-
-        <figure class="ape__eco">
-          <figcaption class="ape__eco-l">The working day</figcaption>
-          <div class="ape__frame" style="--ape-h: 252px;">
-            <ol class="ape__flow" data-ape-flow="" style="">
-          <li class="ape__n" style="--d: 0ms;"><span class="ape__t">Patient visit</span></li>
-          <li class="ape__n" style="--d: 90ms;"><span class="ape__t">EHR</span></li>
-          <li class="ape__n" style="--d: 180ms;"><span class="ape__t">Labs &amp; imaging</span></li>
-          <li class="ape__n ape__n--px" data-ape-px="" style="--d: 270ms;"><span class="ape__t">Provider experience</span>
-            <ul class="ape__ex"><li>What needs her attention</li><li>The result behind it</li><li>One action, then out</li></ul></li>
-          <li class="ape__n" style="--d: 360ms;"><span class="ape__t">Clinical decision</span></li>
-          <li class="ape__n" style="--d: 450ms;"><span class="ape__t">EHR</span></li>
-            </ol>
-          </div>
-        </figure>
-      </article>
-
-      <article class="ape__card" data-ape-card="" aria-label="Elena Torres, 36">
-        <header class="ape__who">
-          <svg class="ape__av" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="21" cy="19" r="7"></circle><path d="M8 41a13 13 0 0 1 26 0"></path><rect x="32.6" y="10.4" width="10" height="11.4" rx="2.4"></rect><path d="M35.1 10.4V9.6a1.4 1.4 0 0 1 1.4-1.4h2.2a1.4 1.4 0 0 1 1.4 1.4v.8"></path><path d="M35.2 14.4h4.8M35.2 17.6h3"></path></svg>
-          <h4 class="ape__name">Elena Torres, 36</h4>
-          <p class="ape__role">Oncology nurse / clinical coordinator</p>
-        </header>
-
-        <dl class="ape__facts">
-          <div><dt>Everyday work</dt><dd>Coordinating testing, tracking outstanding orders and specimens, escalating clinical decisions.</dd></div>
-          <div><dt>Provider experience</dt><dd>One of several stops, returned to more than once.</dd></div>
-          <div><dt>What they need here</dt><dd>Read the state of a case, see who owns the next step, know whether to act or wait.</dd></div>
-        </dl>
-
-        <figure class="ape__eco">
-          <figcaption class="ape__eco-l">The working day</figcaption>
-          <div class="ape__frame">
-            <ol class="ape__flow" data-ape-flow="">
-          <li class="ape__n"><span class="ape__t">Work queue</span></li>
-          <li class="ape__n"><span class="ape__t">EHR</span></li>
-          <li class="ape__n"><span class="ape__t">Patient coordination</span></li>
-          <li class="ape__n ape__n--px" data-ape-px=""><span class="ape__t">Provider experience</span>
-            <ul class="ape__ex"><li>The state of the case</li><li>Who owns the next step</li><li>Act now or wait</li></ul></li>
-          <li class="ape__n"><span class="ape__t">Resolve issue</span></li>
-          <li class="ape__n"><span class="ape__t">EHR</span></li>
-            </ol>
-          </div>
-        </figure>
-      </article>
-
-      <article class="ape__card" data-ape-card="" aria-label="Daniel Kim, 39">
-        <header class="ape__who">
-          <svg class="ape__av" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="21" cy="19" r="7"></circle><path d="M8 41a13 13 0 0 1 26 0"></path><path d="M33.2 9.4h8.8"></path><path d="M34.8 9.4v9a2.8 2.8 0 0 0 5.6 0v-9"></path><path d="M34.8 15.2h5.6"></path></svg>
-          <h4 class="ape__name">Daniel Kim, 39</h4>
-          <p class="ape__role">Oncology testing coordinator</p>
-        </header>
-
-        <dl class="ape__facts">
-          <div><dt>Everyday work</dt><dd>Testing across many patients, finding stalled cases, resolving requisition and specimen issues.</dd></div>
-          <div><dt>Provider experience</dt><dd>An operational work queue. Most of his portal time is here.</dd></div>
-          <div><dt>What they need here</dt><dd>Status that names an owner, the action in the same place every row, a filter for stuck cases.</dd></div>
-        </dl>
-
-        <figure class="ape__eco">
-          <figcaption class="ape__eco-l">The working day</figcaption>
-          <div class="ape__frame">
-            <ol class="ape__flow" data-ape-flow="">
-          <li class="ape__n"><span class="ape__t">Work queue</span></li>
-          <li class="ape__n ape__n--px" data-ape-px=""><span class="ape__t">Provider experience</span>
-            <ul class="ape__ex"><li>Which cases are stuck</li><li>Whose move each one is</li><li>The action, same place</li></ul></li>
-          <li class="ape__n"><span class="ape__t">Identify exception</span></li>
-          <li class="ape__n"><span class="ape__t">Coordinate requirement</span></li>
-          <li class="ape__n"><span class="ape__t">Track resolution</span></li>
-          <li class="ape__n"><span class="ape__t">Route result</span></li>
-          <li class="ape__n"><span class="ape__t">Next case</span></li>
-            </ol>
-          </div>
-        </figure>
-      </article>
-        </div>
-      </div>
-    </section>
-
-    <p class="ar-p">I then worked through the four workflows one at a time.</p>
-
-    <ul class="au-scope">
-      <li><b>Orders</b><span>Providers review and complete test orders before submission.</span>
-        <i>Status labels, table actions, submission errors</i></li>
-      <li><b>Specimens</b><span>Providers and lab teams track specimens through collection, transit, receipt, review and completion.</span>
-        <i>Tracking states, timelines, ownership</i></li>
-      <li><b>Results</b><span>Providers review results, sign off when needed, and access reports.</span>
-        <i>Review states, alerts, report actions</i></li>
-      <li><b>Tasks</b><span>The portal lists missing information, submission errors, clinical review and overdue work.</span>
-        <i>Priority, required action, due dates</i></li>
-    </ul>
-
-
-    <ol class="au-flow">
-      <li>Order created</li>
-      <li>Specimen collected</li>
-      <li>Lab reviews specimen</li>
-      <li>Result generated</li>
-      <li>Provider reviews result</li>
-      <li>Task resolved</li>
-    </ol>
-
-    
-    <figure class="au-fig">
-      <figcaption class="au-fig__c"><b>The work queue as I found it</b>, before any of the changes below. Every row needs the provider to do something and no two of them say so the same way.</figcaption>
+              <section id="au-s4" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">The problem</span>
+    <span class="ar-h2">Every row needed the provider, and no two said so the same way</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">This is the work queue providers worked from. Each status and action followed its own workflow&rsquo;s habits.</p>
+    <figure class="au-fig au-scr">
+      <figcaption class="au-fig__c au-cap" data-kind="screen"><b>A portal screen: the work queue as I found it.</b> Rebuilt here with sample patients, in light mode, the only mode the portal has. MRD panel means minimal residual disease testing, the cancer test on these orders.</figcaption>
       <div class="ar-table__wrap">
         <table class="ar-table au-tbl">
           <thead><tr><th>Workflow</th><th>Clinical context</th><th>Status</th><th>Last updated</th><th>Action</th></tr></thead>
           <tbody>
-            <tr><td><b>Orders</b></td><td>ORD-458732 · John Doe · MRD panel</td><td><span class="au-b" data-t="flat">Pending</span></td><td>2h ago</td><td><span class="au-a" data-k="ghost">Submit Order</span></td></tr>
-            <tr><td><b>Results</b></td><td>Robert Brown · MRD panel result</td><td><span class="au-b" data-t="provider">Review</span></td><td>4h ago</td><td><span class="au-a" data-k="link">Open</span></td></tr>
-            <tr><td><b>Specimens</b></td><td>SPEC-884522 · Jane Smith · Blood</td><td><span class="au-b" data-t="lab">In Progress</span></td><td>1h ago</td><td><span class="au-a" data-k="ghost">Details</span></td></tr>
-            <tr><td><b>Tasks</b></td><td>Missing specimen source · A. Smith</td><td><span class="au-b" data-t="flat">Open</span></td><td>30m ago</td><td><span class="au-a" data-k="menu">…</span></td></tr>
+            <tr><td><b>Orders</b></td><td>ORD-458732 &middot; John Doe &middot; MRD panel</td><td><span class="au-b" data-t="flat">Pending</span></td><td>2h ago</td><td><span class="au-a" data-k="ghost">Submit Order</span></td></tr>
+            <tr><td><b>Results</b></td><td>Robert Brown &middot; MRD panel result</td><td><span class="au-b" data-t="provider">Review</span></td><td>4h ago</td><td><span class="au-a" data-k="link">Open</span></td></tr>
+            <tr><td><b>Specimens</b></td><td>SPEC-884522 &middot; Jane Smith &middot; Blood</td><td><span class="au-b" data-t="lab">In Progress</span></td><td>1h ago</td><td><span class="au-a" data-k="ghost">Details</span></td></tr>
+            <tr><td><b>Tasks</b></td><td>Missing specimen source &middot; A. Smith</td><td><span class="au-b" data-t="flat">Open</span></td><td>30m ago</td><td><span class="au-a" data-k="menu">&hellip;</span></td></tr>
           </tbody>
         </table>
       </div>
     </figure>
-
-
-
     <div class="cs-move"><p class="cs-move__l">The question the audit asked of every screen</p>
       <p>Can a provider quickly understand what is happening, what needs attention, and
         what action to take next?</p></div>
   </div>
 </section>
 
-              <section class="wfx" aria-labelledby="wfx-k">
-      <div class="wfx__head">
-        <p class="wfx__k" id="wfx-k">Interactive workflow demos</p>
-        <p class="wfx__lede">Each workflow run twice: once in the system as audited, then
-          the same task in the system with the audited changes applied. Same record, same
-          obstruction, same eighteen seconds, so what differs between the two halves
-          is the system and not the story.</p>
+              <section id="au-s5" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">The solution</span>
+    <span class="ar-h2">I designed one row that all four workflows share</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">I called it the Provider Action Queue. Every row carries the same fields in the same order: priority, patient and workflow, status, required action, owner, due and next step. The status says whose move it is, and the one button says what it does.</p>
+    <figure class="au-fig au-scr">
+      <figcaption class="au-fig__c au-cap" data-kind="screen"><b>A portal screen: the Provider Action Queue.</b> The same kinds of work as the old queue, now in one row structure. Rebuilt with sample patients. <span class="au-cap__k">One row structure, carrying all four workflows.</span></figcaption>
+      <div class="ar-table__wrap">
+        <table class="ar-table au-tbl au-tbl--q">
+          <thead><tr><th>Priority</th><th>Patient / workflow</th><th>Status</th><th>Required action</th><th>Owner</th><th>Due</th><th>Next step</th></tr></thead>
+          <tbody>
+            <tr><td><span class="au-p" data-p="high">High</span></td><td>John Doe &middot; MRD panel order</td><td><span class="au-b" data-t="provider">Awaiting provider action</span></td><td>Confirm order details</td><td>A. Smith</td><td>Today 11:00 AM</td><td><span class="au-a" data-k="provider">Review order</span></td></tr>
+            <tr><td><span class="au-p" data-p="med">Medium</span></td><td>Jane Smith &middot; Blood specimen</td><td><span class="au-b" data-t="lab">Lab review in progress</span></td><td>Track specimen progress</td><td>Lab</td><td>Updated 1h ago</td><td><span class="au-a" data-k="info">View details</span></td></tr>
+            <tr><td><span class="au-p" data-p="high">High</span></td><td>Robert Brown &middot; MRD panel result</td><td><span class="au-b" data-t="review">Needs clinical review</span></td><td>Review and sign off result</td><td>A. Smith</td><td>Today 2:00 PM</td><td><span class="au-a" data-k="review">Review result</span></td></tr>
+            <tr><td><span class="au-p" data-p="high">High</span></td><td>Maria Chen &middot; Missing signature</td><td><span class="au-b" data-t="error">Submission error</span></td><td>Add provider signature</td><td>A. Smith</td><td>Today 4:00 PM</td><td><span class="au-a" data-k="recovery">Resolve issue</span></td></tr>
+          </tbody>
+        </table>
       </div>
+    </figure>
+  </div>
+</section>
 
-      <div class="wfx__tabs" role="tablist" aria-label="Workflow">
-        <button class="wfx__tab" type="button" role="tab" id="wfx-t-orders" aria-controls="ap-demo" aria-selected="true" tabindex="0" data-wf-tab="orders">Orders</button>
-        <button class="wfx__tab" type="button" role="tab" id="wfx-t-specimens" aria-controls="ap-demo" aria-selected="false" tabindex="-1" data-wf-tab="specimens">Specimens</button>
-        <button class="wfx__tab" type="button" role="tab" id="wfx-t-results" aria-controls="ap-demo" aria-selected="false" tabindex="-1" data-wf-tab="results">Results</button>
-        <button class="wfx__tab" type="button" role="tab" id="wfx-t-tasks" aria-controls="ap-demo" aria-selected="false" tabindex="-1" data-wf-tab="tasks">Provider Tasks</button>
-      </div>
-    </section>
+<section id="au-s6" class="prp" aria-labelledby="prp-audit">
+  <p class="prp__k" id="prp-audit">Patient rights &amp; protections</p>
+  <p class="cs-beat">I designed provider workflows around what someone needed to act, not everything the system could expose.</p>
+  <p class="ar-p">Providers move through this portal between other work: an oncologist arrives when a result or an order needs her and leaves again. Designing for that meant deciding what a row has to carry, and what it does not. Each row states one required action in the same column every time, and the status names an owner and whether the provider has to act, so the queue answers whose move it is without opening a record to find out.</p>
+  <p class="ar-p">Deciding what a row shows is a decision about protected health information (PHI), so it was reviewed as one before the pattern moved into iteration. I went through the status copy, the patient and workflow context a row carries at a glance, and the error text with that lens first, and kept checking it on the project calls as the nine states were specified. The copy had passed that review before I moved it into iteration.</p>
+  <p class="prp__reg">Contrast pairings were measured against WCAG AA, which is an accessibility standard and separate from HIPAA. The row itself was designed around the minimum necessary standard (45 CFR &sect;164.502(b), &sect;164.514(d)) and information-access management (&sect;164.308(a)(4)).</p>
+</section>
 
-              <div class="wfx__read" data-wf-copy="" aria-live="polite">
-      <p class="wfx__read-k"><span data-wf-name="">Orders</span></p>
-      <dl class="wfx__dl">
-        <div class="wfx__row">
-          <dt>What the provider is doing</dt>
-          <dd data-wf-doing="">Placing and managing oncology test orders.</dd>
-        </div>
-        <div class="wfx__row">
-          <dt>What was breaking</dt>
-          <dd data-wf-broke="">The required action was a button in one row, a link in another and a menu item in a third, and a failed submission said only that it had failed.</dd>
-        </div>
-        <div class="wfx__row">
-          <dt>What I changed</dt>
-          <dd data-wf-fixed="">One primary action per row in the same position, and an error that names the missing field and is resolved where it happened.</dd>
-        </div>
-      </dl>
-      <p class="wfx__one">The four clinical tasks were different, but I found the same four problems inside all of them. That is why I made the fix one shared pattern rather than four separate redesigns.</p>
-    </div>
-
-              <p class="cs-beat">I worked through all four workflows, and the same problems repeated.</p>
-
-              <section class="acc" data-open="1">
-  <button class="acc__h" type="button" aria-expanded="true" aria-controls="sec-8bazex"><span class="acc__t">
-    <span class="acc__n">What repeated across them</span>
-    <span class="ar-h2">The same four problems repeated in every workflow, so I ranked them</span>
-  </span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10l5 5 5-5"></path></svg></span></button>
-  <div class="acc__b" data-acc-b="" id="sec-8bazex">
-
-    <h3 class="ar-h3">One required action per row, always in the same column</h3>
-    <p class="ar-p">That left the provider working out which row mattered most. I ranked them instead: one required action per row, placed in the same column every time, with everything else demoted behind it.</p>
-
-    
-    <div class="au-ba">
+              <section id="au-s7" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">The work</span>
+    <span class="ar-h2">One required action per row, always in the same column</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">Rows mixed buttons, links and menus, so providers had to work out which row mattered. I gave each row one required action, in the same column every time, with everything else behind it.</p>
+    <p class="au-cap au-cap--p" data-kind="screen"><b>The portal&rsquo;s queue, before and after.</b> Rebuilt with sample records.</p>
+    <div class="au-ba au-scr">
       <p class="au-ba__l"><b>Before</b> Similar actions looked different across workflows</p>
       <div class="ar-table__wrap">
         <table class="ar-table au-tbl">
@@ -1168,13 +1136,13 @@ body{margin:0;background:var(--bg)}
             <tr><td><b>Orders</b></td><td><span class="au-b" data-t="flat">Pending</span></td><td>2h ago</td><td><span class="au-a" data-k="ghost">Submit Order</span></td></tr>
             <tr><td><b>Results</b></td><td><span class="au-b" data-t="provider">Review</span></td><td>4h ago</td><td><span class="au-a" data-k="link">Open</span></td></tr>
             <tr><td><b>Specimens</b></td><td><span class="au-b" data-t="lab">In Progress</span></td><td>1h ago</td><td><span class="au-a" data-k="ghost">Details</span></td></tr>
-            <tr><td><b>Tasks</b></td><td><span class="au-b" data-t="flat">Open</span></td><td>30m ago</td><td><span class="au-a" data-k="menu">…</span></td></tr>
+            <tr><td><b>Tasks</b></td><td><span class="au-b" data-t="flat">Open</span></td><td>30m ago</td><td><span class="au-a" data-k="menu">&hellip;</span></td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <div class="au-ba" data-after="">
+    <div class="au-ba au-scr" data-after>
       <p class="au-ba__l"><b>After</b> Every row exposes the next required action</p>
       <div class="ar-table__wrap">
         <table class="ar-table au-tbl">
@@ -1188,52 +1156,58 @@ body{margin:0;background:var(--bg)}
         </table>
       </div>
     </div>
+  </div>
+</section>
 
-
-    <div class="au-rule"><p class="au-rule__l">System rule</p>
-      <p>One treatment per meaning (provider action, clinical review, detail, recovery, completion) in the same column every row.</p></div>
-
-    <h3 class="ar-h3">Every status named a system state, not an owner</h3>
-    <p class="ar-p">Checking the statuses one by one, I found the colour coding was already working. The words were not.</p>
-
-    
-    <ol class="au-seq">
+              <section id="au-s8" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">The work</span>
+    <span class="ar-h2">Every status named a system state, not an owner</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">The colour coding already worked. The words did not, so I rewrote each status to answer the question a provider was asking.</p>
+    <p class="au-cap au-cap--p" data-kind="screen"><b>Status labels as they appear in the portal, before and after.</b></p>
+    <ol class="au-seq au-seq--scr">
       <li>
         <p class="au-seq__q">Who is it pending on?</p>
-        <p class="au-seq__p"><span class="au-b" data-t="flat">Pending</span><em aria-hidden="true">→</em><span class="au-b" data-t="provider">Awaiting provider action</span></p>
+        <p class="au-seq__p"><span class="au-b" data-t="flat">Pending</span><em aria-hidden="true">&rarr;</em><span class="au-b" data-t="provider">Awaiting provider action</span></p>
         <p class="au-seq__w">The provider owns the next step.</p>
       </li>
       <li>
         <p class="au-seq__q">Who needs to review it?</p>
-        <p class="au-seq__p"><span class="au-b" data-t="provider">Review</span><em aria-hidden="true">→</em><span class="au-b" data-t="review">Needs clinical review</span></p>
+        <p class="au-seq__p"><span class="au-b" data-t="provider">Review</span><em aria-hidden="true">&rarr;</em><span class="au-b" data-t="review">Needs clinical review</span></p>
         <p class="au-seq__w">This one needs a clinician to sign it off.</p>
       </li>
       <li>
         <p class="au-seq__q">What failed, and how do I fix it?</p>
-        <p class="au-seq__p"><span class="au-b" data-t="error">Failed</span><em aria-hidden="true">→</em><span class="au-b" data-t="error">Submission error</span></p>
+        <p class="au-seq__p"><span class="au-b" data-t="error">Failed</span><em aria-hidden="true">&rarr;</em><span class="au-b" data-t="error">Submission error</span></p>
         <p class="au-seq__w">Recoverable, so the provider expects a fix.</p>
       </li>
       <li>
         <p class="au-seq__q">Where is it in progress?</p>
-        <p class="au-seq__p"><span class="au-b" data-t="lab">In Progress</span><em aria-hidden="true">→</em><span class="au-b" data-t="lab">Lab review in progress</span></p>
+        <p class="au-seq__p"><span class="au-b" data-t="lab">In Progress</span><em aria-hidden="true">&rarr;</em><span class="au-b" data-t="lab">Lab review in progress</span></p>
         <p class="au-seq__w">The lab owns it; there is nothing to do.</p>
       </li>
       <li>
         <p class="au-seq__q">Was it delivered, reviewed, or closed?</p>
-        <p class="au-seq__p"><span class="au-b" data-t="done">Complete</span><em aria-hidden="true">→</em><span class="au-b" data-t="done">Results delivered</span></p>
+        <p class="au-seq__p"><span class="au-b" data-t="done">Complete</span><em aria-hidden="true">&rarr;</em><span class="au-b" data-t="done">Results delivered</span></p>
         <p class="au-seq__w">The label names what the patient got.</p>
       </li>
     </ol>
-
     <div class="au-rule"><p class="au-rule__l">System rule</p>
       <p>Status copy names an owner, the workflow state, and whether the provider must act.</p></div>
+  </div>
+</section>
 
-    <h3 class="ar-h3">Errors were visible but did not say what to fix</h3>
-    <p class="ar-p">A failed submission stops a clinical test, so I treated it as the highest-cost error in the set.</p>
-
-    
-    <figure class="au-fig au-fig--row">
-      <figcaption class="au-fig__c"><b>ORD-458734 · Robert Brown</b> One row, before and after.</figcaption>
+              <section id="au-s9" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">The work</span>
+    <span class="ar-h2">Errors were visible but did not say what to fix</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">A failed submission stops a clinical test, so I treated it as the most costly error. In the new row the status no longer sounds final, the message names the missing field, and the button says what pressing it does.</p>
+    <figure class="au-fig au-fig--row au-scr">
+      <figcaption class="au-fig__c au-cap" data-kind="screen"><b>Portal rows: one failed order, before and after.</b> Order ORD-458734, a sample record.</figcaption>
       <div class="au-row" data-s="before">
         <p class="au-row__l">Before</p>
         <p class="au-row__b"><span class="au-b" data-t="error">Failed</span></p>
@@ -1247,69 +1221,22 @@ body{margin:0;background:var(--bg)}
         <p class="au-row__a"><span class="au-a" data-k="recovery">Resolve issue</span></p>
       </div>
     </figure>
-
-    <p class="ar-p">In the revised row the status no longer sounds final, the message names the missing field, and the button says what pressing it does.</p>
-
     <div class="au-rule"><p class="au-rule__l">System rule</p>
       <p>Every error carries four things: type, specific cause, recovery instruction, next step.</p></div>
   </div>
 </section>
 
-              <section class="prp" aria-labelledby="prp-audit">
-  <p class="prp__k" id="prp-audit">Patient rights &amp; protections</p>
-  <p class="cs-beat">I designed provider workflows around what someone needed to act, not everything the system could expose.</p>
-  <p class="ar-p">Providers move through this portal between other work: an oncologist arrives when a result or an order needs her and leaves again. Designing for that meant deciding what a row has to carry, and what it does not. Each row states one required action in the same column every time, and the status names an owner and whether the provider has to act, so the queue answers whose move it is without opening a record to find out.</p>
-  <p class="ar-p">Deciding what a row shows is a PHI decision, so it was reviewed as one before the pattern moved into iteration. I went through the status copy, the patient and workflow context a row carries at a glance, and the error text with that lens first, and kept checking it on the project calls as the nine states were specified. The copy had passed that review before I moved it into iteration.</p>
-  <p class="ar-p">Recovery is part of the same responsibility rather than a polish pass. A failed submission stops a clinical test, so an error carries four things: what type it is, the specific cause, how to recover, and an action-specific next step. The copy is deliberate about consequence: the button says what pressing it does, and the message names the missing field instead of asking the provider to hunt for it.</p>
-  <p class="ar-p">Accessibility was treated as a system rule, not a visual preference. Four of the five findings put work on colour in a table read at speed, so I measured every status pairing before handover and marked the border token decoration only: no status may arrive as colour alone.</p>
-  <p class="prp__reg">Contrast pairings were measured against WCAG AA, which is an accessibility standard and separate from HIPAA. The row itself was designed around the minimum necessary standard (45 CFR §164.502(b), §164.514(d)) and information-access management (§164.308(a)(4)).</p>
-</section>
-
-              <p id="ph-audit-03" data-phase="03" data-phase-anchor="03" class="cs-beat">I gave every Provider Action Queue row one required action.</p>
-
-              <section class="acc" data-open="1">
-  <button class="acc__h" type="button" aria-expanded="true" aria-controls="sec-au4kpw"><span class="acc__t">
-    <span class="acc__n">How I standardized the system</span>
-    <span class="ar-h2">I replaced four different rows with one pattern, and colour stopped carrying meaning alone</span>
-  </span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10l5 5 5-5"></path></svg></span></button>
-  <div class="acc__b" data-acc-b="" id="sec-au4kpw">
-    <p class="acc__lede ar-p">Rewriting labels fixes one row at a time, which left two decisions that had to hold across all four workflows.</p>
-
-    <h3 class="ar-h3">The Provider Action Queue: one row for all four workflows</h3>
-    <p class="ar-p">All four ask the same question in different words out of the same generic components. So I defined one row for all four: priority, patient and workflow, status, required action, owner, due, next step.</p>
-
-    <figure class="au-fig">
-      <figcaption class="au-fig__c"><b>Provider Action Queue</b> One row structure, carrying all four workflows.</figcaption>
-      <div class="ar-table__wrap">
-        <table class="ar-table au-tbl au-tbl--q">
-          <thead><tr><th>Priority</th><th>Patient / workflow</th><th>Status</th><th>Required action</th><th>Owner</th><th>Due</th><th>Next step</th></tr></thead>
-          <tbody>
-            <tr><td><span class="au-p" data-p="high">High</span></td><td>John Doe · MRD panel order</td><td><span class="au-b" data-t="provider">Awaiting provider action</span></td><td>Confirm order details</td><td>A. Smith</td><td>Today 11:00 AM</td><td><span class="au-a" data-k="provider">Review order</span></td></tr>
-            <tr><td><span class="au-p" data-p="med">Medium</span></td><td>Jane Smith · Blood specimen</td><td><span class="au-b" data-t="lab">Lab review in progress</span></td><td>Track specimen progress</td><td>Lab</td><td>Updated 1h ago</td><td><span class="au-a" data-k="info">View details</span></td></tr>
-            <tr><td><span class="au-p" data-p="high">High</span></td><td>Robert Brown · MRD panel result</td><td><span class="au-b" data-t="review">Needs clinical review</span></td><td>Review and sign off result</td><td>A. Smith</td><td>Today 2:00 PM</td><td><span class="au-a" data-k="review">Review result</span></td></tr>
-            <tr><td><span class="au-p" data-p="high">High</span></td><td>Maria Chen · Missing signature</td><td><span class="au-b" data-t="error">Submission error</span></td><td>Add provider signature</td><td>A. Smith</td><td>Today 4:00 PM</td><td><span class="au-a" data-k="recovery">Resolve issue</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </figure>
-
-    <ul class="au-pat">
-      <li><b>Patient context</b><span>Appeared differently in every workflow.</span>
-        <i>One structure, so work compares across all four.</i></li>
-      <li><b>Required action</b><span>Supporting details mixed IDs, test names and vague descriptions.</span>
-        <i>A field that says what to do.</i></li>
-      <li><b>Priority</b><span>Not shown in workflow rows at all.</span>
-        <i>A visible field.</i></li>
-      <li><b>Row structure</b><span>Each workflow built its own.</span>
-        <i>One pattern for all four.</i></li>
-    </ul>
-
-    <h3 class="ar-h3">No status may arrive as colour alone</h3>
-    <p class="ar-p">Four of the five findings put work on colour in a table read at speed, so I measured every pairing before handing it over.</p>
-
+              <section id="au-s10" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">The work</span>
+    <span class="ar-h2">No status may arrive as colour alone</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">Statuses are read at speed in a table, so I measured every status colour against WCAG AA before handing it over.</p>
+    <p class="au-cap au-cap--p" data-kind="diagram"><b>My contrast record, not a portal screen.</b> The last column shows each status as it looks in the portal.</p>
     <div class="ar-table__wrap">
       <table class="ar-table au-tbl au-tbl--tok">
-        <thead><tr><th>Status token</th><th>Workflow meaning</th><th>Contrast</th><th>WCAG</th><th>Badge</th></tr></thead>
+        <thead><tr><th>Status token</th><th>Workflow meaning</th><th>Contrast</th><th>WCAG</th><th>In the portal</th></tr></thead>
         <tbody>
           <tr><td><b>Awaiting provider action</b></td><td>Provider owns the next step</td><td><code>4.52:1</code></td><td><span class="au-w">AA</span></td><td><span class="au-b" data-t="provider">Awaiting provider action</span></td></tr>
           <tr><td><b>Needs clinical review</b></td><td>Clinical interpretation or sign-off needed</td><td><code>5.98:1</code></td><td><span class="au-w">AA</span></td><td><span class="au-b" data-t="review">Needs clinical review</span></td></tr>
@@ -1319,101 +1246,64 @@ body{margin:0;background:var(--bg)}
         </tbody>
       </table>
     </div>
-
-    <p class="ar-p">I marked the border token as decoration only. It is the one value never allowed to carry a label, so no status can arrive as colour alone.</p>
-
     <ol class="au-rules">
       <li><b>Status is never colour alone.</b> Always paired with visible text, and with an icon on warning and error states.</li>
       <li>Orange provider action, purple clinical review, blue standard action, red recoverable error, green completion.</li>
       <li>Any new colour is contrast-checked before it enters the system.</li>
     </ol>
-
-    <div class="au-rule"><p class="au-rule__l">System rule</p>
-      <p>Colour tokens carry workflow meaning, and none carries it alone.</p></div>
   </div>
 </section>
 
-              <div class="ap-fit" data-ap-fit="">
-    <section class="ap" id="ap-demo" role="tabpanel" data-audit-proto="" data-mode="before" data-wf="orders" aria-labelledby="ap-t" data-card="1" data-playing="0" data-ended="0" style="--ap-card: 0.159;">
-      <div class="ap__bar">
-        <p class="ap__t" id="ap-t">One task, before and after the system changes</p>
-        <p class="ap__s" data-ap-sub="">The same submission issue, worked through the legacy system and then the updated one.</p>
-      </div>
+              <section id="au-s11" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">Reflection</span>
+    <span class="ar-h2">Next time I would build the check, not just write the rules</span>
+  </div>
+  <div class="acc__b" data-acc-b>
 
-      <div class="ap__app">
-        <div class="ap__chrome">
-          <p class="ap__app-n">Provider Portal</p>
-          <ul class="ap__nav">
-            <li><button type="button" tabindex="-1" aria-current="page">Orders</button></li>
-            <li><button type="button" tabindex="-1">Specimens</button></li>
-            <li><button type="button" tabindex="-1">Results</button></li>
-            <li><button type="button" tabindex="-1">Tasks</button></li>
-          </ul>
-          <p class="ap__user">A. Smith</p>
-        </div>
-        <div class="ap__stage" data-ap-stage="" aria-hidden="true"><div class="ap__qh"><p class="ap__qt">Work queue</p><p class="ap__qn">4 items</p></div><div class="ap__scroll"><table class="ap__tbl"><thead><tr><th>Order</th><th>Patient</th><th>Test</th><th>Status</th><th>Updated</th><th>Action</th></tr></thead><tbody><tr><td>ORD-458732</td><td>John Doe</td><td>MRD panel</td><td><span class="ap__st" data-t="flat">Pending</span></td><td>2h ago</td><td><span class="ap__a" data-k="ghost">Submit Order</span></td></tr><tr><td>ORD-458733</td><td>Robert Brown</td><td>MRD panel</td><td><span class="ap__st" data-t="provider">Review</span></td><td>4h ago</td><td><span class="ap__a" data-k="link">Open</span></td></tr><tr data-issue=""><td>ORD-458734</td><td>Robert Brown</td><td>MRD panel</td><td><span class="ap__st" data-t="error">Failed</span></td><td>30m ago</td><td><span class="ap__a" data-k="menu">…</span></td></tr><tr><td>SPEC-884522</td><td>Jane Smith</td><td>Blood specimen</td><td><span class="ap__st" data-t="lab">In Progress</span></td><td>1h ago</td><td><span class="ap__a" data-k="ghost">Details</span></td></tr></tbody></table></div></div>
-        <span class="ap__cur" data-ap-cursor="" aria-hidden="true" style="transform: translate(14cqw, 90cqh); --ap-press: 0.000;">
-          <svg viewBox="0 0 12 18" focusable="false"><path d="M1 1l9.2 7.3-4.1.5 2.4 5-2.1.9-2.3-5-3.1 2.7z"></path></svg>
-        </span>
-        <span class="ap__phase" data-ap-phase="" aria-hidden="true">Before</span>
+    <p class="acc__lede ar-p">My part ended at the build spec: one row pattern, approved status labels, measured contrast, error rules and acceptance criteria, handed to product and engineering. Engineering built the row pattern into production. I didn&rsquo;t write the production code, and I have no speed or error-rate figures from after it shipped.</p>
 
-        
-        <p class="ap__card" data-ap-card="" aria-hidden="true"><span data-ap-card-t="">Before</span></p>
-      </div>
+    <h3 class="ar-h3">What I would do differently</h3>
+    <p class="ar-p">I documented the rules but never built the check somebody runs before a screen ships. Every rule here is testable; none were wired to catch a regression.</p>
 
-      
-      <div class="ap__flow" data-ap-flow="" aria-hidden="true">
-        <div class="ap__view" data-ap-view="">
-          <!-- The two paths are drawn by js/audit-proto.js from the workflow
-               that is selected: four workflows differ only in their labels,
-               and the geometry is arithmetic on how many steps a phase has.
-               Empty here on purpose, and filled before the first frame. -->
-          <div class="ap__map" data-ap-map="" style="transform: translate(0px, 19.14px) scale(0.781);"><div class="ap__fl" data-flow="before"><span class="ap__fl-n" data-s="now" style="--x:20">Work queue</span><span class="ap__fl-l" data-s="next" style="--x:170"></span><span class="ap__fl-n" data-s="next" style="--x:214">Failed</span><span class="ap__fl-l" data-s="next" style="--x:364"></span><span class="ap__fl-n" data-s="next" style="--x:408">Interpret status</span><span class="ap__fl-l" data-s="next" style="--x:558"></span><span class="ap__fl-n" data-s="next" style="--x:602">Find •••</span><span class="ap__fl-l" data-s="next" style="--x:752"></span><span class="ap__fl-n" data-s="next" style="--x:796">Open recovery action</span><span class="ap__fl-l" data-s="next" style="--x:946"></span><span class="ap__fl-n" data-s="next" style="--x:990">Resolve</span></div><div class="ap__fl" data-flow="after"><span class="ap__fl-n" data-s="next" style="--x:117">Work queue</span><span class="ap__fl-l" data-s="next" style="--x:267"></span><span class="ap__fl-n" data-s="next" style="--x:311">Submission error</span><span class="ap__fl-l" data-s="next" style="--x:461"></span><span class="ap__fl-n" data-s="next" style="--x:505">Required action</span><span class="ap__fl-l" data-s="next" style="--x:655"></span><span class="ap__fl-n" data-s="next" style="--x:699">Resolve issue</span><span class="ap__fl-l" data-s="next" style="--x:849"></span><span class="ap__fl-n" data-s="next" style="--x:893">Resolved</span></div></div>
-        </div>
-      </div>
+    <p class="ar-p">I also changed the words before watching anybody read them. That &ldquo;Awaiting provider action&rdquo; beats &ldquo;Pending&rdquo; is an argument I made, not one I tested.</p>
 
-      <div class="ap__player">
-        <button class="ap__pp" type="button" data-ap-play="" aria-label="Play">
-          <svg class="ap__pp-i" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path class="ap__pp-play" d="M4 2.6l9 5.4-9 5.4z"></path>
-            <path class="ap__pp-pause" d="M4 3h3v10H4zM9 3h3v10H9z"></path>
-          </svg>
-        </button>
-        <input class="ap__seek" type="range" min="0" max="1000" value="0" step="1" data-ap-seek="" aria-label="Timeline">
-        <p class="ap__time"><span data-ap-now="">0:00</span> / <span data-ap-dur="">0:22</span></p>
-      </div>
+    <h3 class="ar-h3">What I check first now</h3>
+    <p class="ar-p">A component set can be consistent and still leave a provider unsure whose move it is. I check that before I open the library now.</p>
+  </div>
+</section>
 
-      <p class="visually-hidden" data-ap-sr="" aria-live="polite">An eighteen second animation: one submission issue resolved in the legacy provider portal and then in the updated one. The steps are described in the sections below.</p>
-    </section>
-    </div>
-
-              <p id="ph-audit-04" data-phase="04" data-phase-anchor="04" class="cs-beat">I rewrote the status tokens to name an owner and measured the contrast.</p>
-
-              <section class="acc" data-open="1">
-  <button class="acc__h" type="button" aria-expanded="true" aria-controls="sec-i0p1x7"><span class="acc__t">
-    <span class="acc__n">Implementation and handoff</span>
-    <span class="ar-h2">I wrote the row as a build spec engineers could test against</span>
-  </span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10l5 5 5-5"></path></svg></span></button>
-  <div class="acc__b" data-acc-b="" id="sec-i0p1x7">
-    <p class="acc__lede ar-p">Tracing the inconsistencies back, some of them started at handoff.</p>
-
-    
+              <section id="au-s12" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">Build spec</span>
+    <span class="ar-h2">Some of the inconsistency started at handoff</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">Engineers had received screens, components and labels, and had to guess the rest. That is how one action became a button in one row, a link in another and a menu item in a third.</p>
     <figure class="au-fig">
-      <figcaption class="au-fig__c"><b>Before</b> What a visual spec left open</figcaption>
+      <figcaption class="au-fig__c au-cap" data-kind="diagram"><b>A diagram for this case study, not a portal screen.</b> What a screens-only handoff gave engineering, and what it left them to guess.</figcaption>
       <div class="au-gap">
         <div><p class="au-gap__l">What design provided</p>
           <ul><li>Static screen</li><li>Visual component example</li><li>Basic labels</li></ul></div>
         <div><p class="au-gap__l">What was missing</p>
-          <ul data-miss=""><li>Behaviour rules</li><li>Approved copy</li><li>States</li><li>Accessibility</li><li>Acceptance criteria</li></ul></div>
+          <ul data-miss><li>Behaviour rules</li><li>Approved copy</li><li>States</li><li>Accessibility</li><li>Acceptance criteria</li></ul></div>
         <div><p class="au-gap__l">What engineering had to guess</p>
-          <ul data-miss=""><li>Where actions belong</li><li>Which labels to use</li><li>How errors behave</li><li>What happens in edge cases</li></ul></div>
+          <ul data-miss><li>Where actions belong</li><li>Which labels to use</li><li>How errors behave</li><li>What happens in edge cases</li></ul></div>
         <div><p class="au-gap__l">What it cost</p>
-          <ul data-miss=""><li>UI drift</li><li>Inconsistent copy</li><li>Missing states</li><li>Harder QA</li></ul></div>
+          <ul data-miss><li>UI drift</li><li>Inconsistent copy</li><li>Missing states</li><li>Harder QA</li></ul></div>
       </div>
     </figure>
+  </div>
+</section>
 
-    <p class="ar-p">I wrote behaviour and acceptance criteria for product, states and approved labels for engineering, and enough detail for an AI-assisted tool to build from.</p>
-
+              <section id="au-s13" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">Build spec</span>
+    <span class="ar-h2">I wrote the row as a build spec engineers could test against</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">A build spec is the written version of a design: its fields, states, approved wording and accessibility rules, plus acceptance criteria, the checks a build must pass before it counts as done. Product took the behaviour and acceptance criteria; engineering took the states and labels.</p>
+    <p class="au-cap au-cap--p" data-kind="diagram"><b>The spec itself: a document I wrote, not a portal screen.</b></p>
     <div class="au-spec">
       <div class="au-spec__h">
         <p class="au-spec__k">Build spec</p>
@@ -1423,7 +1313,7 @@ body{margin:0;background:var(--bg)}
 
       <div class="au-spec__b">
         <p class="au-spec__l">Purpose</p>
-        <p class="au-spec__p">One row for all four workflows: status, required action, owner, due date, next step. Acceptance criteria are in the spec above.</p>
+        <p class="au-spec__p">One row for all four workflows: status, required action, owner, due date, next step.</p>
 
         <p class="au-spec__l">Required fields</p>
         <p class="au-spec__chips"><span>Priority</span><span>Patient / workflow</span><span>Status</span><span>Required action</span><span>Owner</span><span>Due</span><span>Next step</span></p>
@@ -1440,8 +1330,8 @@ body{margin:0;background:var(--bg)}
         <p class="au-spec__l">Action rules</p>
         <ul class="au-spec__list">
           <li>Use task-specific labels.</li>
-          <li>Use “Review order,” “Review result,” “Resolve issue” or “View details.”</li>
-          <li>Do not use “Open,” “View,” “Done,” “Failed” or “Pending” in updated workflow tables.</li>
+          <li>Use &ldquo;Review order,&rdquo; &ldquo;Review result,&rdquo; &ldquo;Resolve issue&rdquo; or &ldquo;View details.&rdquo;</li>
+          <li>Do not use &ldquo;Open,&rdquo; &ldquo;View,&rdquo; &ldquo;Done,&rdquo; &ldquo;Failed&rdquo; or &ldquo;Pending&rdquo; in updated workflow tables.</li>
           <li>Place the next step action in the far-right column.</li>
         </ul>
 
@@ -1468,10 +1358,18 @@ body{margin:0;background:var(--bg)}
         </ul>
       </div>
     </div>
+  </div>
+</section>
 
-    
+              <section id="au-s14" class="acc" data-open="0">
+  <div data-acc-h>
+    <span class="acc__n">Build spec</span>
+    <span class="ar-h2">The spec was detailed enough for an AI coding tool to build from</span>
+  </div>
+  <div class="acc__b" data-acc-b>
+    <p class="ar-p">A one-line request leaves fields, states and labels to whoever builds it. One written from my spec names all of them.</p>
     <figure class="au-fig">
-      <figcaption class="au-fig__c"><b>The same request, before and after the spec</b></figcaption>
+      <figcaption class="au-fig__c au-cap" data-kind="diagram"><b>Two build requests, not portal screens.</b> A one-line request, and one written from my spec.</figcaption>
       <div class="au-prompt">
         <div class="au-prompt__c">
           <p class="au-prompt__l">Before</p>
@@ -1479,7 +1377,7 @@ body{margin:0;background:var(--bg)}
           <p class="au-prompt__n">Does not define fields, states, labels, accessibility or
             behaviour, so every one of those is invented by whoever builds it.</p>
         </div>
-        <div class="au-prompt__c" data-after="">
+        <div class="au-prompt__c" data-after>
           <p class="au-prompt__l">After</p>
           <p class="au-prompt__t">Create a Provider Action Queue Row using the Clinical
             Workflow Design System. Include Priority, Patient / workflow, Status, Required
@@ -1490,113 +1388,19 @@ body{margin:0;background:var(--bg)}
         </div>
       </div>
     </figure>
-
   </div>
-</section>
-
-              <p class="cs-beat">I wrote the row as a build spec with states, copy and acceptance criteria.</p>
-
-              <section class="acc" data-open="1">
-  <button class="acc__h" type="button" aria-expanded="true" aria-controls="sec-wj8gha"><span class="acc__t">
-    <span class="acc__n">User Stories I Wrote</span>
-    <span class="ar-h2">This is the row exactly as I handed it to product and engineering</span>
-  </span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10l5 5 5-5"></path></svg></span></button>
-  <div class="acc__b" data-acc-b="" id="sec-wj8gha">
-    <div class="us">
-      <article class="us__item">
-        <h3 class="us__h">The Provider Action Queue row</h3>
-        <p class="us__src"><span class="us__tag">From</span> the build spec in Implementation and handoff, written by me and quoted here.</p>
-        <dl class="us__f">
-          <div><dt>Purpose, as written</dt><dd>Shows urgent provider work in a scan-friendly
-            row with status, required action, owner, due date and next step.</dd></div>
-          <div><dt>Edge cases</dt><dd>Nine states: default, hover, focus, selected, loading, empty, error, disabled, overdue.</dd></div>
-          <div><dt>Who it supported</dt><dd>Product took the behaviour and acceptance criteria; engineering took the states and approved labels.</dd></div>
-        </dl>
-      </article>
-
-      <article class="us__item">
-        <h3 class="us__h">Status copy</h3>
-        <p class="us__src"><span class="us__tag">From</span> the system rule I wrote in What
-          the audit found.</p>
-        <dl class="us__f">
-          <div><dt>Rule, as written</dt><dd>Status copy must clarify ownership, workflow state,
-            and whether the provider needs to act.</dd></div>
-          <div><dt>Acceptance criteria</dt><dd>Only approved labels: awaiting provider action, needs clinical review, submission error, lab review in progress, results delivered, missing information.</dd></div>
-          <div><dt>Who it supported</dt><dd>Engineering, who had been choosing labels per
-            workflow because none had been approved.</dd></div>
-        </dl>
-      </article>
-
-      <article class="us__item">
-        <h3 class="us__h">Error states</h3>
-        <p class="us__src"><span class="us__tag">From</span> the system rule I wrote against
-          the submission-failure finding.</p>
-        <dl class="us__f">
-          <div><dt>Rule, as written</dt><dd>Every error carries four things: the error type,
-            the specific cause, the recovery instruction, and an action-specific next
-            step.</dd></div>
-          <div><dt>Acceptance criteria</dt><dd>A failed submission names the missing field and gives a button that says what pressing it does.</dd></div>
-          <div><dt>Who it supported</dt><dd>Providers, and engineering, who had no definition of a complete error state before this.</dd></div>
-        </dl>
-      </article>
-    </div>
-  </div>
-</section>
-
-              <p id="ph-audit-05" data-phase="05" data-phase-anchor="05" class="cs-beat">I delivered documentation rather than a release, with the check unbuilt.</p>
-
-              <section class="acc" data-open="1">
-  <button class="acc__h" type="button" aria-expanded="true" aria-controls="sec-xpwcis"><span class="acc__t">
-    <span class="acc__n">Outcome and reflection</span>
-    <span class="ar-h2">Delivering the rules taught me that design governance needs a check that runs on its own</span>
-  </span><span class="acc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 10l5 5 5-5"></path></svg></span></button>
-  <div class="acc__b" data-acc-b="" id="sec-xpwcis">
-    <p class="acc__lede ar-p">The audit ended as a build spec rather than as a shipped
-      release. What existed at the end of it was documentation: one row pattern, approved
-      status labels, measured contrast pairings, error-state rules and acceptance criteria,
-      handed to product and engineering.</p>
-
-    <h3 class="ar-h3">What I would do differently</h3>
-    <p class="ar-p">I documented the rules but never built the check somebody runs before a screen ships. Every rule here is testable; none were wired to catch a regression.</p>
-
-    <p class="ar-p">I also changed the words before watching anybody read them. That “Awaiting provider action” beats “Pending” is an argument I made, not one I tested.</p>
-
-    <h3 class="ar-h3">What I check first now</h3>
-    <p class="ar-p">A component set can be consistent and still leave a provider unsure whose move it is. I check that before I open the library now.</p>
-
-    <p class="ar-p">What was implemented: engineering built the row pattern into production. I designed and specified it; I didn’t write the production code. I have no speed or error-rate figures from after it shipped.</p>
-
-    <p class="ar-p">What this project shows about how I work: I audit a design system by the decisions people make with it, not by whether its components match the library.</p>
-
-    <div class="ar-end"><p>Ratios, token names, status copy and the build spec are the audit’s own. Tables, badges and actions are rebuilt here as live components.</p></div>
-  </div>
-</section>
-
-              <section class="gloss" aria-labelledby="gloss-audit">
-  <h2 class="gloss__h" id="gloss-audit">Terms used in this project</h2>
-  <dl class="gloss__l">
-    <div><dt>Provider portal</dt><dd>The clinical application where oncology providers place orders, track specimens, read results and clear outstanding work.</dd></div>
-    <div><dt>The four workflows</dt><dd>Orders, Specimens, Results and Provider Tasks. These are what I audited, one at a time.</dd></div>
-    <div><dt>MRD panel</dt><dd>Minimal residual disease testing. It is the assay named on the orders and results running through these workflows.</dd></div>
-    <div><dt>Requisition</dt><dd>The paperwork that travels with a specimen. Missing requisition details are one of the things that stalls a case.</dd></div>
-    <div><dt>Status token</dt><dd>The coloured label naming a workflow state. I rewrote these so each one names an owner and whether the provider has to act.</dd></div>
-    <div><dt>Provider Action Queue</dt><dd>The single row pattern I defined to replace the four workflow-specific rows: priority, patient and workflow, status, required action, owner, due, next step.</dd></div>
-    <div><dt>Build spec</dt><dd>The handover format I wrote instead of a static screen: states, approved copy, accessibility rules and acceptance criteria.</dd></div>
-    <div><dt>Acceptance criteria</dt><dd>The conditions a build has to satisfy before the row counts as done.</dd></div>
-  </dl>
 </section>
 </div>
 
     
     
-
-  <nav class="pnav" aria-label="Phases of this project" data-open="0"><ol class="pnav__l"><li><button type="button" class="pnav__a" data-target="ph-audit-01" aria-current="false"><span class="pnav__n">01</span><span class="pnav__t">Context</span></button></li><li><button type="button" class="pnav__a" data-target="ph-audit-02" aria-current="true"><span class="pnav__n">02</span><span class="pnav__t">Discovery</span></button></li><li><button type="button" class="pnav__a" data-target="ph-audit-03" aria-current="false"><span class="pnav__n">03</span><span class="pnav__t">Direction</span></button></li><li><button type="button" class="pnav__a" data-target="ph-audit-04" aria-current="false"><span class="pnav__n">04</span><span class="pnav__t">Iteration</span></button></li><li><button type="button" class="pnav__a" data-target="ph-audit-05" aria-current="false"><span class="pnav__n">05</span><span class="pnav__t">Outcome</span></button></li></ol><button type="button" class="pnav__b" aria-expanded="false"><span>02 / 05 · Discovery</span></button></nav></main></div></div><nav class="pn" aria-label="More case studies"><a class="pv" href="#/specimen"><span class="l">← Previous</span><span class="t">How I Redesigned Oncology Specimen Kits for Safer Handling</span></a><a class="al" href="./#/projects"><span class="l">Index</span><span class="t">All projects</span></a><a class="nx" href="#/optiflow"><span class="l">Next →</span><span class="t">OptiFlow</span></a></nav></div>
+</main></div></div><nav class="pn" aria-label="More case studies"><a class="pv" href="#/specimen"><span class="l">← Previous</span><span class="t">How I Redesigned Oncology Specimen Kits for Safer Handling</span></a><a class="al" href="./#/projects"><span class="l">Index</span><span class="t">All projects</span></a><a class="nx" href="#/optiflow"><span class="l">Next →</span><span class="t">OptiFlow</span></a></nav></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7999}}'>
 /* ORIGINAL BEHAVIOUR, PORTED: on mount the study's source markup (exactly as the site ships it, before its scripts run)
    replaces the static first paint, and the site's own modules run on it unchanged: js/audit-proto.js, js/ap-fit.js, js/au-personas.js, js/bim.js, js/accordion.js, inline/pnav.js.
    The static markup above is the same page after those modules ran (captured from the live site at 1440). */
-var CS5_PRE="\n\n    \n\n\n    <header class=\"ar-mast cs-mast\">\n      <p class=\"ar-kicker\">Case study<\/p>\n      <h1 class=\"ar-title\" id=\"au-title\">How I Audited a Healthcare Portal and Wrote Clearer Rules for It<\/h1>\n      <p class=\"ar-standfirst\">I reviewed four workflows in a clinical provider portal and rewrote the statuses, actions and error messages that were slowing providers down. I did it for the oncologists, nurses and testing coordinators who work in the portal.<\/p>\n      <dl class=\"ar-meta\">\n        <div class=\"ar-meta__row\"><dt>Role<\/dt><dd>Product designer: audit, component and copy standards, handoff<\/dd><\/div>\n        <div class=\"ar-meta__row\"><dt>Team<\/dt><dd>Product, engineering, design system<\/dd><\/div>\n        <div class=\"ar-meta__row\"><dt>Phase<\/dt><dd>Audit delivered as documentation and system rules<\/dd><\/div>\n      <\/dl>\n      <div class=\"bim\" data-bim>\n        <div class=\"bim__item\">\n          <p class=\"bim__val\">4<\/p>\n          <p class=\"bim__sub\">provider workflows audited: Orders, Specimens, Results and Provider Tasks<\/p>\n        <\/div>\n        <div class=\"bim__item\">\n          <p class=\"bim__val\">4<\/p>\n          <p class=\"bim__sub\">problems that repeated in every workflow, fixed with one shared row pattern<\/p>\n        <\/div>\n        <div class=\"bim__item\">\n          <p class=\"bim__val\">≈15%<\/p>\n          <p class=\"bim__sub\">less engineering rework per release: the target the spec was written toward, never measured<\/p>\n          <details class=\"bim__how\">\n            <summary>Where this target comes from<\/summary>\n            <div class=\"bim__howbody\">\n              <p><b>What it represents<\/b> Engineering time not spent rebuilding states that were never specified in the first place.<\/p>\n              <p><b>Inputs from this project<\/b> Four audited provider workflows; one row pattern replacing three competing action styles; approved status labels, error-state rules, measured contrast pairings and acceptance criteria, handed over as a build spec.<\/p>\n              <p><b>The logic<\/b> Rework concentrates in states nobody wrote down: empty, error, pending, permission. Specifying them once and reusing the pattern across workflows removes that round trip between design and engineering. This is a design target, not a result: nothing was measured against it after the row pattern shipped.<\/p>\n            <\/div>\n          <\/details>\n        <\/div>\n      <\/div>\n\n    <\/header>\n\n    <!-- ======================================================================\n         THE FOUR WORKFLOWS\n\n         The standfirst above claims four workflows. This is those four, at the\n         same time, before the reader has scrolled anywhere: who the provider\n         is, what each workflow is for, and what was wrong with it. Each one\n         carries a small drawing of its own shape (a form, a chain of\n         statuses, a results table, a queue), because four cards of prose is a\n         list of names, not an overview of a product.\n         ====================================================================== -->\n    \n\n\n\n    <!-- ======================================================================\n         INTERACTIVE WORKFLOW DEMOS\n\n         One player, four workflows. The four buttons below swap the data the\n         player reads: the queue, the record, the overflow menu, the panel,\n         the flow underneath and the copy beneath it, and return the clock to\n         zero. Nothing is fetched and nothing is mounted twice, so the switch\n         happens inside the click.\n\n         They are a tablist rather than four links because that is what they\n         are: one region below, four ways of naming what is in it. Arrow keys,\n         Home and End move between them; the selected one is filled rather\n         than outlined, which survives a greyscale print and a colour-blind\n         reader both.\n         ====================================================================== -->\n    \n\n    <!-- The wrapper is display:contents above 900, so on a desktop it is not\n         in the layout at all and .ap is the grid item it has always been. -->\n    \n\n    <!-- The same three questions of every workflow, in the same order, so the\n         four can be compared rather than only watched. Written by\n         js/audit-proto.js from the workflow that is selected; the markup here\n         is the Orders answer, which is what a reader with no script gets. -->\n    \n\n<div class=\"cs-wrap\">\n\n\n<section id=\"ph-audit-01\" data-phase=\"01\" data-phase-anchor=\"01\" class=\"acc acc--static\" data-open=\"1\">\n  <div data-acc-h>\n    <span class=\"acc__n\">What the audit was<\/span>\n    <span class=\"ar-h2\">The component library passed its own check, yet its screens slowed providers down<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">Auditing the four workflows the library is used in, I found the same required action as a button in one row, a link in another and a menu item in a third. Statuses named what the system was doing, not who had to act.<\/p>\n\n    \n    <div class=\"ar-note\"><p>Contrast ratios are measured pairings, including one reported as it came out rather than corrected. The findings are what I observed in the four workflows. Engineering built the row pattern into production; the status copy and error rules are standards I recommended, and I can’t show which of them shipped. There are no speed or error-rate figures from after the release.<\/p><\/div>\n\n    <h3 class=\"ar-h3\">What the audit covered<\/h3>\n    <ul class=\"cs-did\">\n      <li>Audited four provider workflows against the decisions providers make in them<\/li>\n      <li>Rewrote status and action copy to name an owner and a next step<\/li>\n      <li>Defined the Provider Action Queue, one row pattern used by all four workflows<\/li>\n      <li>Wrote it as a build spec with states, approved copy and acceptance criteria<\/li>\n    <\/ul>\n  <\/div>\n<\/section>\n\n              <section class=\"wr\" aria-labelledby=\"wr-k\">\n      <div class=\"wr__head\">\n        <p class=\"wr__k\" id=\"wr-k\">The four workflows<\/p>\n        <p class=\"wr__lede\">Clinical providers using the oncology portal to place\n          orders, track specimens, review results, and respond to follow-up work.<\/p>\n      <\/div>\n\n      <ol class=\"wr__grid\">\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini\" aria-hidden=\"true\">\n            <i class=\"wr__fld\"><\/i>\n            <i class=\"wr__fld wr__fld--s\"><\/i>\n            <span class=\"wr__err\">Submission failed<\/span>\n            <span class=\"wr__cta\">Submit<\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Orders<\/h3>\n          <p class=\"wr__d\">Placing and managing oncology test orders.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>Inconsistent primary actions, and\n            an error you could not recover from in place.<\/p>\n        <\/li>\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini wr__mini--chain\" aria-hidden=\"true\">\n            <span class=\"wr__st is-done\"><\/span>\n            <i class=\"wr__lnk\"><\/i>\n            <span class=\"wr__st is-done\"><\/span>\n            <i class=\"wr__lnk\"><\/i>\n            <span class=\"wr__st is-now\">In Progress<\/span>\n            <i class=\"wr__lnk wr__lnk--q\"><\/i>\n            <span class=\"wr__st\"><\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Specimens<\/h3>\n          <p class=\"wr__d\">Tracking a specimen through the lab.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>Statuses that named a stage but\n            never an owner or a next step.<\/p>\n        <\/li>\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini wr__mini--tbl\" aria-hidden=\"true\">\n            <span class=\"wr__r\"><i class=\"wr__dot\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act\"><\/i><\/span>\n            <span class=\"wr__r is-flag\"><i class=\"wr__dot\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act wr__act--alt\"><\/i><\/span>\n            <span class=\"wr__r\"><i class=\"wr__dot\"><\/i><i class=\"wr__fill wr__fill--s\"><\/i><\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Results<\/h3>\n          <p class=\"wr__d\">Reading a result that has come back.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>Alerts that read the same whether\n            a result was information or needed a clinician.<\/p>\n        <\/li>\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini wr__mini--q\" aria-hidden=\"true\">\n            <span class=\"wr__q\"><i class=\"wr__tick\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act\"><\/i><\/span>\n            <span class=\"wr__q\"><i class=\"wr__tick\"><\/i><i class=\"wr__act wr__act--in\"><\/i><i class=\"wr__fill wr__fill--s\"><\/i><\/span>\n            <span class=\"wr__q\"><i class=\"wr__tick\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act wr__act--w\"><\/i><\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Provider Tasks<\/h3>\n          <p class=\"wr__d\">Working through what is still outstanding.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>The action moved from row to row,\n            so the queue could not be scanned or ranked.<\/p>\n        <\/li>\n\n      <\/ol>\n\n      <p class=\"wr__turn\">Working through the four workflows, I found that the screens differed but the problems repeated.<\/p>\n\n      <ul class=\"wr__iss\">\n        <li>Unclear status<\/li>\n        <li>Inconsistent action hierarchy<\/li>\n        <li>Weak recovery patterns<\/li>\n        <li>Accessibility issues<\/li>\n      <\/ul>\n    <\/section>\n\n              <p id=\"ph-audit-02\" data-phase=\"02\" data-phase-anchor=\"02\" class=\"cs-beat\">I found the library passed its check while providers still could not act.<\/p>\n\n              <section class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Why I audited workflows<\/span>\n    <span class=\"ar-h2\">So I audited the four workflows providers actually use, not the library<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"acc__lede ar-p\">A design system audit checks components against the library. That check passed.<\/p>\n\n    <p class=\"ar-p\">None of the three roles is in the portal for long, which is what convinced me that a row has to say whose move it is.<\/p>\n\n    \n    <section class=\"acc acc--sub\" data-open=\"0\">\n      <div data-acc-h>\n        <span class=\"acc__n\">Proto personas<\/span>\n        <span class=\"ar-h2\">Three kinds of provider pass through the portal, mostly between other work<\/span>\n      <\/div>\n      <div class=\"acc__b\" data-acc-b>\n        <p class=\"acc__lede ar-p\">For the oncologist and the nurse the portal is a checkpoint between other work. For the testing coordinator it is the queue he works from.<\/p>\n\n        <div class=\"ar-note\"><p>Composites of the roles these workflows serve, not people I interviewed. No quotes or figures are claimed for them.<\/p><\/div>\n\n        <div class=\"ape__deck\" data-ape>\n          <div class=\"ape__bar\">\n            <button class=\"ape__nav\" type=\"button\" data-ape-prev>\n              <span aria-hidden=\"true\">&larr;<\/span> Previous<\/button>\n            <button class=\"ape__nav\" type=\"button\" data-ape-next>\n              Next <span aria-hidden=\"true\">&rarr;<\/span><\/button>\n            <p class=\"ape__pos\"><span data-ape-i>1<\/span> / 3<\/p>\n          <\/div>\n\n      <article class=\"ape__card\" data-ape-card data-ape-on=\"1\" aria-label=\"Dr. Maya Shah, 44\">\n        <header class=\"ape__who\">\n          <svg class=\"ape__av\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"21\" cy=\"19\" r=\"7\"/><path d=\"M8 41a13 13 0 0 1 26 0\"/><path d=\"M31.8 15h2.6l1.5-4 1.9 8 1.5-4h2.5\"/><\/svg>\n          <h4 class=\"ape__name\">Dr. Maya Shah, 44<\/h4>\n          <p class=\"ape__role\">Medical oncologist<\/p>\n        <\/header>\n\n        <dl class=\"ape__facts\">\n          <div><dt>Everyday work<\/dt><dd>Patient visits, labs and imaging, treatment planning, molecular results, coordinating with other specialists.<\/dd><\/div>\n          <div><dt>Provider experience<\/dt><dd>In the portal when a result or an order needs her, then out again.<\/dd><\/div>\n          <div><dt>What they need here<\/dt><dd>See what needs attention, act on it, get back to patient care.<\/dd><\/div>\n        <\/dl>\n\n        <figure class=\"ape__eco\">\n          <figcaption class=\"ape__eco-l\">The working day<\/figcaption>\n          <div class=\"ape__frame\">\n            <ol class=\"ape__flow\" data-ape-flow>\n          <li class=\"ape__n\"><span class=\"ape__t\">Patient visit<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">EHR<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Labs &amp; imaging<\/span><\/li>\n          <li class=\"ape__n ape__n--px\" data-ape-px><span class=\"ape__t\">Provider experience<\/span>\n            <ul class=\"ape__ex\"><li>What needs her attention<\/li><li>The result behind it<\/li><li>One action, then out<\/li><\/ul><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Clinical decision<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">EHR<\/span><\/li>\n            <\/ol>\n          <\/div>\n        <\/figure>\n      <\/article>\n\n      <article class=\"ape__card\" data-ape-card aria-label=\"Elena Torres, 36\">\n        <header class=\"ape__who\">\n          <svg class=\"ape__av\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"21\" cy=\"19\" r=\"7\"/><path d=\"M8 41a13 13 0 0 1 26 0\"/><rect x=\"32.6\" y=\"10.4\" width=\"10\" height=\"11.4\" rx=\"2.4\"/><path d=\"M35.1 10.4V9.6a1.4 1.4 0 0 1 1.4-1.4h2.2a1.4 1.4 0 0 1 1.4 1.4v.8\"/><path d=\"M35.2 14.4h4.8M35.2 17.6h3\"/><\/svg>\n          <h4 class=\"ape__name\">Elena Torres, 36<\/h4>\n          <p class=\"ape__role\">Oncology nurse / clinical coordinator<\/p>\n        <\/header>\n\n        <dl class=\"ape__facts\">\n          <div><dt>Everyday work<\/dt><dd>Coordinating testing, tracking outstanding orders and specimens, escalating clinical decisions.<\/dd><\/div>\n          <div><dt>Provider experience<\/dt><dd>One of several stops, returned to more than once.<\/dd><\/div>\n          <div><dt>What they need here<\/dt><dd>Read the state of a case, see who owns the next step, know whether to act or wait.<\/dd><\/div>\n        <\/dl>\n\n        <figure class=\"ape__eco\">\n          <figcaption class=\"ape__eco-l\">The working day<\/figcaption>\n          <div class=\"ape__frame\">\n            <ol class=\"ape__flow\" data-ape-flow>\n          <li class=\"ape__n\"><span class=\"ape__t\">Work queue<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">EHR<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Patient coordination<\/span><\/li>\n          <li class=\"ape__n ape__n--px\" data-ape-px><span class=\"ape__t\">Provider experience<\/span>\n            <ul class=\"ape__ex\"><li>The state of the case<\/li><li>Who owns the next step<\/li><li>Act now or wait<\/li><\/ul><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Resolve issue<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">EHR<\/span><\/li>\n            <\/ol>\n          <\/div>\n        <\/figure>\n      <\/article>\n\n      <article class=\"ape__card\" data-ape-card aria-label=\"Daniel Kim, 39\">\n        <header class=\"ape__who\">\n          <svg class=\"ape__av\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"21\" cy=\"19\" r=\"7\"/><path d=\"M8 41a13 13 0 0 1 26 0\"/><path d=\"M33.2 9.4h8.8\"/><path d=\"M34.8 9.4v9a2.8 2.8 0 0 0 5.6 0v-9\"/><path d=\"M34.8 15.2h5.6\"/><\/svg>\n          <h4 class=\"ape__name\">Daniel Kim, 39<\/h4>\n          <p class=\"ape__role\">Oncology testing coordinator<\/p>\n        <\/header>\n\n        <dl class=\"ape__facts\">\n          <div><dt>Everyday work<\/dt><dd>Testing across many patients, finding stalled cases, resolving requisition and specimen issues.<\/dd><\/div>\n          <div><dt>Provider experience<\/dt><dd>An operational work queue. Most of his portal time is here.<\/dd><\/div>\n          <div><dt>What they need here<\/dt><dd>Status that names an owner, the action in the same place every row, a filter for stuck cases.<\/dd><\/div>\n        <\/dl>\n\n        <figure class=\"ape__eco\">\n          <figcaption class=\"ape__eco-l\">The working day<\/figcaption>\n          <div class=\"ape__frame\">\n            <ol class=\"ape__flow\" data-ape-flow>\n          <li class=\"ape__n\"><span class=\"ape__t\">Work queue<\/span><\/li>\n          <li class=\"ape__n ape__n--px\" data-ape-px><span class=\"ape__t\">Provider experience<\/span>\n            <ul class=\"ape__ex\"><li>Which cases are stuck<\/li><li>Whose move each one is<\/li><li>The action, same place<\/li><\/ul><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Identify exception<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Coordinate requirement<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Track resolution<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Route result<\/span><\/li>\n          <li class=\"ape__n\"><span class=\"ape__t\">Next case<\/span><\/li>\n            <\/ol>\n          <\/div>\n        <\/figure>\n      <\/article>\n        <\/div>\n      <\/div>\n    <\/section>\n\n    <p class=\"ar-p\">I then worked through the four workflows one at a time.<\/p>\n\n    <ul class=\"au-scope\">\n      <li><b>Orders<\/b><span>Providers review and complete test orders before submission.<\/span>\n        <i>Status labels, table actions, submission errors<\/i><\/li>\n      <li><b>Specimens<\/b><span>Providers and lab teams track specimens through collection, transit, receipt, review and completion.<\/span>\n        <i>Tracking states, timelines, ownership<\/i><\/li>\n      <li><b>Results<\/b><span>Providers review results, sign off when needed, and access reports.<\/span>\n        <i>Review states, alerts, report actions<\/i><\/li>\n      <li><b>Tasks<\/b><span>The portal lists missing information, submission errors, clinical review and overdue work.<\/span>\n        <i>Priority, required action, due dates<\/i><\/li>\n    <\/ul>\n\n\n    <ol class=\"au-flow\">\n      <li>Order created<\/li>\n      <li>Specimen collected<\/li>\n      <li>Lab reviews specimen<\/li>\n      <li>Result generated<\/li>\n      <li>Provider reviews result<\/li>\n      <li>Task resolved<\/li>\n    <\/ol>\n\n    \n    <figure class=\"au-fig\">\n      <figcaption class=\"au-fig__c\"><b>The work queue as I found it<\/b>, before any of the changes below. Every row needs the provider to do something and no two of them say so the same way.<\/figcaption>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl\">\n          <thead><tr><th>Workflow<\/th><th>Clinical context<\/th><th>Status<\/th><th>Last updated<\/th><th>Action<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><b>Orders<\/b><\/td><td>ORD-458732 &middot; John Doe &middot; MRD panel<\/td><td><span class=\"au-b\" data-t=\"flat\">Pending<\/span><\/td><td>2h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Submit Order<\/span><\/td><\/tr>\n            <tr><td><b>Results<\/b><\/td><td>Robert Brown &middot; MRD panel result<\/td><td><span class=\"au-b\" data-t=\"provider\">Review<\/span><\/td><td>4h ago<\/td><td><span class=\"au-a\" data-k=\"link\">Open<\/span><\/td><\/tr>\n            <tr><td><b>Specimens<\/b><\/td><td>SPEC-884522 &middot; Jane Smith &middot; Blood<\/td><td><span class=\"au-b\" data-t=\"lab\">In Progress<\/span><\/td><td>1h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Details<\/span><\/td><\/tr>\n            <tr><td><b>Tasks<\/b><\/td><td>Missing specimen source &middot; A. Smith<\/td><td><span class=\"au-b\" data-t=\"flat\">Open<\/span><\/td><td>30m ago<\/td><td><span class=\"au-a\" data-k=\"menu\">&hellip;<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/figure>\n\n\n\n    <div class=\"cs-move\"><p class=\"cs-move__l\">The question the audit asked of every screen<\/p>\n      <p>Can a provider quickly understand what is happening, what needs attention, and\n        what action to take next?<\/p><\/div>\n  <\/div>\n<\/section>\n\n              <section class=\"wfx\" aria-labelledby=\"wfx-k\">\n      <div class=\"wfx__head\">\n        <p class=\"wfx__k\" id=\"wfx-k\">Interactive workflow demos<\/p>\n        <p class=\"wfx__lede\">Each workflow run twice: once in the system as audited, then\n          the same task in the system with the audited changes applied. Same record, same\n          obstruction, same eighteen seconds, so what differs between the two halves\n          is the system and not the story.<\/p>\n      <\/div>\n\n      <div class=\"wfx__tabs\" role=\"tablist\" aria-label=\"Workflow\">\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-orders\"\n                aria-controls=\"ap-demo\" aria-selected=\"true\" tabindex=\"0\"\n                data-wf-tab=\"orders\">Orders<\/button>\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-specimens\"\n                aria-controls=\"ap-demo\" aria-selected=\"false\" tabindex=\"-1\"\n                data-wf-tab=\"specimens\">Specimens<\/button>\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-results\"\n                aria-controls=\"ap-demo\" aria-selected=\"false\" tabindex=\"-1\"\n                data-wf-tab=\"results\">Results<\/button>\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-tasks\"\n                aria-controls=\"ap-demo\" aria-selected=\"false\" tabindex=\"-1\"\n                data-wf-tab=\"tasks\">Provider Tasks<\/button>\n      <\/div>\n    <\/section>\n\n              <div class=\"wfx__read\" data-wf-copy aria-live=\"polite\">\n      <p class=\"wfx__read-k\"><span data-wf-name>Orders<\/span><\/p>\n      <dl class=\"wfx__dl\">\n        <div class=\"wfx__row\">\n          <dt>What the provider is doing<\/dt>\n          <dd data-wf-doing>Placing and managing oncology test orders.<\/dd>\n        <\/div>\n        <div class=\"wfx__row\">\n          <dt>What was breaking<\/dt>\n          <dd data-wf-broke>The required action was a button in one row, a link in another\n            and a menu item in a third, and a failed submission said only that it had\n            failed.<\/dd>\n        <\/div>\n        <div class=\"wfx__row\">\n          <dt>What I changed<\/dt>\n          <dd data-wf-fixed>One primary action per row in the same position, and an error\n            that names the missing field and is resolved where it happened.<\/dd>\n        <\/div>\n      <\/dl>\n      <p class=\"wfx__one\">The four clinical tasks were different, but I found the same four problems inside all of them. That is why I made the fix one shared pattern rather than four separate redesigns.<\/p>\n    <\/div>\n\n              <p class=\"cs-beat\">I worked through all four workflows, and the same problems repeated.<\/p>\n\n              <section class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">What repeated across them<\/span>\n    <span class=\"ar-h2\">The same four problems repeated in every workflow, so I ranked them<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n\n    <h3 class=\"ar-h3\">One required action per row, always in the same column<\/h3>\n    <p class=\"ar-p\">That left the provider working out which row mattered most. I ranked them instead: one required action per row, placed in the same column every time, with everything else demoted behind it.<\/p>\n\n    \n    <div class=\"au-ba\">\n      <p class=\"au-ba__l\"><b>Before<\/b> Similar actions looked different across workflows<\/p>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl\">\n          <thead><tr><th>Workflow<\/th><th>Status<\/th><th>Last updated<\/th><th>Action<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><b>Orders<\/b><\/td><td><span class=\"au-b\" data-t=\"flat\">Pending<\/span><\/td><td>2h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Submit Order<\/span><\/td><\/tr>\n            <tr><td><b>Results<\/b><\/td><td><span class=\"au-b\" data-t=\"provider\">Review<\/span><\/td><td>4h ago<\/td><td><span class=\"au-a\" data-k=\"link\">Open<\/span><\/td><\/tr>\n            <tr><td><b>Specimens<\/b><\/td><td><span class=\"au-b\" data-t=\"lab\">In Progress<\/span><\/td><td>1h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Details<\/span><\/td><\/tr>\n            <tr><td><b>Tasks<\/b><\/td><td><span class=\"au-b\" data-t=\"flat\">Open<\/span><\/td><td>30m ago<\/td><td><span class=\"au-a\" data-k=\"menu\">&hellip;<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/div>\n\n    <div class=\"au-ba\" data-after>\n      <p class=\"au-ba__l\"><b>After<\/b> Every row exposes the next required action<\/p>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl\">\n          <thead><tr><th>Workflow<\/th><th>Status<\/th><th>Required action<\/th><th>Next step<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><b>Orders<\/b><\/td><td><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/td><td>Confirm order details<\/td><td><span class=\"au-a\" data-k=\"provider\">Review order<\/span><\/td><\/tr>\n            <tr><td><b>Results<\/b><\/td><td><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/td><td>Review and sign off on result<\/td><td><span class=\"au-a\" data-k=\"review\">Review result<\/span><\/td><\/tr>\n            <tr><td><b>Specimens<\/b><\/td><td><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/td><td>Track specimen progress<\/td><td><span class=\"au-a\" data-k=\"info\">View details<\/span><\/td><\/tr>\n            <tr><td><b>Tasks<\/b><\/td><td><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/td><td>Add missing specimen source<\/td><td><span class=\"au-a\" data-k=\"recovery\">Resolve issue<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/div>\n\n\n    <div class=\"au-rule\"><p class=\"au-rule__l\">System rule<\/p>\n      <p>One treatment per meaning (provider action, clinical review, detail, recovery, completion) in the same column every row.<\/p><\/div>\n\n    <h3 class=\"ar-h3\">Every status named a system state, not an owner<\/h3>\n    <p class=\"ar-p\">Checking the statuses one by one, I found the colour coding was already working. The words were not.<\/p>\n\n    \n    <ol class=\"au-seq\">\n      <li>\n        <p class=\"au-seq__q\">Who is it pending on?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"flat\">Pending<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/p>\n        <p class=\"au-seq__w\">The provider owns the next step.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">Who needs to review it?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"provider\">Review<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/p>\n        <p class=\"au-seq__w\">This one needs a clinician to sign it off.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">What failed, and how do I fix it?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"error\">Failed<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/p>\n        <p class=\"au-seq__w\">Recoverable, so the provider expects a fix.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">Where is it in progress?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"lab\">In Progress<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/p>\n        <p class=\"au-seq__w\">The lab owns it; there is nothing to do.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">Was it delivered, reviewed, or closed?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"done\">Complete<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"done\">Results delivered<\/span><\/p>\n        <p class=\"au-seq__w\">The label names what the patient got.<\/p>\n      <\/li>\n    <\/ol>\n\n    <div class=\"au-rule\"><p class=\"au-rule__l\">System rule<\/p>\n      <p>Status copy names an owner, the workflow state, and whether the provider must act.<\/p><\/div>\n\n    <h3 class=\"ar-h3\">Errors were visible but did not say what to fix<\/h3>\n    <p class=\"ar-p\">A failed submission stops a clinical test, so I treated it as the highest-cost error in the set.<\/p>\n\n    \n    <figure class=\"au-fig au-fig--row\">\n      <figcaption class=\"au-fig__c\"><b>ORD-458734 &middot; Robert Brown<\/b> One row, before and after.<\/figcaption>\n      <div class=\"au-row\" data-s=\"before\">\n        <p class=\"au-row__l\">Before<\/p>\n        <p class=\"au-row__b\"><span class=\"au-b\" data-t=\"error\">Failed<\/span><\/p>\n        <p class=\"au-row__m\">Submission failed. Please check order details.<\/p>\n        <p class=\"au-row__a\"><span class=\"au-a\" data-k=\"link\">Details<\/span><\/p>\n      <\/div>\n      <div class=\"au-row\" data-s=\"after\">\n        <p class=\"au-row__l\">After<\/p>\n        <p class=\"au-row__b\"><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/p>\n        <p class=\"au-row__m\"><b>Missing specimen source<\/b><span>Add specimen source to complete submission<\/span><\/p>\n        <p class=\"au-row__a\"><span class=\"au-a\" data-k=\"recovery\">Resolve issue<\/span><\/p>\n      <\/div>\n    <\/figure>\n\n    <p class=\"ar-p\">In the revised row the status no longer sounds final, the message names the missing field, and the button says what pressing it does.<\/p>\n\n    <div class=\"au-rule\"><p class=\"au-rule__l\">System rule<\/p>\n      <p>Every error carries four things: type, specific cause, recovery instruction, next step.<\/p><\/div>\n  <\/div>\n<\/section>\n\n              <section class=\"prp\" aria-labelledby=\"prp-audit\">\n  <p class=\"prp__k\" id=\"prp-audit\">Patient rights &amp; protections<\/p>\n  <p class=\"cs-beat\">I designed provider workflows around what someone needed to act, not everything the system could expose.<\/p>\n  <p class=\"ar-p\">Providers move through this portal between other work: an oncologist arrives when a result or an order needs her and leaves again. Designing for that meant deciding what a row has to carry, and what it does not. Each row states one required action in the same column every time, and the status names an owner and whether the provider has to act, so the queue answers whose move it is without opening a record to find out.<\/p>\n  <p class=\"ar-p\">Deciding what a row shows is a PHI decision, so it was reviewed as one before the pattern moved into iteration. I went through the status copy, the patient and workflow context a row carries at a glance, and the error text with that lens first, and kept checking it on the project calls as the nine states were specified. The copy had passed that review before I moved it into iteration.<\/p>\n  <p class=\"ar-p\">Recovery is part of the same responsibility rather than a polish pass. A failed submission stops a clinical test, so an error carries four things: what type it is, the specific cause, how to recover, and an action-specific next step. The copy is deliberate about consequence: the button says what pressing it does, and the message names the missing field instead of asking the provider to hunt for it.<\/p>\n  <p class=\"ar-p\">Accessibility was treated as a system rule, not a visual preference. Four of the five findings put work on colour in a table read at speed, so I measured every status pairing before handover and marked the border token decoration only: no status may arrive as colour alone.<\/p>\n  <p class=\"prp__reg\">Contrast pairings were measured against WCAG AA, which is an accessibility standard and separate from HIPAA. The row itself was designed around the minimum necessary standard (45 CFR &sect;164.502(b), &sect;164.514(d)) and information-access management (&sect;164.308(a)(4)).<\/p>\n<\/section>\n\n              <p id=\"ph-audit-03\" data-phase=\"03\" data-phase-anchor=\"03\" class=\"cs-beat\">I gave every Provider Action Queue row one required action.<\/p>\n\n              <section class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">How I standardized the system<\/span>\n    <span class=\"ar-h2\">I replaced four different rows with one pattern, and colour stopped carrying meaning alone<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"acc__lede ar-p\">Rewriting labels fixes one row at a time, which left two decisions that had to hold across all four workflows.<\/p>\n\n    <h3 class=\"ar-h3\">The Provider Action Queue: one row for all four workflows<\/h3>\n    <p class=\"ar-p\">All four ask the same question in different words out of the same generic components. So I defined one row for all four: priority, patient and workflow, status, required action, owner, due, next step.<\/p>\n\n    <figure class=\"au-fig\">\n      <figcaption class=\"au-fig__c\"><b>Provider Action Queue<\/b> One row structure, carrying all four workflows.<\/figcaption>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl au-tbl--q\">\n          <thead><tr><th>Priority<\/th><th>Patient / workflow<\/th><th>Status<\/th><th>Required action<\/th><th>Owner<\/th><th>Due<\/th><th>Next step<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><span class=\"au-p\" data-p=\"high\">High<\/span><\/td><td>John Doe &middot; MRD panel order<\/td><td><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/td><td>Confirm order details<\/td><td>A. Smith<\/td><td>Today 11:00 AM<\/td><td><span class=\"au-a\" data-k=\"provider\">Review order<\/span><\/td><\/tr>\n            <tr><td><span class=\"au-p\" data-p=\"med\">Medium<\/span><\/td><td>Jane Smith &middot; Blood specimen<\/td><td><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/td><td>Track specimen progress<\/td><td>Lab<\/td><td>Updated 1h ago<\/td><td><span class=\"au-a\" data-k=\"info\">View details<\/span><\/td><\/tr>\n            <tr><td><span class=\"au-p\" data-p=\"high\">High<\/span><\/td><td>Robert Brown &middot; MRD panel result<\/td><td><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/td><td>Review and sign off result<\/td><td>A. Smith<\/td><td>Today 2:00 PM<\/td><td><span class=\"au-a\" data-k=\"review\">Review result<\/span><\/td><\/tr>\n            <tr><td><span class=\"au-p\" data-p=\"high\">High<\/span><\/td><td>Maria Chen &middot; Missing signature<\/td><td><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/td><td>Add provider signature<\/td><td>A. Smith<\/td><td>Today 4:00 PM<\/td><td><span class=\"au-a\" data-k=\"recovery\">Resolve issue<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/figure>\n\n    <ul class=\"au-pat\">\n      <li><b>Patient context<\/b><span>Appeared differently in every workflow.<\/span>\n        <i>One structure, so work compares across all four.<\/i><\/li>\n      <li><b>Required action<\/b><span>Supporting details mixed IDs, test names and vague descriptions.<\/span>\n        <i>A field that says what to do.<\/i><\/li>\n      <li><b>Priority<\/b><span>Not shown in workflow rows at all.<\/span>\n        <i>A visible field.<\/i><\/li>\n      <li><b>Row structure<\/b><span>Each workflow built its own.<\/span>\n        <i>One pattern for all four.<\/i><\/li>\n    <\/ul>\n\n    <h3 class=\"ar-h3\">No status may arrive as colour alone<\/h3>\n    <p class=\"ar-p\">Four of the five findings put work on colour in a table read at speed, so I measured every pairing before handing it over.<\/p>\n\n    <div class=\"ar-table__wrap\">\n      <table class=\"ar-table au-tbl au-tbl--tok\">\n        <thead><tr><th>Status token<\/th><th>Workflow meaning<\/th><th>Contrast<\/th><th>WCAG<\/th><th>Badge<\/th><\/tr><\/thead>\n        <tbody>\n          <tr><td><b>Awaiting provider action<\/b><\/td><td>Provider owns the next step<\/td><td><code>4.52:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/td><\/tr>\n          <tr><td><b>Needs clinical review<\/b><\/td><td>Clinical interpretation or sign-off needed<\/td><td><code>5.98:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/td><\/tr>\n          <tr><td><b>Submission error<\/b><\/td><td>Recoverable issue needs correction<\/td><td><code>3.95:1<\/code><\/td><td><span class=\"au-w\" data-l=\"lg\">AA large text<\/span><\/td><td><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/td><\/tr>\n          <tr><td><b>Lab review in progress<\/b><\/td><td>Lab owns the current step<\/td><td><code>5.54:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/td><\/tr>\n          <tr><td><b>Results delivered<\/b><\/td><td>Workflow reached delivered state<\/td><td><code>4.57:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"done\">Results delivered<\/span><\/td><\/tr>\n        <\/tbody>\n      <\/table>\n    <\/div>\n\n    <p class=\"ar-p\">I marked the border token as decoration only. It is the one value never allowed to carry a label, so no status can arrive as colour alone.<\/p>\n\n    <ol class=\"au-rules\">\n      <li><b>Status is never colour alone.<\/b> Always paired with visible text, and with an icon on warning and error states.<\/li>\n      <li>Orange provider action, purple clinical review, blue standard action, red recoverable error, green completion.<\/li>\n      <li>Any new colour is contrast-checked before it enters the system.<\/li>\n    <\/ol>\n\n    <div class=\"au-rule\"><p class=\"au-rule__l\">System rule<\/p>\n      <p>Colour tokens carry workflow meaning, and none carries it alone.<\/p><\/div>\n  <\/div>\n<\/section>\n\n              <div class=\"ap-fit\" data-ap-fit>\n    <section class=\"ap\" id=\"ap-demo\" role=\"tabpanel\" data-audit-proto\n             data-mode=\"before\" data-wf=\"orders\" aria-labelledby=\"ap-t\">\n      <div class=\"ap__bar\">\n        <p class=\"ap__t\" id=\"ap-t\">One task, before and after the system changes<\/p>\n        <p class=\"ap__s\" data-ap-sub>The same submission issue, worked through the legacy system and\n          then the updated one.<\/p>\n      <\/div>\n\n      <div class=\"ap__app\">\n        <div class=\"ap__chrome\">\n          <p class=\"ap__app-n\">Provider Portal<\/p>\n          <ul class=\"ap__nav\">\n            <li><button type=\"button\" tabindex=\"-1\" aria-current=\"page\">Orders<\/button><\/li>\n            <li><button type=\"button\" tabindex=\"-1\">Specimens<\/button><\/li>\n            <li><button type=\"button\" tabindex=\"-1\">Results<\/button><\/li>\n            <li><button type=\"button\" tabindex=\"-1\">Tasks<\/button><\/li>\n          <\/ul>\n          <p class=\"ap__user\">A. Smith<\/p>\n        <\/div>\n        <div class=\"ap__stage\" data-ap-stage aria-hidden=\"true\"><\/div>\n        <span class=\"ap__cur\" data-ap-cursor aria-hidden=\"true\">\n          <svg viewBox=\"0 0 12 18\" focusable=\"false\"><path d=\"M1 1l9.2 7.3-4.1.5 2.4 5-2.1.9-2.3-5-3.1 2.7z\"/><\/svg>\n        <\/span>\n        <span class=\"ap__phase\" data-ap-phase aria-hidden=\"true\">Before<\/span>\n\n        \n        <p class=\"ap__card\" data-ap-card aria-hidden=\"true\"><span data-ap-card-t>Before<\/span><\/p>\n      <\/div>\n\n      \n      <div class=\"ap__flow\" data-ap-flow aria-hidden=\"true\">\n        <div class=\"ap__view\" data-ap-view>\n          <!-- The two paths are drawn by js/audit-proto.js from the workflow\n               that is selected: four workflows differ only in their labels,\n               and the geometry is arithmetic on how many steps a phase has.\n               Empty here on purpose, and filled before the first frame. -->\n          <div class=\"ap__map\" data-ap-map>\n        <\/div>\n        <\/div>\n      <\/div>\n\n      <div class=\"ap__player\">\n        <button class=\"ap__pp\" type=\"button\" data-ap-play aria-label=\"Play\">\n          <svg class=\"ap__pp-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">\n            <path class=\"ap__pp-play\" d=\"M4 2.6l9 5.4-9 5.4z\"/>\n            <path class=\"ap__pp-pause\" d=\"M4 3h3v10H4zM9 3h3v10H9z\"/>\n          <\/svg>\n        <\/button>\n        <input class=\"ap__seek\" type=\"range\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\"\n               data-ap-seek aria-label=\"Timeline\">\n        <p class=\"ap__time\"><span data-ap-now>0:00<\/span> / <span data-ap-dur>0:22<\/span><\/p>\n      <\/div>\n\n      <p class=\"visually-hidden\" data-ap-sr aria-live=\"polite\"><\/p>\n    <\/section>\n    <\/div>\n\n              <p id=\"ph-audit-04\" data-phase=\"04\" data-phase-anchor=\"04\" class=\"cs-beat\">I rewrote the status tokens to name an owner and measured the contrast.<\/p>\n\n              <section class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Implementation and handoff<\/span>\n    <span class=\"ar-h2\">I wrote the row as a build spec engineers could test against<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"acc__lede ar-p\">Tracing the inconsistencies back, some of them started at handoff.<\/p>\n\n    \n    <figure class=\"au-fig\">\n      <figcaption class=\"au-fig__c\"><b>Before<\/b> What a visual spec left open<\/figcaption>\n      <div class=\"au-gap\">\n        <div><p class=\"au-gap__l\">What design provided<\/p>\n          <ul><li>Static screen<\/li><li>Visual component example<\/li><li>Basic labels<\/li><\/ul><\/div>\n        <div><p class=\"au-gap__l\">What was missing<\/p>\n          <ul data-miss><li>Behaviour rules<\/li><li>Approved copy<\/li><li>States<\/li><li>Accessibility<\/li><li>Acceptance criteria<\/li><\/ul><\/div>\n        <div><p class=\"au-gap__l\">What engineering had to guess<\/p>\n          <ul data-miss><li>Where actions belong<\/li><li>Which labels to use<\/li><li>How errors behave<\/li><li>What happens in edge cases<\/li><\/ul><\/div>\n        <div><p class=\"au-gap__l\">What it cost<\/p>\n          <ul data-miss><li>UI drift<\/li><li>Inconsistent copy<\/li><li>Missing states<\/li><li>Harder QA<\/li><\/ul><\/div>\n      <\/div>\n    <\/figure>\n\n    <p class=\"ar-p\">I wrote behaviour and acceptance criteria for product, states and approved labels for engineering, and enough detail for an AI-assisted tool to build from.<\/p>\n\n    <div class=\"au-spec\">\n      <div class=\"au-spec__h\">\n        <p class=\"au-spec__k\">Build spec<\/p>\n        <p class=\"au-spec__t\">Provider Action Queue Row<\/p>\n        <p class=\"au-spec__s\">Build ready<\/p>\n      <\/div>\n\n      <div class=\"au-spec__b\">\n        <p class=\"au-spec__l\">Purpose<\/p>\n        <p class=\"au-spec__p\">One row for all four workflows: status, required action, owner, due date, next step. Acceptance criteria are in the spec above.<\/p>\n\n        <p class=\"au-spec__l\">Required fields<\/p>\n        <p class=\"au-spec__chips\"><span>Priority<\/span><span>Patient / workflow<\/span><span>Status<\/span><span>Required action<\/span><span>Owner<\/span><span>Due<\/span><span>Next step<\/span><\/p>\n\n        <p class=\"au-spec__l\">Approved status copy<\/p>\n        <p class=\"au-spec__chips au-spec__chips--b\">\n          <span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span>\n          <span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span>\n          <span class=\"au-b\" data-t=\"error\">Submission error<\/span>\n          <span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span>\n          <span class=\"au-b\" data-t=\"done\">Results delivered<\/span>\n          <span class=\"au-b\" data-t=\"provider\">Missing information<\/span><\/p>\n\n        <p class=\"au-spec__l\">Action rules<\/p>\n        <ul class=\"au-spec__list\">\n          <li>Use task-specific labels.<\/li>\n          <li>Use &ldquo;Review order,&rdquo; &ldquo;Review result,&rdquo; &ldquo;Resolve issue&rdquo; or &ldquo;View details.&rdquo;<\/li>\n          <li>Do not use &ldquo;Open,&rdquo; &ldquo;View,&rdquo; &ldquo;Done,&rdquo; &ldquo;Failed&rdquo; or &ldquo;Pending&rdquo; in updated workflow tables.<\/li>\n          <li>Place the next step action in the far-right column.<\/li>\n        <\/ul>\n\n        <p class=\"au-spec__l\">Required states<\/p>\n        <p class=\"au-spec__chips\"><span>Default<\/span><span>Hover<\/span><span>Focus<\/span><span>Selected<\/span><span>Loading<\/span><span>Empty<\/span><span>Error<\/span><span>Disabled<\/span><span>Overdue<\/span><\/p>\n\n        <p class=\"au-spec__l\">Accessibility rules<\/p>\n        <ul class=\"au-spec__list\">\n          <li>Status must include visible text.<\/li>\n          <li>Do not rely on colour alone.<\/li>\n          <li>All actions must be keyboard accessible.<\/li>\n          <li>Focus states must be visible.<\/li>\n          <li>Error states must include recovery guidance.<\/li>\n        <\/ul>\n\n        <p class=\"au-spec__l\">Definition of done<\/p>\n        <ul class=\"au-spec__list\">\n          <li>The row includes all required fields.<\/li>\n          <li>The status uses approved design system copy.<\/li>\n          <li>The next step action appears in the far-right column.<\/li>\n          <li>Error states explain what happened and how to recover.<\/li>\n          <li>Keyboard focus is visible.<\/li>\n          <li>The pattern works across orders, results, specimens and tasks.<\/li>\n        <\/ul>\n      <\/div>\n    <\/div>\n\n    \n    <figure class=\"au-fig\">\n      <figcaption class=\"au-fig__c\"><b>The same request, before and after the spec<\/b><\/figcaption>\n      <div class=\"au-prompt\">\n        <div class=\"au-prompt__c\">\n          <p class=\"au-prompt__l\">Before<\/p>\n          <p class=\"au-prompt__t\">Create a provider task table.<\/p>\n          <p class=\"au-prompt__n\">Does not define fields, states, labels, accessibility or\n            behaviour, so every one of those is invented by whoever builds it.<\/p>\n        <\/div>\n        <div class=\"au-prompt__c\" data-after>\n          <p class=\"au-prompt__l\">After<\/p>\n          <p class=\"au-prompt__t\">Create a Provider Action Queue Row using the Clinical\n            Workflow Design System. Include Priority, Patient / workflow, Status, Required\n            action, Owner, Due and Next step. Use approved status labels only. Place the\n            next step action in the far-right column. Support default, hover, focus,\n            selected, loading, empty, error, disabled and overdue states. Do not rely on\n            colour alone to communicate status.<\/p>\n        <\/div>\n      <\/div>\n    <\/figure>\n\n  <\/div>\n<\/section>\n\n              <p class=\"cs-beat\">I wrote the row as a build spec with states, copy and acceptance criteria.<\/p>\n\n              <section class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">User Stories I Wrote<\/span>\n    <span class=\"ar-h2\">This is the row exactly as I handed it to product and engineering<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <div class=\"us\">\n      <article class=\"us__item\">\n        <h3 class=\"us__h\">The Provider Action Queue row<\/h3>\n        <p class=\"us__src\"><span class=\"us__tag\">From<\/span> the build spec in Implementation and handoff, written by me and quoted here.<\/p>\n        <dl class=\"us__f\">\n          <div><dt>Purpose, as written<\/dt><dd>Shows urgent provider work in a scan-friendly\n            row with status, required action, owner, due date and next step.<\/dd><\/div>\n          <div><dt>Edge cases<\/dt><dd>Nine states: default, hover, focus, selected, loading, empty, error, disabled, overdue.<\/dd><\/div>\n          <div><dt>Who it supported<\/dt><dd>Product took the behaviour and acceptance criteria; engineering took the states and approved labels.<\/dd><\/div>\n        <\/dl>\n      <\/article>\n\n      <article class=\"us__item\">\n        <h3 class=\"us__h\">Status copy<\/h3>\n        <p class=\"us__src\"><span class=\"us__tag\">From<\/span> the system rule I wrote in What\n          the audit found.<\/p>\n        <dl class=\"us__f\">\n          <div><dt>Rule, as written<\/dt><dd>Status copy must clarify ownership, workflow state,\n            and whether the provider needs to act.<\/dd><\/div>\n          <div><dt>Acceptance criteria<\/dt><dd>Only approved labels: awaiting provider action, needs clinical review, submission error, lab review in progress, results delivered, missing information.<\/dd><\/div>\n          <div><dt>Who it supported<\/dt><dd>Engineering, who had been choosing labels per\n            workflow because none had been approved.<\/dd><\/div>\n        <\/dl>\n      <\/article>\n\n      <article class=\"us__item\">\n        <h3 class=\"us__h\">Error states<\/h3>\n        <p class=\"us__src\"><span class=\"us__tag\">From<\/span> the system rule I wrote against\n          the submission-failure finding.<\/p>\n        <dl class=\"us__f\">\n          <div><dt>Rule, as written<\/dt><dd>Every error carries four things: the error type,\n            the specific cause, the recovery instruction, and an action-specific next\n            step.<\/dd><\/div>\n          <div><dt>Acceptance criteria<\/dt><dd>A failed submission names the missing field and gives a button that says what pressing it does.<\/dd><\/div>\n          <div><dt>Who it supported<\/dt><dd>Providers, and engineering, who had no definition of a complete error state before this.<\/dd><\/div>\n        <\/dl>\n      <\/article>\n    <\/div>\n  <\/div>\n<\/section>\n\n              <p id=\"ph-audit-05\" data-phase=\"05\" data-phase-anchor=\"05\" class=\"cs-beat\">I delivered documentation rather than a release, with the check unbuilt.<\/p>\n\n              <section class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Outcome and reflection<\/span>\n    <span class=\"ar-h2\">Delivering the rules taught me that design governance needs a check that runs on its own<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"acc__lede ar-p\">The audit ended as a build spec rather than as a shipped\n      release. What existed at the end of it was documentation: one row pattern, approved\n      status labels, measured contrast pairings, error-state rules and acceptance criteria,\n      handed to product and engineering.<\/p>\n\n    <h3 class=\"ar-h3\">What I would do differently<\/h3>\n    <p class=\"ar-p\">I documented the rules but never built the check somebody runs before a screen ships. Every rule here is testable; none were wired to catch a regression.<\/p>\n\n    <p class=\"ar-p\">I also changed the words before watching anybody read them. That &ldquo;Awaiting provider action&rdquo; beats &ldquo;Pending&rdquo; is an argument I made, not one I tested.<\/p>\n\n    <h3 class=\"ar-h3\">What I check first now<\/h3>\n    <p class=\"ar-p\">A component set can be consistent and still leave a provider unsure whose move it is. I check that before I open the library now.<\/p>\n\n    <p class=\"ar-p\">What was implemented: engineering built the row pattern into production. I designed and specified it; I didn’t write the production code. I have no speed or error-rate figures from after it shipped.<\/p>\n\n    <p class=\"ar-p\">What this project shows about how I work: I audit a design system by the decisions people make with it, not by whether its components match the library.<\/p>\n\n    <div class=\"ar-end\"><p>Ratios, token names, status copy and the build spec are the audit&rsquo;s own. Tables, badges and actions are rebuilt here as live components.<\/p><\/div>\n  <\/div>\n<\/section>\n\n              <section class=\"gloss\" aria-labelledby=\"gloss-audit\">\n  <h2 class=\"gloss__h\" id=\"gloss-audit\">Terms used in this project<\/h2>\n  <dl class=\"gloss__l\">\n    <div><dt>Provider portal<\/dt><dd>The clinical application where oncology providers place orders, track specimens, read results and clear outstanding work.<\/dd><\/div>\n    <div><dt>The four workflows<\/dt><dd>Orders, Specimens, Results and Provider Tasks. These are what I audited, one at a time.<\/dd><\/div>\n    <div><dt>MRD panel<\/dt><dd>Minimal residual disease testing. It is the assay named on the orders and results running through these workflows.<\/dd><\/div>\n    <div><dt>Requisition<\/dt><dd>The paperwork that travels with a specimen. Missing requisition details are one of the things that stalls a case.<\/dd><\/div>\n    <div><dt>Status token<\/dt><dd>The coloured label naming a workflow state. I rewrote these so each one names an owner and whether the provider has to act.<\/dd><\/div>\n    <div><dt>Provider Action Queue<\/dt><dd>The single row pattern I defined to replace the four workflow-specific rows: priority, patient and workflow, status, required action, owner, due, next step.<\/dd><\/div>\n    <div><dt>Build spec<\/dt><dd>The handover format I wrote instead of a static screen: states, approved copy, accessibility rules and acceptance criteria.<\/dd><\/div>\n    <div><dt>Acceptance criteria<\/dt><dd>The conditions a build has to satisfy before the row counts as done.<\/dd><\/div>\n  <\/dl>\n<\/section>\n<\/div>\n\n    \n    \n\n  ";
+var CS5_PRE="\n\n    \n\n\n    <header class=\"ar-mast cs-mast\">\n      <p class=\"ar-kicker\">Case study<\/p>\n      <h1 class=\"ar-title\" id=\"au-title\">How I Audited a Healthcare Portal and Wrote Clearer Rules for It<\/h1>\n      <p class=\"ar-standfirst\">A healthcare client&rsquo;s provider portal looked consistent, yet it slowed down the oncologists, nurses and testing coordinators who used it. As the supporting designer on the provider team, I audited four of its workflows and designed one shared row, with clearer statuses, actions and error messages. Engineering built that row into production.<\/p>\n      <dl class=\"ar-meta\">\n        <div class=\"ar-meta__row\"><dt>Role<\/dt><dd>Supporting UX designer: overflow support for the provider pod&rsquo;s two UX designers<\/dd><\/div>\n        <div class=\"ar-meta__row\"><dt>Team<\/dt><dd>A 13-person team, working with product, engineering and the design system team<\/dd><\/div>\n        <div class=\"ar-meta__row\"><dt>Phase<\/dt><dd>Audit and build spec; engineering built the row pattern into production<\/dd><\/div>\n      <\/dl>\n      <div class=\"bim\" data-bim>\n        <div class=\"bim__item\">\n          <p class=\"bim__val\">4<\/p>\n          <p class=\"bim__sub\">provider workflows audited: Orders, Specimens, Results and Provider Tasks<\/p>\n        <\/div>\n        <div class=\"bim__item\">\n          <p class=\"bim__val\">4<\/p>\n          <p class=\"bim__sub\">problems that repeated in every workflow, fixed with one shared row pattern<\/p>\n        <\/div>\n        <div class=\"bim__item\">\n          <p class=\"bim__val\">≈15%<\/p>\n          <p class=\"bim__sub\">less engineering rework per release: the target the spec was written toward, never measured<\/p>\n          <details class=\"bim__how\">\n            <summary>Where this target comes from<\/summary>\n            <div class=\"bim__howbody\">\n              <p><b>What it represents<\/b> Engineering time not spent rebuilding states that were never specified in the first place.<\/p>\n              <p><b>The logic<\/b> Rework concentrates in states nobody wrote down: empty, error, pending, permission. Specifying them once and reusing the pattern across workflows removes that round trip between design and engineering. This is a design target, not a result: nothing was measured against it after the row pattern shipped.<\/p>\n            <\/div>\n          <\/details>\n        <\/div>\n      <\/div>\n\n    <\/header>\n\n    <!-- THE OPENING ANIMATION (owner, 2026-12-22: \"the HTML animation now at the very bottom moves right below the\n         title\"). The workflow tabs, the player and its read-out travel as one block; app.js opener() moves this block\n         (data-vf-open) under the title. Was: the tabs in section 04 and the player after section 07. -->\n    <div class=\"au-open\" data-vf-open>\n              <section class=\"wfx\" aria-labelledby=\"wfx-k\">\n      <div class=\"wfx__head\">\n        <p class=\"wfx__k\" id=\"wfx-k\">What you are watching<\/p>\n        <p class=\"wfx__lede au-cap\" data-kind=\"screen\"><b>The portal, rebuilt with sample patients, doing one task twice.<\/b> First as I found it, then with my changes: same record, same problem, so only the design changes. Choose a workflow to replay it.<\/p>\n      <\/div>\n\n      <div class=\"wfx__tabs\" role=\"tablist\" aria-label=\"Workflow\">\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-orders\"\n                aria-controls=\"ap-demo\" aria-selected=\"true\" tabindex=\"0\"\n                data-wf-tab=\"orders\">Orders<\/button>\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-specimens\"\n                aria-controls=\"ap-demo\" aria-selected=\"false\" tabindex=\"-1\"\n                data-wf-tab=\"specimens\">Specimens<\/button>\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-results\"\n                aria-controls=\"ap-demo\" aria-selected=\"false\" tabindex=\"-1\"\n                data-wf-tab=\"results\">Results<\/button>\n        <button class=\"wfx__tab\" type=\"button\" role=\"tab\" id=\"wfx-t-tasks\"\n                aria-controls=\"ap-demo\" aria-selected=\"false\" tabindex=\"-1\"\n                data-wf-tab=\"tasks\">Provider Tasks<\/button>\n      <\/div>\n    <\/section>\n              <div class=\"ap-fit\" data-ap-fit>\n    <section class=\"ap\" id=\"ap-demo\" role=\"tabpanel\" data-audit-proto\n             data-mode=\"before\" data-wf=\"orders\" aria-labelledby=\"ap-t\">\n      <div class=\"ap__bar\">\n        <p class=\"ap__t\" id=\"ap-t\">One task, before and after the system changes<\/p>\n        <p class=\"ap__s\" data-ap-sub>The same submission issue, worked through the legacy system and\n          then the updated one.<\/p>\n      <\/div>\n\n      <div class=\"ap__app\">\n        <div class=\"ap__chrome\">\n          <p class=\"ap__app-n\">Provider Portal<\/p>\n          <ul class=\"ap__nav\">\n            <li><button type=\"button\" tabindex=\"-1\" aria-current=\"page\">Orders<\/button><\/li>\n            <li><button type=\"button\" tabindex=\"-1\">Specimens<\/button><\/li>\n            <li><button type=\"button\" tabindex=\"-1\">Results<\/button><\/li>\n            <li><button type=\"button\" tabindex=\"-1\">Tasks<\/button><\/li>\n          <\/ul>\n          <p class=\"ap__user\">A. Smith<\/p>\n        <\/div>\n        <div class=\"ap__stage\" data-ap-stage aria-hidden=\"true\"><\/div>\n        <span class=\"ap__cur\" data-ap-cursor aria-hidden=\"true\">\n          <svg viewBox=\"0 0 12 18\" focusable=\"false\"><path d=\"M1 1l9.2 7.3-4.1.5 2.4 5-2.1.9-2.3-5-3.1 2.7z\"/><\/svg>\n        <\/span>\n        <span class=\"ap__phase\" data-ap-phase aria-hidden=\"true\">Before<\/span>\n\n        \n        <p class=\"ap__card\" data-ap-card aria-hidden=\"true\"><span data-ap-card-t>Before<\/span><\/p>\n      <\/div>\n\n      \n      <div class=\"ap__flow\" data-ap-flow aria-hidden=\"true\">\n        <div class=\"ap__view\" data-ap-view>\n          <!-- The two paths are drawn by js/audit-proto.js from the workflow\n               that is selected: four workflows differ only in their labels,\n               and the geometry is arithmetic on how many steps a phase has.\n               Empty here on purpose, and filled before the first frame. -->\n          <div class=\"ap__map\" data-ap-map>\n        <\/div>\n        <\/div>\n      <\/div>\n\n      <div class=\"ap__player\">\n        <button class=\"ap__pp\" type=\"button\" data-ap-play aria-label=\"Play\">\n          <svg class=\"ap__pp-i\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\">\n            <path class=\"ap__pp-play\" d=\"M4 2.6l9 5.4-9 5.4z\"/>\n            <path class=\"ap__pp-pause\" d=\"M4 3h3v10H4zM9 3h3v10H9z\"/>\n          <\/svg>\n        <\/button>\n        <input class=\"ap__seek\" type=\"range\" min=\"0\" max=\"1000\" value=\"0\" step=\"1\"\n               data-ap-seek aria-label=\"Timeline\">\n        <p class=\"ap__time\"><span data-ap-now>0:00<\/span> / <span data-ap-dur>0:22<\/span><\/p>\n      <\/div>\n\n      <p class=\"visually-hidden\" data-ap-sr aria-live=\"polite\"><\/p>\n    <\/section>\n    <\/div>\n              <div class=\"wfx__read\" data-wf-copy aria-live=\"polite\">\n      <p class=\"wfx__read-k\"><span data-wf-name>Orders<\/span><\/p>\n      <dl class=\"wfx__dl\">\n        <div class=\"wfx__row\">\n          <dt>What the provider is doing<\/dt>\n          <dd data-wf-doing>Placing and managing oncology test orders.<\/dd>\n        <\/div>\n        <div class=\"wfx__row\">\n          <dt>What was breaking<\/dt>\n          <dd data-wf-broke>The required action was a button in one row, a link in another\n            and a menu item in a third, and a failed submission said only that it had\n            failed.<\/dd>\n        <\/div>\n        <div class=\"wfx__row\">\n          <dt>What I changed<\/dt>\n          <dd data-wf-fixed>One primary action per row in the same position, and an error\n            that names the missing field and is resolved where it happened.<\/dd>\n        <\/div>\n      <\/dl>\n    <\/div>\n    <\/div>\n\n<div class=\"cs-wrap\">\n\n              <section id=\"au-s1\" class=\"acc acc--static\" data-open=\"1\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Context<\/span>\n    <span class=\"ar-h2\">The portal is where cancer care teams order tests and read results<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">The portal is the healthcare client&rsquo;s provider experience. Oncologists, nurses and testing coordinators use it to order tests, track specimens through the lab, read results and clear follow-up work.<\/p>\n    <p class=\"ar-p\">Oncologists and nurses stop in between patients, when a result or an order needs them, and leave again. Testing coordinators work from its queue for most of their time in it.<\/p>\n    <p class=\"ar-p\">Rows in it show protected health information, so what a row shows has to stay within HIPAA&rsquo;s minimum necessary standard, and its colours have to meet WCAG AA, the accessibility standard for contrast.<\/p>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s2\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Context<\/span>\n    <span class=\"ar-h2\">I was the supporting designer on a 13-person team<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">Two UX designers owned the provider pod, the part of the team that designed the portal. My job was overflow support for those two: the work they had no room for.<\/p>\n    <p class=\"ar-p\">This audit was that work. I took the four workflows and the rules they would share, so the two pod designers could keep designing their own screens, and the providers they designed for got the same action in the same place on every screen.<\/p>\n    <figure class=\"au-fig au-team\">\n      <figcaption class=\"au-fig__c au-cap\" data-kind=\"diagram\"><b>A diagram for this case study, not a portal screen.<\/b> Where I sat on the team.<\/figcaption>\n      <ol class=\"au-team__l\">\n        <li><b>The team<\/b><span>13 people<\/span><\/li>\n        <li><b>The provider pod<\/b><span>Two UX designers, who owned the portal&rsquo;s design<\/span><\/li>\n        <li data-me><b>Me<\/b><span>Overflow support for those two: this audit, and the build spec it became<\/span><\/li>\n      <\/ol>\n    <\/figure>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s3\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">The problem<\/span>\n    <span class=\"ar-h2\">Each workflow broke in its own way, for the same reasons<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">The portal&rsquo;s components passed the design system&rsquo;s own check. But across the four workflows providers use, the same required action was a button in one row, a link in another and a menu item in a third, and statuses named what the system was doing, not who had to act.<\/p>\n              <section class=\"wr\" aria-labelledby=\"wr-k\">\n      <div class=\"wr__head\">\n        <p class=\"wr__k\" id=\"wr-k\">The four workflows I audited<\/p>\n        <p class=\"wr__lede au-cap\" data-kind=\"diagram\"><b>A diagram for this case study, not a portal screen.<\/b> One card per workflow: what providers do in it, and what was breaking.<\/p>\n      <\/div>\n\n      <ol class=\"wr__grid\">\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini\" aria-hidden=\"true\">\n            <i class=\"wr__fld\"><\/i>\n            <i class=\"wr__fld wr__fld--s\"><\/i>\n            <span class=\"wr__err\">Submission failed<\/span>\n            <span class=\"wr__cta\">Submit<\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Orders<\/h3>\n          <p class=\"wr__d\">Placing and managing oncology test orders.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>Inconsistent primary actions, and\n            an error you could not recover from in place.<\/p>\n        <\/li>\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini wr__mini--chain\" aria-hidden=\"true\">\n            <span class=\"wr__st is-done\"><\/span>\n            <i class=\"wr__lnk\"><\/i>\n            <span class=\"wr__st is-done\"><\/span>\n            <i class=\"wr__lnk\"><\/i>\n            <span class=\"wr__st is-now\">In Progress<\/span>\n            <i class=\"wr__lnk wr__lnk--q\"><\/i>\n            <span class=\"wr__st\"><\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Specimens<\/h3>\n          <p class=\"wr__d\">Tracking a specimen through the lab.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>Statuses that named a stage but\n            never an owner or a next step.<\/p>\n        <\/li>\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini wr__mini--tbl\" aria-hidden=\"true\">\n            <span class=\"wr__r\"><i class=\"wr__dot\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act\"><\/i><\/span>\n            <span class=\"wr__r is-flag\"><i class=\"wr__dot\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act wr__act--alt\"><\/i><\/span>\n            <span class=\"wr__r\"><i class=\"wr__dot\"><\/i><i class=\"wr__fill wr__fill--s\"><\/i><\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Results<\/h3>\n          <p class=\"wr__d\">Reading a result that has come back.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>Alerts that read the same whether\n            a result was information or needed a clinician.<\/p>\n        <\/li>\n\n        <li class=\"wr__w\">\n          <div class=\"wr__mini wr__mini--q\" aria-hidden=\"true\">\n            <span class=\"wr__q\"><i class=\"wr__tick\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act\"><\/i><\/span>\n            <span class=\"wr__q\"><i class=\"wr__tick\"><\/i><i class=\"wr__act wr__act--in\"><\/i><i class=\"wr__fill wr__fill--s\"><\/i><\/span>\n            <span class=\"wr__q\"><i class=\"wr__tick\"><\/i><i class=\"wr__fill\"><\/i><i class=\"wr__act wr__act--w\"><\/i><\/span>\n          <\/div>\n          <h3 class=\"wr__n\">Provider Tasks<\/h3>\n          <p class=\"wr__d\">Working through what is still outstanding.<\/p>\n          <p class=\"wr__p\"><span>Problem<\/span>The action moved from row to row,\n            so the queue could not be scanned or ranked.<\/p>\n        <\/li>\n\n      <\/ol>\n\n      <ul class=\"wr__iss\">\n        <li>Unclear status<\/li>\n        <li>Inconsistent action hierarchy<\/li>\n        <li>Weak recovery patterns<\/li>\n        <li>Accessibility issues<\/li>\n      <\/ul>\n    <\/section>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s4\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">The problem<\/span>\n    <span class=\"ar-h2\">Every row needed the provider, and no two said so the same way<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">This is the work queue providers worked from. Each status and action followed its own workflow&rsquo;s habits.<\/p>\n    <figure class=\"au-fig au-scr\">\n      <figcaption class=\"au-fig__c au-cap\" data-kind=\"screen\"><b>A portal screen: the work queue as I found it.<\/b> Rebuilt here with sample patients, in light mode, the only mode the portal has. MRD panel means minimal residual disease testing, the cancer test on these orders.<\/figcaption>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl\">\n          <thead><tr><th>Workflow<\/th><th>Clinical context<\/th><th>Status<\/th><th>Last updated<\/th><th>Action<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><b>Orders<\/b><\/td><td>ORD-458732 &middot; John Doe &middot; MRD panel<\/td><td><span class=\"au-b\" data-t=\"flat\">Pending<\/span><\/td><td>2h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Submit Order<\/span><\/td><\/tr>\n            <tr><td><b>Results<\/b><\/td><td>Robert Brown &middot; MRD panel result<\/td><td><span class=\"au-b\" data-t=\"provider\">Review<\/span><\/td><td>4h ago<\/td><td><span class=\"au-a\" data-k=\"link\">Open<\/span><\/td><\/tr>\n            <tr><td><b>Specimens<\/b><\/td><td>SPEC-884522 &middot; Jane Smith &middot; Blood<\/td><td><span class=\"au-b\" data-t=\"lab\">In Progress<\/span><\/td><td>1h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Details<\/span><\/td><\/tr>\n            <tr><td><b>Tasks<\/b><\/td><td>Missing specimen source &middot; A. Smith<\/td><td><span class=\"au-b\" data-t=\"flat\">Open<\/span><\/td><td>30m ago<\/td><td><span class=\"au-a\" data-k=\"menu\">&hellip;<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/figure>\n    <div class=\"cs-move\"><p class=\"cs-move__l\">The question the audit asked of every screen<\/p>\n      <p>Can a provider quickly understand what is happening, what needs attention, and\n        what action to take next?<\/p><\/div>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s5\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">The solution<\/span>\n    <span class=\"ar-h2\">I designed one row that all four workflows share<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">I called it the Provider Action Queue. Every row carries the same fields in the same order: priority, patient and workflow, status, required action, owner, due and next step. The status says whose move it is, and the one button says what it does.<\/p>\n    <figure class=\"au-fig au-scr\">\n      <figcaption class=\"au-fig__c au-cap\" data-kind=\"screen\"><b>A portal screen: the Provider Action Queue.<\/b> The same kinds of work as the old queue, now in one row structure. Rebuilt with sample patients. <span class=\"au-cap__k\">One row structure, carrying all four workflows.<\/span><\/figcaption>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl au-tbl--q\">\n          <thead><tr><th>Priority<\/th><th>Patient / workflow<\/th><th>Status<\/th><th>Required action<\/th><th>Owner<\/th><th>Due<\/th><th>Next step<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><span class=\"au-p\" data-p=\"high\">High<\/span><\/td><td>John Doe &middot; MRD panel order<\/td><td><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/td><td>Confirm order details<\/td><td>A. Smith<\/td><td>Today 11:00 AM<\/td><td><span class=\"au-a\" data-k=\"provider\">Review order<\/span><\/td><\/tr>\n            <tr><td><span class=\"au-p\" data-p=\"med\">Medium<\/span><\/td><td>Jane Smith &middot; Blood specimen<\/td><td><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/td><td>Track specimen progress<\/td><td>Lab<\/td><td>Updated 1h ago<\/td><td><span class=\"au-a\" data-k=\"info\">View details<\/span><\/td><\/tr>\n            <tr><td><span class=\"au-p\" data-p=\"high\">High<\/span><\/td><td>Robert Brown &middot; MRD panel result<\/td><td><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/td><td>Review and sign off result<\/td><td>A. Smith<\/td><td>Today 2:00 PM<\/td><td><span class=\"au-a\" data-k=\"review\">Review result<\/span><\/td><\/tr>\n            <tr><td><span class=\"au-p\" data-p=\"high\">High<\/span><\/td><td>Maria Chen &middot; Missing signature<\/td><td><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/td><td>Add provider signature<\/td><td>A. Smith<\/td><td>Today 4:00 PM<\/td><td><span class=\"au-a\" data-k=\"recovery\">Resolve issue<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/figure>\n  <\/div>\n<\/section>\n\n<section id=\"au-s6\" class=\"prp\" aria-labelledby=\"prp-audit\">\n  <p class=\"prp__k\" id=\"prp-audit\">Patient rights &amp; protections<\/p>\n  <p class=\"cs-beat\">I designed provider workflows around what someone needed to act, not everything the system could expose.<\/p>\n  <p class=\"ar-p\">Providers move through this portal between other work: an oncologist arrives when a result or an order needs her and leaves again. Designing for that meant deciding what a row has to carry, and what it does not. Each row states one required action in the same column every time, and the status names an owner and whether the provider has to act, so the queue answers whose move it is without opening a record to find out.<\/p>\n  <p class=\"ar-p\">Deciding what a row shows is a decision about protected health information (PHI), so it was reviewed as one before the pattern moved into iteration. I went through the status copy, the patient and workflow context a row carries at a glance, and the error text with that lens first, and kept checking it on the project calls as the nine states were specified. The copy had passed that review before I moved it into iteration.<\/p>\n  <p class=\"prp__reg\">Contrast pairings were measured against WCAG AA, which is an accessibility standard and separate from HIPAA. The row itself was designed around the minimum necessary standard (45 CFR &sect;164.502(b), &sect;164.514(d)) and information-access management (&sect;164.308(a)(4)).<\/p>\n<\/section>\n\n              <section id=\"au-s7\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">The work<\/span>\n    <span class=\"ar-h2\">One required action per row, always in the same column<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">Rows mixed buttons, links and menus, so providers had to work out which row mattered. I gave each row one required action, in the same column every time, with everything else behind it.<\/p>\n    <p class=\"au-cap au-cap--p\" data-kind=\"screen\"><b>The portal&rsquo;s queue, before and after.<\/b> Rebuilt with sample records.<\/p>\n    <div class=\"au-ba au-scr\">\n      <p class=\"au-ba__l\"><b>Before<\/b> Similar actions looked different across workflows<\/p>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl\">\n          <thead><tr><th>Workflow<\/th><th>Status<\/th><th>Last updated<\/th><th>Action<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><b>Orders<\/b><\/td><td><span class=\"au-b\" data-t=\"flat\">Pending<\/span><\/td><td>2h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Submit Order<\/span><\/td><\/tr>\n            <tr><td><b>Results<\/b><\/td><td><span class=\"au-b\" data-t=\"provider\">Review<\/span><\/td><td>4h ago<\/td><td><span class=\"au-a\" data-k=\"link\">Open<\/span><\/td><\/tr>\n            <tr><td><b>Specimens<\/b><\/td><td><span class=\"au-b\" data-t=\"lab\">In Progress<\/span><\/td><td>1h ago<\/td><td><span class=\"au-a\" data-k=\"ghost\">Details<\/span><\/td><\/tr>\n            <tr><td><b>Tasks<\/b><\/td><td><span class=\"au-b\" data-t=\"flat\">Open<\/span><\/td><td>30m ago<\/td><td><span class=\"au-a\" data-k=\"menu\">&hellip;<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/div>\n\n    <div class=\"au-ba au-scr\" data-after>\n      <p class=\"au-ba__l\"><b>After<\/b> Every row exposes the next required action<\/p>\n      <div class=\"ar-table__wrap\">\n        <table class=\"ar-table au-tbl\">\n          <thead><tr><th>Workflow<\/th><th>Status<\/th><th>Required action<\/th><th>Next step<\/th><\/tr><\/thead>\n          <tbody>\n            <tr><td><b>Orders<\/b><\/td><td><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/td><td>Confirm order details<\/td><td><span class=\"au-a\" data-k=\"provider\">Review order<\/span><\/td><\/tr>\n            <tr><td><b>Results<\/b><\/td><td><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/td><td>Review and sign off on result<\/td><td><span class=\"au-a\" data-k=\"review\">Review result<\/span><\/td><\/tr>\n            <tr><td><b>Specimens<\/b><\/td><td><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/td><td>Track specimen progress<\/td><td><span class=\"au-a\" data-k=\"info\">View details<\/span><\/td><\/tr>\n            <tr><td><b>Tasks<\/b><\/td><td><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/td><td>Add missing specimen source<\/td><td><span class=\"au-a\" data-k=\"recovery\">Resolve issue<\/span><\/td><\/tr>\n          <\/tbody>\n        <\/table>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s8\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">The work<\/span>\n    <span class=\"ar-h2\">Every status named a system state, not an owner<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">The colour coding already worked. The words did not, so I rewrote each status to answer the question a provider was asking.<\/p>\n    <p class=\"au-cap au-cap--p\" data-kind=\"screen\"><b>Status labels as they appear in the portal, before and after.<\/b><\/p>\n    <ol class=\"au-seq au-seq--scr\">\n      <li>\n        <p class=\"au-seq__q\">Who is it pending on?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"flat\">Pending<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/p>\n        <p class=\"au-seq__w\">The provider owns the next step.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">Who needs to review it?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"provider\">Review<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/p>\n        <p class=\"au-seq__w\">This one needs a clinician to sign it off.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">What failed, and how do I fix it?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"error\">Failed<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/p>\n        <p class=\"au-seq__w\">Recoverable, so the provider expects a fix.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">Where is it in progress?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"lab\">In Progress<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/p>\n        <p class=\"au-seq__w\">The lab owns it; there is nothing to do.<\/p>\n      <\/li>\n      <li>\n        <p class=\"au-seq__q\">Was it delivered, reviewed, or closed?<\/p>\n        <p class=\"au-seq__p\"><span class=\"au-b\" data-t=\"done\">Complete<\/span><em aria-hidden=\"true\">&rarr;<\/em><span class=\"au-b\" data-t=\"done\">Results delivered<\/span><\/p>\n        <p class=\"au-seq__w\">The label names what the patient got.<\/p>\n      <\/li>\n    <\/ol>\n    <div class=\"au-rule\"><p class=\"au-rule__l\">System rule<\/p>\n      <p>Status copy names an owner, the workflow state, and whether the provider must act.<\/p><\/div>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s9\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">The work<\/span>\n    <span class=\"ar-h2\">Errors were visible but did not say what to fix<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">A failed submission stops a clinical test, so I treated it as the most costly error. In the new row the status no longer sounds final, the message names the missing field, and the button says what pressing it does.<\/p>\n    <figure class=\"au-fig au-fig--row au-scr\">\n      <figcaption class=\"au-fig__c au-cap\" data-kind=\"screen\"><b>Portal rows: one failed order, before and after.<\/b> Order ORD-458734, a sample record.<\/figcaption>\n      <div class=\"au-row\" data-s=\"before\">\n        <p class=\"au-row__l\">Before<\/p>\n        <p class=\"au-row__b\"><span class=\"au-b\" data-t=\"error\">Failed<\/span><\/p>\n        <p class=\"au-row__m\">Submission failed. Please check order details.<\/p>\n        <p class=\"au-row__a\"><span class=\"au-a\" data-k=\"link\">Details<\/span><\/p>\n      <\/div>\n      <div class=\"au-row\" data-s=\"after\">\n        <p class=\"au-row__l\">After<\/p>\n        <p class=\"au-row__b\"><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/p>\n        <p class=\"au-row__m\"><b>Missing specimen source<\/b><span>Add specimen source to complete submission<\/span><\/p>\n        <p class=\"au-row__a\"><span class=\"au-a\" data-k=\"recovery\">Resolve issue<\/span><\/p>\n      <\/div>\n    <\/figure>\n    <div class=\"au-rule\"><p class=\"au-rule__l\">System rule<\/p>\n      <p>Every error carries four things: type, specific cause, recovery instruction, next step.<\/p><\/div>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s10\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">The work<\/span>\n    <span class=\"ar-h2\">No status may arrive as colour alone<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">Statuses are read at speed in a table, so I measured every status colour against WCAG AA before handing it over.<\/p>\n    <p class=\"au-cap au-cap--p\" data-kind=\"diagram\"><b>My contrast record, not a portal screen.<\/b> The last column shows each status as it looks in the portal.<\/p>\n    <div class=\"ar-table__wrap\">\n      <table class=\"ar-table au-tbl au-tbl--tok\">\n        <thead><tr><th>Status token<\/th><th>Workflow meaning<\/th><th>Contrast<\/th><th>WCAG<\/th><th>In the portal<\/th><\/tr><\/thead>\n        <tbody>\n          <tr><td><b>Awaiting provider action<\/b><\/td><td>Provider owns the next step<\/td><td><code>4.52:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span><\/td><\/tr>\n          <tr><td><b>Needs clinical review<\/b><\/td><td>Clinical interpretation or sign-off needed<\/td><td><code>5.98:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span><\/td><\/tr>\n          <tr><td><b>Submission error<\/b><\/td><td>Recoverable issue needs correction<\/td><td><code>3.95:1<\/code><\/td><td><span class=\"au-w\" data-l=\"lg\">AA large text<\/span><\/td><td><span class=\"au-b\" data-t=\"error\">Submission error<\/span><\/td><\/tr>\n          <tr><td><b>Lab review in progress<\/b><\/td><td>Lab owns the current step<\/td><td><code>5.54:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span><\/td><\/tr>\n          <tr><td><b>Results delivered<\/b><\/td><td>Workflow reached delivered state<\/td><td><code>4.57:1<\/code><\/td><td><span class=\"au-w\">AA<\/span><\/td><td><span class=\"au-b\" data-t=\"done\">Results delivered<\/span><\/td><\/tr>\n        <\/tbody>\n      <\/table>\n    <\/div>\n    <ol class=\"au-rules\">\n      <li><b>Status is never colour alone.<\/b> Always paired with visible text, and with an icon on warning and error states.<\/li>\n      <li>Orange provider action, purple clinical review, blue standard action, red recoverable error, green completion.<\/li>\n      <li>Any new colour is contrast-checked before it enters the system.<\/li>\n    <\/ol>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s11\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Reflection<\/span>\n    <span class=\"ar-h2\">Next time I would build the check, not just write the rules<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n\n    <p class=\"acc__lede ar-p\">My part ended at the build spec: one row pattern, approved status labels, measured contrast, error rules and acceptance criteria, handed to product and engineering. Engineering built the row pattern into production. I didn&rsquo;t write the production code, and I have no speed or error-rate figures from after it shipped.<\/p>\n\n    <h3 class=\"ar-h3\">What I would do differently<\/h3>\n    <p class=\"ar-p\">I documented the rules but never built the check somebody runs before a screen ships. Every rule here is testable; none were wired to catch a regression.<\/p>\n\n    <p class=\"ar-p\">I also changed the words before watching anybody read them. That &ldquo;Awaiting provider action&rdquo; beats &ldquo;Pending&rdquo; is an argument I made, not one I tested.<\/p>\n\n    <h3 class=\"ar-h3\">What I check first now<\/h3>\n    <p class=\"ar-p\">A component set can be consistent and still leave a provider unsure whose move it is. I check that before I open the library now.<\/p>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s12\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Build spec<\/span>\n    <span class=\"ar-h2\">Some of the inconsistency started at handoff<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">Engineers had received screens, components and labels, and had to guess the rest. That is how one action became a button in one row, a link in another and a menu item in a third.<\/p>\n    <figure class=\"au-fig\">\n      <figcaption class=\"au-fig__c au-cap\" data-kind=\"diagram\"><b>A diagram for this case study, not a portal screen.<\/b> What a screens-only handoff gave engineering, and what it left them to guess.<\/figcaption>\n      <div class=\"au-gap\">\n        <div><p class=\"au-gap__l\">What design provided<\/p>\n          <ul><li>Static screen<\/li><li>Visual component example<\/li><li>Basic labels<\/li><\/ul><\/div>\n        <div><p class=\"au-gap__l\">What was missing<\/p>\n          <ul data-miss><li>Behaviour rules<\/li><li>Approved copy<\/li><li>States<\/li><li>Accessibility<\/li><li>Acceptance criteria<\/li><\/ul><\/div>\n        <div><p class=\"au-gap__l\">What engineering had to guess<\/p>\n          <ul data-miss><li>Where actions belong<\/li><li>Which labels to use<\/li><li>How errors behave<\/li><li>What happens in edge cases<\/li><\/ul><\/div>\n        <div><p class=\"au-gap__l\">What it cost<\/p>\n          <ul data-miss><li>UI drift<\/li><li>Inconsistent copy<\/li><li>Missing states<\/li><li>Harder QA<\/li><\/ul><\/div>\n      <\/div>\n    <\/figure>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s13\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Build spec<\/span>\n    <span class=\"ar-h2\">I wrote the row as a build spec engineers could test against<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">A build spec is the written version of a design: its fields, states, approved wording and accessibility rules, plus acceptance criteria, the checks a build must pass before it counts as done. Product took the behaviour and acceptance criteria; engineering took the states and labels.<\/p>\n    <p class=\"au-cap au-cap--p\" data-kind=\"diagram\"><b>The spec itself: a document I wrote, not a portal screen.<\/b><\/p>\n    <div class=\"au-spec\">\n      <div class=\"au-spec__h\">\n        <p class=\"au-spec__k\">Build spec<\/p>\n        <p class=\"au-spec__t\">Provider Action Queue Row<\/p>\n        <p class=\"au-spec__s\">Build ready<\/p>\n      <\/div>\n\n      <div class=\"au-spec__b\">\n        <p class=\"au-spec__l\">Purpose<\/p>\n        <p class=\"au-spec__p\">One row for all four workflows: status, required action, owner, due date, next step.<\/p>\n\n        <p class=\"au-spec__l\">Required fields<\/p>\n        <p class=\"au-spec__chips\"><span>Priority<\/span><span>Patient / workflow<\/span><span>Status<\/span><span>Required action<\/span><span>Owner<\/span><span>Due<\/span><span>Next step<\/span><\/p>\n\n        <p class=\"au-spec__l\">Approved status copy<\/p>\n        <p class=\"au-spec__chips au-spec__chips--b\">\n          <span class=\"au-b\" data-t=\"provider\">Awaiting provider action<\/span>\n          <span class=\"au-b\" data-t=\"review\">Needs clinical review<\/span>\n          <span class=\"au-b\" data-t=\"error\">Submission error<\/span>\n          <span class=\"au-b\" data-t=\"lab\">Lab review in progress<\/span>\n          <span class=\"au-b\" data-t=\"done\">Results delivered<\/span>\n          <span class=\"au-b\" data-t=\"provider\">Missing information<\/span><\/p>\n\n        <p class=\"au-spec__l\">Action rules<\/p>\n        <ul class=\"au-spec__list\">\n          <li>Use task-specific labels.<\/li>\n          <li>Use &ldquo;Review order,&rdquo; &ldquo;Review result,&rdquo; &ldquo;Resolve issue&rdquo; or &ldquo;View details.&rdquo;<\/li>\n          <li>Do not use &ldquo;Open,&rdquo; &ldquo;View,&rdquo; &ldquo;Done,&rdquo; &ldquo;Failed&rdquo; or &ldquo;Pending&rdquo; in updated workflow tables.<\/li>\n          <li>Place the next step action in the far-right column.<\/li>\n        <\/ul>\n\n        <p class=\"au-spec__l\">Required states<\/p>\n        <p class=\"au-spec__chips\"><span>Default<\/span><span>Hover<\/span><span>Focus<\/span><span>Selected<\/span><span>Loading<\/span><span>Empty<\/span><span>Error<\/span><span>Disabled<\/span><span>Overdue<\/span><\/p>\n\n        <p class=\"au-spec__l\">Accessibility rules<\/p>\n        <ul class=\"au-spec__list\">\n          <li>Status must include visible text.<\/li>\n          <li>Do not rely on colour alone.<\/li>\n          <li>All actions must be keyboard accessible.<\/li>\n          <li>Focus states must be visible.<\/li>\n          <li>Error states must include recovery guidance.<\/li>\n        <\/ul>\n\n        <p class=\"au-spec__l\">Definition of done<\/p>\n        <ul class=\"au-spec__list\">\n          <li>The row includes all required fields.<\/li>\n          <li>The status uses approved design system copy.<\/li>\n          <li>The next step action appears in the far-right column.<\/li>\n          <li>Error states explain what happened and how to recover.<\/li>\n          <li>Keyboard focus is visible.<\/li>\n          <li>The pattern works across orders, results, specimens and tasks.<\/li>\n        <\/ul>\n      <\/div>\n    <\/div>\n  <\/div>\n<\/section>\n\n              <section id=\"au-s14\" class=\"acc\" data-open=\"0\">\n  <div data-acc-h>\n    <span class=\"acc__n\">Build spec<\/span>\n    <span class=\"ar-h2\">The spec was detailed enough for an AI coding tool to build from<\/span>\n  <\/div>\n  <div class=\"acc__b\" data-acc-b>\n    <p class=\"ar-p\">A one-line request leaves fields, states and labels to whoever builds it. One written from my spec names all of them.<\/p>\n    <figure class=\"au-fig\">\n      <figcaption class=\"au-fig__c au-cap\" data-kind=\"diagram\"><b>Two build requests, not portal screens.<\/b> A one-line request, and one written from my spec.<\/figcaption>\n      <div class=\"au-prompt\">\n        <div class=\"au-prompt__c\">\n          <p class=\"au-prompt__l\">Before<\/p>\n          <p class=\"au-prompt__t\">Create a provider task table.<\/p>\n          <p class=\"au-prompt__n\">Does not define fields, states, labels, accessibility or\n            behaviour, so every one of those is invented by whoever builds it.<\/p>\n        <\/div>\n        <div class=\"au-prompt__c\" data-after>\n          <p class=\"au-prompt__l\">After<\/p>\n          <p class=\"au-prompt__t\">Create a Provider Action Queue Row using the Clinical\n            Workflow Design System. Include Priority, Patient / workflow, Status, Required\n            action, Owner, Due and Next step. Use approved status labels only. Place the\n            next step action in the far-right column. Support default, hover, focus,\n            selected, loading, empty, error, disabled and overdue states. Do not rely on\n            colour alone to communicate status.<\/p>\n        <\/div>\n      <\/div>\n    <\/figure>\n  <\/div>\n<\/section>\n<\/div>\n\n    \n    \n";
 function cs5Mods(scope){var main=scope&&scope.querySelector("main");if(!main)return;main.innerHTML=CS5_PRE;window.PF=window.PF||{};if(!PF.initRoutes)PF.initRoutes=function(){};
 /* ---- js/audit-proto.js (verbatim) ---- */
 try{(function(){
