@@ -108,7 +108,7 @@
      scene, framed on the moment that matters: bankers, the banker and client at the desk (SBL); billing teams, the
      claims desk (OptiFlow); clinicians, the audit's layered sheets (Design System Audit, the owner's screenshot);
      patients, the patient and doctor (Carry); music teachers, the lesson at the piano (Scale); car buyers, the lot
-     (Craigslist); developers, Alice, Bob and Eve listening between them in the cafe (the encryption project, Buffer
+     (Craigslist); encryption learners, Alice, Bob and Eve listening between them in the cafe (the encryption project, Buffer
      Crypto Playground; owner, 2026-12-22); Texans, the records room (TexCivic; no person is drawn there). The scenes are the vector illustrations
      without their devices (pcv3/sbl-NN.svg), cut to the area around each shot (w05/bg/NN.svg; the Audit has no vector,
      so its 2880 picture, w05/bg/06.webp), each placed so its moment stands right of the headline (76% across, 45%
@@ -319,7 +319,7 @@
          rotate between roles"): the people each project was made for, from the Light work title (lw.js ROT), each in its
          own colour, every one at least 9.9:1 on the page; two rows ("making work lighter" / "for bankers."), as one row
          it set the whole headline about 40% smaller. The roles turn below (LWR). Was: "based in Austin, TX." */
-      said = 'I’m Rocky, a Product Designer making work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers, developers and Texans.'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
+      said = 'I’m Rocky, a Product Designer making work lighter for bankers, billing teams, clinicians, patients, music teachers, car buyers, encryption learners and Texans.'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     /* THE ROLE WORD TURNS (owner, 2026-12-16: "make product in product designer rotate between "interface" "experience"
@@ -337,7 +337,7 @@
     if (lwb) {
       /* each person holds 4.5s, the time their scene needs to fade in and settle (was 2.1s, before THE PEOPLE'S PLACES) */
       var LW_HOLD = bgL ? 4500 : 2100;
-      var LWR = [['bankers', '#F7A56A'], ['billing teams', '#7CC4F2'], ['clinicians', '#8FD9AA'], ['patients', '#F4A3BF'], ['music teachers', '#C9B9FA'], ['car buyers', '#F0B77A'], ['developers', '#D7E08A'], ['Texans', '#6FD3CF']]; /* developers (owner, 2026-12-22), the encryption project's people, in a pale chartreuse, 13.9:1 */
+      var LWR = [['bankers', '#F7A56A'], ['billing teams', '#7CC4F2'], ['clinicians', '#8FD9AA'], ['patients', '#F4A3BF'], ['music teachers', '#C9B9FA'], ['car buyers', '#F0B77A'], ['encryption learners', '#D7E08A'], ['Texans', '#6FD3CF']]; /* encryption learners (owner, 2026-12-22: first "developers", then "say people learning about encryption", then the shorter wording: on one line the long one set the headline at 53px at 1440), the encryption project's people, in a pale chartreuse, 13.9:1 */
       LWR.forEach(function (r, i) { var e = el('span', 'w05-lwr' + (i ? '' : ' on'), lwb); e.setAttribute('aria-hidden', 'true'); e.textContent = r[0] + '.'; e.style.color = r[1]; });
       var li = 0, lstep = function () {
         if (!(RM || document.documentElement.classList.contains('vf-still') || document.hidden || (window.LW && window.LW.on) || document.querySelector('.w05-op'))) {
@@ -594,7 +594,8 @@
       var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
       /* the size: as before, but never wider than the column the old composition used (its widest line ended at 59% of
          the width), now that line 3 opens with "Designer" (owner, 2026-12-16: "reduce hero size to match if needed") */
-      var fd = Math.min(uk ? 160 * uk : 92 * sh, 100 * (0.62 * W - mx) / hlWidest(P.h)); /* 62% since the three fuller rows (was 59%) */
+      /* 5px under the old size (owner, 2026-12-22: "reduce the size of title text by 5 px"; was 92 x sh, 160 x uk) */
+      var fd = Math.min((uk ? 160 * uk : 92 * sh) - 5, 100 * (0.62 * W - mx) / hlWidest(P.h)); /* 62% since the three fuller rows (was 59%) */
       P.h.style.setProperty('--w05-h', fd.toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
       /* the tools marquee above the headline, 28 above it, as wide and as scaled as the clients' row (owner, 2026-12-16) */
       /* EVEN SPACE ABOVE AND BELOW THE HEADLINE (owner, 2026-12-22: "fix vertical spacing between the marquees and the
