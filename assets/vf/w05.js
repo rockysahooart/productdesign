@@ -323,7 +323,7 @@
          rotate between roles"): the people each project was made for, from the Light work title (lw.js ROT), each in its
          own colour, every one at least 9.9:1 on the page; two rows ("making work lighter" / "for bankers."), as one row
          it set the whole headline about 40% smaller. The roles turn below (LWR). Was: "based in Austin, TX." */
-      said = 'I’m Rocky, a Product Designer making portal work lighter for clinicians, work lighter for people new to encryption, bills easier to follow for Texans, doctor visits easier for patients, loan work lighter for bankers, AI review lighter for billing teams, lessons easier to find for music teachers and car shopping easier for car buyers.'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
+      said = 'I’m Rocky, a Product Designer making portal work lighter for clinicians, learning easier for people new to encryption, bills easier to follow for Texans, doctor visits easier for patients, loan work lighter for bankers, AI review lighter for billing teams, lessons easier to find for music teachers and car shopping easier for car buyers.'; /* owner, 2026-12-16 ("so rows with single words. try to fit 3-4 words on each row"; chose "3 rows, Designer glides"): three rows again, the turning phrase and "Designer" on row 2; Designer slides to follow the phrase's width (THE ROLE WORD TURNS). It replaced, the same day, "Designer" alone on a row of its own, which kept everything still but left one-word rows */
     } else if (src) { h.innerHTML = src.innerHTML; } /* copy changed upstream: keep it verbatim rather than guess */
     h.setAttribute('aria-label', said || 'Introduction');
     /* THE ROLE WORD TURNS (owner, 2026-12-16: "make product in product designer rotate between "interface" "experience"
@@ -338,8 +338,8 @@
        after making so that it adjusts to the role its talking about", then "still try to stay around the central narrative:
        something was made lighter or made easier"): row 3 is "making" and the third item of each LWR entry, from that
        project's own case-study title, cross-fading with its person in a box as wide as the longest (.w05-lp), in the
-       headline's plain colour. Was "making work lighter" for everyone. Encryption keeps "work lighter" (owner: "the maths lighter"
-       "hurts to read"). */
+       headline's plain colour. Was "making work lighter" for everyone. Encryption's is "learning easier" (owner: "the maths lighter" "hurts to read", then
+       "making learning lighter? grammar correct that"). */
     /* LWR: the people, turning. Every name stands in one box as wide as the longest, at the end of its row (so the row is
        measured at its widest and nothing after it moves), and cross-fades every 2.1s; under reduced motion or the site's
        pause, bankers alone */
@@ -347,7 +347,7 @@
     if (lwb) {
       /* each person holds 4.5s, the time their scene needs to fade in and settle (was 2.1s, before THE PEOPLE'S PLACES) */
       var LW_HOLD = bgL ? 4500 : 2100;
-      var LWR = [['clinicians', '#8FD9AA', 'portal work lighter'], ['people new to encryption', '#D7E08A', 'work lighter'], ['Texans', '#6FD3CF', 'bills easier to follow'], ['patients', '#F4A3BF', 'doctor visits easier'], ['bankers', '#F7A56A', 'loan work lighter'], ['billing teams', '#7CC4F2', 'AI review lighter'], ['music teachers', '#C9B9FA', 'lessons easier to find'], ['car buyers', '#F0B77A', 'car shopping easier']]; /* people new to encryption (owner, 2026-12-22: first "developers", then "say people learning about encryption", then the shorter wording: on one line the long one set the headline at 53px at 1440), the encryption project's people, in a pale chartreuse, 13.9:1 */
+      var LWR = [['clinicians', '#8FD9AA', 'portal work lighter'], ['people new to encryption', '#D7E08A', 'learning easier'], ['Texans', '#6FD3CF', 'bills easier to follow'], ['patients', '#F4A3BF', 'doctor visits easier'], ['bankers', '#F7A56A', 'loan work lighter'], ['billing teams', '#7CC4F2', 'AI review lighter'], ['music teachers', '#C9B9FA', 'lessons easier to find'], ['car buyers', '#F0B77A', 'car shopping easier']]; /* people new to encryption (owner, 2026-12-22: first "developers", then "say people learning about encryption", then the shorter wording: on one line the long one set the headline at 53px at 1440), the encryption project's people, in a pale chartreuse, 13.9:1 */
       LWR.forEach(function (r, i) { var e = el('span', 'w05-lwr' + (i ? '' : ' on'), lwb); e.setAttribute('aria-hidden', 'true'); e.textContent = r[0] + '.'; e.style.color = r[1];
         var q = el('span', 'cn w05-lwr' + (i ? '' : ' on'), lpb); q.setAttribute('aria-hidden', 'true'); q.textContent = r[2]; });
       var li = 0, lstep = function () {
