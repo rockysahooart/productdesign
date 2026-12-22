@@ -13,8 +13,13 @@
   var path = location.pathname, hash = location.hash;
   var landing = (path === '/' || path === '/index.html') && !/^#\//.test(hash);
   var about = /^#\/about(\/|$)/.test(hash);
-  if (!landing && !about) return;
-  var LW = window.LW = { on: true, page: landing ? 'landing' : 'about' };
+  /* ABOUT ONLY (owner, 2026-12-21: "go back to how the portfolio used to be before the whole concept shift… keep the new
+     illustration page… and the new about me experience"): the Landing is the board's own again (the city and "I'm Rocky"),
+     so Light work draws About alone, the room and its boarding pass. The Landing code below stays, unused (landing is
+     never set); the flight home starts from the Light work Landing only, so About now opens on the room directly. */
+  landing = false;
+  if (!about) return;
+  var LW = window.LW = { on: true, page: 'about' };
   H.classList.add('lw', 'lw-' + LW.page);
 
   var RM = false; try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -321,14 +326,14 @@
     var nav = el('nav', 'lw-nav', hd); nav.setAttribute('aria-label', 'Site');
     /* Illustration and Music back in the desktop header (owner, 2026-12-20: "what happened to illustration and music
        page on nav? add them"), in the site's order; they were only in the phone's ••• menu. Music opens SoundCloud. */
-    [['Home', '/'], ['Projects', '/'], ['Illustration', ILLO], ['Music', MUSIC, 1], ['About', '/#/about']].forEach(function (l) { var a = el('a', '', nav, l[0]); a.href = l[1]; if (l[2]) { a.target = '_blank'; a.rel = 'noopener'; } if (l[0] === cur) a.setAttribute('aria-current', 'page'); });
+    [['Home', '/'], ['Projects', '/projects' /* the board's Projects page again, now the Landing is the board (was / , the map) */], ['Illustration', ILLO], ['Music', MUSIC, 1], ['About', '/#/about']].forEach(function (l) { var a = el('a', '', nav, l[0]); a.href = l[1]; if (l[2]) { a.target = '_blank'; a.rel = 'noopener'; } if (l[0] === cur) a.setAttribute('aria-current', 'page'); });
     var bk = el('a', 'lw-book', nav, 'Book a call <span aria-hidden="true">↗</span>'); bk.href = CAL; bk.target = '_blank'; bk.rel = 'noopener';
     var more = el('button', 'lw-more', hd, '<svg width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><path d="M1 1h18M1 9h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>');
     more.type = 'button'; more.setAttribute('aria-label', 'Menu'); more.setAttribute('aria-expanded', 'false'); more.setAttribute('aria-controls', 'lw-menu');
     /* the phone menu: a popover (handoff 5A, chosen), Projects, About / Illustration, Music / Resume, Book a call */
     var scrim = el('div', 'lw-scrim', root); scrim.hidden = true;
     var menu = el('nav', 'lw-menu', root); menu.id = 'lw-menu'; menu.hidden = true; menu.setAttribute('aria-label', 'Menu');
-    menu.innerHTML = '<button type="button" class="lw-mx" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><a href="/">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '">Illustration</a>' +
+    menu.innerHTML = '<button type="button" class="lw-mx" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><a href="/projects">Projects</a><a href="/#/about">About</a><hr><a href="' + ILLO + '">Illustration</a>' +
       '<a href="' + MUSIC + '" target="_blank" rel="noopener">Music</a><hr><a href="' + CV + '" target="_blank" rel="noopener">Resume <small>PDF</small></a>' +
       '<a href="' + CAL + '" target="_blank" rel="noopener">Book a call <small aria-hidden="true">↗</small></a>';
     function open(on) {
@@ -662,7 +667,7 @@
     svg.setAttribute('viewBox', '0 0 1500 1450'); svg.setAttribute('aria-hidden', 'true');
     el('div', 'lw-topfade', root);
     var hd = header(root, 'About');
-    var back = el('a', 'lw-back home', null, '<span aria-hidden="true">←</span>&ensp;Back to the map'); back.href = '/';
+    var back = el('a', 'lw-back home', null, '<span aria-hidden="true">←</span>&ensp;Back to home'); back.href = '/'; /* "Back to home", the board's own words, now the Landing is the board again (was Back to the map) */
     hd.insertBefore(back, hd.querySelector('.lw-name').nextSibling); /* after the name, as frame 1319:1923 sets it (was children[1], which became before the name once the phone's back arrow joined the header and left the two touching) */
 
     /* the boarding pass */
