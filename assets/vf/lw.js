@@ -251,11 +251,13 @@
     /* SMOOTH, AND NO BLOCKS (owner, 2026-12-21: "fix rendering issues and make sure that the fade to black and the
        progressive blur are smooth"): the blur was the canvas filter (c.filter = 'blur()'), which Chrome paints through a
        layer the size of each path's box, so grey rectangles showed over Canada and Mexico; and five steps read as bands.
-       Now sixteen steps on an eased curve, the opacity falling to .06 and the softening growing to 3px, each step drawn
-       as its own shadow (shadowBlur, which has no layer box: the dots are drawn off the canvas and only their blurred
-       shadow lands). Was: EA [1, .72, .48, .28, .12], EB [0, .5, 1, 1.8, 2.8], c.filter. */
-    var bT = (bx[1] - bx[0]) * 0.2, bB = (bx[1] - bx[0]) * 0.125, NL = 16, EA = [1], EB = [0], j, z;
-    for (j = 1; j <= NL; j++) { z = j / NL; z = z * z * (3 - 2 * z); EA.push(1 - 0.94 * z); EB.push(3 * z); }
+       Now sixteen steps on an eased curve: the dots fade to .06 at full size, a plain fade to black (owner, same day:
+       "no need for the blur… just a gradual fade to black"), and nothing is blurred
+       (blurred dots overlap into a fog that every browser drew as patches: the shadow-blur version in Safari, owner's
+       screenshot 2026-12-21, and a gradient-disc version in Chrome). Was: EA [1, .72, .48, .28, .12], EB [0, .5, 1,
+       1.8, 2.8] px of c.filter blur. */
+    var bT = (bx[1] - bx[0]) * 0.2, bB = (bx[1] - bx[0]) * 0.125, NL = 16, EA = [1], EB = [1], j, z;
+    for (j = 1; j <= NL; j++) { z = j / NL; z = z * z * (3 - 2 * z); EA.push(1 - 0.94 * z); EB.push(1); }
     var FX = (bx[1] - bx[0]) * 0.12, feather = function (px, a, b) { var t = Math.min(1, Math.max(0, (Math.min(px - a, b - px) + FX) / (2 * FX))); return t * t * (3 - 2 * t); };
     var paths = {}, k, x, y, key, lv, u;
     for (k = 0; k < D.N; k++) {
@@ -274,15 +276,13 @@
     keys.forEach(function (key) {
       var L = (key / 25) | 0, k5 = key % 25, a = COL[(k5 / 5) | 0], b = COL[k5 % 5], q = m.t >= 1 ? 1 : e, pts = paths[key];
       var col = 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * q) + ',' + Math.round(a[1] + (b[1] - a[1]) * q) + ',' + Math.round(a[2] + (b[2] - a[2]) * q) + ',' + ((a[3] + (b[3] - a[3]) * q) * EA[L]).toFixed(3) + ')';
-      var glow = k5 % 5 === 2 && !L, off = L ? W + Hh + 100 : 0;
-      c.fillStyle = col;
-      if (L) { c.shadowColor = col; c.shadowBlur = 2 * EB[L] * d; c.shadowOffsetX = off; } /* the shadow is the dot */
-      else { c.shadowBlur = glow ? 5 * d * q : 0; c.shadowColor = glow ? 'rgba(255,214,77,.75)' : 'transparent'; c.shadowOffsetX = 0; }
+      var glow = k5 % 5 === 2 && !L, i, rr = r * EB[L];
+      c.fillStyle = col; c.shadowBlur = glow ? 5 * d * q : 0; c.shadowColor = glow ? 'rgba(255,214,77,.75)' : 'transparent';
       c.beginPath();
-      for (var i = 0; i < pts.length; i += 2) { c.moveTo(pts[i] - off + r, pts[i + 1]); c.arc(pts[i] - off, pts[i + 1], r, 0, 6.2832); }
+      for (i = 0; i < pts.length; i += 2) { c.moveTo(pts[i] + rr, pts[i + 1]); c.arc(pts[i], pts[i + 1], rr, 0, 6.2832); }
       c.fill();
     });
-    c.shadowBlur = 0; c.shadowOffsetX = 0;
+    c.shadowBlur = 0;
   };
   /* the frame that shows a box of map units [x0, y0, x1, y1] inside a rectangle of the window [l, t, w, h] */
   function fitBox(b, R, smin, smax) {
