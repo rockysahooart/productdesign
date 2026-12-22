@@ -300,8 +300,12 @@
       };
       setTimeout(lstep, 2100);
     }
+    /* ONE TITLE (owner, 2026-12-21: "dont rotate between roles", then, of the two turning parts, "Designer title"): the
+       headline stays "a Product Designer"; only the people after "making work lighter for" turn (LWR above). The turn
+       below is kept, switched off (TURN_ROLES), to bring back. */
+    var TURN_ROLES = false;
     var rw = h.querySelector('.w05-rw');
-    if (rw) {
+    if (rw && TURN_ROLES) {
       /* owner, 2026-12-16: "to that second row, add illustrator and musician and adjust the a/an when needed": the two
          roles the site's Illustration and Music pages show. They stand alone, so "Designer" fades while they show */
       var RW = [['an', 'Interface', '#8FB4FF'], ['an', 'Experience', '#C3A6FF'], ['an', 'Interaction', '#6FD3B0'], ['an', 'Illustrator', '#F2C27A', 1], ['a', 'Musician', '#F49AB8', 1]];
