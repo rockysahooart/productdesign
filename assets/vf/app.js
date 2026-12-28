@@ -1272,7 +1272,7 @@
      to switch to, so it is left as it is. */
   var MODES = {
     carry: { sel: 'section.ar-demo.cu', css:
-      '.cs5[data-theme] .cu.cu:not([data-cu-mode="dark"]){--cu-app:#F8F9FA;--cu-surface:#FCFCFD;--cu-tint:#E8F4F8;--cu-sunken:#F1F3F4;--cu-teal:#3F6970;--cu-teal-8:rgba(63,105,112,.08);--cu-teal-12:rgba(63,105,112,.12);--cu-teal-20:rgba(63,105,112,.20);--cu-on-teal:#FFFFFF;--cu-text:#1A1C1E;--cu-text-2:#43474E;--cu-text-3:#6B7075;--cu-line:rgba(0,0,0,.08);--cu-line-strong:rgba(0,0,0,.16);--cu-icon-bg:rgba(0,0,0,.04);--cu-scrim:rgba(0,0,0,.32);--cu-danger:#B3261E;--cu-danger-bg:rgba(179,38,30,.08);--cu-warn:#8A5A00;--cu-warn-bg:rgba(138,90,0,.08);--cu-check-off:#767C82}' +
+      '.cs5[data-theme] .cu.cu:not([data-cu-mode="dark"]){--cu-app:#F8F9FA;--cu-surface:#FCFCFD;--cu-tint:#E8F4F8;--cu-sunken:#F1F3F4;--cu-teal:#3F6970;--cu-teal-8:rgba(63,105,112,.08);--cu-teal-12:rgba(63,105,112,.12);--cu-teal-20:rgba(63,105,112,.20);--cu-on-teal:#FFFFFF;--cu-text:#1A1C1E;--cu-text-2:#43474E;--cu-text-3:#666B70;--cu-line:rgba(0,0,0,.08);--cu-line-strong:rgba(0,0,0,.16);--cu-icon-bg:rgba(0,0,0,.04);--cu-scrim:rgba(0,0,0,.32);--cu-danger:#B3261E;--cu-danger-bg:rgba(179,38,30,.08);--cu-warn:#8A5A00;--cu-warn-bg:rgba(138,90,0,.08);--cu-check-off:#767C82}' +
       /* the status bar's icons: dark glyphs on the light screen (the board swaps in light ones under the dark page) */
       '.cs5[data-theme] .cu.cu:not([data-cu-mode="dark"]) .cu-app::before{background:var(--cu-island,none) no-repeat top 9px center/108px 30px,url("assets/vf/cs/carry/i-46ed215a86.svg") no-repeat right 30px center/46px 12px}' },
     /* Audit's player is the portal, and the portal had no dark mode (owner, 2026-12-22), so it is light only: no switch.
@@ -3969,6 +3969,7 @@
     get(); plan();
   }
   function title(host) {
+    if (R.k === 'landing' && /^\/slop/.test(location.pathname)) return; /* /slop/ keeps its own title */
     var h = host.querySelector('h1:not(.vf-dk__h)'); if (h && h.querySelector('.vf-td')) h = h.querySelector('.vf-td');
     if (R.k === 'about') document.title = 'About · ' + TITLE;
     else if (R.k === 'projects') document.title = 'Projects · ' + TITLE;

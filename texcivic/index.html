@@ -30,11 +30,11 @@
 <link rel="stylesheet" href="/assets/vf/fonts/fonts.css">
 <style>
 :root {
-  --bg: #0A0A0C; --card: #111114; --line: #26262B; --ink: #F5F0E5; --grey: #9E9E99; --cap: #8A8A85;
+  --bg: #0A0A0C; --card: #121110; --line: #272625; --ink: #F5F0E5; --grey: #9E9E99; --cap: #8A8A85;
   --yellow: #FFE020; --amber: #E8A854;
   --serif: 'Zen Old Mincho', 'Newsreader', Georgia, serif;
   --sans: 'Geist', 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --pad: clamp(20px, 6.667vw, 96px);
+  --pad: clamp(20px, 6.25vw, 64px);
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--ink); -webkit-text-size-adjust: 100%; color-scheme: dark; }
@@ -49,7 +49,7 @@ img { display: block; max-width: 100%; height: auto; }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.wrap { width: 100%; max-width: calc(1248px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
+.wrap { width: 100%; max-width: calc(1312px + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
 /* top bar (desktop): ← Projects and the name, both back to the Landing map */
 .top { display: flex; justify-content: space-between; align-items: center; padding: 34px 0 0; font-size: 14px; }
 .top a { text-decoration: none; color: var(--grey); }
@@ -65,7 +65,7 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 .chain svg { margin-top: 6px; }
 .chain p { font: 400 19px/1.35 var(--serif); color: var(--ink); }
 .chain p span { color: var(--grey); }
-.scene { margin-top: 44px; border-radius: 16px; overflow: hidden; background: #121216; }
+.scene { margin-top: 44px; border-radius: 16px; overflow: hidden; background: #131211; }
 .scene img { width: 100%; }
 .facts { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
 .facts dt { font-size: 13px; font-weight: 500; color: var(--grey); }
@@ -98,7 +98,7 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 .big.s { font-size: 72px; }
 .duo .what { margin-top: 18px; font-size: 18px; line-height: 1.5; color: var(--grey); max-width: 460px; }
 .dots { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
-.dots i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #55555B; }
+.dots i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #585552; }
 .dots i.on { background: var(--ink); border-color: var(--ink); }
 
 /* 02 and 03, two columns */
@@ -121,7 +121,7 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 .stages { margin-top: 56px; padding: 36px 40px 32px; }
 .stages ol { display: grid; grid-template-columns: repeat(5, 1fr); }
 .stages li { position: relative; padding: 30px 24px 0 0; }
-.stages li::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: #3A3A40; }
+.stages li::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: #3D3A37; }
 .stages li:last-child::before { right: 24px; }
 .stages li::after { content: ''; position: absolute; left: 0; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
 .stages li.now::after { background: var(--yellow); box-shadow: 0 0 10px rgba(255, 224, 32, .5); }
@@ -161,13 +161,13 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
 .chips { margin-top: 20px; }
 .chips p { font-size: 12px; color: var(--cap); }
 .chips ul { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { font-size: 13px; padding: 5px 12px; border: 1px solid #3A3A40; border-radius: 999px; color: var(--ink); }
+.chips li { font-size: 13px; padding: 5px 12px; border: 1px solid #3D3A37; border-radius: 999px; color: var(--ink); }
 .rate { margin-top: 26px; }
 .rate p.k { font-size: 12px; color: var(--cap); }
 .rate li { margin-top: 12px; }
 .rate .l { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink); }
 .rate .l b { font: 400 18px/1 var(--serif); }
-.rate .meter { margin-top: 8px; height: 4px; border-radius: 2px; background: #26262B; overflow: hidden; }
+.rate .meter { margin-top: 8px; height: 4px; border-radius: 2px; background: #272625; overflow: hidden; }
 .rate .meter i { display: block; height: 100%; background: var(--yellow); }
 .fol { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
 .fol .k { font-size: 12px; color: var(--cap); }
@@ -236,6 +236,7 @@ h1 { margin-top: 26px; font: 400 96px/1.1 var(--serif); letter-spacing: -.01em; 
   .end { margin-top: 96px; flex-direction: column-reverse; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (max-width: 599px) { :root { --pad: 20px; } }
 </style>
 </head>
 <body>

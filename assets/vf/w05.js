@@ -602,11 +602,15 @@
       /* ultrawide (Figma 792:73, 2560x1440) is its own frame: the headline at 160 with its frame at 368, then the
          supporting line 33 below it, the identity 76 below that, the logos 28 below (all x H/1440) */
       var uk = W >= 2400 ? H / 1440 : 0;
-      var mx = Math.round(Math.max(88 * su, W * 0.05, 48)), y = Math.round(uk ? 368 * uk : 200 * H / 900);
+      /* ONE LEFT EDGE (owner, 2026-12-28: "line everything up on the same 2 or 3 edges"): the headline, both logo rows and
+         the buttons start where the name in the header starts. Was 88 at 1440, 24 in from the name; the title's size is
+         still worked out from the old column (mx0), so it does not grow. */
+      var mx0 = Math.round(Math.max(88 * su, W * 0.05, 48)), idn = document.querySelector('#vf .root .hd .idn'), ir = document.createRange(), ix = idn ? (ir.selectNodeContents(idn), ir.getBoundingClientRect().left) : 0, /* the words' own edge: the board is zoomed, and its boxes read unzoomed */
+        mx = ix > 20 && ix < W * 0.12 ? Math.round(ix) : mx0, y = Math.round(uk ? 368 * uk : 200 * H / 900);
       /* the size: as before, but never wider than the column the old composition used (its widest line ended at 59% of
          the width), now that line 3 opens with "Designer" (owner, 2026-12-16: "reduce hero size to match if needed") */
       /* 5px under the old size (owner, 2026-12-22: "reduce the size of title text by 5 px"; was 92 x sh, 160 x uk) */
-      var fd = Math.min((uk ? 160 * uk : 92 * sh) - 5, 100 * (0.62 * W - mx) / hlWidest(P.h)); /* 62% since the three fuller rows (was 59%) */
+      var fd = Math.min((uk ? 160 * uk : 92 * sh) - 5, 100 * (0.62 * W - Math.max(mx, mx0)) / hlWidest(P.h)); /* 62% since the three fuller rows (was 59%) */
       P.h.style.setProperty('--w05-h', fd.toFixed(1) + 'px'); P.h.style.left = mx + 'px'; P.h.style.top = y + 'px';
       /* the tools marquee above the headline, 28 above it, as wide and as scaled as the clients' row (owner, 2026-12-16) */
       /* EVEN SPACE ABOVE AND BELOW THE HEADLINE (owner, 2026-12-22: "fix vertical spacing between the marquees and the
@@ -1259,7 +1263,7 @@
     if (!isD) { var mp = document.getElementById('mnp'), hm = mp && mp.querySelector('a.vf-home'), pj = mp && [].filter.call(mp.querySelectorAll('a.mni'), function (a) { return /^\s*projects\s*$/i.test(a.textContent); })[0];
       if (hm) { if (m === 'landing') hm.setAttribute('aria-current', 'page'); else hm.removeAttribute('aria-current'); }
       if (pj) { if (m === 'projects') pj.setAttribute('aria-current', 'page'); else pj.removeAttribute('aria-current'); } } /* the phone menu's current page */
-    document.title = m === 'projects' ? 'Projects · Sarthak Sahoo, Product Designer' : 'Sarthak Sahoo, Product Designer';
+    if (!/^\/slop/.test(location.pathname)) document.title = m === 'projects' ? 'Projects · Sarthak Sahoo, Product Designer' : 'Sarthak Sahoo, Product Designer';
   }
   function rest() {
     if (isD && mode === 'projects') { at(camLanding()); jRest(); return; } /* Projects at rest: the journey held at its end */

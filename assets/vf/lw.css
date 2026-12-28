@@ -29,7 +29,7 @@ html.lw #pscn { display: none !important; }
 
 /* ---------------------------------------------------------------- header (desktop) */
 .lw-hd { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 80px; display: flex; align-items: center;
-  padding: 0 48px; pointer-events: none; }
+  padding: 0 64px; pointer-events: none; }
 .lw-hd > * { pointer-events: auto; }
 .lw-name { font-size: 15px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #F2EBE0; }
 .lw-nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: 16px; }
@@ -212,7 +212,7 @@ html.lw #pscn { display: none !important; }
    the grabber drags it between them, a tap on the map lowers it */
 @media (max-width: 899px) {
   .lw-panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: calc(100% - 96px); border-left: 0; border-radius: 28px 28px 0 0;
-    background: #141317; box-shadow: 0 -1px 0 rgba(255, 255, 255, .07), 0 -20px 50px rgba(0, 0, 0, .45); overflow: hidden;
+    background: #151413; box-shadow: 0 -1px 0 rgba(255, 255, 255, .07), 0 -20px 50px rgba(0, 0, 0, .45); overflow: hidden;
     transform: translateY(100%); transition: transform .45s cubic-bezier(.2, .7, .2, 1), visibility 0s .45s; touch-action: pan-y; }
   .lw-open .lw-panel { transform: translateY(var(--sy, 50%)); }
   .lw-sheet-drag .lw-panel { transition: none; }
@@ -261,7 +261,7 @@ html.lw #pscn { display: none !important; }
 /* the sketch is one drawing whose two colours change (its outlined handwriting is too heavy to keep twice) */
 .lw-skp { fill: #F6F1E6; transition: fill .35s; }
 .lw-ski { fill: #26252B; transition: fill .35s; }
-.lw-sks { stroke: #26252B; transition: stroke .35s; }
+.lw-sks { stroke: #272625; transition: stroke .35s; }
 .lw-o-sketch.is-dim .lw-L { opacity: 1; }
 .lw-o-sketch.is-dim .lw-skp { fill: #55524E; }
 .lw-o-sketch.is-dim .lw-ski { fill: #1B1616; }
@@ -279,8 +279,8 @@ html.lw #pscn { display: none !important; }
 
 /* the boarding pass: cream, a perforation and two notches, Geist Mono labels (a system monospace stands in until
    Geist Mono is in the repository) */
-.lw-pass { position: absolute; z-index: 4; left: 48px; top: 96px; width: 560px; height: 212px; display: grid; grid-template-columns: 419px 1fr;
-  background: #FCF7ED; color: #1B1A17; border-radius: 14px; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .7);
+.lw-pass { position: absolute; z-index: 4; left: 64px; top: 96px; width: 560px; height: 212px; display: grid; grid-template-columns: 419px 1fr;
+  background: #FCF7ED; color: #1B1A17; border-radius: 14px; box-shadow: 0 24px 48px -24px rgba(46, 24, 10, .8); /* the desk's own brown (was black) */
   -webkit-mask: radial-gradient(circle at 420px 0, #0000 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at 420px 100%, #0000 11px, #000 11.5px) bottom / 100% 51% no-repeat;
   mask: radial-gradient(circle at 420px 0, #0000 11px, #000 11.5px) top / 100% 51% no-repeat, radial-gradient(circle at 420px 100%, #0000 11px, #000 11.5px) bottom / 100% 51% no-repeat; }
 .lw-pass::after { content: ''; position: absolute; left: 419px; top: 16px; bottom: 16px; border-left: 2px dashed rgba(27, 26, 23, .45); }
@@ -296,7 +296,7 @@ html.lw #pscn { display: none !important; }
 .lw-route { grid-template-columns: max-content 46px 1fr; }
 .lw-route p .lw-serif { white-space: nowrap; } /* both places on one line */
 .lw-route .lw-arr { justify-self: center; } /* the arrow centred between them (was at the left of its column) */
-.lw-aus { color: #C2561E; }
+.lw-aus { color: #A84A18; } /* 5.5:1 on the ticket; was #C2561E, 4.2:1 */
 .lw-arr { font-size: 18px; color: #7D766B; padding-bottom: 3px; }
 .lw-hov { margin-top: 20px; font-size: 15px; color: #5E5850; }
 .lw-hov .lw-p { display: none; }
@@ -307,12 +307,12 @@ html.lw #pscn { display: none !important; }
 .lw-bar { position: relative; display: block; margin-top: 22px; width: 95px; height: 60px; }
 .lw-bar i { position: absolute; top: 0; bottom: 0; background: #1B1A17; }
 
-.lw-now { position: absolute; z-index: 4; left: 48px; bottom: 32px; width: 330px; }
-.lw-now .vf-now { background: #0F0F12; box-shadow: inset 0 0 0 1px #2E2E33; }
+.lw-now { position: absolute; z-index: 4; left: 64px; bottom: 32px; width: 330px; }
+.lw-now .vf-now { background: #100F0E; box-shadow: inset 0 0 0 1px #2F2E2D; }
 
 /* the note (desktop): dark, beside its object */
-.lw-note2 { position: absolute; z-index: 5; width: 292px; padding: 18px 16px 16px; background: #0F0F12; border-radius: 10px;
-  box-shadow: inset 0 0 0 1px #2E2E33, 0 20px 44px -20px rgba(0, 0, 0, .8); opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.lw-note2 { position: absolute; z-index: 5; width: 292px; padding: 18px 16px 16px; background: #100F0E; border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #2F2E2D, 0 20px 44px -20px rgba(0, 0, 0, .8); opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
 .lw-note2.is-on { opacity: 1; transform: none; }
 .lw-note2 h2 { font-size: 28px; line-height: 1.3; color: #F5F0E5; }
 .lw-nb { margin-top: 8px; font-size: 16px; line-height: 1.45; color: #A39C94; }
@@ -322,9 +322,9 @@ html.lw #pscn { display: none !important; }
 /* the sheet (phone) */
 .lw-sscrim { position: absolute; inset: 0; z-index: 6; }
 .lw-sheet2 { position: absolute; z-index: 7; left: 0; right: 0; bottom: 0; padding: 12px 24px calc(env(safe-area-inset-bottom, 0px) + 24px);
-  background: #1B1A1E; border-radius: 28px 28px 0 0; box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .8); transform: translateY(100%); transition: transform .26s cubic-bezier(.2, .8, .2, 1); touch-action: none; }
+  background: #1C1B1A; border-radius: 28px 28px 0 0; box-shadow: 0 -20px 50px -20px rgba(0, 0, 0, .8); transform: translateY(100%); transition: transform .26s cubic-bezier(.2, .8, .2, 1); touch-action: none; }
 .lw-sheet-on .lw-sheet2 { transform: none; }
-.lw-grab2 { display: block; width: 36px; height: 5px; margin: 0 auto 20px; border-radius: 3px; background: #5A5860; }
+.lw-grab2 { display: block; width: 36px; height: 5px; margin: 0 auto 20px; border-radius: 3px; background: #5C5956; }
 .lw-ne { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #A39C94; }
 .lw-sheet2 h2 { margin-top: 18px; font-size: 40px; line-height: 1.2; color: #F5F0E5; }
 .lw-sheet2 .lw-nb { font-size: 18px; color: #C9C3BA; }
@@ -336,7 +336,7 @@ html.lw #pscn { display: none !important; }
   .lw-topfade { height: 96px; background: linear-gradient(#0A0A0C 70%, rgba(10, 10, 12, 0)); }
   .lw-back { display: none; }
   /* the pass at phone size, labels at 11 px at least (1335:5480) */
-  .lw-pass { left: 24px; right: 24px; top: calc(env(safe-area-inset-top, 0px) + 100px); width: auto; height: auto; min-height: 134px; padding-bottom: 12px; grid-template-columns: 1fr 90px; /* sized to its words since the + 2 type (was a fixed 134) */
+  .lw-pass { left: 20px; right: 20px; top: calc(env(safe-area-inset-top, 0px) + 100px); width: auto; height: auto; min-height: 134px; padding-bottom: 12px; grid-template-columns: 1fr 90px; /* sized to its words since the + 2 type (was a fixed 134) */
     -webkit-mask: radial-gradient(circle at calc(100% - 89px) 0, #0000 8px, #000 8.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 89px) 100%, #0000 8px, #000 8.5px) bottom / 100% 51% no-repeat;
     mask: radial-gradient(circle at calc(100% - 89px) 0, #0000 8px, #000 8.5px) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - 89px) 100%, #0000 8px, #000 8.5px) bottom / 100% 51% no-repeat; border-radius: 10px; }
   .lw-pass::after { left: auto; right: 89px; top: 10px; bottom: 10px; border-left-width: 1.5px; }
@@ -352,7 +352,7 @@ html.lw #pscn { display: none !important; }
   .lw-pass-r p + p { margin-top: 4px; }
   .lw-pass-r .lw-serif { font-size: 14px; margin-top: 0; }
   .lw-bar { margin-top: 8px; transform: scale(.66, .58); transform-origin: 0 0; }
-  .lw-now { left: 24px; right: 24px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+  .lw-now { left: 20px; right: 20px; width: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .lw-room, .lw-o .lw-L, .lw-o .lw-D, .lw-note2, .lw-sheet2, .lw-skp, .lw-ski, .lw-sks { transition: none; }
@@ -402,7 +402,7 @@ html.lw #pscn { display: none !important; }
    rounded underneath, a hairline on three sides and a soft shadow, sliding down into place on load (still for reduced
    motion and the site's pause). It replaces the bare row of words over the map; the phone header is unchanged. */
 @media (min-width: 900px) {
-  .lw-hd { left: 24px; right: 24px; height: 64px; padding: 0 28px; pointer-events: auto;
+  .lw-hd { left: 24px; right: 24px; height: 64px; padding: 0 40px; pointer-events: auto;
     background: rgba(17, 16, 19, .78); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
     border: 1px solid rgba(245, 240, 229, .09); border-top: 0; border-radius: 0 0 18px 18px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 -1px 0 rgba(245, 240, 229, .03);
@@ -502,7 +502,7 @@ html.lw #pscn { display: none !important; }
    header is unchanged. */
 .lw-hback, .lw-or, .lw-mx { display: none; }
 @media (max-width: 899px) {
-  #lw .lw-hd { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: 100px; padding: 32px 24px 0; align-items: center; justify-content: flex-start;
+  #lw .lw-hd { position: fixed; z-index: 30; top: 0; left: 0; right: 0; height: 100px; padding: 32px 20px 0; align-items: center; justify-content: flex-start;
     background: #161518; border-radius: 0 0 20px 20px; box-sizing: border-box; }
   #lw .lw-hd .lw-hback { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; font: 400 16px Geist, system-ui, sans-serif; color: #E6E4DF; }
   #lw .lw-hd .lw-name { display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; align-items: center; font: 400 16px Geist, system-ui, sans-serif;

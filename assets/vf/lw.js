@@ -794,7 +794,7 @@
        card changes size (it fills in when the track arrives). Was: the corner covering least of the drawing (SEE). */
     function passSpot() {
       var c = now.getBoundingClientRect(), H = innerHeight, b = c.height ? H - c.top + 12 : 32;
-      pass.style.left = narrow() ? '' : '48px'; pass.style.right = ''; pass.style.top = 'auto'; pass.style.bottom = b + 'px';
+      pass.style.left = narrow() ? '' : '64px'; pass.style.right = ''; pass.style.top = 'auto'; pass.style.bottom = b + 'px';
     }
     try { new ResizeObserver(function () { passSpot(); }).observe(now); } catch (e) {}
     /* TAP AND DRAG THE ROOM (owner, 2026-12-20: "enable tapping and dragging on the illustrated room in about me page"):
