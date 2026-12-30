@@ -4,9 +4,21 @@
   try { off = localStorage.getItem('still22') === '1'; } catch (e) {}
   var live = function () { return !off && !reduce.matches; }, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); }, GLIDE = 'cubic-bezier(.6,0,.2,1)';
   function see(els, at, inn, out) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio >= Math.min(at, .98)) inn(e.target); else if (!e.isIntersecting && out) out(e.target); }); }, { threshold: [0, at] }); els.forEach(function (e) { io.observe(e); }); }
-  // Screens: each one holds, then dissolves, glides sideways or eases in closer.
+  // Screens: a new one replaces the old in place, the way the prototypes do. Nothing slides. Desktop ones can also ease in closer.
   var reels = all('.reel').map(function (el) { return { el: el, im: [].slice.call(el.children), run: 0 }; });
-  function clear(r) { r.run++; r.el.classList.remove('busy', 'ran'); r.el.getAnimations().forEach(function (a) { a.cancel(); }); r.im.forEach(function (i) { i.classList.remove('on'); i.getAnimations().forEach(function (a) { a.cancel(); }); }); }
+  function clear(r) { r.run++; r.at = null; var fg = r.el.querySelector('.finger'); if (fg) fg.remove(); r.el.classList.remove('busy', 'ran'); r.el.getAnimations().forEach(function (a) { a.cancel(); }); r.im.forEach(function (i) { i.classList.remove('on'); i.getAnimations().forEach(function (a) { a.cancel(); }); }); }
+  // One tap: travel on a slight arc, settle, press (darker and tighter), let go. The time a move takes grows with its distance, like a thumb.
+  function finger(r) { var f = r.el.querySelector('.finger'); if (!f) { f = document.createElement('span'); f.className = 'finger'; f.innerHTML = '<i></i>'; r.el.appendChild(f); } return f; }
+  async function tap(r, p, ok) {
+    var f = finger(r), d = f.firstChild, W = r.el.clientWidth, H = r.el.clientHeight, to = { x: W * p[0] / 100, y: H * p[1] / 100 }, from = r.at || { x: Math.min(W * .9, to.x + W * .16), y: Math.min(H * .97, to.y + H * .2) }, dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx, dy), ms = Math.min(950, 380 + 620 * len / H * 1.3), K = [];
+    for (var n = 0; n <= 24; n++) { var u = n / 24, e = u * u * u * (10 + u * (6 * u - 15)), bow = Math.sin(Math.PI * e) * len * .07 * (dx > 0 ? 1 : -1); K.push({ transform: 'translate(' + (from.x + dx * e - (len ? dy / len : 0) * bow) + 'px,' + (from.y + dy * e + (len ? dx / len : 0) * bow) + 'px)' }); }
+    if (!r.at) f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out', fill: 'both' });
+    await f.animate(K, { duration: ms, easing: 'linear', fill: 'both' }).finished.catch(function () {}); if (!ok()) return; r.at = to; await wait(150); if (!ok()) return;
+    var lit = r.el.classList.contains('dark'), UP = { transform: 'scale(1)', backgroundColor: lit ? 'rgb(255 255 255 / .3)' : 'rgb(60 60 64 / .42)' }, DOWN = { transform: 'scale(.66)', backgroundColor: lit ? 'rgb(255 255 255 / .88)' : 'rgb(18 18 22 / .86)' };
+    await d.animate([UP, DOWN], { duration: 170, easing: 'cubic-bezier(.3,0,.4,1)', fill: 'both' }).finished.catch(function () {}); if (!ok()) return; await wait(90);
+    d.animate([DOWN, UP], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }); await wait(60);
+  }
+  function lift(r) { var f = r.el.querySelector('.finger'); if (f && r.at) f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'both' }); r.at = null; }
   async function play(r) {
     if (!live() || r.el.classList.contains('busy') || r.el.classList.contains('ran')) return;
     var me = ++r.run, lead = r.el.classList.contains('lead'), ok = function () { return me === r.run && live(); }, last = null; r.el.classList.add('busy');
@@ -22,15 +34,17 @@
       if (!ok()) return; await go(r.el, [{ opacity: 1 }, { opacity: 0 }], 450, 'linear'); if (!ok()) return;
       r.im.forEach(function (i) { i.classList.remove('on'); }); r.el.getAnimations().forEach(function (a) { a.cancel(); }); r.el.classList.remove('busy'); return;
     }
-    if (!lead) await wait(1600);
+    if (!lead) await wait(1300);
     for (var n = 0; n < r.im.length && ok(); n++) {
       var i = r.im[n], t = i.dataset.t; i.style.zIndex = n + 1; i.classList.add('on'); if (lead && !n) r.el.classList.add('ran');
-      if (t === 'cut' && !(lead && !n)) await go(i, FADE, 700, 'ease-in-out');
-      if (t === 'whip') { if (last) go(last, [{ transform: 'none' }, { transform: 'translateX(-100%)' }], 950); await go(i, [{ transform: 'translateX(100%)' }, { transform: 'none' }], 950); }
+      if (t === 'cut' && !(lead && !n)) await go(i, FADE, 500, 'ease-in-out');
+      if (t === 'tap') { i.classList.remove('on'); await tap(r, i.dataset.p.split(',').map(Number), ok); if (!ok()) return; i.classList.add('on'); await go(i, FADE, 130, 'ease-out'); }
+      if (t === 'swap') await go(i, FADE, 260, 'ease-out');
       if (t === 'snap') { var z = i.dataset.z.split(',').map(Number); await go(i, [{ transform: 'translate(' + z[0] * 100 + '%,' + z[1] * 100 + '%) scale(' + z[2] + ')' }, { transform: 'none' }], 1300); }
       if (!ok()) return; if (last) last.classList.remove('on'); last = i; await wait(+i.dataset.h);
     }
-    if (!ok()) return; if (last) await go(last, [{ opacity: 1 }, { opacity: 0 }], 800, 'ease-in-out'); if (!ok()) return; r.im.forEach(function (i) { i.classList.remove('on'); }); r.el.classList.add('ran'); r.el.classList.remove('busy');
+    if (!ok()) return; if (r.el.dataset.end) { await tap(r, r.el.dataset.end.split(',').map(Number), ok); if (!ok()) return; }
+    var quick = !!r.el.dataset.end; if (r.at && !quick) { lift(r); await wait(500); } if (last) await go(last, [{ opacity: 1 }, { opacity: 0 }], quick ? 130 : 700, 'ease-in-out'); if (quick) { await wait(500); lift(r); } if (!ok()) return; r.im.forEach(function (i) { i.classList.remove('on'); }); r.el.classList.add('ran'); r.el.classList.remove('busy');
   }
   // Before and after: the line crosses once, then waits in the middle. Touching it stops the show.
   var bas = all('.ba').map(function (el) { return { el: el, inp: el.querySelector('input'), done: false, run: 0 }; });
