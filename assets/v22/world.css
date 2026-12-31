@@ -165,3 +165,5 @@ body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #ope
 #hint { text-wrap: balance; }
 @media (max-width: 374px) and (min-height: 501px) { body.gal #dock #mprev svg { display: block; } body.gal #dock #toapt2 svg, body.room #dock #prime svg { display: none; } body.gal #dock #toapt2, body.room #dock #prime { font-size: 18px !important; white-space: nowrap; } body.room #unlock { font-size: 18px; padding-inline: 14px; } }
 @media (max-height: 500px) { body.room[data-where="vin"] #note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* room 2 is twice as wide as the others */
+#plan > div { justify-items: center; } :is(.gal, .room) #plan button[data-i="1"] { width: calc(var(--u) * 26); } :is(.gal, .room) #plan .home { justify-self: center; margin-left: calc(var(--u) * 4); }
