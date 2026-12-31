@@ -1,0 +1,41 @@
+/* Case studies told as a stacked deck (AppStream, Secure design system). One idea fills one window in one color, and the next slide
+   slides up over it. Two type sizes only: a title and a sentence. Most of every slide is left empty on purpose.
+   Limits set by the owner, 2026-12-31: at most two sentences in a title and three on a slide. */
+@font-face { font-family: "Hanken Grotesk"; src: url("deck/HankenGrotesk-400_700.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+.deckpage { --t: "Hanken Grotesk", Arial, sans-serif; --b: "Hanken Grotesk", Arial, sans-serif; font-family: var(--b); font-size-adjust: none; } .t-app { --t: "Besley", Georgia, serif; }
+.slides { position: relative; }
+.slide { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 7vw, 150px); padding: calc(var(--nav) + 20px) clamp(24px, 7vw, 150px) 92px; background: var(--bg); color: var(--fg); }
+.js .slide { position: sticky; top: var(--top, 0px); }   /* a slide taller than the window scrolls to its end before the next one covers it */
+.slide.solo { grid-template-columns: minmax(0, 1fr); }
+.slide h1, .slide h2 { font: 500 clamp(29px, min(3.9vw, 7.2svh), 84px)/1.1 var(--t); font-size-adjust: none; letter-spacing: -.018em; max-width: 17em; text-wrap: balance; } .t-sds .slide h1, .t-sds .slide h2 { font-weight: 600; letter-spacing: -.028em; line-height: 1.06; }
+.slide.solo h2 { font-size: clamp(33px, min(5.2vw, 9.4svh), 116px); max-width: 15em; }
+.slide p { margin-top: 1.25em; max-width: 31em; font-size: clamp(17px, min(1.4vw, 2.7svh), 28px); line-height: 1.5; text-wrap: pretty; } .slide p a { text-underline-offset: .22em; }
+.fig { justify-self: center; width: 100%; max-width: 640px; font-size: clamp(16px, min(1.25vw, 2.4svh), 24px); line-height: 1.35; } .fig svg, .fig img { display: block; width: 100%; height: auto; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: clamp(26px, 4.5svh, 48px); font-size: clamp(17px, min(1.4vw, 2.7svh), 26px); font-weight: 500; } .links a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: .28em; text-decoration-thickness: 1px; } .links a:first-child { padding: 0 1.2em; border-radius: 8px; background: var(--fg); color: var(--bg); text-decoration: none; } .links a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.deckpage :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; box-shadow: none; } .deckpage .links a:first-child:focus-visible { outline-color: var(--fg); }
+
+/* The menu and the slide counter take the text color of whatever slide is under them. */
+.js .deckpage-head:not(.on) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; } .js .deckpage-head:not(.on) .me span { color: inherit; }
+.turn { display: none; } .js .turn { position: fixed; z-index: 40; right: clamp(14px, 3vw, 56px); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 4px; font: 500 17px/1 var(--b); font-variant-numeric: tabular-nums; } .turn[hidden] { display: none !important; } .turn span { margin-right: 10px; }
+.turn button { width: 48px; height: 48px; padding: 14px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; } .turn button:hover { background: color-mix(in srgb, currentColor 14%, transparent); } .turn button[aria-disabled=true] { opacity: .35; cursor: default; } .turn svg { display: block; width: 20px; height: 20px; }
+
+.slide h1 span, .slide h2 span { display: block; text-wrap: balance; }   /* each sentence of a title starts its own line */
+
+/* Pieces of interface. Each is the smallest part that proves the sentence beside it. */
+.card-ui { max-width: 21em; margin: 0 auto; padding: 1.5em; border-radius: 22px; background: #fff; color: #15171c; } .card-ui b { display: block; font-size: 1.3em; font-weight: 600; line-height: 1.2; } .card-ui hr { border: 0; height: 1px; margin: 1.1em 0; background: #cdd1d8; }
+.b { display: block; padding: .85em 1.1em; border-radius: 12px; border: 2px solid #15171c; text-align: center; font-weight: 600; } .b.f { background: #1b4ddb; border-color: #1b4ddb; color: #fff; } .b + .b { margin-top: .6em; } .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .7em; margin-top: 1.4em; } .row2 .b + .b { margin: 0; }
+.st { display: grid; gap: .5em 1em; grid-template-columns: 1fr auto; align-items: center; } .st span:nth-child(even) { display: inline-flex; align-items: center; gap: .45em; font-weight: 600; } .st i { width: .72em; height: .72em; border-radius: 50%; }
+.speeds { display: grid; gap: clamp(26px, 5.6svh, 64px); margin: 0; } .speeds dt { display: flex; align-items: center; gap: .5em; font: 600 clamp(26px, min(2.6vw, 5svh), 52px)/1 var(--t); letter-spacing: -.02em; } .speeds dt i { width: .62em; height: .62em; border-radius: 50%; } .speeds dd { margin: .5em 0 0; font-size: clamp(17px, min(1.4vw, 2.7svh), 28px); }
+.steps { display: grid; gap: clamp(12px, 2.3svh, 26px); margin: 0; } .steps div { display: grid; grid-template-columns: 7em minmax(0, 1fr); align-items: baseline; gap: 1em; } .steps dt { font: 500 1.35em/1.2 var(--t); } .steps dd { margin: 0; }
+.note { width: min(100%, 13em); aspect-ratio: 1; margin: auto; display: grid; place-content: center; background: #fff6cf; color: #15171c; font-size: 1.45em; line-height: 1.5; rotate: -4deg; box-shadow: 0 18px 30px -18px rgb(70 50 0 / .55); }
+.shot { overflow: clip; border-radius: 14px; background: #f2f1f6; } .slide:has(.shot) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .slide:has(.shot) .fig { max-width: 900px; }
+.wire { display: grid; gap: .9em; max-width: 24em; margin: auto; } .wire span { padding: 1em 1.2em; border: 2px dashed currentColor; border-radius: 16px; } .wire span:nth-child(odd) { margin-right: 22%; } .wire span:nth-child(even) { margin-left: 22%; } .wire .no { border-style: solid; }
+.odds { display: grid; gap: 1.5em; } .odds b { display: block; font: 500 2.5em/1 var(--t); } .odds i { display: block; height: 10px; margin-top: .7em; border-radius: 5px; min-width: 3px; background: currentColor; }
+.form { display: grid; gap: .8em; } .form span { display: flex; justify-content: space-between; gap: 1em; padding-bottom: .8em; border-bottom: 1px solid #c4ccd4; } .form em { font-style: normal; font-weight: 600; } .form .b { margin-top: .6em; background: #14202e; border-color: #14202e; color: #fff; }
+
+.js.mo .slide:not(.here) .fig { opacity: 0; translate: 0 26px; } .js.mo .slide .fig { transition: translate .9s cubic-bezier(.22, .7, .2, 1) .1s, opacity .7s ease-out .1s; }
+.deckpage .next { position: relative; font-family: var(--head); } .deckpage footer { position: relative; font-family: var(--head); }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px) { .slide, .slide:has(.shot) { grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(28px, 5svh, 72px); } .slide.solo { align-content: center; } .slide h1, .slide h2 { font-size: clamp(27px, min(7.4vw, 4.6svh), 66px); } .slide.solo h2 { font-size: clamp(31px, min(8.6vw, 5.8svh), 80px); } .slide p { font-size: clamp(17px, min(2.6vw, 2.3svh), 28px); margin-top: 1em; } .fig { justify-self: start; max-width: min(100%, 46svh); } .fig .card-ui, .fig .wire, .fig .note { margin-left: 0; } .slide:has(.shot) .fig { max-width: min(100%, 74svh); } .slide { padding-bottom: 86px; } }
+@media (max-width: 760px) { .slide .fig { font-size: 16px; } .fig.sm { max-width: min(78%, 30svh); } .note { font-size: 1.15em; } .card-ui { padding: 1.15em; border-radius: 18px; } .card-ui hr { margin: .8em 0; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .slide { padding: calc(var(--nav) + 4px) clamp(20px, 5vw, 60px) 66px; gap: 32px; } .slide h1, .slide h2 { font-size: 25px; } .slide.solo h2 { font-size: 32px; } .slide p { font-size: 16px; line-height: 1.42; margin-top: .8em; } .fig { font-size: 13px; } .turn { bottom: 4px !important; } }
