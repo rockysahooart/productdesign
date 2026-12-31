@@ -133,3 +133,35 @@ body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #ope
   #song .play { margin-top: 4px; } }
 /* phones: long song titles wrap instead of being cut, and the two crate buttons share the width by the length of their words */
 @media (max-width: 999px) and (min-height: 501px) { body.room #rec .sg { white-space: normal; overflow: visible; text-wrap: balance; line-height: 1.5; } body.room.digging:not(.held) #dig { display: grid; grid-template-columns: 3fr 4fr; } body.room.digging:not(.held) #dig button { width: 100%; min-width: 0; } }
+
+/* Phones: one slim row, and an arrow that folds it away. Sizes stay at 44px or more. */
+#fold { display: none; } #mcap .sm { display: none; } #dock #reset2 svg, body.room #ways #reset svg { display: none; }
+@media (max-width: 700px), (max-height: 500px) {
+  body:is(.gal, .room) #dock #fold { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 13px; background: var(--bar); color: var(--txt); pointer-events: auto; box-shadow: inset 0 0 0 1px rgb(255 250 240 / .4); }
+  #fold svg { width: 24px; height: 24px; margin: 0; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s ease; } .folded #fold svg { transform: rotate(180deg); }
+  body.menu #fold, body:is(.digging, .held) #dock #fold, body:not(.in) #fold { display: none !important; }
+  body.folded:not(.digging):not(.held) #dock > :not(#fold), body.folded:not(.digging):not(.held) :is(#now, #whole, #hint) { display: none !important; }
+  body.folded:not(.digging):not(.held) #dock { background: none !important; box-shadow: none !important; pointer-events: none; }
+}
+@media (max-width: 700px) and (min-height: 501px) {
+  body:is(.gal, .room) #dock #fold { right: 0; bottom: calc(100% + 8px); } body.folded:not(.digging):not(.held) #dock #fold { bottom: 0; }
+  body.gal #dock { grid-template-columns: 48px minmax(0, 1fr) 48px 88px !important; gap: 5px !important; padding: 6px !important; } body.folded.gal #dock { min-height: 48px; }
+  body.gal #dock > #mprev { order: 1; } body.gal #dock > #mmid { order: 2; } body.gal #dock > #reset2 { order: 3; } body.gal #dock > #mnext { order: 4; }
+  body.gal #dock #toapt2, body.room #dock #prime { min-height: 48px !important; height: 48px; padding: 6px 12px !important; font-size: 19px !important; right: 56px; bottom: calc(100% + 8px); } body.room #dock #prime { width: calc(100% - 56px); margin-right: auto; }
+  body.gal #dock :is(#mprev, #mnext, #reset2) { min-height: 48px !important; padding: 4px !important; font-size: 18px !important; } body.gal #dock #mprev span { display: none; } body.gal #dock #reset2 span, body.room #ways #reset span, #mcap .lg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body:is(.gal, .room) #dock :is(#reset2, #reset) svg { display: block; width: 22px; height: 22px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  body.gal #dock #mmid { grid-column: auto; display: grid; justify-items: start; align-content: center; gap: 0; min-height: 48px; padding: 2px 8px; position: relative; } #mcap .sm { display: inline; } body.gal #dock #mcap { font-size: 17px; line-height: 1.3; } body.gal #dock #mdo { font-size: 16px; line-height: 1.3; }
+  body.gal #hint { bottom: calc(142px + env(safe-area-inset-bottom)); } body.gal #rooms { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body.room #dock #bar { padding: 6px !important; row-gap: 6px !important; } body.room #note:not(:has(:is([data-for="desk"], [data-for="balcony"], [data-for="decks"], [data-for="roof"]):not([hidden]))) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } body.room #dock #note p { font-size: 17px; padding: 4px 8px !important; }
+  body.room:not(.digging):not(.held) #dock #ways { display: flex !important; flex-wrap: nowrap; gap: 5px !important; } body.room #dock #ways button { flex: 1 1 auto; min-height: 48px !important; font-size: 16px !important; padding: 4px 5px !important; letter-spacing: -.01em; } body.room #dock #ways #reset { position: relative; flex: 0 0 48px; }
+  body.room.digging #dig button { min-height: 48px !important; font-size: 18px !important; }
+}
+@media (max-width: 374px) and (min-height: 501px) { body.gal #dock { grid-template-columns: 44px minmax(0, 1fr) 44px 66px !important; } body.gal #dock #mnext svg { display: none; } body.gal #dock #mdo { font-size: 15px; } body.gal #dock #mmid { padding: 2px 4px; } body.room:not(.digging):not(.held) #dock #ways { flex-wrap: wrap; } }
+@media (max-height: 500px) { body:is(.gal, .room) #dock #fold { position: fixed; right: calc(12px + env(safe-area-inset-right)); bottom: calc(78px + env(safe-area-inset-bottom)); } body.folded:not(.digging):not(.held) #dock #fold { bottom: calc(12px + env(safe-area-inset-bottom)); } }
+@media (max-height: 500px) and (max-width: 620px) { body.gal #dock #fold { bottom: calc(132px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { #fold svg { transition: none; } }
+/* the fold arrow lives on the left, clear of the bubble over the crate */
+@media (max-width: 700px) and (min-height: 501px) { body:is(.gal, .room) #dock #fold { right: auto; left: 0; } body.gal #dock #toapt2 { left: 56px; right: 0; } body.room #dock #prime { margin-left: auto; margin-right: 0; left: auto; right: 0; } body.room[data-where="vin"]:not(.digging):not(.held) #dock #ways { flex-wrap: nowrap; } body.room[data-where="vin"] #dock #ways #reset { flex: 0 0 48px; } }
+#hint { text-wrap: balance; }
+@media (max-width: 374px) and (min-height: 501px) { body.gal #dock #mprev svg { display: block; } body.gal #dock #toapt2 svg, body.room #dock #prime svg { display: none; } body.gal #dock #toapt2, body.room #dock #prime { font-size: 18px !important; white-space: nowrap; } body.room #unlock { font-size: 18px; padding-inline: 14px; } }
+@media (max-height: 500px) { body.room[data-where="vin"] #note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

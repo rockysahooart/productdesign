@@ -6,7 +6,7 @@
   function seen(e) { if (!e) return false; var r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 4 && r.height > 4 && c.visibility !== 'hidden' && c.display !== 'none'; }
   function steps() {
     var t = small.matches || touch.matches, tap = t ? 'Tap' : 'Click', S;
-    var walk = t ? ['walk', 'Walk around', 'Swipe up to walk, and swipe sideways to turn.'] : ['walk', 'Walk around', 'Scroll to walk, and drag to look around. The arrow keys work too.'];
+    var walk = t ? ['walk', 'Walk around', 'Drag with one finger to look around, up and down too. Tap the floor to walk there.'] : ['walk', 'Walk around', 'Scroll to walk, and drag to look around. The arrow keys work too.'];
     if (body.classList.contains('digging')) S = [['#arrows', 'Flip through the crate', 'Each arrow moves you one record along.'], ['#dig', 'Pull a record out', 'See its cover up close, or leave the crate.'], ['#rec', 'The record you are on', 'The link opens it on Spotify.']];
     else if (body.classList.contains('near')) S = [['zoom', 'Move closer', 'Spread two fingers to move closer to the picture, and pinch to move back.'], [small.matches ? '#dock' : '#tour', 'Move between pictures', small.matches ? 'Previous and Next change the picture. Step back returns you to the room.' : 'Previous and Next take you along the wall. Step back returns you to the room.'], [small.matches ? '#reset2' : '#reset', 'Lost your place?', 'Reset view takes you back to where you came in.']];
     else if (music && body.dataset.where === 'vin') S = [walk, ['#prime', 'My records', 'Flip through the crate one record at a time.'], ['#ways', 'Other spots', 'See the records on the wall, or go back to my apartment.']];
@@ -15,9 +15,14 @@
       [small.matches ? '#reset2' : '#reset', 'Lost your place?', 'Reset view takes you back to where you came in.'],
       ['#tour', 'Move between pictures', 'Previous and Next take you from one picture to the next.'], ['#mnext', 'Move between pictures', 'Previous and Next take you from one picture to the next.'],
       [small.matches ? '#toapt2' : '#toapt', 'My apartment', 'This is where I keep my music and records.'], ['#plan', 'Floor plan', 'The red arrow is you. Click a room to walk there.'], ['#night', 'Night mode', 'Turn on the lights above the pictures.']];
+    if (seen(fold)) S.push(['#fold', 'Clear the screen', 'The arrow hides these controls. Tap it again to bring them back.']);
     S.push(['#aslist', 'Prefer to read?', 'View as a list puts everything on one plain page.']);
     return S.filter(function (s) { return !/^#/.test(s[0]) || seen($(s[0])); });
   }
+  /* phones: an arrow that folds the controls away, so nothing stands in front of the room */
+  var dock = document.getElementById('dock'), fold = document.createElement('button'); fold.type = 'button'; fold.id = 'fold'; fold.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+  function folded(on) { body.classList.toggle('folded', on); fold.setAttribute('aria-expanded', !on); fold.setAttribute('aria-label', on ? 'Show controls' : 'Hide controls'); }
+  if (dock) { dock.appendChild(fold); folded(false); fold.onclick = function () { body.classList.remove('hint'); folded(!body.classList.contains('folded')); }; }
   var ui, ring, card, S, at, clock, playing;
   function make() {
     ui = document.createElement('div'); ui.id = 'guide'; ui.setAttribute('role', 'dialog'); ui.setAttribute('aria-modal', 'true'); ui.setAttribute('aria-label', 'Help');
@@ -42,7 +47,7 @@
     at = Math.max(0, Math.min(S.length - 1, i)); card.querySelector('h2').textContent = S[at][1]; card.querySelector('p').textContent = S[at][2]; card.querySelector('.row span').textContent = (at + 1) + ' of ' + S.length;
     card.querySelector('.bk').disabled = !at; card.querySelector('.nx').textContent = at + 1 < S.length ? 'Next' : 'Done'; var say = card.querySelector('.say'); say.style.animation = 'none'; say.offsetWidth; say.style.animation = ''; place();
   }
-  function open() { if (!ui) make(); S = steps(); at = 0; body.classList.remove('hint'); body.classList.add('guiding'); ui.classList.add('now0'); show(0); ui.offsetWidth; ui.classList.remove('now0'); ui.classList.add('on'); play(!still.matches); card.querySelector('.nx').focus({ preventScroll: true }); }
+  function open() { if (!ui) make(); folded(false); S = steps(); at = 0; body.classList.remove('hint'); body.classList.add('guiding'); ui.classList.add('now0'); show(0); ui.offsetWidth; ui.classList.remove('now0'); ui.classList.add('on'); play(!still.matches); card.querySelector('.nx').focus({ preventScroll: true }); }
   function close() { clearTimeout(clock); ui.classList.remove('on'); body.classList.remove('guiding'); btn.focus({ preventScroll: true }); }
   var flat = function () { return !body.classList.contains('list') && !body.classList.contains('no3d'); };   // Safari: no page zoom from quick taps or pinches on the controls
   ['dblclick', 'gesturestart'].forEach(function (n) { document.addEventListener(n, function (e) { if (flat()) e.preventDefault(); }, { passive: false }); });
