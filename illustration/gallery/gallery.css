@@ -27,4 +27,4 @@ body.gal { height: 100svh; overflow: hidden; background: #2a2622; color: #fffaf0
 }
 @media (max-width: 400px) { #mcap { font-size: 16px; letter-spacing: -.005em; } }
 @media (max-width: 360px) { #enter h1 { font-size: 22px; } .gal #open { padding: 13px 14px; font-size: 16px; } #dock { grid-template-columns: 50px minmax(0, 1fr) 50px; } #mcap { font-size: 16px; } }
-@media (prefers-reduced-motion: reduce) { #view, #enter, #tour, #rooms, #dock, #hint { transition-duration: .16s; } }
+@media (prefers-reduced-motion: reduce) { #view, #enter, #tour, #rooms, #dock, #hint { transition-duration: .16s; } }#stage::after { content: ''; position: absolute; inset: 0; background: #1b1330; opacity: 0; pointer-events: none; transition: opacity .7s ease; } .passing #stage::after { opacity: 1; } .passing #tour, .passing #rooms, .passing #dock { opacity: 0; }

@@ -17,7 +17,7 @@
     face.style.setProperty('--d', '100ms'); h1.textContent = ''; var hi = line();
     'Hi, I’m ରକି Rocky.'.split(' ').forEach(function (w, i) { put(hi, w, i, t + i * 150); if (i === 2) { hi.lastChild.className = 'w od'; hi.lastChild.lang = 'or'; } }); t += 1200;
     lines.forEach(function (text) { var l = line(/\.\*?$/.test(lines[0])); text.split(' ').forEach(function (w, i) { var left = total - n; if (n++) t += left <= 4 ? slow[4 - left] : 125; put(l, w, i, t); if (left <= key) l.lastChild.className = 'w k1'; }); });
-    sub.innerHTML = T[at][1].replace(/~([^~]+)~/, '<span class="k2">$1</span>'); sub.style.setProperty('--d', t + 450 + 'ms'); box.querySelector('.go').style.setProperty('--d', t + 750 + 'ms');
+    sub.innerHTML = T[at][1].replace(/~([^~]+)~/, '<span class="k2">$1</span>'); sub.style.setProperty('--d', t + 450 + 'ms'); [].forEach.call(box.querySelectorAll('.go'), function (g, i) { g.style.setProperty('--d', t + 750 + i * 150 + 'ms'); });
     box.classList.remove('play', 'wait'); void box.offsetWidth; box.classList.add('play');
   }
   box.classList.add('wait'); var done = false, once = function () { if (!done) { done = true; draw(); } }; if (document.fonts && document.fonts.load) document.fonts.load('500 40px Besley').then(once, once); setTimeout(once, 1200);
