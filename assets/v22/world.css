@@ -1,52 +1,52 @@
-/* The world outside of work (gallery and apartment): Besley for large titles, Bricolage Grotesque for everything you read while moving around. */
-@font-face { font-family: "Bricolage Grotesque"; src: url("BricolageGrotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
-body.gal, body.room { --ui: "Bricolage Grotesque", "Avenir Next", Arial, sans-serif; --body: var(--ui); font-family: var(--ui); font-size-adjust: none; }
-body.gal button, body.room button, body.room .act { font-family: var(--ui); font-weight: 600; font-size-adjust: none; }
-.gal header nav a, .room header nav a { font-family: var(--ui); font-weight: 500; font-size-adjust: none; }
+/* The world outside of work (gallery and apartment): Besley for large titles, Sometype Mono for everything you read while moving around. */
+@font-face { font-family: "Sometype Mono"; src: url("SometypeMono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+body.gal, body.room { /*PAL*/ --bar: #f8dcd7; --bar2: #f2c8c1; --key: #fff5ec; --key2: #fbe3a0; --go: #b9deee; --press: #fbe3a0; --link: #7a1f33; --cream: #fcebb6; --ink: #34101a; --txt: #34101a; /*END*/ --ui: "Sometype Mono", ui-monospace, Menlo, Consolas, monospace; --body: var(--ui); font-family: var(--ui); font-size-adjust: none; }
+body.gal button, body.room button, body.room .act { font-family: var(--ui); font-weight: 700; font-size-adjust: none; }
+.gal header nav a, .room header nav a { font-family: var(--ui); font-weight: 600; font-size-adjust: none; }
 
 /* floor plan, bottom right: drawn to scale from the rooms themselves; --u is the length of one meter */
-#plan { position: absolute; z-index: 3; right: clamp(12px, 2vw, 40px); bottom: max(2.4svh, 14px); --u: min(4.6px, .56svh); display: grid; justify-items: center; gap: 8px; padding: 10px 12px 12px; border-radius: 14px; background: #1c4167; color: #fffaf0; transition: opacity .4s ease, visibility .4s; }
+#plan { position: absolute; z-index: 3; right: clamp(12px, 2vw, 40px); bottom: max(2.4svh, 14px); --u: min(4.6px, .56svh); display: grid; justify-items: center; gap: 8px; padding: 10px 12px 12px; border-radius: 14px; background: var(--bar); color: var(--txt); transition: opacity .4s ease, visibility .4s; }
 #plan > p { margin: 0; font-size: 15px; line-height: 1.2; font-weight: 500; }
 #plan > div { position: relative; display: grid; gap: calc(var(--u) * .9); }
-.gal #plan button, .room #plan button { position: relative; display: grid; place-items: start center; width: calc(var(--u) * 13); height: calc(var(--u) * 18); min-height: 0; padding: 8px 0 0; border-radius: 0; border: 1.5px solid #fffaf0; font-size: 19px; line-height: 1; color: #1f2a33; background: var(--c); transition: filter .2s ease; }
+.gal #plan button, .room #plan button { position: relative; display: grid; place-items: start center; width: calc(var(--u) * 13); height: calc(var(--u) * 18); min-height: 0; padding: 8px 0 0; border-radius: 0; border: 1.5px solid var(--ink); font-size: 19px; line-height: 1; color: var(--ink); background: var(--c); transition: filter .2s ease; }
 .gal #plan .home, .room #plan .home { width: calc(var(--u) * 9); height: calc(var(--u) * 8); justify-self: end; place-items: center; padding: 0; }
 #plan button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 #plan button:hover, #plan button:focus-visible { filter: brightness(1.14); }
 #plan button::before { content: ""; position: absolute; left: calc(50% - var(--u) * 1.7); width: calc(var(--u) * 3.4); bottom: calc(var(--u) * -.9 - 3px); height: calc(var(--u) * .9 + 4px); background: #cfd6d4; }   /* the way through to the next room */
 #plan button:last-of-type::before { background: #7f93a5; height: 4px; bottom: -3px; } #plan .home::before { left: auto !important; right: calc(var(--u) * .65); width: calc(var(--u) * 1.6) !important; }
-#plan button::after { content: attr(aria-label); position: absolute; right: calc(100% + 20px); top: 50%; translate: 6px -50%; padding: 10px 14px; border-radius: 10px; background: #fffaf0; color: #2b211c; font-size: 17px; line-height: 1.2; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s ease, translate .18s ease; }
+#plan button::after { content: attr(aria-label); position: absolute; right: calc(100% + 20px); top: 50%; translate: 6px -50%; padding: 10px 14px; border-radius: 10px; background: var(--cream); color: var(--ink); font-size: 17px; line-height: 1.2; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s ease, translate .18s ease; }
 #plan button:hover::after, #plan button:focus-visible::after { opacity: 1; visibility: visible; translate: 0 -50%; }
 #me { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; pointer-events: none; transform: translate(calc(var(--u) * var(--x, 0)), calc(var(--u) * var(--y, 0))) rotate(var(--a, 0rad)); }
-#me::before { content: ""; position: absolute; left: -11px; top: -13px; width: 22px; height: 26px; background: #fffaf0; clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); }
-#me::after { content: ""; position: absolute; left: -7.5px; top: -8px; width: 15px; height: 18px; background: #a32a1c; clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); }   /* you are here, pointing the way you face */
+#me::before { content: ""; position: absolute; left: -11px; top: -13px; width: 22px; height: 26px; background: var(--cream); clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); }
+#me::after { content: ""; position: absolute; left: -7.5px; top: -8px; width: 15px; height: 18px; background: var(--link); clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); }   /* you are here, pointing the way you face */
 body:not(.in) #plan, .near #plan, .list #plan, .digging #plan, .held #plan, body[data-where="vin"] #plan, body[data-where="roof"] #plan { opacity: 0; visibility: hidden; } .passing #plan { opacity: 0; }
 @media (max-width: 820px), (max-height: 560px) { #plan { display: none; } }
 @media (prefers-reduced-motion: reduce) { #plan, #plan button, #plan button::after { transition: none; } }
-.room #dock button:focus-visible, .room #plan button:focus-visible { outline: 3px solid #14181a; outline-offset: 0; box-shadow: 0 0 0 6px #fffaf0; z-index: 2; }
+.room #dock button:focus-visible, .room #plan button:focus-visible { outline: 3px solid #14181a; outline-offset: 0; box-shadow: 0 0 0 6px var(--cream); z-index: 2; }
 .now .sg, .now .ar { text-wrap: balance; }
 
 /* Help: everything dims except the control being explained, and a label beside it says what it does */
 #guide { position: fixed; inset: 0; z-index: 900; opacity: 0; visibility: hidden; overflow: hidden; transition: opacity .3s ease, visibility .3s; } #guide.on { opacity: 1; visibility: visible; }
-#guide .ring { position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: 16px; border: 3px solid #ffd88a; box-shadow: 0 0 0 200vmax rgba(12, 14, 17, .66); transition: transform .55s cubic-bezier(.3, .7, .2, 1), width .55s cubic-bezier(.3, .7, .2, 1), height .55s cubic-bezier(.3, .7, .2, 1); }
-#guide .card { position: absolute; left: 0; top: 0; box-sizing: border-box; width: min(390px, calc(100vw - 24px)); padding: 20px; border-radius: 16px; background: #fffaf0; color: #2b211c; text-align: left; transition: transform .55s cubic-bezier(.3, .7, .2, 1); }
+#guide .ring { position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: 16px; border: 3px solid var(--go); box-shadow: 0 0 0 200vmax rgba(12, 14, 17, .66); transition: transform .55s cubic-bezier(.3, .7, .2, 1), width .55s cubic-bezier(.3, .7, .2, 1), height .55s cubic-bezier(.3, .7, .2, 1); }
+#guide .card { position: absolute; left: 0; top: 0; box-sizing: border-box; width: min(390px, calc(100vw - 24px)); padding: 20px; border-radius: 16px; background: var(--key); color: var(--ink); text-align: left; transition: transform .55s cubic-bezier(.3, .7, .2, 1); }
 #guide.now0 .ring, #guide.now0 .card { transition: none; }
 #guide .say { animation: say .5s ease both; padding-right: 36px; } @keyframes say { from { opacity: 0; transform: translateY(6px); } }
 #guide h2 { margin: 0 0 6px; font: 600 23px/1.2 var(--ui); letter-spacing: -.01em; } #guide p { margin: 0; font-size: 18px; line-height: 1.45; text-wrap: balance; }
 #guide .row { display: flex; align-items: center; gap: 6px; margin-top: 18px; } #guide .row span { flex: 1; font-size: 16px; color: #5d5048; white-space: nowrap; }
-body #guide button { min-height: 48px; padding: 8px 14px; border-radius: 9px; font-size: 18px; color: #2b211c; background: none; } body #guide button:hover { background: #eee3cf; } body #guide .bk:disabled { opacity: .45; }
-body #guide .nx { min-width: 84px; background: #1c4167; color: #fffaf0; } body #guide .nx:hover { background: #2a5a8c; }
+body #guide button { min-height: 48px; padding: 8px 14px; border-radius: 9px; font-size: 18px; color: var(--ink); background: none; } body #guide button:hover { background: #eee3cf; } body #guide .bk:disabled { opacity: .45; }
+body #guide .nx { min-width: 84px; background: var(--go); color: var(--txt); } body #guide .nx:hover { background: var(--cream); }
 body #guide .x { position: absolute; right: 8px; top: 8px; width: 48px; padding: 12px; } #guide .x svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 body #guide button:focus-visible { outline: 3px solid #14181a; outline-offset: 2px; box-shadow: none; }
 #guide .walk, #guide .tap, #guide .zoom { border-color: transparent; border-radius: 50%; } #guide .ring i { display: none; }
 #guide .walk i, #guide .tap i, #guide .zoom i { display: block; position: absolute; left: 50%; top: 50%; box-sizing: border-box; }
-#guide .walk i { width: 58px; height: 88px; margin: -44px 0 0 -29px; border: 4px solid #ffd88a; border-radius: 29px; } #guide .walk i::after { content: ""; position: absolute; left: 50%; top: 14px; width: 8px; height: 18px; margin-left: -4px; border-radius: 4px; background: #ffd88a; animation: wheel 1.5s ease-in-out infinite; }
+#guide .walk i { width: 58px; height: 88px; margin: -44px 0 0 -29px; border: 4px solid var(--go); border-radius: 29px; } #guide .walk i::after { content: ""; position: absolute; left: 50%; top: 14px; width: 8px; height: 18px; margin-left: -4px; border-radius: 4px; background: var(--go); animation: wheel 1.5s ease-in-out infinite; }
 #guide .walk:not(.hand) i { animation: drag 5.2s ease-in-out infinite; } @keyframes wheel { 0% { transform: none; opacity: 0; } 25% { opacity: 1; } 75%, 100% { transform: translateY(22px); opacity: 0; } } @keyframes drag { 0%, 50% { transform: none; } 66% { transform: translateX(-34px); } 84% { transform: translateX(34px); } 100% { transform: none; } }
-#guide .tap i, #guide .hand i, #guide .zoom i { width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 4px solid #ffd88a; border-radius: 50%; } #guide .hand i::after { display: none; }
-#guide .tap i { animation: press 1.7s ease-in-out infinite; } @keyframes press { 0%, 40%, 100% { transform: none; background: transparent; } 60%, 72% { transform: scale(.68); background: #ffd88a; } }
+#guide .tap i, #guide .hand i, #guide .zoom i { width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 4px solid var(--go); border-radius: 50%; } #guide .hand i::after { display: none; }
+#guide .tap i { animation: press 1.7s ease-in-out infinite; } @keyframes press { 0%, 40%, 100% { transform: none; background: transparent; } 60%, 72% { transform: scale(.68); background: var(--go); } }
 #guide .walk.hand i { animation: swipe 5.2s ease-in-out infinite; } @keyframes swipe { 0% { transform: translateY(44px); opacity: 0; } 8% { opacity: 1; } 34% { transform: translateY(-44px); opacity: 1; } 42% { transform: translateY(-44px); opacity: 0; } 50% { transform: translateX(44px); opacity: 0; } 58% { opacity: 1; } 84% { transform: translateX(-44px); opacity: 1; } 94%, 100% { transform: translateX(-44px); opacity: 0; } }
-#guide .zoom i { border: 0; } #guide .zoom i::before, #guide .zoom i::after { content: ""; display: block !important; position: absolute; inset: 6px; border: 4px solid #ffd88a; border-radius: 50%; animation: apart 2s ease-in-out infinite alternate; } #guide .zoom i::after { animation-name: apart2; } @keyframes apart { from { transform: translate(-14px, 14px); } to { transform: translate(-40px, 40px); } } @keyframes apart2 { from { transform: translate(14px, -14px); } to { transform: translate(40px, -40px); } }
-#help::before { content: "?"; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: #ffd88a; color: #2b211c; font-size: 15px; line-height: 1; font-weight: 700; }
-body.gal #help, body.room #help { font-size: 16px; color: #fffaf0; background: rgba(30, 30, 32, .86); } body.gal #help:hover, body.room #help:hover { background: rgba(80, 62, 52, .95); } body:not(.in) #help, .list #help, .no3d #help { display: none; }
+#guide .zoom i { border: 0; } #guide .zoom i::before, #guide .zoom i::after { content: ""; display: block !important; position: absolute; inset: 6px; border: 4px solid var(--go); border-radius: 50%; animation: apart 2s ease-in-out infinite alternate; } #guide .zoom i::after { animation-name: apart2; } @keyframes apart { from { transform: translate(-14px, 14px); } to { transform: translate(-40px, 40px); } } @keyframes apart2 { from { transform: translate(14px, -14px); } to { transform: translate(40px, -40px); } }
+#help::before { content: "?"; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--go); color: var(--ink); font-size: 15px; line-height: 1; font-weight: 700; }
+body.gal #help, body.room #help { font-size: 16px; color: var(--txt); background: var(--bar); } body.gal #help:hover, body.room #help:hover { background: var(--bar2); } body:not(.in) #help, .list #help, .no3d #help { display: none; }
 @media (prefers-reduced-motion: reduce) { #guide, #guide .ring, #guide .card { transition: none; } #guide .say, #guide .ring i, #guide .ring i::before, #guide .ring i::after { animation: none !important; } }
 @media (max-height: 500px) { #guide .card { padding: 14px 16px; } #guide .row { margin-top: 10px; } }
 
@@ -55,4 +55,32 @@ body.gal:not(.list):not(.no3d) :is(#stage, #stage *, header, header *, #corner, 
 .list, .no3d { touch-action: manipulation; }
 @media (max-width: 350px) and (min-height: 501px) { .gal #dock #mmid { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; } body.room #ways button { font-size: 15px !important; padding: 8px 2px !important; } body[data-where=vin] #ways { grid-template-columns: auto auto auto !important; } }
 @media (max-width: 400px) and (min-height: 501px) { .gal #mcap { font-size: 17px; } }
-@media (max-width: 700px) and (min-height: 501px) { body.room #rec { padding: 8px 12px 10px; text-align: left; } body.room #rec :is(.sg, .ar) { margin: 0; } body.room.digging #dig { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; } body.room #dig button { min-height: 50px; padding: 8px 6px; border-radius: 9px; font-size: 17px; } body.room #dig #stop { background: rgba(255, 250, 240, .15); } }
+@media (max-width: 700px) and (min-height: 501px) { body.room #rec { padding: 8px 12px 10px; text-align: left; } body.room #rec :is(.sg, .ar) { margin: 0; } body.room.digging #dig { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; } body.room #dig button { min-height: 50px; padding: 8px 6px; border-radius: 9px; font-size: 17px; } body.room #dig #stop { background: var(--key); } }
+
+/* solid color, no glass: the controls are objects in the room, not a film over it */
+body.gal header, body.room header { background: var(--bar) !important; box-shadow: none; } body.gal :is(header, #lock, #enter, #dock, #corner button), body.room :is(header, #enter, #dock, #corner button) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.dark #wait { font: 500 18px/1.3 "Sometype Mono", ui-monospace, Menlo, monospace !important; }
+/* legibility first: a sturdy weight, open lines and a little more room around the words */
+body.gal, body.room { font-weight: 500; } body.gal #stage p, body.room #stage p, #guide p { font-weight: 600; letter-spacing: .005em; }
+body.gal #rooms button { font-weight: 600; padding: 11px 18px; } body.gal #rooms button[aria-current] { font-weight: 700; }
+@media (min-width: 701px) and (min-height: 501px) { #foot #tour, #dock #bar { padding: 12px 12px 12px 22px; gap: 24px; } body.gal #tour .tips p, body.room #note p { font-size: 17px; line-height: 1.5; color: var(--txt); } body.gal #foot #toapt, body.room #prime { min-height: 56px; letter-spacing: 0; } }
+@media (max-width: 700px) { body.room #note p { font-size: 17px; line-height: 1.5; } #hint { line-height: 1.5 !important; } }
+#menu { background: var(--bar) !important; }
+.now .st { text-wrap: balance; } body.room .now :is(.st, .ar) { font-size: 16px; } body #plan > p { font-size: 16px; font-weight: 700; } body.gal #mdo { font-size: 16px; } body.gal #lock b { font-weight: 700; letter-spacing: 0; } body.gal #open, body.room #open { letter-spacing: 0; }
+@media (max-width: 350px) and (min-height: 501px) { body.gal #dock :is(#mprev, #mnext, #reset2) { font-size: 15px; } }
+/* smallest phones: a shorter line above the song, so the title and artist fit and the way back sits clear of the card */
+@media (max-width: 700px) and (max-height: 640px) { body.room #now .st { font-size: 0; } body.room #now .st::before { content: "Last played"; font-size: 16px; line-height: 1.3; letter-spacing: 0; } body.room #now.spins .st::before { content: "Listening to"; } body.room #now .sg { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } body.room #now .ar { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+@media (min-width: 821px) and (max-width: 1150px) { body.gal #foot, body.room #dock { translate: -24px 0; } }
+/* light pastels, dark lettering (7:1 or better everywhere), and a drawn outline so every button has a clear edge */
+body.gal header, body.room header, body.gal #menu, body.room #menu, html.menu-open body:is(.gal, .room) header { color: var(--txt) !important; } body.gal #menu .glow, body.room #menu .glow { color: var(--link); text-shadow: none; }
+body:is(.gal, .room) header :lang(or), body:is(.gal, .room) #menu :lang(or) { color: #573600 !important; }
+body.gal :is(#toapt, #toapt2, #next, #back, #reset, #mprev, #mnext, #reset2, .home, #open):not(:focus-visible), body.room :is(#prime, #open, #ways button, #dig button, #arrows button):not(:focus-visible), body #guide .nx:not(:focus-visible) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+body.room #ways button[aria-current]:not(:focus-visible) { box-shadow: inset 0 0 0 2.5px var(--ink); }
+body:is(.gal, .room) header, #plan, body.gal :is(#rooms, #tour, #lock, #enter), body.room :is(#bar, #now, #enter, #unlock, #yt, #whole), body:is(.gal, .room) :is(#help, #aslist, #night) { border: 0; }
+body:is(.gal, .room) header > a { display: inline-block; line-height: 44px; margin-block: -8px; white-space: nowrap; }
+body.gal #prev:not(:focus-visible) { box-shadow: inset 0 0 0 1.5px var(--ink); }
+#plan button[data-go], #plan button { min-width: 44px; } #plan .apt, #plan button:first-of-type { min-height: 44px; }
+body.room :is(#now, #dig, #rec) a, body.room .now a { min-height: 44px; min-width: 44px; align-items: center; margin-block: -8px; } body.room .now :is(p, .st, .sg, .ar) { line-height: 1.5; } #guide p { line-height: 1.5 !important; }
+body:is(.gal, .room) :is(button, a):focus-visible { outline: 3px solid var(--ink) !important; outline-offset: 0 !important; box-shadow: 0 0 0 7px #fffaf0 !important; }
+@media (max-width: 700px) and (min-height: 501px) { body.room[data-where="vin"] #ways { display: grid !important; grid-template-columns: 5fr 7fr 6fr; width: 100%; } body.room[data-where="vin"] #ways button { padding-inline: 4px; } }
+@media (max-width: 380px) and (min-height: 501px) { body.room[data-where="vin"] #ways { grid-template-columns: 1fr 1fr !important; width: calc(100vw - 40px) !important; max-width: none !important; } body.room[data-where="vin"] #ways #reset { grid-column: 1 / -1; } }
