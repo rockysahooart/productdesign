@@ -115,3 +115,19 @@ body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #ope
 @media (max-height: 500px) and (min-width: 760px) { body.gal #dock #mmid { width: 196px; box-sizing: border-box; } body.gal #dock #toapt2 { left: calc(220px + env(safe-area-inset-left)); } }
 @media (max-height: 500px) and (max-width: 759px) { body.gal #dock :is(#toapt2, #mcap, #mdo, #reset2) { font-size: 16px; } }
 @media (max-height: 500px) and (max-width: 759px) { body.gal #dock #mmid { padding-inline: 5px; } }
+/* the song card, beside the crate on laptops and wider: what is playing should sit where people are looking */
+#song { display: none; }
+@media (min-width: 1000px) and (min-height: 560px) {
+  body.room #song:not([hidden]) { display: block; position: absolute; z-index: 2; left: clamp(12px, 2vw, 40px); top: calc(var(--nav) + 6px); width: min(440px, 50vw - 34svh); max-height: calc(100svh - var(--nav) - 34px); overflow-y: auto; box-sizing: border-box; padding: 26px 28px 20px; border-radius: 14px; background: var(--bar); color: var(--txt); text-align: left; animation: song .4s ease both; }
+  #song :is(p, h2) { margin: 0; } #song .set { font-size: 18px; font-weight: 600; line-height: 1.5; } #song .set:empty { display: none; }
+  #song .sg { font: 500 36px/1.2 var(--head); letter-spacing: -.01em; margin: 10px 0 8px; overflow-wrap: anywhere; text-wrap: balance; } #song .ar { font-size: 24px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+  #song :is(.mean, .bio) { margin-top: 20px; font-size: 18px; font-weight: 500; line-height: 1.55; text-wrap: pretty; } #song b { display: block; font-weight: 700; color: #ffe3a0; }
+  #song a { color: #ffe3a0; font-weight: 600; text-underline-offset: 3px; } #song :is(.mean, .bio) a { white-space: nowrap; padding: 10px 0; }
+  #song .play { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; margin-top: 10px; font-size: 18px; color: var(--txt); } #song .play svg { width: 24px; height: 24px; }
+  body.room.digging #rec, body.room.held #rec { display: none; } body.room:is(.digging, .held) #dock { width: max-content; } body.room:is(.digging, .held) #bar { display: block; padding: 14px; } }
+@media (min-width: 1000px) and (min-height: 560px) and (max-width: 1290px) { #song { padding: 20px 20px 14px !important; } #song .sg { font-size: 29px; } #song .ar { font-size: 22px; } }
+@media (min-width: 1000px) and (max-height: 860px) { #song.both .bio { display: none; } }
+@media (min-width: 1000px) and (max-width: 1290px), (min-width: 1000px) and (max-height: 760px) { #song :is(.mean, .bio) { font-size: 17px !important; margin-top: 14px !important; } }
+@keyframes song { from { opacity: 0; transform: translateX(-10px); } } @media (prefers-reduced-motion: reduce) { body.room #song { animation: none !important; } }
+@media (min-width: 1000px) and (min-height: 560px) and (max-width: 1290px) { body.room #song:not([hidden]) { width: min(440px, 50vw - 27svh); padding: 18px 18px 10px !important; } #song .sg { margin: 6px 0 4px; } #song .set { font-size: 17px; }
+  #song .play { margin-top: 4px; } }
