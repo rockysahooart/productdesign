@@ -54,3 +54,25 @@ body.gal { height: 100svh; overflow: hidden; background: #2a2622; color: #fffaf0
 #lock.door .pr { stroke: #f1bf8c; stroke-dashoffset: 0; } #lock.door .kh { fill: #f1bf8c; stroke: none; opacity: 0; transform-origin: 32px 40px; }
 #lock.door.on { transition: opacity .5s ease, visibility .5s; }
 @media (max-height: 500px) { #lock.door { padding: 9px 16px 10px; gap: 3px; } #lock.door svg { width: 60px; height: 60px; } #lock.door b { font-size: 16px; } }
+
+/* desktop, bottom center: the apartment first, then one row with words on the left and the controls on the right.
+   Previous and Next keep their place when a picture opens. */
+#foot { position: absolute; left: 50%; bottom: max(2.4svh, 14px); transform: translateX(-50%); width: min(680px, calc(100vw - 24px)); display: grid; gap: 8px; transition: opacity .5s ease, visibility .5s; }
+#foot svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.gal #foot button { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.gal #foot #toapt { min-height: 52px; padding: 10px 22px; border-radius: 13px; font-size: 21px; letter-spacing: -.01em; background: #ffd88a; box-shadow: 0 10px 30px -10px rgba(20, 12, 4, .55); transition: opacity .3s ease, visibility .3s, background-color .2s; }
+.gal #foot #toapt:hover { background: #fffaf0; } #toapt svg { transition: transform .25s ease; } #toapt:hover svg { transform: translateX(5px); }
+.near #foot #toapt { opacity: 0; visibility: hidden; }
+#foot #tour { position: static; transform: none; max-width: none; box-sizing: border-box; min-height: 70px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: stretch; gap: 20px; padding: 10px 10px 10px 18px; border-radius: 13px; background: rgba(28, 30, 30, .92); text-align: left; }
+#tour .tips p { margin: 0; font-size: 16px; line-height: 1.4; color: #f3eee3; text-wrap: pretty; } #tour .tips #cap { font-size: 18px; line-height: 1.35; font-weight: 600; color: #fffaf0; }
+#tip2, .near #tip { display: none; } .near #tip2 { display: block; } #tour .row { display: flex; gap: 8px; }
+.gal #tour .row button { min-height: 48px; padding: 8px 16px; border-radius: 9px; font-size: 18px; background: rgba(255, 250, 240, .15); } .gal #tour .row button:hover { background: rgba(255, 250, 240, .28); }
+.gal #tour .row #next { min-width: 104px; background: #fffaf0; color: #2b211c; } .gal #tour .row #next:hover { background: #ffd88a; }
+.gal #tour .row #back { padding: 8px 10px; background: none; } body:not(.near) #tour .row #back { display: none; }
+body:not(.in) #foot { opacity: 0; visibility: hidden; } .passing #foot { opacity: 0; }
+.gal #rooms button { font-size: 17px; font-weight: 500; } #rooms #leave { margin-top: 6px; } #hint { text-align: left !important; }
+@media (min-width: 821px) and (max-width: 960px) { #foot { width: calc(100vw - 250px); } .near #foot { width: min(680px, calc(100vw - 24px)); } }
+.gal #foot button:focus-visible, #plan button:focus-visible { outline: 3px solid #14181a; outline-offset: 0; box-shadow: 0 0 0 6px #fffaf0; z-index: 2; }   /* a dark and a light ring together show on any wall or floor */
+@media (max-width: 700px), (max-height: 500px) { #foot { display: none; } }
+@media (prefers-reduced-motion: reduce) { #foot, .gal #foot #toapt, #toapt svg { transition-duration: .01s; } }
+@media (max-height: 500px) { #mcap .rn { display: none; } }   /* sideways phones: no room for the number */

@@ -1,0 +1,26 @@
+/* The world outside of work (gallery and apartment): Besley for large titles, Bricolage Grotesque for everything you read while moving around. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("BricolageGrotesque.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+body.gal, body.room { --ui: "Bricolage Grotesque", "Avenir Next", Arial, sans-serif; --body: var(--ui); font-family: var(--ui); font-size-adjust: none; }
+body.gal button, body.room button, body.room .act { font-family: var(--ui); font-weight: 600; font-size-adjust: none; }
+.gal header nav a, .room header nav a { font-family: var(--ui); font-weight: 500; font-size-adjust: none; }
+
+/* floor plan, bottom right: drawn to scale from the rooms themselves; --u is the length of one meter */
+#plan { position: absolute; z-index: 3; right: clamp(12px, 2vw, 40px); bottom: max(2.4svh, 14px); --u: min(4.6px, .56svh); display: grid; justify-items: center; gap: 8px; padding: 10px 12px 12px; border-radius: 14px; background: #1c4167; color: #fffaf0; transition: opacity .4s ease, visibility .4s; }
+#plan > p { margin: 0; font-size: 15px; line-height: 1.2; font-weight: 500; }
+#plan > div { position: relative; display: grid; gap: calc(var(--u) * .9); }
+.gal #plan button, .room #plan button { position: relative; display: grid; place-items: start center; width: calc(var(--u) * 13); height: calc(var(--u) * 18); min-height: 0; padding: 8px 0 0; border-radius: 0; border: 1.5px solid #fffaf0; font-size: 19px; line-height: 1; color: #1f2a33; background: var(--c); transition: filter .2s ease; }
+.gal #plan .home, .room #plan .home { width: calc(var(--u) * 9); height: calc(var(--u) * 8); justify-self: end; place-items: center; padding: 0; }
+#plan button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+#plan button:hover, #plan button:focus-visible { filter: brightness(1.14); }
+#plan button::before { content: ""; position: absolute; left: calc(50% - var(--u) * 1.7); width: calc(var(--u) * 3.4); bottom: calc(var(--u) * -.9 - 3px); height: calc(var(--u) * .9 + 4px); background: #cfd6d4; }   /* the way through to the next room */
+#plan button:last-of-type::before { background: #7f93a5; height: 4px; bottom: -3px; } #plan .home::before { left: auto !important; right: calc(var(--u) * .65); width: calc(var(--u) * 1.6) !important; }
+#plan button::after { content: attr(aria-label); position: absolute; right: calc(100% + 20px); top: 50%; translate: 6px -50%; padding: 10px 14px; border-radius: 10px; background: #fffaf0; color: #2b211c; font-size: 17px; line-height: 1.2; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .18s ease, translate .18s ease; }
+#plan button:hover::after, #plan button:focus-visible::after { opacity: 1; visibility: visible; translate: 0 -50%; }
+#me { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; pointer-events: none; transform: translate(calc(var(--u) * var(--x, 0)), calc(var(--u) * var(--y, 0))) rotate(var(--a, 0rad)); }
+#me::before { content: ""; position: absolute; left: -11px; top: -13px; width: 22px; height: 26px; background: #fffaf0; clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); }
+#me::after { content: ""; position: absolute; left: -7.5px; top: -8px; width: 15px; height: 18px; background: #a32a1c; clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%); }   /* you are here, pointing the way you face */
+body:not(.in) #plan, .near #plan, .list #plan, .digging #plan, .held #plan, body[data-where="vin"] #plan, body[data-where="roof"] #plan { opacity: 0; visibility: hidden; } .passing #plan { opacity: 0; }
+@media (max-width: 820px), (max-height: 560px) { #plan { display: none; } }
+@media (prefers-reduced-motion: reduce) { #plan, #plan button, #plan button::after { transition: none; } }
+.room #dock button:focus-visible, .room #plan button:focus-visible { outline: 3px solid #14181a; outline-offset: 0; box-shadow: 0 0 0 6px #fffaf0; z-index: 2; }
+.now .ar { text-wrap: balance; }
