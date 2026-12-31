@@ -1,6 +1,14 @@
 document.querySelectorAll('.ba input').forEach(function (i) {
   var set = function () { i.parentNode.style.setProperty('--p', i.value + '%'); }; i.addEventListener('input', set); set();
 });
+// Before and After: show one whole side. The line glides there, and dragging still works.
+document.querySelectorAll('.sides').forEach(function (s) {
+  var i = s.closest('figure').querySelector('.ba input'), bs = [].slice.call(s.querySelectorAll('button')), n = 0;
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(+i.value === +b.dataset.side)); }); }
+  function to(v) { i.value = v; i.dispatchEvent(new Event('input')); }
+  bs.forEach(function (b) { b.onclick = function () { var me = ++n, a = +i.value, z = +b.dataset.side, t0 = performance.now(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return to(z); (function f(t) { if (me !== n) return; var u = Math.max(0, Math.min(1, (t - t0) / 700)); to(a + (z - a) * (u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2)); if (u < 1) requestAnimationFrame(f); })(t0); }; });
+  i.addEventListener('pointerdown', function () { n++; }); i.addEventListener('input', mark); mark();
+});
 // On a phone, a desktop screenshot can be opened large and moved around with a finger.
 (function () {
   if (!matchMedia('(max-width: 720px)').matches || !window.HTMLDialogElement) return; var d;
