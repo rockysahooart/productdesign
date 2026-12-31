@@ -92,3 +92,6 @@ body:not(.in) #foot { opacity: 0; visibility: hidden; } .passing #foot { opacity
 @media (max-width: 700px), (max-height: 500px) { #foot { display: none; } }
 @media (prefers-reduced-motion: reduce) { #foot, .gal #foot #toapt, #toapt svg { transition-duration: .01s; } }
 @media (max-height: 500px) { #mcap .rn { display: none; } }   /* sideways phones: no room for the number */
+
+@font-face { font-family: Collection; src: url(tex/collection.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+#list .poem { font: 500 clamp(20px, 1.7vw, 26px)/1.7 Collection, sans-serif; max-width: 34em; margin: 56px 0 0; text-wrap: pretty; } #list .poem span { white-space: nowrap; } #list .poem svg { width: 1em; height: 1em; margin: 0 .12em; vertical-align: -.14em; fill: currentColor; }
