@@ -89,3 +89,7 @@ body:is(.gal, .room) :is(button, a):focus-visible { outline: 3px solid var(--ink
 body.gal.list, body.room.list { color: #2b211c; } body.gal #hint { background: var(--bar) !important; color: var(--txt) !important; }
 body.room #unlock { background: var(--go); } body.room #unlock:hover { background: var(--cream); }
 body.gal #open:not([disabled]), body.room #open:not([disabled]) { background: var(--go); } body.gal #open:not([disabled]):hover, body.room #open:not([disabled]):hover { background: var(--cream); }
+/* the one bright surface: only the main action on a screen, with dark lettering */
+body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #open:not([disabled])), body.room :is(#prime, #unlock, #dig #take, #open:not([disabled])), body #guide .nx { background: #ffd694 !important; color: #2b211c !important; }
+body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #open:not([disabled])):hover, body.room :is(#prime, #unlock, #dig #take, #open:not([disabled])):hover, body #guide .nx:hover { background: #ffe9c2 !important; }
+body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #open:not([disabled])):not(:focus-visible), body.room :is(#prime, #unlock, #dig #take, #open:not([disabled])):not(:focus-visible), body #guide .nx:not(:focus-visible) { box-shadow: 0 2px 10px rgb(0 0 0 / .22); }
