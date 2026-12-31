@@ -131,3 +131,5 @@ body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #ope
 @keyframes song { from { opacity: 0; transform: translateX(-10px); } } @media (prefers-reduced-motion: reduce) { body.room #song { animation: none !important; } }
 @media (min-width: 1000px) and (min-height: 560px) and (max-width: 1290px) { body.room #song:not([hidden]) { width: min(440px, 50vw - 27svh); padding: 18px 18px 10px !important; } #song .sg { margin: 6px 0 4px; } #song .set { font-size: 17px; }
   #song .play { margin-top: 4px; } }
+/* phones: long song titles wrap instead of being cut, and the two crate buttons share the width by the length of their words */
+@media (max-width: 999px) and (min-height: 501px) { body.room #rec .sg { white-space: normal; overflow: visible; text-wrap: balance; line-height: 1.5; } body.room.digging:not(.held) #dig { display: grid; grid-template-columns: 3fr 4fr; } body.room.digging:not(.held) #dig button { width: 100%; min-width: 0; } }
