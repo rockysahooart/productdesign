@@ -14,7 +14,7 @@
   }
   function go(i) { if (i < 0) return; scrollTo({ top: i < S.length ? tops[i] : main.offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' }); }
   function step(d) { go(at + d); } prev.onclick = function () { step(-1); }; next.onclick = function () { step(1); };
-  addEventListener('keydown', function (e) { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || scrollY > main.offsetHeight - innerHeight + 4 && e.key === 'ArrowRight') return; if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  addEventListener('keydown', function (e) { if (e.target.matches && e.target.matches('input')) return; if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || scrollY > main.offsetHeight - innerHeight + 4 && e.key === 'ArrowRight') return; if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
   // Tabbing to a link on a slide that another slide covers brings that slide back into view.
   main.addEventListener('focusin', function (e) { var s = e.target.closest('.slide'), i = S.indexOf(s); if (i >= 0 && i !== at) scrollTo({ top: tops[i], behavior: 'auto' }); });
   function ask() { if (!asked) { asked = true; requestAnimationFrame(look); } }
