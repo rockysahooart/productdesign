@@ -8,11 +8,12 @@
     var t = small.matches || touch.matches, tap = t ? 'Tap' : 'Click', S;
     var walk = t ? ['walk', 'Walk around', 'Swipe up to walk, and swipe sideways to turn.'] : ['walk', 'Walk around', 'Scroll to walk, and drag to look around. The arrow keys work too.'];
     if (body.classList.contains('digging')) S = [['#arrows', 'Flip through the crate', 'Each arrow moves you one record along.'], ['#dig', 'Pull a record out', 'See its cover up close, or leave the crate.'], ['#rec', 'The record you are on', 'The link opens it on Spotify.']];
-    else if (body.classList.contains('near')) S = [['zoom', 'Move closer', 'Spread two fingers to move closer to the picture, and pinch to move back.'], [small.matches ? '#dock' : '#tour', 'Move between pictures', small.matches ? 'The arrows take you to the next picture. Tap the middle to step back.' : 'Previous and Next take you along the wall. Step back returns you to the room.']];
+    else if (body.classList.contains('near')) S = [['zoom', 'Move closer', 'Spread two fingers to move closer to the picture, and pinch to move back.'], [small.matches ? '#dock' : '#tour', 'Move between pictures', small.matches ? 'Previous and Next change the picture. Step back returns you to the room.' : 'Previous and Next take you along the wall. Step back returns you to the room.'], [small.matches ? '#reset2' : '#reset', 'Lost your place?', 'Reset view takes you back to where you came in.']];
     else if (music && body.dataset.where === 'vin') S = [walk, ['#prime', 'My records', 'Flip through the crate one record at a time.'], ['#ways', 'Other spots', 'See the records on the wall, or go back to my apartment.']];
-    else if (music) S = [walk, [seen($('#prime')) ? '#prime' : '#unlock', 'The vault', 'My records are in here, sorted by playlist.'], ['#ways', 'Go to a spot', tap + ' a name and you walk straight there.'], ['#plan', 'Floor plan', 'The red arrow is you. Click a room to go back to the gallery.']];
+    else if (music) S = [walk, [seen($('#prime')) ? '#prime' : '#unlock', 'The vault', 'My records are in here, sorted by playlist.'], ['#ways', 'Go to a spot', tap + ' a name and you walk straight there.'], ['#reset', 'Lost your place?', 'Reset view takes you back to where you came in.'], ['#plan', 'Floor plan', 'The red arrow is you. Click a room to go back to the gallery.']];
     else S = [walk, ['tap', 'Look at a picture', tap + ' any picture to stand in front of it.'], ['#rooms', 'Choose a room', 'Go straight to any of the four rooms, or back outside.'], ['#mmid', 'Choose a room', 'Tap here for the list of four rooms.'],
-      ['#tour', 'Move between pictures', 'Previous and Next take you from one picture to the next.'], ['#mnext', 'Move between pictures', 'The arrows take you from one picture to the next.'],
+      [small.matches ? '#reset2' : '#reset', 'Lost your place?', 'Reset view takes you back to where you came in.'],
+      ['#tour', 'Move between pictures', 'Previous and Next take you from one picture to the next.'], ['#mnext', 'Move between pictures', 'Previous and Next take you from one picture to the next.'],
       [small.matches ? '#toapt2' : '#toapt', 'My apartment', 'This is where I keep my music and records.'], ['#plan', 'Floor plan', 'The red arrow is you. Click a room to walk there.'], ['#night', 'Night mode', 'Turn on the lights above the pictures.']];
     S.push(['#aslist', 'Prefer to read?', 'View as a list puts everything on one plain page.']);
     return S.filter(function (s) { return !/^#/.test(s[0]) || seen($(s[0])); });
@@ -43,6 +44,8 @@
   }
   function open() { if (!ui) make(); S = steps(); at = 0; body.classList.remove('hint'); body.classList.add('guiding'); ui.classList.add('now0'); show(0); ui.offsetWidth; ui.classList.remove('now0'); ui.classList.add('on'); play(!still.matches); card.querySelector('.nx').focus({ preventScroll: true }); }
   function close() { clearTimeout(clock); ui.classList.remove('on'); body.classList.remove('guiding'); btn.focus({ preventScroll: true }); }
+  var flat = function () { return !body.classList.contains('list') && !body.classList.contains('no3d'); };   // Safari: no page zoom from quick taps or pinches on the controls
+  ['dblclick', 'gesturestart'].forEach(function (n) { document.addEventListener(n, function (e) { if (flat()) e.preventDefault(); }, { passive: false }); });
   btn.onclick = open; addEventListener('resize', function () { if (ui && ui.classList.contains('on')) { S = steps(); show(at); } });
   addEventListener('keydown', function (e) {   // while Help is open the keys belong to it, not to walking
     if (!ui || !ui.classList.contains('on')) return; e.stopImmediatePropagation();

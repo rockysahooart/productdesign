@@ -57,7 +57,7 @@ body.gal { height: 100svh; overflow: hidden; background: #2a2622; color: #fffaf0
 
 /* desktop, bottom center: the apartment first, then one row with words on the left and the controls on the right.
    Previous and Next keep their place when a picture opens. */
-#foot { position: absolute; left: 50%; bottom: max(2.4svh, 14px); transform: translateX(-50%); width: min(680px, calc(100vw - 24px)); display: grid; gap: 8px; transition: opacity .5s ease, visibility .5s; }
+#foot { position: absolute; left: 50%; bottom: max(2.4svh, 14px); transform: translateX(-50%); width: min(860px, calc(100vw - 250px)); display: grid; gap: 8px; transition: opacity .5s ease, visibility .5s; }
 #foot svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .gal #foot button { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .gal #foot #toapt { min-height: 52px; padding: 10px 22px; border-radius: 13px; font-size: 21px; letter-spacing: -.01em; background: #ffd88a; box-shadow: 0 10px 30px -10px rgba(20, 12, 4, .55); transition: opacity .3s ease, visibility .3s, background-color .2s; }
@@ -71,7 +71,23 @@ body.gal { height: 100svh; overflow: hidden; background: #2a2622; color: #fffaf0
 .gal #tour .row #back { padding: 8px 10px; background: none; } body:not(.near) #tour .row #back { display: none; }
 body:not(.in) #foot { opacity: 0; visibility: hidden; } .passing #foot { opacity: 0; }
 .gal #rooms button { font-size: 17px; font-weight: 500; } #rooms #leave { margin-top: 6px; } #hint { text-align: left !important; }
-@media (min-width: 821px) and (max-width: 960px) { #foot { width: calc(100vw - 250px); } .near #foot { width: min(680px, calc(100vw - 24px)); } }
+.near #foot { width: min(860px, calc(100vw - 24px)); } @media (max-width: 1080px) { .near #tip2 { display: none; } } @media (max-width: 820px) { #foot { width: calc(100vw - 24px); } }
+.gal #tour .row #reset { padding: 8px 12px; background: none; } .gal #tour .row #back:hover, .gal #tour .row #reset:hover { background: rgba(255, 250, 240, .2); } #reset svg { width: 20px; height: 20px; }
+@media (min-width: 701px) and (max-width: 1000px) { .gal #tour .row button { padding: 8px 11px; font-size: 17px; } .gal #tour .row #next { min-width: 90px; } #foot #tour { gap: 12px; padding-left: 14px; } #tour .row { gap: 5px; } #reset svg { display: none; } }
+#reset2 { display: none; }
+@media (max-width: 700px), (max-height: 500px) { .gal #dock #reset2 { display: block; min-height: 48px; padding: 8px 12px; font-size: 16px; } }
+#dock #mprev span, #dock #mnext span, #dock #toapt2 svg { display: none; }
+@media (max-width: 700px) and (min-height: 501px) {   /* phones: the apartment above, then the room, then the three things you do with your thumb */
+  #dock { grid-template-columns: 1fr 1fr 1fr; gap: 5px; padding: 6px; border-radius: 15px; background: rgba(28, 30, 30, .92); }
+  .gal #dock #toapt2 { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin: 0; border-radius: 14px; font-size: 20px; letter-spacing: -.01em; box-shadow: 0 8px 26px -8px rgba(20, 12, 4, .6); transition: opacity .3s ease, visibility .3s; }
+  #dock #toapt2 svg { display: block; width: 22px; height: 22px; margin: 0; stroke-width: 2.4; } .near #dock #toapt2, .menu #dock #toapt2 { opacity: 0; visibility: hidden; }
+  .gal #dock #mmid { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; padding: 6px 12px; text-align: left; } #mcap { font-size: 18px; } #mdo { flex: none; margin: 0; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+  .gal #dock #mprev, .gal #dock #mnext, .gal #dock #reset2 { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; margin: 0; padding: 8px 6px; font-size: 17px; background: rgba(255, 250, 240, .15); } .gal #dock #mnext { background: #fffaf0; }
+  #dock #mprev span, #dock #mnext span { display: inline; } #dock #mprev svg, #dock #mnext svg { width: 20px; height: 20px; margin: 0; stroke-width: 2.4; }
+  #hint { bottom: calc(196px + env(safe-area-inset-bottom)); } #rooms { bottom: calc(133px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 350px) and (min-height: 501px) { #mcap { font-size: 16px; } #dock #mprev svg, #dock #mnext svg { display: none; } .gal #dock #mmid { padding: 6px 8px; } #mdo { font-size: 15px; } }
+@media (max-height: 500px) { .gal #dock #reset2 { right: calc(148px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 56px; } } @media (max-height: 500px) and (max-width: 620px) { .gal #dock #reset2 { right: 12px; bottom: 76px; min-height: 48px; } }
 .gal #foot button:focus-visible, #plan button:focus-visible { outline: 3px solid #14181a; outline-offset: 0; box-shadow: 0 0 0 6px #fffaf0; z-index: 2; }   /* a dark and a light ring together show on any wall or floor */
 @media (max-width: 700px), (max-height: 500px) { #foot { display: none; } }
 @media (prefers-reduced-motion: reduce) { #foot, .gal #foot #toapt, #toapt svg { transition-duration: .01s; } }

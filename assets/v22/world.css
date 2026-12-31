@@ -49,3 +49,10 @@ body #guide button:focus-visible { outline: 3px solid #14181a; outline-offset: 2
 body.gal #help, body.room #help { font-size: 16px; color: #fffaf0; background: rgba(30, 30, 32, .86); } body.gal #help:hover, body.room #help:hover { background: rgba(80, 62, 52, .95); } body:not(.in) #help, .list #help, .no3d #help { display: none; }
 @media (prefers-reduced-motion: reduce) { #guide, #guide .ring, #guide .card { transition: none; } #guide .say, #guide .ring i, #guide .ring i::before, #guide .ring i::after { animation: none !important; } }
 @media (max-height: 500px) { #guide .card { padding: 14px 16px; } #guide .row { margin-top: 10px; } }
+
+/* Inside the 3D rooms quick repeated taps must never zoom the page; the lists keep the browser's own zoom */
+body.gal:not(.list):not(.no3d) :is(#stage, #stage *, header, header *, #corner, #corner *, #guide, #guide *), body.room:not(.list):not(.no3d) :is(#stage, #stage *, header, header *, #corner, #corner *, #guide, #guide *) { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.list, .no3d { touch-action: manipulation; }
+@media (max-width: 350px) and (min-height: 501px) { .gal #dock #mmid { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; } body.room #ways button { font-size: 15px !important; padding: 8px 2px !important; } body[data-where=vin] #ways { grid-template-columns: auto auto auto !important; } }
+@media (max-width: 400px) and (min-height: 501px) { .gal #mcap { font-size: 17px; } }
+@media (max-width: 700px) and (min-height: 501px) { body.room #rec { padding: 8px 12px 10px; text-align: left; } body.room #rec :is(.sg, .ar) { margin: 0; } body.room.digging #dig { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; } body.room #dig button { min-height: 50px; padding: 8px 6px; border-radius: 9px; font-size: 17px; } body.room #dig #stop { background: rgba(255, 250, 240, .15); } }
