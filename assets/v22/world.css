@@ -93,3 +93,25 @@ body.gal #open:not([disabled]), body.room #open:not([disabled]) { background: va
 body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #open:not([disabled])), body.room :is(#prime, #unlock, #dig #take, #open:not([disabled])), body #guide .nx { background: #ffd694 !important; color: #2b211c !important; }
 body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #open:not([disabled])):hover, body.room :is(#prime, #unlock, #dig #take, #open:not([disabled])):hover, body #guide .nx:hover { background: #ffe9c2 !important; }
 body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #open:not([disabled])):not(:focus-visible), body.room :is(#prime, #unlock, #dig #take, #open:not([disabled])):not(:focus-visible), body #guide .nx:not(:focus-visible) { box-shadow: 0 2px 10px rgb(0 0 0 / .22); }
+/* the bottom bar, a step larger: every size up 2px, taller buttons, more air above, below and between */
+@media (min-width: 701px) and (min-height: 501px) {
+  body.gal #foot { width: min(980px, calc(100vw - 250px)); gap: 14px; } body.room #dock { width: min(1000px, calc(100vw - 250px)); }
+  body.gal #foot #toapt, body.room #prime { min-height: 64px; font-size: 23px; } body.room #prime { margin-bottom: 14px; }
+  #foot #tour, #dock #bar { padding: 18px 18px 18px 26px; gap: 28px; }
+  body.gal #tour .tips p, body.room #note p { font-size: 19px; } body.gal #tour .tips #cap { font-size: 20px; }
+  body.gal #tour .row, body.room #ways, body.room #dig { gap: 10px !important; } body.gal #tour .row button, body.room #ways button, body.room #dig button { min-height: 56px; font-size: 20px; }
+  body.room #dig p { font-size: 18px !important; } body.room #dig p:first-of-type { font-size: 22px !important; } body.room #dig a { font-size: 17px !important; } }
+@media (min-width: 701px) and (max-width: 1290px) and (min-height: 501px) { #foot #tour, #dock #bar { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; } body.gal #tour .row, body.room:not(.digging):not(.held) #ways { display: flex; justify-content: stretch; } body.room #note { justify-self: start; text-align: left; } body.room.digging #bar { grid-template-columns: minmax(0, 1fr); } body.gal #tour .row button, body.room #ways button { flex: 1 1 auto; font-size: 19px; padding-inline: 10px; } }
+@media (max-width: 700px) and (min-height: 501px) {
+  body.gal #dock, body.room #dock #bar { padding: 10px; row-gap: 10px; } body.gal #dock { grid-template-columns: 1.15fr 1.25fr .85fr; }
+  body.gal #dock #toapt2, body.room #prime { min-height: 60px; font-size: 22px; bottom: calc(100% + 12px); }
+  body.gal #dock #mmid { flex-wrap: wrap; gap: 4px 14px; min-height: 48px; padding: 6px 8px; } body.gal #dock #mcap { font-size: 19px; } body.gal #dock #mdo { font-size: 18px; }
+  body.gal #dock :is(#mprev, #mnext, #reset2), body.room #ways button, body.room #dig button { min-height: 56px !important; font-size: 19px !important; padding-inline: 4px !important; }
+  body.room #ways, body.room #dig { gap: 8px !important; } body.room #note p { font-size: 19px; padding: 6px 8px 14px !important; } body.room #dig p { font-size: 18px !important; } body.room #dig p:first-of-type { font-size: 20px !important; } body.room #dig a { font-size: 17px !important; }
+  body.room[data-where="vin"]:not(.digging):not(.held) #ways { grid-template-columns: 1fr 1fr !important; } body.room[data-where="vin"]:not(.digging):not(.held) #ways #reset { grid-column: 1 / -1; }
+  body.gal #hint { max-width: min(350px, calc(100vw - 28px)); bottom: calc(258px + env(safe-area-inset-bottom)); } }
+@media (max-width: 350px) and (min-height: 501px) { body.gal #dock :is(#mprev, #mnext, #reset2), body.room #ways button, body.room #dig button { font-size: 17px !important; } body.gal #dock #mcap, body.room #note p { font-size: 18px; } }
+@media (max-height: 500px) { body.gal #dock :is(#toapt2, #mcap, #mdo, #reset2) { font-size: 18px; } body.gal #dock #toapt2 { width: max-content; } body.room #ways button { font-size: 20px; min-height: 52px; padding-inline: 11px; } body.room #dig button, body.room #note p { font-size: 19px; } }
+@media (max-height: 500px) and (min-width: 760px) { body.gal #dock #mmid { width: 196px; box-sizing: border-box; } body.gal #dock #toapt2 { left: calc(220px + env(safe-area-inset-left)); } }
+@media (max-height: 500px) and (max-width: 759px) { body.gal #dock :is(#toapt2, #mcap, #mdo, #reset2) { font-size: 16px; } }
+@media (max-height: 500px) and (max-width: 759px) { body.gal #dock #mmid { padding-inline: 5px; } }
