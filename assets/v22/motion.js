@@ -38,6 +38,7 @@
     if (!lead && !back) await wait(1300);
     for (var n = 0; n < r.im.length && ok(); n++) {
       var i = r.im[n], t = i.dataset.t; i.style.zIndex = n + 1; i.classList.add('on'); if (lead && !n) r.el.classList.add('ran');
+      if (t === 'cut' && n) lift(r);   // time passes on its own here, so the cursor steps away
       if (t === 'cut' && !(lead && !n)) await go(i, FADE, 500, 'ease-in-out');
       if (t === 'tap' || t === 'drag') { i.classList.remove('on'); await tap(r, i.dataset.p.split(',').map(Number), ok, t === 'drag' && i.dataset.q.split(',').map(Number)); if (!ok()) return; i.classList.add('on'); await go(i, FADE, 130, 'ease-out'); }
       if (t === 'swap') await go(i, FADE, 260, 'ease-out');
