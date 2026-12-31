@@ -167,3 +167,7 @@ body.gal :is(#foot #toapt, #dock #toapt2, .home, #tour #next, #dock #mnext, #ope
 @media (max-height: 500px) { body.room[data-where="vin"] #note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 /* room 2 is twice as wide as the others */
 #plan > div { justify-items: center; } :is(.gal, .room) #plan button[data-i="1"] { width: calc(var(--u) * 26); } :is(.gal, .room) #plan .home { justify-self: center; margin-left: calc(var(--u) * 4); }
+@media (max-height: 500px) and (min-width: 560px) { body.room #arrows { left: auto; right: 17px; top: 200px; } }   /* sideways phones: the crate arrows sit clear of Help and the record card */
+@media (min-width: 821px) and (max-width: 1440px) and (min-height: 561px) {   /* laptops: the bar gives way to the floor plan, never under it */
+  body.gal #foot, body.room:not(.digging):not(.held) #dock { --w: min(980px, 98vw - 182px); width: var(--w); translate: min(0px, 48vw - 160px - var(--w) / 2) 0; }
+}
