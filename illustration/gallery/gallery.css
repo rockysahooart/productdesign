@@ -32,3 +32,7 @@ body.gal { height: 100svh; overflow: hidden; background: #2a2622; color: #fffaf0
 @media (max-width: 400px) { #mcap { font-size: 16px; letter-spacing: -.005em; } }
 @media (max-width: 360px) { #enter h1 { font-size: 22px; } .gal #open { padding: 13px 14px; font-size: 16px; } #dock { grid-template-columns: 50px minmax(0, 1fr) 50px; } #mcap { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { #lock .sh, #lock .pr { transition: none; } #view, #enter, #tour, #rooms, #dock, #hint { transition-duration: .16s; } }#stage::after { content: ''; position: absolute; inset: 0; background: #0a0709; opacity: 0; pointer-events: none; transition: opacity .7s ease; } .passing #stage::after { opacity: 1; } .passing #tour, .passing #rooms, .passing #dock { opacity: 0; }
+
+/* the way to my apartment: the one solid button among the room names, and always on screen on phones */
+.gal .home { background: #ffd88a; color: #2b211c; } .gal .home:hover { background: #fffaf0; } .gal #rooms #toapt { margin: 6px 0; padding: 11px 16px; align-self: stretch; text-align: center; } #toapt2 { display: none; }
+@media (max-width: 700px), (max-height: 500px) { .in #toapt2 { display: block; position: absolute; z-index: 1; right: 10px; top: calc(var(--nav) + 4px); font-size: 16px; min-height: 44px; padding: 10px 16px; } .menu #toapt2, .passing #toapt2 { visibility: hidden; } .gal #rooms #toapt { text-align: left; padding: 11px 14px; } }
