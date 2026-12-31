@@ -1,7 +1,7 @@
 // Opening: the greeting, a beat, then the hook word by word, slowing down at the end. The first title is the usual one; the other two take a turn now and then.
 (function () {
   var T = [['I make complicated software|*clear, secure and comfortable.*', 'I’m a ~product designer~. My projects include loan applications, specimen kits and a guide to Texas legislation.', [3, 6], 8.35],
-    ['I design complex systems|that keep people *safe and at ease.*', 'I’m a ~product designer~. I work on software where security and accuracy matter, and make it clear for the people who use it.', [3, 6, 9], 10.2],
+    ['I design complex systems|that keep people *safe and at ease.*', 'I’m a ~product designer~. I work on software where security and accuracy matter, and make it clear for the people who use it.', [3, 7], 7.2],
     ['Safety and ease of use|*belong in the same design.*', 'I’m a ~product designer~. I work with engineering and business teams to make complex products easier to understand.', [3, 7], 10.8]];
   var box = document.querySelector('.title'), h1 = box.querySelector('h1'), sub = box.querySelector('p'), face = box.querySelector('.face'), at = 0;
   // Visits run usual, usual, second, usual, usual, third. Coming back from a case study keeps the title already seen; a reload counts as a new visit.
