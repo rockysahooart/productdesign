@@ -35,4 +35,12 @@ body.gal { height: 100svh; overflow: hidden; background: #2a2622; color: #fffaf0
 
 /* the way to my apartment: the one solid button among the room names, and always on screen on phones */
 .gal .home { background: #ffd88a; color: #2b211c; } .gal .home:hover { background: #fffaf0; } .gal #rooms #toapt { margin: 6px 0; padding: 11px 16px; align-self: stretch; text-align: center; } #toapt2 { display: none; }
-@media (max-width: 700px), (max-height: 500px) { .in #toapt2 { display: block; position: absolute; z-index: 1; right: 10px; top: calc(var(--nav) + 4px); font-size: 16px; min-height: 44px; padding: 10px 16px; } .menu #toapt2, .passing #toapt2 { visibility: hidden; } .gal #rooms #toapt { text-align: left; padding: 11px 14px; } }
+@media (max-width: 700px), (max-height: 500px) {   /* on phones it is the second row of the bar at the bottom, so the room list doesn't repeat it */
+  .gal #dock #toapt2 { display: block; grid-column: 1 / -1; min-height: 48px; margin-top: 5px; padding: 10px 14px; font-size: 17px; text-align: center; } .gal #dock #toapt2:active { background: #fffaf0; } .gal #rooms #toapt { display: none; }
+  #hint { bottom: calc(145px + env(safe-area-inset-bottom)); } #rooms { bottom: calc(137px + env(safe-area-inset-bottom)); }
+}
+@media (max-height: 500px) {   /* sideways: beside the room name */
+  .gal #dock #toapt2 { left: calc(176px + env(safe-area-inset-left)); bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 56px; margin: 0; padding: 10px 16px; font-size: 16px; background: #ffd88a; }
+  .gal.near #dock #toapt2 { display: none; }
+  #hint { bottom: calc(80px + env(safe-area-inset-bottom)); } #rooms { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
