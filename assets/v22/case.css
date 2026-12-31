@@ -34,3 +34,6 @@
 @media (max-width: 720px) { .base .on, .base.tall .on { grid-template-columns: minmax(0, 1fr); } .why dl:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr); } .csc dt { margin-bottom: 6px; } }
 @media (max-width: 560px) { .case .work { padding-top: max(108px, 12.5svh); } }
 @media (max-width: 560px) { .menued .case .work { padding-top: max(92px, 11svh); } }
+
+/* phones: the steps read down one column, numbers on a line at the left, and the one-word label sits beside its step */
+@media (max-width: 700px) { .fl .was ol, .fl .now ol, .fl ol { grid-template-columns: minmax(0, 1fr); gap: 18px; } .fl li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; min-height: 30px; padding: 4px 0 0 44px; } .fl li span { flex: none; margin: 0; } .fl li:not(:last-child)::after { left: 14px; right: auto; top: 36px; bottom: -12px; width: 2px; height: auto; } }

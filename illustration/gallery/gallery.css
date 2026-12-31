@@ -44,3 +44,13 @@ body.gal { height: 100svh; overflow: hidden; background: #2a2622; color: #fffaf0
   .gal.near #dock #toapt2 { display: none; }
   #hint { bottom: calc(80px + env(safe-area-inset-bottom)); } #rooms { bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
+
+/* phones and tablets: the card sits on the door */
+#lock.door { flex-direction: column; gap: 6px; padding: 14px 20px 15px; border-radius: 16px; }
+#lock.door svg { width: 76px; height: 76px; overflow: visible; }
+#lock.door b { font-size: 17px; }
+#lock.door path { stroke-width: 3; stroke-linejoin: round; transition: none; transform: none; }
+#lock.door .tr { stroke: rgba(255, 250, 240, .26); } #lock.door .lid { stroke: #f1bf8c; opacity: 0; }
+#lock.door .pr { stroke: #f1bf8c; stroke-dashoffset: 0; } #lock.door .kh { fill: #f1bf8c; stroke: none; opacity: 0; transform-origin: 32px 40px; }
+#lock.door.on { transition: opacity .5s ease, visibility .5s; }
+@media (max-height: 500px) { #lock.door { padding: 9px 16px 10px; gap: 3px; } #lock.door svg { width: 60px; height: 60px; } #lock.door b { font-size: 16px; } }
