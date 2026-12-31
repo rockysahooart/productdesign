@@ -1,8 +1,8 @@
 // Opening: the greeting, a beat, then the hook word by word, slowing down at the end. The first title is the usual one; the other two take a turn now and then.
 (function () {
-  var T = [['I make complicated software|*clear, secure and comfortable.*', 'I’m a ~product designer~. My projects include loan applications, specimen kits and a guide to Texas legislation.'],
-    ['I design complex systems|that keep people *safe and at ease.*', 'I’m a ~product designer~. I work on software where security and accuracy matter, and make it clear for the people who use it.'],
-    ['Safety and ease of use|*belong in the same design.*', 'I’m a ~product designer~. I work with engineering and business teams to make complex products easier to understand.']];
+  var T = [['I make complicated software|*clear, secure and comfortable.*', 'I’m a ~product designer~. My projects include loan applications, specimen kits and a guide to Texas legislation.', [3, 6], 8.35],
+    ['I design complex systems|that keep people *safe and at ease.*', 'I’m a ~product designer~. I work on software where security and accuracy matter, and make it clear for the people who use it.', [3, 6, 9], 10.2],
+    ['Safety and ease of use|*belong in the same design.*', 'I’m a ~product designer~. I work with engineering and business teams to make complex products easier to understand.', [3, 7], 10.8]];
   var box = document.querySelector('.title'), h1 = box.querySelector('h1'), sub = box.querySelector('p'), face = box.querySelector('.face'), at = 0;
   // Visits run usual, usual, second, usual, usual, third. Coming back from a case study keeps the title already seen; a reload counts as a new visit.
   try {
@@ -14,10 +14,10 @@
   function draw() {
     var t = 250, lines = T[at][0].replace(/\*/g, '').split('|'), total = lines.join(' ').split(' ').length, key = T[at][0].slice(T[at][0].indexOf('*')).split(' ').length, slow = [190, 270, 380, 520], n = 0;
     function line(full) { var l = document.createElement('span'); l.className = 'ln' + (full ? ' s' : ''); if (h1.firstChild) h1.appendChild(document.createTextNode(' ')); h1.appendChild(l); return l; }
-    face.style.setProperty('--d', '100ms'); h1.textContent = ''; var hi = line();
+    face.style.setProperty('--d', '100ms'); h1.textContent = ''; h1.style.setProperty('--fit', T[at][3] + 'vw'); var hi = line();
     'Hi, I’m ରକି Rocky.'.split(' ').forEach(function (w, i) { put(hi, w, i, t + i * 150); if (i === 2) { hi.lastChild.className = 'w od'; hi.lastChild.lang = 'or'; } }); t += 1200;
-    lines.forEach(function (text) { var l = line(/\.\*?$/.test(lines[0])); text.split(' ').forEach(function (w, i) { var left = total - n; if (n++) t += left <= 4 ? slow[4 - left] : 125; put(l, w, i, t); if (left <= key) l.lastChild.className = 'w k1'; }); });
-    sub.innerHTML = T[at][1].replace(/~([^~]+)~/, '<span class="k2">$1</span>'); sub.style.setProperty('--d', t + 450 + 'ms'); [].forEach.call(box.querySelectorAll('.go'), function (g, i) { g.style.setProperty('--d', t + 750 + i * 150 + 'ms'); });
+    lines.forEach(function (text) { var l = line(/\.\*?$/.test(lines[0])); text.split(' ').forEach(function (w, i) { var left = total - n; if (n++) t += left <= 4 ? slow[4 - left] : 125; put(l, w, i, t); if (left <= key) l.lastChild.className = 'w k1'; if (T[at][2].indexOf(n) >= 0) { var br = document.createElement('br'); br.className = 'pb'; l.appendChild(br); } }); });
+    sub.innerHTML = T[at][1].replace(/~([^~]+)~/, '<span class="k2">$1</span>'); sub.style.setProperty('--d', t + 450 + 'ms'); if (window.pairUp) window.pairUp(box); [].forEach.call(box.querySelectorAll('.go'), function (g, i) { g.style.setProperty('--d', t + 750 + i * 150 + 'ms'); });
     box.classList.remove('play', 'wait'); void box.offsetWidth; box.classList.add('play');
   }
   box.classList.add('wait'); var done = false, once = function () { if (!done) { done = true; draw(); } }; if (document.fonts && document.fonts.load) document.fonts.load('500 40px Besley').then(once, once); setTimeout(once, 1200);

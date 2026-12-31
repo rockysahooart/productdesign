@@ -33,3 +33,4 @@
 .why dl:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csc dt { font-size: clamp(28px, 3vw, 48px); line-height: 1.1; color: var(--k1); margin-bottom: 14px; } .csc dd { font-size: clamp(17px, 1.25vw, 20px); }
 @media (max-width: 720px) { .base .on, .base.tall .on { grid-template-columns: minmax(0, 1fr); } .why dl:not(:has(> :nth-child(3))) { grid-template-columns: minmax(0, 1fr); } .csc dt { margin-bottom: 6px; } }
 @media (max-width: 560px) { .case .work { padding-top: max(108px, 12.5svh); } }
+@media (max-width: 560px) { .menued .case .work { padding-top: max(92px, 11svh); } }
